@@ -1,0 +1,463 @@
+/* Touchstone 20L Bucket Label — 16 x 10 cm */
+
+:root {
+  --label-w: 640px;       /* 16cm scaled */
+  --label-h: 400px;       /* 10cm scaled */
+  --olive-dark: #3E2D01;
+  --olive-mid: #5a4413;
+  --olive-light: #9b7820;
+  --gold-bar-1: #B47C01;
+  --gold-bar-2: #d99c1c;
+  --orange-light: #ffb47a;
+  --orange-mid: #f5894a;
+  --orange-deep: #e07235;
+  --paper: #ffffff;
+  --paper-soft: #fafaf7;
+  --warning-red: #d72020;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  background: #efece4;
+  color: #1a1300;
+  padding: 32px 32px 64px;
+}
+
+.page-head {
+  max-width: 1380px;
+  margin: 0 auto 28px;
+}
+.page-head .eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  font-weight: 700;
+  color: var(--olive-dark);
+  text-transform: uppercase;
+}
+.page-head h1 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 700;
+  font-size: 32px;
+  letter-spacing: -0.01em;
+  color: #000;
+  margin: 8px 0 6px;
+}
+.page-head .sub {
+  font-size: 14px;
+  color: #5a4413;
+  max-width: 760px;
+  line-height: 1.5;
+}
+.page-head .meta {
+  font-size: 12px;
+  color: #8a7340;
+  margin-top: 10px;
+}
+
+.section-bar {
+  max-width: 1380px;
+  margin: 36px auto 18px;
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  border-top: 1px solid #d8cfba;
+  padding-top: 14px;
+}
+.section-bar .tag {
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--olive-dark);
+  padding: 4px 10px;
+}
+.section-bar .tag.epoxy { background: var(--orange-deep); }
+.section-bar .title {
+  font-family: Georgia, serif;
+  font-size: 20px;
+  color: #1a1300;
+  font-weight: 700;
+}
+.section-bar .count {
+  margin-left: auto;
+  font-size: 12px;
+  color: #8a7340;
+  letter-spacing: 0.06em;
+}
+
+.label-grid {
+  max-width: 1380px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, var(--label-w));
+  gap: 28px 40px;
+  justify-content: center;
+}
+
+.label-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.label-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 11px;
+  color: #6a5520;
+  letter-spacing: 0.04em;
+  padding: 0 4px;
+}
+.label-meta .qty {
+  font-weight: 700;
+  color: #3E2D01;
+}
+
+/* ============== THE LABEL ============== */
+.label {
+  width: var(--label-w);
+  height: var(--label-h);
+  background: var(--paper);
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 1px 0 #d8cfba, 0 14px 28px -16px rgba(60, 45, 0, 0.25);
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  color: #000;
+  /* a hairline frame so the bleed is visible */
+  outline: 1px solid #e8e2cf;
+  outline-offset: 0;
+}
+
+/* Top decorative bar (the brown band) */
+.label .top-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 18px;
+  background: linear-gradient(180deg, #c9a14b 0%, #8b6516 35%, #5a4413 65%, #3E2D01 100%);
+}
+.label .top-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.25) 28%, rgba(255,255,255,0) 60%);
+  pointer-events: none;
+}
+
+/* Logo header */
+.label .logo-row {
+  position: absolute;
+  top: 28px;
+  left: 22px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.label .logo-mark {
+  width: 36px;
+  height: 36px;
+  background-image: url("./logo-mark.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+.label .logo-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+.label .logo-text .wm {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 700;
+  font-size: 22px;
+  letter-spacing: 0.04em;
+  color: #1a1300;
+}
+.label .logo-text .tag {
+  font-family: Georgia, serif;
+  font-style: italic;
+  font-size: 9.5px;
+  letter-spacing: 0.02em;
+  color: #5a4413;
+  margin-top: 3px;
+}
+
+/* Product family band (TOUCHSTONE PU / TOUCHSTONE EPOXY + MADE IN TAIWAN) */
+.label .family-row {
+  position: absolute;
+  top: 70px;
+  left: 22px;
+  right: 22px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.label .family {
+  font-weight: 700;
+  font-size: 24px;
+  letter-spacing: 0.04em;
+  color: #1a1300;
+  line-height: 1;
+}
+.label .madein {
+  color: var(--warning-red);
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+
+/* The colored product panel with rounded right corners */
+.label .panel {
+  position: absolute;
+  top: 110px;
+  left: 16px;
+  width: 380px;
+  height: 200px;
+  border-radius: 0 28px 28px 0;
+  color: #fff;
+  padding: 14px 22px 14px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  background:
+    radial-gradient(ellipse at 28% 38%, rgba(255,255,255,0.16), transparent 60%),
+    linear-gradient(180deg, var(--olive-light) 0%, var(--olive-mid) 45%, var(--olive-dark) 100%);
+}
+.label.epoxy .panel {
+  background:
+    radial-gradient(ellipse at 28% 38%, rgba(255,255,255,0.22), transparent 60%),
+    linear-gradient(180deg, var(--orange-light) 0%, var(--orange-mid) 50%, var(--orange-deep) 100%);
+}
+
+.label .panel .desc {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-align: center;
+  padding: 4px 0 0;
+  min-height: 18px;
+}
+.label .panel .code {
+  font-weight: 800;
+  font-size: 60px;
+  letter-spacing: 0.01em;
+  text-align: center;
+  margin-top: 24px;
+  line-height: 1;
+}
+.label .panel .ratio {
+  font-weight: 700;
+  font-size: 22px;
+  text-align: center;
+  margin-top: 14px;
+  letter-spacing: 0.02em;
+}
+
+/* Right-side block (Color, PART, weight) */
+.label .right {
+  position: absolute;
+  top: 118px;
+  right: 18px;
+  width: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+.label .color {
+  font-style: italic;
+  font-size: 22px;
+  font-weight: 700;
+  color: #b8b0a0;
+  text-align: right;
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+}
+.label .part {
+  font-style: italic;
+  font-weight: 800;
+  font-size: 36px;
+  color: #b8b0a0;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  margin-top: 8px;
+}
+.label.epoxy .part {
+  color: var(--orange-deep);
+}
+.label .part .big {
+  font-size: 56px;
+  margin-left: 4px;
+  letter-spacing: 0.04em;
+}
+.label .weight {
+  margin-top: 10px;
+  font-size: 38px;
+  font-weight: 800;
+  color: #000;
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+.label .weight .unit {
+  font-size: 20px;
+  font-weight: 700;
+  margin-left: 2px;
+  vertical-align: baseline;
+}
+
+/* Footer block */
+.label .footer {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 8px 14px 10px 14px;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  font-size: 8.5px;
+  color: #1a1300;
+  line-height: 1.35;
+}
+.label .footer .warning {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  min-width: 78px;
+}
+.label .footer .warning .w-label {
+  font-size: 7px;
+  font-weight: 700;
+  color: var(--warning-red);
+  letter-spacing: 0.04em;
+}
+.label .footer .warning .w-pics {
+  display: flex;
+  gap: 2px;
+}
+.label .footer .warning .w-pics .ghs {
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--warning-red);
+  transform: rotate(45deg);
+  display: grid;
+  place-items: center;
+  position: relative;
+  background: #fff;
+}
+.label .footer .warning .w-pics .ghs svg {
+  transform: rotate(-45deg);
+  width: 12px;
+  height: 12px;
+}
+.label .footer .made-stamp {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 7.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  min-width: 54px;
+}
+.label .footer .made-stamp .top {
+  font-style: italic;
+  font-weight: 600;
+  color: #5a4413;
+  font-size: 7px;
+  margin-bottom: 2px;
+}
+.label .footer .made-stamp .box {
+  border: 1px solid #1a1300;
+  padding: 2px 5px 3px;
+  line-height: 1.05;
+  text-align: center;
+}
+.label .footer .addrs {
+  flex: 1;
+  font-size: 7.5px;
+  line-height: 1.32;
+}
+.label .footer .addrs .l1 { font-weight: 700; }
+.label .footer .right-fine {
+  font-size: 7.5px;
+  text-align: right;
+  line-height: 1.4;
+  min-width: 150px;
+}
+.label .footer .right-fine .ok-food {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  justify-content: flex-end;
+  border-bottom: 1px solid #d8cfba;
+  padding-bottom: 2px;
+  margin-bottom: 2px;
+}
+.label .footer .right-fine .pic {
+  width: 14px;
+  height: 14px;
+  display: inline-block;
+}
+
+/* The little recycling icon at the very bottom-right */
+.label .footer .recycle {
+  width: 16px;
+  height: 16px;
+  display: inline-block;
+}
+
+/* contenteditable focus */
+[contenteditable="true"] {
+  outline: none;
+}
+[contenteditable="true"]:focus {
+  background: rgba(255, 240, 180, 0.55);
+  box-shadow: 0 0 0 2px rgba(236, 176, 0, 0.55);
+  border-radius: 2px;
+}
+.label.epoxy [contenteditable="true"]:focus {
+  background: rgba(255, 220, 200, 0.6);
+  box-shadow: 0 0 0 2px rgba(224, 114, 53, 0.6);
+}
+
+/* Helpers for non-text decorative areas */
+.no-edit { user-select: none; }
+
+/* Print: each label on its own page at the 16x10 cm physical size */
+@media print {
+  @page {
+    size: 16cm 10cm;
+    margin: 0;
+  }
+  body {
+    background: #fff;
+    padding: 0;
+    margin: 0;
+  }
+  .page-head, .section-bar, .label-meta {
+    display: none !important;
+  }
+  .label-grid {
+    display: block;
+    margin: 0;
+    padding: 0;
+  }
+  .label-cell {
+    page-break-after: always;
+    break-after: page;
+    margin: 0;
+  }
+  .label {
+    width: 16cm;
+    height: 10cm;
+    box-shadow: none;
+    outline: none;
+    transform: none;
+  }
+}

@@ -1,0 +1,939 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   TOUCHSTONE · Brand DNA · Social Studio
+   ────────────────────────────────────────────────────────────────────────
+   A guided, two-step generator that produces a brand-locked social asset
+   for any combination of (channel × market). The user picks the channel
+   first — the studio auto-tunes resolution, aspect, layout, audience
+   profile, voice, and consumer-culture treatment for the four Touchstone
+   markets + Japan. Headline copy is auto-suggested from product family
+   and remains editable. The image slot is optional and replaceable.
+
+   Exports:
+     - Single `.tp` page surface inside `.tmpl-canvas` so the existing
+       PreviewExport pipeline (PNG / PDF capture) just works.
+     - Public component:  window.SocialStudio
+   ───────────────────────────────────────────────────────────────────── */
+(() => {
+  const { useState, useRef, useEffect, useMemo, useCallback } = React;
+
+  // ── DEFAULT ASSET ────────────────────────────────────────────────────
+  const DEFAULT_IMAGE = "assets/hero-cinematic.png";
+
+  // ── PLATFORMS ────────────────────────────────────────────────────────
+  // Native pixel resolutions are the export-target; preview is scaled
+  // visually but the .tp element stores w/h via inline style so the
+  // capture-pipeline emits something close to platform-native.
+  const PLATFORMS = [
+    // Western
+    { id: "ig_post",  region: "WESTERN", label: "Instagram", sub: "Post",   glyph: "IG",  w: 1080, h: 1080, ratio: "1:1",     layout: "square-editorial", audience: "Aesthetic-led · 18-44 · mobile",         hookNote: "Aesthetic stop-scroll",    cta: "Save · Share" },
+    { id: "ig_reel",  region: "WESTERN", label: "Instagram", sub: "Reel",   glyph: "RL",  w: 1080, h: 1920, ratio: "9:16",    layout: "vertical-hook",    audience: "Mobile · 18-34 · high-velocity feed",    hookNote: "1-second hook, 3-second proof", cta: "Save · Follow" },
+    { id: "ig_story", region: "WESTERN", label: "Instagram", sub: "Story",  glyph: "ST",  w: 1080, h: 1920, ratio: "9:16",    layout: "story-stack",      audience: "Returning followers · daily check-in",   hookNote: "Single-frame announcement", cta: "Tap-through link" },
+    { id: "fb_post",  region: "WESTERN", label: "Facebook",  sub: "Post",   glyph: "fb",  w: 1080, h: 1080, ratio: "1:1",     layout: "square-editorial", audience: "Mixed-age · informational",              hookNote: "Headline + proof",          cta: "Comment · Share" },
+    { id: "threads",  region: "WESTERN", label: "Threads",   sub: "Card",   glyph: "@",   w: 1080, h: 1080, ratio: "1:1",     layout: "text-thread",      audience: "Text-first · 25-44 professional",        hookNote: "Conversation starter, no shouting", cta: "Reply · Repost" },
+    { id: "tiktok",   region: "WESTERN", label: "TikTok",    sub: "Vertical", glyph: "tt", w: 1080, h: 1920, ratio: "9:16",   layout: "vertical-hook",    audience: "Mobile-native · 18-34 · audio-first",    hookNote: "Thumb-stoppable opener",    cta: "Like · Save · Follow" },
+    { id: "yt_short", region: "WESTERN", label: "YouTube",   sub: "Shorts", glyph: "YT",  w: 1080, h: 1920, ratio: "9:16",    layout: "vertical-hook",    audience: "Tutorial seekers · 25-44",               hookNote: "Title overlay + creator badge", cta: "Subscribe" },
+    { id: "linkedin", region: "WESTERN", label: "LinkedIn",  sub: "Post",   glyph: "in",  w: 1200, h: 627,  ratio: "1.91:1",  layout: "wide-billboard",   audience: "B2B · spec writers · contractors",       hookNote: "Technical credibility",     cta: "Request datasheet" },
+    // Asian
+    { id: "rednote",  region: "ASIAN",   label: "Xiaohongshu", sub: "Note", glyph: "小红", w: 1242, h: 1660, ratio: "3:4",     layout: "lifestyle-card",   audience: "Lifestyle · 22-35 · jobsite editorial",  hookNote: "Editorial card with tags",  cta: "收藏 · Follow" },
+    { id: "wechat",   region: "ASIAN",   label: "WeChat",    sub: "Channels", glyph: "WX", w: 1080, h: 1920, ratio: "9:16",   layout: "story-stack",      audience: "Channel followers · 30-55 · industry pros", hookNote: "Single clear value statement", cta: "关注视频号" },
+    { id: "line",     region: "ASIAN",   label: "Line",      sub: "VOOM",   glyph: "LN",  w: 1080, h: 1080, ratio: "1:1",     layout: "square-editorial", audience: "TW · JP daily check-in · official-acct followers", hookNote: "Concise bilingual announcement", cta: "加入官方帳號" },
+    { id: "zalo",     region: "ASIAN",   label: "Zalo",      sub: "Official Account", glyph: "Zo", w: 1080, h: 1080, ratio: "1:1", layout: "square-editorial", audience: "VN core · 25-45 · daily messenger users",   hookNote: "Direct value · product-code led", cta: "Quan tâm · Inbox" },
+    { id: "x",        region: "ASIAN",   label: "X",         sub: "Image post", glyph: "X",  w: 1600, h: 900,  ratio: "16:9",    layout: "wide-billboard",   audience: "JP info-seekers · industry pros · news-led", hookNote: "Headline + proof in one frame",  cta: "Reply · Repost" },
+  ];
+
+  // ── MARKETS ──────────────────────────────────────────────────────────
+  const MARKETS = [
+    { id: "tw", code: "TW", name: "Taiwan",     native: "台灣", lang: "zh-TW", palette: "olive",  voice: "Formal authoritative · technical proof",  culture: "Spec-led, trusts manufacturer credentials. Bilingual labels welcomed; metric units; tolerances expected.",      reg: "CNS · BSMI" },
+    { id: "hk", code: "HK", name: "Hong Kong",  native: "香港", lang: "zh-HK", palette: "black",  voice: "Punchy bilingual · urban-pro",            culture: "Bilingual headlines (TC + EN). Concise, value-led, urban contractor tone. WhatsApp is the standard quote channel.", reg: "BD · HKHA" },
+    { id: "my", code: "MY", name: "Malaysia",   native: "MY",   lang: "en-MY", palette: "warm",   voice: "Pan-Asian English · jobsite-pragmatic",   culture: "English-led with light multilingual notes. ROI / project-value framing; CIDB · SIRIM credentials reassure.",       reg: "CIDB · SIRIM" },
+    { id: "vn", code: "VN", name: "Vietnam",    native: "VN",   lang: "vi",    palette: "brown",  voice: "Direct · project- and value-led",          culture: "Vietnamese hero copy. Clear unit pricing; \"Made for big projects\" framing; metric, no imperial.",                 reg: "TCVN" },
+    { id: "jp", code: "JP", name: "Japan",      native: "日本", lang: "ja",    palette: "paper",  voice: "Restrained · craftsmanship-precise",       culture: "Quiet hero, no shouting. Precise specs and long-form trust; JIS / JASS references valued; serif precision.",      reg: "JIS · JASS" },
+  ];
+
+  // App language → default market mapping. When the user changes the
+  // global language switcher at the top, the studio defaults its market
+  // to the closest cultural match. User can still override after.
+  const LANG_MARKET = { en: "my", zh: "tw", ja: "jp", vi: "vn", ms: "my" };
+
+  // Brand-level "promote the company itself" option in the product picker.
+  const BRAND_PROMO = { id: "__BRAND__", name: "TOUCHSTONE · brand promotion", family: "DEFAULT", isBrand: true };
+
+  // ── STUDIO UI STRINGS ────────────────────────────────────────────────
+  // All chrome labels (steps, AUTO-TUNED FOR YOU rows, copy field labels)
+  // follow the host app language. The technical descriptors stored in
+  // PLATFORMS / MARKETS (audience, voice, culture) stay in English for now.
+  const SS_T = {
+    en: {
+      studio_eyebrow: "BRAND DNA · SOCIAL STUDIO",
+      studio_title:   "A single tool. Every channel. Every market.",
+      studio_lede:    "Pick what you're promoting, then a channel, then a market — the studio auto-tunes resolution, layout, audience, voice and consumer-culture treatment to Touchstone brand DNA. The active app language ({LANG}) sets the default market; drop in your own image, edit the copy, export.",
+      promote:        "PROMOTE",
+      brand_option:   "— TOUCHSTONE · Brand promotion —",
+      step_channel:   "CHANNEL",          step_channel_q: "Where will this run?",
+      step_market:    "MARKET · CONSUMER CULTURE", step_market_q: "Who will see it?",
+      group_western:  "Global & Western",  group_asian:    "Asia · Greater China",
+      auto_h:         "AUTO-TUNED FOR YOU",
+      product_name:   "Product name",
+      product_code:   "Product article code",
+      resolution:     "Resolution",        native_export:  "native export",
+      aspect:         "Aspect",            layout:         "Layout",
+      audience:       "Target audience",   hook:           "Hook strategy",
+      cta:            "CTA convention",    market:         "Market",
+      voice:          "Voice",             culture:        "Consumer culture",
+      regulator:      "Regulator / cred",  color:          "Color treatment",
+      image_h:        "IMAGE",             copy_h:         "COPY",
+      eyebrow:        "Eyebrow",           headline:       "Headline",
+      headline_hint:  "(use \\n for line breaks)",
+      sub:            "Sub",               cta_label:      "CTA",
+      btn_upload:     "Upload",            btn_replace:    "Replace",
+      btn_remove:     "Remove",            btn_reset:      "Reset to default",
+      btn_restore:    "Restore auto-suggested copy",
+      drag_hint:      "DROP AN IMAGE ANYWHERE OVER THE CANVAS · OR USE THE IMAGE PANEL →",
+      image_hint:     "JPG / PNG · drop anywhere over the canvas or click Upload. Default is the Touchstone cinematic hero.",
+      drop_release:   "RELEASE TO REPLACE IMAGE",
+    },
+    zh: {
+      studio_eyebrow: "品牌 DNA · 社群工作室",
+      studio_title:   "一個工具,涵蓋所有通路與市場。",
+      studio_lede:    "選擇要推廣的內容,再選通路與市場 — 工作室將依 Touchstone 品牌 DNA,自動調整解析度、版型、受眾、語調與消費文化。系統語言 ({LANG}) 將設定預設市場;可上傳圖片、編輯文案,並輸出檔案。",
+      promote:        "推廣項目",
+      brand_option:   "— TOUCHSTONE · 品牌推廣 —",
+      step_channel:   "通路",             step_channel_q: "將投放於何處?",
+      step_market:    "市場 · 消費文化",   step_market_q: "受眾是誰?",
+      group_western:  "全球與西方",       group_asian:    "亞洲與大中華",
+      auto_h:         "為您自動微調",
+      product_name:   "推廣名稱",
+      product_code:   "產品料號",
+      resolution:     "解析度",           native_export:  "原生輸出",
+      aspect:         "畫面比例",         layout:         "版型",
+      audience:       "目標受眾",         hook:           "切入策略",
+      cta:            "行動呼籲",         market:         "市場",
+      voice:          "語調",             culture:        "消費文化",
+      regulator:      "法規 / 認證",      color:          "色彩搭配",
+      image_h:        "圖片",             copy_h:         "文案",
+      eyebrow:        "副標籤",           headline:       "主標題",
+      headline_hint:  "(換行請使用 \\n)",
+      sub:            "說明文字",         cta_label:      "行動呼籲",
+      btn_upload:     "上傳",             btn_replace:    "更換",
+      btn_remove:     "移除",             btn_reset:      "還原預設",
+      btn_restore:    "還原自動建議文案",
+      drag_hint:      "可將圖片拖曳至畫布,或於右側面板上傳 →",
+      image_hint:     "JPG / PNG · 直接拖曳至畫布或點擊上傳。預設為 Touchstone 經典主視覺。",
+      drop_release:   "放開以更換圖片",
+    },
+    ja: {
+      studio_eyebrow: "BRAND DNA · ソーシャル・スタジオ",
+      studio_title:   "ひとつのツールで、すべてのチャネル、すべての市場。",
+      studio_lede:    "プロモートする対象を選び、チャネル、市場の順に選択 — Touchstone ブランド DNA に基づき、解像度・レイアウト・ターゲット・ボイス・消費文化を自動調整します。現在のアプリ言語 ({LANG}) で既定市場を設定。画像のアップロード、コピーの編集、書き出しが可能です。",
+      promote:        "プロモート",
+      brand_option:   "— TOUCHSTONE · ブランド ―",
+      step_channel:   "チャネル",         step_channel_q: "どこで配信しますか?",
+      step_market:    "市場 · 消費文化",   step_market_q: "誰に見せますか?",
+      group_western:  "グローバル / 欧米", group_asian:    "アジア / 大中華圏",
+      auto_h:         "AUTO-TUNED",
+      product_name:   "製品名",
+      product_code:   "製品型番",
+      resolution:     "解像度",           native_export:  "ネイティブ書出し",
+      aspect:         "アスペクト比",     layout:         "レイアウト",
+      audience:       "ターゲット",       hook:           "フックの戦略",
+      cta:            "CTA 慣例",         market:         "市場",
+      voice:          "ボイス",           culture:        "消費者文化",
+      regulator:      "規格 / 認証",      color:          "カラー設計",
+      image_h:        "イメージ",         copy_h:         "コピー",
+      eyebrow:        "サブ見出し",       headline:       "見出し",
+      headline_hint:  "(改行は \\n)",
+      sub:            "サブテキスト",     cta_label:      "CTA",
+      btn_upload:     "アップロード",     btn_replace:    "差し替え",
+      btn_remove:     "削除",             btn_reset:      "既定値に戻す",
+      btn_restore:    "自動提案コピーに戻す",
+      drag_hint:      "画像をキャンバスにドロップ、または右側パネルから操作してください →",
+      image_hint:     "JPG / PNG · キャンバスにドロップ、または「アップロード」をクリック。既定は Touchstone シネマティック・ヒーロー。",
+      drop_release:   "離して画像を差し替え",
+    },
+    vi: {
+      studio_eyebrow: "BRAND DNA · SOCIAL STUDIO",
+      studio_title:   "Một công cụ. Mọi kênh. Mọi thị trường.",
+      studio_lede:    "Chọn nội dung quảng bá, kênh, rồi thị trường — studio tự động tinh chỉnh độ phân giải, bố cục, đối tượng, giọng và văn hóa tiêu dùng theo Brand DNA của Touchstone. Ngôn ngữ ứng dụng ({LANG}) thiết lập thị trường mặc định; tải ảnh, chỉnh nội dung, xuất file.",
+      promote:        "QUẢNG BÁ",
+      brand_option:   "— TOUCHSTONE · Quảng bá thương hiệu —",
+      step_channel:   "KÊNH",            step_channel_q: "Chạy ở đâu?",
+      step_market:    "THỊ TRƯỜNG · VĂN HÓA", step_market_q: "Ai sẽ xem?",
+      group_western:  "Toàn cầu & phương Tây", group_asian: "Châu Á · Hoa-văn",
+      auto_h:         "TỰ ĐỘNG TÙY CHỈNH",
+      product_name:   "Tên sản phẩm",
+      product_code:   "Mã sản phẩm",
+      resolution:     "Độ phân giải",     native_export:  "xuất nguyên bản",
+      aspect:         "Tỉ lệ khung",      layout:         "Bố cục",
+      audience:       "Đối tượng",        hook:           "Chiến lược hook",
+      cta:            "Quy chuẩn CTA",    market:         "Thị trường",
+      voice:          "Giọng",            culture:        "Văn hóa tiêu dùng",
+      regulator:      "Tiêu chuẩn",       color:          "Tông màu",
+      image_h:        "HÌNH ẢNH",         copy_h:         "NỘI DUNG",
+      eyebrow:        "Phụ đề",           headline:       "Tiêu đề",
+      headline_hint:  "(xuống dòng dùng \\n)",
+      sub:            "Mô tả",            cta_label:      "CTA",
+      btn_upload:     "Tải lên",          btn_replace:    "Thay thế",
+      btn_remove:     "Xóa",              btn_reset:      "Khôi phục mặc định",
+      btn_restore:    "Khôi phục nội dung tự động",
+      drag_hint:      "Kéo thả hình bất cứ đâu trên khung, hoặc dùng bảng IMAGE bên phải →",
+      image_hint:     "JPG / PNG · kéo thả lên khung hoặc bấm Tải lên. Mặc định là hình hero Touchstone.",
+      drop_release:   "Thả để thay hình",
+    },
+    ms: {
+      studio_eyebrow: "BRAND DNA · SOCIAL STUDIO",
+      studio_title:   "Satu alat. Setiap saluran. Setiap pasaran.",
+      studio_lede:    "Pilih yang dipromosi, saluran, kemudian pasaran — studio melaras resolusi, susun atur, sasaran, nada dan budaya pengguna kepada DNA jenama Touchstone. Bahasa aplikasi ({LANG}) menetapkan pasaran lalai; muat naik imej, edit teks, eksport.",
+      promote:        "PROMOSI",
+      brand_option:   "— TOUCHSTONE · Promosi jenama —",
+      step_channel:   "SALURAN",         step_channel_q: "Di mana ia akan dipaparkan?",
+      step_market:    "PASARAN · BUDAYA", step_market_q: "Siapa yang akan melihat?",
+      group_western:  "Global & Barat",   group_asian:   "Asia · Tionghoa Raya",
+      auto_h:         "DILARAS UNTUK ANDA",
+      product_name:   "Nama produk",
+      product_code:   "Kod produk",
+      resolution:     "Resolusi",         native_export:  "eksport asli",
+      aspect:         "Nisbah",           layout:         "Susun atur",
+      audience:       "Sasaran",          hook:           "Strategi hook",
+      cta:            "Konvensyen CTA",   market:         "Pasaran",
+      voice:          "Nada",             culture:        "Budaya pengguna",
+      regulator:      "Pengawal selia",   color:          "Layanan warna",
+      image_h:        "IMEJ",             copy_h:         "TEKS",
+      eyebrow:        "Sub-tajuk",        headline:       "Tajuk utama",
+      headline_hint:  "(gunakan \\n untuk pemisah baris)",
+      sub:            "Subteks",          cta_label:      "CTA",
+      btn_upload:     "Muat naik",        btn_replace:    "Ganti",
+      btn_remove:     "Buang",            btn_reset:      "Tetapkan semula",
+      btn_restore:    "Pulihkan teks auto",
+      drag_hint:      "Seret imej ke kanvas, atau gunakan panel IMEJ di sebelah kanan →",
+      image_hint:     "JPG / PNG · seret ke kanvas atau klik Muat naik. Lalai adalah hero Touchstone.",
+      drop_release:   "LEPAS UNTUK GANTI IMEJ",
+    },
+  };
+  const ssT = (lang) => SS_T[(lang || "en").toLowerCase()] || SS_T.en;
+
+  // ── AUTO-SUGGEST COPY (family × market) ──────────────────────────────
+  const COPY = {
+    WATERPROOF: {
+      tw: { eyebrow: "防水系統",            headline: "極致防水\n為每一項工程而生",         sub: "Engineered to Endure · 25 年設計壽命",     cta: "查看 SM-2420 規範" },
+      hk: { eyebrow: "WATERPROOF · 防水",   headline: "Seal it once.\n滴水不漏。",            sub: "25-year design life · 抗水壓 ≥ 1.5 bar",     cta: "WhatsApp 報價" },
+      my: { eyebrow: "WATERPROOF SYSTEM",   headline: "Seal once.\nTrust for 25 years.",     sub: "Concrete · masonry · natural stone",         cta: "Request datasheet" },
+      vn: { eyebrow: "HỆ THỐNG CHỐNG THẤM", headline: "Chống thấm bền vững.\nTự tin lâu dài.",sub: "Tuổi thọ thiết kế ≥ 25 năm",                cta: "Xem TDS" },
+      jp: { eyebrow: "防水システム",        headline: "25年、\n確かな防水。",                sub: "長期保護・高耐久性・低 VOC",                cta: "TDS を見る" },
+    },
+    INJECTION: {
+      tw: { eyebrow: "裂縫灌注",            headline: "即時封堵\n結構長存",                  sub: "2K PU · 親水性 · 高彈性灌注樹脂",          cta: "瞭解 UT-230" },
+      hk: { eyebrow: "INJECTION · 灌注",    headline: "Stop the leak.\n即刻止漏。",          sub: "2K 聚胺酯灌注樹脂 · 高彈性",                cta: "WhatsApp 查詢" },
+      my: { eyebrow: "INJECTION RESINS",    headline: "Stop the crack.\nSeal the source.",   sub: "2K PU · hydrophobic · flexible",            cta: "See UT-230" },
+      vn: { eyebrow: "NHỰA BƠM TRÁM NỨT",   headline: "Bịt kín nguồn rò.\nVĩnh viễn.",       sub: "PU 2 thành phần · kỵ nước · đàn hồi",       cta: "Tài liệu UT-230" },
+      jp: { eyebrow: "注入材",              headline: "漏れを、\nその場で止める。",          sub: "2K PU · 疎水性 · 可撓性",                   cta: "UT-230 詳細" },
+    },
+    FLOORING: {
+      tw: { eyebrow: "工業地坪",            headline: "耐用地坪\n為產線而生",                sub: "Epoxy · 耐磨耗 · 耐化學",                   cta: "查詢地坪系統" },
+      hk: { eyebrow: "INDUSTRIAL FLOORING", headline: "Floors that\noutlast the shift.",     sub: "Epoxy · 耐磨 · 抗化學",                     cta: "查詢" },
+      my: { eyebrow: "INDUSTRIAL FLOORING", headline: "Floors built\nfor the shift.",        sub: "Epoxy · chemical-resistant · low-shrink",   cta: "Request spec" },
+      vn: { eyebrow: "SÀN CÔNG NGHIỆP",     headline: "Sàn bền\ncho ca làm việc.",           sub: "Epoxy · chịu hóa chất · chống mài mòn",     cta: "Tài liệu" },
+      jp: { eyebrow: "産業用フロア",         headline: "現場を支える、\n長寿命フロア。",      sub: "エポキシ · 耐摩耗 · 耐薬品",                cta: "仕様を見る" },
+    },
+    DEFAULT: {
+      tw: { eyebrow: "TOUCHSTONE",          headline: "全球視野\n在地實踐",                  sub: "專業建材製造商 · 台灣總部",                cta: "瞭解更多" },
+      hk: { eyebrow: "TOUCHSTONE",          headline: "Global vision\n在地實踐.",            sub: "Professional building materials",            cta: "查詢報價" },
+      my: { eyebrow: "TOUCHSTONE",          headline: "Global vision,\nlocal presence.",     sub: "Professional building materials",            cta: "Learn more" },
+      vn: { eyebrow: "TOUCHSTONE",          headline: "Tầm nhìn toàn cầu —\nhiện diện địa phương.", sub: "Nhà sản xuất vật liệu xây dựng",      cta: "Tìm hiểu thêm" },
+      jp: { eyebrow: "TOUCHSTONE",          headline: "グローバル視点、\n現地に根ざす。",    sub: "プロフェッショナル建材メーカー",            cta: "詳細" },
+    },
+  };
+
+  // ── PALETTE PER MARKET ───────────────────────────────────────────────
+  // Each treatment shifts surface + accent without leaving the 5 Pantones.
+  const PALETTES = {
+    olive:  { bg: "var(--ts-olive-700)", surface: "var(--ts-olive-700)", ink: "var(--ts-white)",      hi: "var(--ts-gold-300)", rule: "var(--ts-gold-500)", chip: "var(--ts-gold-500)" },
+    black:  { bg: "var(--ts-olive-900)", surface: "var(--ts-olive-900)", ink: "var(--ts-white)",      hi: "var(--ts-gold-300)", rule: "var(--ts-gold-500)", chip: "var(--ts-gold-300)" },
+    warm:   { bg: "var(--ts-olive-700)", surface: "var(--ts-olive-700)", ink: "var(--ts-white)",      hi: "var(--ts-gold-500)", rule: "var(--ts-gold-500)", chip: "var(--ts-gold-500)" },
+    brown:  { bg: "var(--ts-olive-700)", surface: "var(--ts-olive-700)", ink: "var(--ts-white)",      hi: "var(--ts-gold-300)", rule: "var(--ts-gold-700)", chip: "var(--ts-gold-700)" },
+    paper:  { bg: "var(--ts-paper)",     surface: "var(--ts-paper)",    ink: "var(--ts-olive-900)",  hi: "var(--ts-gold-700)", rule: "var(--ts-gold-500)", chip: "var(--ts-gold-700)" },
+  };
+
+  // ── HOOK: image dropzone state ────────────────────────────────────────
+  function useImageSlot(defaultSrc) {
+    const [src, setSrc] = useState(defaultSrc);
+    const [drag, setDrag] = useState(false);
+    const inputRef = useRef(null);
+    const onFile = useCallback((file) => {
+      if (!file || !file.type || !file.type.startsWith("image/")) return;
+      const r = new FileReader();
+      r.onload = (e) => setSrc(e.target.result);
+      r.readAsDataURL(file);
+    }, []);
+    const handlers = {
+      onDragOver: (e) => { e.preventDefault(); setDrag(true); },
+      onDragLeave: () => setDrag(false),
+      onDrop: (e) => { e.preventDefault(); setDrag(false); onFile(e.dataTransfer.files && e.dataTransfer.files[0]); },
+    };
+    const replace = () => inputRef.current && inputRef.current.click();
+    const clear = () => setSrc(defaultSrc);
+    const isCustom = src !== defaultSrc;
+    return { src, setSrc, drag, handlers, inputRef, replace, clear, isCustom, onFile };
+  }
+
+  // ── PREVIEW SIZING ───────────────────────────────────────────────────
+  // Compute on-screen pixel dims for the .tp from native w/h, capped to
+  // a comfortable preview box. The aspect ratio is preserved exactly.
+  function previewDims(w, h, maxW, maxH) {
+    const r = w / h;
+    let H = maxH, W = H * r;
+    if (W > maxW) { W = maxW; H = W / r; }
+    return { W: Math.round(W), H: Math.round(H) };
+  }
+
+  // ── BRAND-DNA LAYOUTS (the asset itself, rendered inside `.tp`) ──────
+  // Every layout uses brand tokens only — no invented colors. Variation
+  // is purely typographic, compositional, and palette-shifted.
+  //
+  // DESIGN NOTE — Touchstone CIS × Apple aesthetic:
+  // The brand mark + "TOUCHSTONE" wordmark are the anchor of every layout
+  // (oversized for hero identification). Layouts lean into Apple-style
+  // generosity: more negative space, single-idea framing, tight Georgia
+  // tracking, image-dominant compositions. All spacing scales with cqw
+  // so the proportions hold across every platform aspect.
+
+  // ── Brand lockup ─────────────────────────────────────────────────────
+  // Mark + "TOUCHSTONE" wordmark (and optional descriptor). Size variants
+  // s / m / l / xl scale via cqw so the lockup reads at every aspect.
+  function BrandLockup({ size = "lg", tone = "dark", showDesc = true, market }) {
+    return (
+      <div className={`ss-brand ss-brand--${size} ss-brand--${tone}`}>
+        <img className="ss-brand__mark" src="assets/logo-mark-transparent.png" alt="" />
+        <div className="ss-brand__text">
+          <div className="ss-brand__name">TOUCHSTONE</div>
+          {showDesc && (
+            <div className="ss-brand__desc">
+              Professional building materials{market ? ` · ${market.native}` : ""}
+            </div>
+          )}
+        </div>
+      </div>
+    );
+  }
+
+  // ── Product line — product code + name as a small stamp on the asset.
+  // Hidden when the PROMOTE picker is set to TOUCHSTONE brand-only.
+  function ProductLine({ product, tone = "dark" }) {
+    if (!product || product.isBrand) return null;
+    if (!product.code && !product.name) return null;
+    return (
+      <div className={`ss-l__product ss-l__product--${tone}`}>
+        {product.code && <span className="ss-l__product-code">{product.code}</span>}
+        {product.code && product.name && <span className="ss-l__product-sep" aria-hidden="true">·</span>}
+        {product.name && <span className="ss-l__product-name">{product.name}</span>}
+      </div>
+    );
+  }
+
+  // (1) vertical-hook — TikTok / Reels / YT Shorts / IG Reel
+  // Apple-style: huge top brand lockup (Apple homepage hero), photo full
+  // bleed, headline anchored low. Minimal chrome — eyebrow lives next to
+  // the lockup for an editorial banner feel.
+  function LayoutVerticalHook({ copy, pal, market, platform, image, product }) {
+    // Photo sits behind a dark veil regardless of market palette, so the
+    // brand lockup is always rendered in the dark tone (white wordmark +
+    // light-yellow descriptor + brightened mark) so it always shows.
+    return (
+      <div className="ss-l ss-l--hook" style={{ background: pal.bg }}>
+        <div className="ss-l__bg" style={{ backgroundImage: `url(${image})` }} />
+        <div className="ss-l__veil" />
+        <header className="ss-l__top">
+          <BrandLockup size="xl" tone="dark" showDesc={true} market={market} />
+        </header>
+        <div className="ss-l__hookbody">
+          <span className="ss-l__eyebrow" style={{ color: pal.hi }}>{copy.eyebrow}</span>
+          <h1 className="ss-l__h" style={{ color: pal.hi }}>{copy.headline}</h1>
+          <hr className="ss-l__rule" style={{ background: pal.rule }} />
+          <p className="ss-l__sub" style={{ color: pal.ink }}>{copy.sub}</p>
+          <ProductLine product={product} tone="dark" />
+        </div>
+        <footer className="ss-l__foot">
+          <span className="ss-l__cta" style={{ background: pal.chip, color: "var(--ts-olive-900)" }}>{copy.cta}</span>
+          <span className="ss-l__market" style={{ color: pal.ink }}>{platform.label.toUpperCase()} · {market.code}</span>
+        </footer>
+      </div>
+    );
+  }
+
+  // (2) square-editorial — IG / FB / Line / Zalo
+  // Image full-bleed background; right-side translucent panel carries
+  // the brand and copy. Image is decorative — never pushes the type.
+  function LayoutSquareEditorial({ copy, pal, market, platform, image, product }) {
+    const isDark = pal.bg !== "var(--ts-paper)";
+    const overlay = isDark ? "rgba(62, 45, 1, 0.72)" : "rgba(250, 250, 247, 0.78)";
+    return (
+      <div className="ss-l ss-l--sqe">
+        <div className="ss-l__bg" style={{ backgroundImage: `url(${image})` }} />
+        <div className="ss-l__sqe-panel" style={{ background: overlay, color: pal.ink }}>
+          <BrandLockup size="m" tone={isDark ? "dark" : "light"} showDesc={false} />
+          <span className="ss-l__eyebrow" style={{ color: pal.hi }}>{copy.eyebrow}</span>
+          <h1 className="ss-l__h ss-l__h--sqe" style={{ color: pal.hi }}>{copy.headline}</h1>
+          <hr className="ss-l__rule ss-l__rule--sm" style={{ background: pal.rule }} />
+          <p className="ss-l__sub" style={{ color: pal.ink }}>{copy.sub}</p>
+          <ProductLine product={product} tone={isDark ? "dark" : "light"} />
+          <span className="ss-l__sqe-tag" style={{ color: pal.hi }}>{platform.label.toUpperCase()} · {market.code} · {market.native}</span>
+        </div>
+      </div>
+    );
+  }
+
+  // (3) story-stack — IG / FB Story / WeChat Channels
+  // Image full-bleed background; soft dual-gradient veil so the brand
+  // lockup top and the headline+CTA bottom stay readable regardless of
+  // the photo's content. Lockup is always rendered dark-tone so it shows
+  // over the photo regardless of market palette.
+  function LayoutStoryStack({ copy, pal, market, platform, image, product }) {
+    return (
+      <div className="ss-l ss-l--story" style={{ background: pal.bg }}>
+        <div className="ss-l__bg" style={{ backgroundImage: `url(${image})` }} />
+        <div className="ss-l__veil ss-l__veil--story" />
+        <header className="ss-l__story-top">
+          <BrandLockup size="lg" tone="dark" showDesc={true} market={market} />
+        </header>
+        <div className="ss-l__story-spacer" />
+        <div className="ss-l__story-text">
+          <span className="ss-l__eyebrow" style={{ color: pal.hi }}>{copy.eyebrow}</span>
+          <h1 className="ss-l__h ss-l__h--story" style={{ color: pal.hi }}>{copy.headline}</h1>
+          <p className="ss-l__sub" style={{ color: "var(--ts-white)" }}>{copy.sub}</p>
+          <ProductLine product={product} tone="dark" />
+        </div>
+        <footer className="ss-l__story-foot">
+          <span className="ss-l__cta" style={{ background: pal.chip, color: "var(--ts-olive-900)" }}>{copy.cta}</span>
+          <span className="ss-l__market" style={{ color: "var(--ts-white)" }}>{platform.label.toUpperCase()}</span>
+        </footer>
+      </div>
+    );
+  }
+
+  // (4) text-thread — Threads
+  // Image full-bleed background with a brown veil; a paper-cream "Threads
+  // card" floats over it carrying the brand, handle, eyebrow, headline.
+  function LayoutTextThread({ copy, pal, market, platform, image, product }) {
+    return (
+      <div className="ss-l ss-l--thread">
+        <div className="ss-l__bg" style={{ backgroundImage: `url(${image})` }} />
+        <div className="ss-l__veil ss-l__veil--thread" />
+        <div className="ss-l__thread-card">
+          <header className="ss-l__thread-head">
+            <BrandLockup size="m" tone="light" showDesc={false} />
+            <div className="ss-l__thread-meta">
+              <div className="ss-l__thread-handle">@touchstone.paint · <span>{market.native}</span></div>
+              <div className="ss-l__thread-loc">{market.reg} · {platform.label}</div>
+            </div>
+          </header>
+          <div className="ss-l__thread-body">
+            <span className="ss-l__eyebrow" style={{ color: "var(--ts-gold-700)" }}>{copy.eyebrow}</span>
+            <h1 className="ss-l__h ss-l__h--thread" style={{ color: "var(--ts-olive-900)" }}>{copy.headline}</h1>
+            <p className="ss-l__sub ss-l__sub--thread" style={{ color: "var(--ts-olive-700)" }}>{copy.sub}</p>
+            <ProductLine product={product} tone="light" />
+          </div>
+          <footer className="ss-l__thread-foot">
+            <span>↩ Reply</span><span>↻ Repost</span><span>♡ Like</span>
+            <span className="ss-l__thread-ts">{platform.label} · {market.code}</span>
+          </footer>
+        </div>
+      </div>
+    );
+  }
+
+  // (5) wide-billboard — LinkedIn / X
+  // Image full-bleed background; left translucent panel carries the brand
+  // and copy. Image is decorative — never displaces the type panel.
+  function LayoutWideBillboard({ copy, pal, market, platform, image, product }) {
+    const isDark = pal.bg !== "var(--ts-paper)";
+    const overlay = isDark ? "rgba(62, 45, 1, 0.72)" : "rgba(250, 250, 247, 0.78)";
+    return (
+      <div className="ss-l ss-l--wide">
+        <div className="ss-l__bg" style={{ backgroundImage: `url(${image})` }} />
+        <div className="ss-l__wide-panel" style={{ background: overlay, color: pal.ink }}>
+          <BrandLockup size="lg" tone={isDark ? "dark" : "light"} showDesc={true} market={market} />
+          <span className="ss-l__eyebrow" style={{ color: pal.hi }}>{copy.eyebrow}</span>
+          <h1 className="ss-l__h ss-l__h--wide" style={{ color: pal.hi }}>{copy.headline}</h1>
+          <hr className="ss-l__rule ss-l__rule--sm" style={{ background: pal.rule }} />
+          <p className="ss-l__sub" style={{ color: pal.ink }}>{copy.sub}</p>
+          <ProductLine product={product} tone={isDark ? "dark" : "light"} />
+          <span className="ss-l__wide-tag" style={{ color: pal.hi }}>{platform.label.toUpperCase()} · {market.code} · {market.reg}</span>
+        </div>
+      </div>
+    );
+  }
+
+  // (6) lifestyle-card — Xiaohongshu / RedNote
+  // Image full-bleed background; gold tag pinned top-left, brand lockup
+  // top-right. Bottom translucent cream card carries the headline + chips.
+  function LayoutLifestyleCard({ copy, pal, market, platform, image, product }) {
+    const tags = [`#${copy.eyebrow.replace(/\s.*$/, "")}`, `#TOUCHSTONE`, `#${market.code}工程`];
+    return (
+      <div className="ss-l ss-l--rednote">
+        <div className="ss-l__bg" style={{ backgroundImage: `url(${image})` }} />
+        <div className="ss-l__rn-top">
+          <BrandLockup size="m" tone="dark" showDesc={false} />
+          <span className="ss-l__rn-tag-tr">{copy.eyebrow}</span>
+        </div>
+        <div className="ss-l__rn-card">
+          <h1 className="ss-l__h ss-l__h--rn" style={{ color: "var(--ts-olive-900)" }}>{copy.headline}</h1>
+          <p className="ss-l__sub ss-l__sub--rn" style={{ color: "var(--ts-olive-700)" }}>{copy.sub}</p>
+          <ProductLine product={product} tone="light" />
+          <div className="ss-l__rn-chips">
+            {tags.map((tg, i) => <span key={i} className="ss-l__rn-chip">{tg}</span>)}
+          </div>
+          <div className="ss-l__rn-foot">
+            <span>@touchstone.paint · {platform.sub}</span>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  const LAYOUT_TABLE = {
+    "vertical-hook":    LayoutVerticalHook,
+    "square-editorial": LayoutSquareEditorial,
+    "story-stack":      LayoutStoryStack,
+    "text-thread":      LayoutTextThread,
+    "wide-billboard":   LayoutWideBillboard,
+    "lifestyle-card":   LayoutLifestyleCard,
+  };
+
+  // ────────────────────────────────────────────────────────────────────
+  //  ROOT COMPONENT
+  // ────────────────────────────────────────────────────────────────────
+  function SocialStudio({ fields, lang }) {
+    const T = ssT(lang);
+    const inputFamily = (fields && fields.family) || "WATERPROOF";
+    const inputProductCode = (fields && fields.product_code) || "";
+
+    const [platformId, setPlatformId] = useState("tiktok");
+    const [marketId,   setMarketId]   = useState(LANG_MARKET[(lang || "en").toLowerCase()] || "tw");
+    const [marketTouched, setMarketTouched] = useState(false);
+    // Local product/brand picker — defaults to whatever the template editor
+    // had, but the studio owns this state from here on.
+    const [localProductId, setLocalProductId] = useState(inputProductCode || "__BRAND__");
+    const [headline,   setHeadline]   = useState(null);
+    const [sub,        setSub]        = useState(null);
+    const [eyebrow,    setEyebrow]    = useState(null);
+    const [cta,        setCta]        = useState(null);
+    const [touched,    setTouched]    = useState(false);
+    const [imgHover,   setImgHover]   = useState(false);
+    // Manual override for the "Regulator / cred" row — stored as a per-market
+    // map so each market keeps its own edit until reset / lang flip.
+    const [regOverrides, setRegOverrides] = useState({});
+    // Manual override for the "Product name" row — stored per promoted item
+    // (product id or __BRAND__) so each promotion keeps its own edit.
+    const [productNameOverrides, setProductNameOverrides] = useState({});
+    // Manual override for the "Product article code" row (the SKU). Stored
+    // per promoted item so each promotion keeps its own edit.
+    const [productCodeOverrides, setProductCodeOverrides] = useState({});
+
+    // App-language → market auto-sync. Whenever the global language flips,
+    // the studio market follows (unless the user has just picked a market
+    // manually — in which case their pick wins until the next lang change).
+    useEffect(() => {
+      const target = LANG_MARKET[(lang || "en").toLowerCase()] || "tw";
+      setMarketId(target);
+      setMarketTouched(false);
+      // Auto-suggested copy needs to refresh in the new locale.
+      setTouched(false);
+    }, [lang]);
+
+    // Resolve the family / product label from the studio-local picker.
+    const picked = useMemo(() => {
+      if (localProductId === "__BRAND__") return BRAND_PROMO;
+      const p = (window.TS_PRODUCT_BY_ID && window.TS_PRODUCT_BY_ID[localProductId])
+        || (window.TS_PRODUCTS || []).find((x) => x.id === localProductId);
+      return p || BRAND_PROMO;
+    }, [localProductId]);
+    const family = picked.family || inputFamily || "DEFAULT";
+    const productCode = picked.isBrand ? "TOUCHSTONE" : (picked.id || "");
+
+    // Auto-tune copy when platform / market / family change (if user hasn't typed).
+    const autoCopy = useMemo(() => {
+      const fam = COPY[family] || COPY.DEFAULT;
+      return fam[marketId] || COPY.DEFAULT[marketId] || COPY.DEFAULT.my;
+    }, [family, marketId]);
+
+    useEffect(() => {
+      if (touched) return;
+      setHeadline(autoCopy.headline);
+      setSub(autoCopy.sub);
+      setEyebrow(autoCopy.eyebrow);
+      setCta(autoCopy.cta);
+    }, [autoCopy, touched]);
+
+    const platform = PLATFORMS.find((p) => p.id === platformId) || PLATFORMS[0];
+    const baseMarket = MARKETS.find((m) => m.id === marketId)     || MARKETS[0];
+    // Apply per-market regulator override (drives both the AUTO-TUNED
+    // row and the on-canvas tag in wide-billboard / text-thread).
+    const market = (regOverrides[baseMarket.id] != null)
+      ? { ...baseMarket, reg: regOverrides[baseMarket.id] }
+      : baseMarket;
+    const pal      = PALETTES[market.palette] || PALETTES.olive;
+
+    const Layout = LAYOUT_TABLE[platform.layout] || LayoutVerticalHook;
+    const img = useImageSlot(DEFAULT_IMAGE);
+
+    const copy = {
+      eyebrow: eyebrow != null ? eyebrow : autoCopy.eyebrow,
+      headline: headline != null ? headline : autoCopy.headline,
+      sub: sub != null ? sub : autoCopy.sub,
+      cta: cta != null ? cta : autoCopy.cta,
+    };
+
+    // Preview dims — adaptive to platform aspect.
+    const dims = previewDims(platform.w, platform.h, 560, 560);
+
+    const setCopyField = (setter) => (e) => { setTouched(true); setter(e.target.value); };
+    const resetCopy = () => { setTouched(false); };
+    const pickMarket = (id) => { setMarketTouched(true); setMarketId(id); setTouched(false); };
+
+    return (
+      <div className="ss-root">
+        {/* ── HEADER ──────────────────────────────────────────────── */}
+        <div className="ss-header">
+          <div>
+            <span className="ts-eyebrow ss-eyebrow">{T.studio_eyebrow}</span>
+            <h2 className="ss-title">{T.studio_title}</h2>
+            <p className="ss-lede">{T.studio_lede.replace("{LANG}", (lang || "en").toUpperCase())}</p>
+          </div>
+          <label className="ss-promote">
+            <span className="ts-spine ss-promote__lbl">{T.promote}</span>
+            <select className="ts-input ss-promote__sel" value={localProductId} onChange={(e) => setLocalProductId(e.target.value)}>
+              <option value="__BRAND__">{T.brand_option}</option>
+              {(window.TS_PRODUCTS || []).map((p) => (
+                <option key={p.id} value={p.id}>{p.id} — {p.name} · {p.family}</option>
+              ))}
+            </select>
+            <span className="ss-promote__family">
+              <span>{picked.isBrand ? "BRAND" : productCode}</span>
+              <span>{family}</span>
+            </span>
+          </label>
+        </div>
+
+        {/* ── STEP 1 · CHANNEL ────────────────────────────────────── */}
+        <section className="ss-step">
+          <div className="ss-step__head">
+            <span className="ss-step__num">01</span>
+            <div>
+              <div className="ts-eyebrow">{T.step_channel}</div>
+              <div className="ss-step__title">{T.step_channel_q}</div>
+            </div>
+          </div>
+          <div className="ss-platforms">
+            {["WESTERN", "ASIAN"].map((region) => (
+              <div key={region} className="ss-platforms__group">
+                <div className="ss-platforms__group-h">{region === "WESTERN" ? T.group_western : T.group_asian}</div>
+                <div className="ss-platforms__row">
+                  {PLATFORMS.filter((p) => p.region === region).map((p) => (
+                    <button
+                      key={p.id}
+                      type="button"
+                      className={`ss-pcard${p.id === platformId ? " is-on" : ""}`}
+                      onClick={() => setPlatformId(p.id)}
+                    >
+                      <span className={`ss-pcard__glyph ss-pcard__glyph--${p.id}`}>{p.glyph}</span>
+                      <span className="ss-pcard__label">
+                        <span>{p.label}</span>
+                        <span className="ss-pcard__sub">{p.sub}</span>
+                      </span>
+                      <span className="ss-pcard__ratio">{p.ratio}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ── STEP 2 · MARKET ─────────────────────────────────────── */}
+        <section className="ss-step">
+          <div className="ss-step__head">
+            <span className="ss-step__num">02</span>
+            <div>
+              <div className="ts-eyebrow">{T.step_market}</div>
+              <div className="ss-step__title">{T.step_market_q}</div>
+            </div>
+          </div>
+          <div className="ss-markets">
+            {MARKETS.map((m) => (
+              <button
+                key={m.id}
+                type="button"
+                className={`ss-mcard${m.id === marketId ? " is-on" : ""}`}
+                onClick={() => pickMarket(m.id)}
+              >
+                <span className="ss-mcard__code">{m.code}</span>
+                <span className="ss-mcard__name">
+                  <span>{m.name}</span>
+                  <span className="ss-mcard__native">{m.native}</span>
+                </span>
+                <span className="ss-mcard__voice">{m.voice}</span>
+              </button>
+            ))}
+          </div>
+        </section>
+
+        {/* ── STAGE: PREVIEW + AUTO-TUNE PANEL ────────────────────── */}
+        <section className="ss-stage">
+          <div className="ss-stage__board" {...img.handlers}>
+            <input ref={img.inputRef} type="file" accept="image/*" style={{ display: "none" }} onChange={(e) => img.onFile(e.target.files && e.target.files[0])} />
+
+            {/* The single .tp surface — this is what gets captured */}
+            <div
+              className={`tp tp--studio tp--studio-${platform.layout}${imgHover ? " is-hover" : ""}`}
+              style={{ width: dims.W, height: dims.H, "--ss-w": platform.w, "--ss-h": platform.h }}
+              data-platform={platform.id}
+              data-market={market.id}
+              onMouseEnter={() => setImgHover(true)}
+              onMouseLeave={() => setImgHover(false)}
+            >
+              <Layout copy={copy} pal={pal} market={market} platform={platform} image={img.src} product={{
+                code: (productCodeOverrides[localProductId] != null)
+                  ? productCodeOverrides[localProductId]
+                  : (picked.isBrand ? "" : (picked.id || "")),
+                name: (productNameOverrides[localProductId] != null) ? productNameOverrides[localProductId] : (picked.name || ""),
+                isBrand: !!picked.isBrand,
+              }} />
+              {/* Hover-reveal image controls — sits ABOVE the asset; not captured because
+                  it's a sibling positioned absolutely and only visible on hover/drag. */}
+              {imgHover && !img.drag && (
+                <div className="ss-imghover" data-html2canvas-ignore="true">
+                  <div className="ss-imghover__inner">
+                    <span className="ss-imghover__h">{T.image_h}</span>
+                    <div className="ss-imghover__btns">
+                      <button type="button" className="ss-imghover__btn ss-imghover__btn--gold" onClick={img.replace}>
+                        {img.isCustom ? T.btn_replace : T.btn_upload}
+                      </button>
+                      <button type="button" className="ss-imghover__btn" onClick={img.clear} disabled={!img.isCustom}>
+                        {T.btn_remove}
+                      </button>
+                    </div>
+                    <span className="ss-imghover__hint">{T.drag_hint}</span>
+                  </div>
+                </div>
+              )}
+              {img.drag && <div className="ss-dropveil" data-html2canvas-ignore="true">{T.drop_release}</div>}
+            </div>
+
+            <div className="ss-stage__board-foot">
+              <span className="ts-spine">{T.drag_hint}</span>
+            </div>
+          </div>
+
+          <aside className="ss-tune">
+            <div className="ss-tune__h">
+              <span className="ts-eyebrow">{T.auto_h}</span>
+              <span className="ss-tune__bar" />
+            </div>
+            <dl className="ss-tune__rows">
+              <div><dt>{T.product_name}</dt><dd>
+                <input
+                  className="ss-tune__input"
+                  value={productNameOverrides[localProductId] != null ? productNameOverrides[localProductId] : (picked.name || "")}
+                  onChange={(e) => setProductNameOverrides((cur) => ({ ...cur, [localProductId]: e.target.value }))}
+                  spellCheck={false}
+                  placeholder={picked.name || ""}
+                />
+                {productNameOverrides[localProductId] != null && (
+                  <button type="button" className="ss-tune__reset" onClick={() => setProductNameOverrides((cur) => { const n = { ...cur }; delete n[localProductId]; return n; })} title={T.btn_reset}>↻</button>
+                )}
+              </dd></div>
+              <div><dt>{T.product_code}</dt><dd>
+                <input
+                  className="ss-tune__input"
+                  value={productCodeOverrides[localProductId] != null ? productCodeOverrides[localProductId] : (picked.isBrand ? "" : (picked.id || ""))}
+                  onChange={(e) => setProductCodeOverrides((cur) => ({ ...cur, [localProductId]: e.target.value }))}
+                  spellCheck={false}
+                  placeholder={picked.isBrand ? "—" : (picked.id || "")}
+                />
+                {productCodeOverrides[localProductId] != null && (
+                  <button type="button" className="ss-tune__reset" onClick={() => setProductCodeOverrides((cur) => { const n = { ...cur }; delete n[localProductId]; return n; })} title={T.btn_reset}>↻</button>
+                )}
+              </dd></div>
+              <div><dt>{T.resolution}</dt><dd>{platform.w} × {platform.h} <span className="ss-tune__hint">{T.native_export}</span></dd></div>
+              <div><dt>{T.aspect}</dt><dd>{platform.ratio}</dd></div>
+              <div><dt>{T.layout}</dt><dd>{platform.layout.replace("-", " · ")}</dd></div>
+              <div><dt>{T.audience}</dt><dd>{platform.audience}</dd></div>
+              <div><dt>{T.hook}</dt><dd>{platform.hookNote}</dd></div>
+              <div><dt>{T.cta}</dt><dd>{platform.cta}</dd></div>
+              <div className="ss-tune__divider"><span /></div>
+              <div><dt>{T.market}</dt><dd>{market.name} <span className="ss-tune__hint">{market.lang}</span></dd></div>
+              <div><dt>{T.voice}</dt><dd>{market.voice}</dd></div>
+              <div><dt>{T.culture}</dt><dd>{market.culture}</dd></div>
+              <div><dt>{T.regulator}</dt><dd>
+                <input
+                  className="ss-tune__input"
+                  value={regOverrides[market.id] != null ? regOverrides[market.id] : market.reg}
+                  onChange={(e) => setRegOverrides((cur) => ({ ...cur, [market.id]: e.target.value }))}
+                  spellCheck={false}
+                />
+                {regOverrides[market.id] != null && (
+                  <button type="button" className="ss-tune__reset" onClick={() => setRegOverrides((cur) => { const n = { ...cur }; delete n[market.id]; return n; })} title={T.btn_reset}>↻</button>
+                )}
+              </dd></div>
+              <div><dt>{T.color}</dt><dd>
+                <span className="ss-tune__swatches">
+                  <span style={{ background: pal.surface }} title="surface" />
+                  <span style={{ background: pal.hi }} title="highlight" />
+                  <span style={{ background: pal.rule }} title="rule" />
+                  <span style={{ background: pal.ink }} title="ink" />
+                </span>
+                <span className="ss-tune__hint" style={{ marginLeft: 8 }}>{market.palette}</span>
+              </dd></div>
+            </dl>
+
+            {/* IMAGE controls */}
+            <div className="ss-control">
+              <div className="ss-control__h">{T.image_h}</div>
+              <div className="ss-control__row">
+                <button className="ts-btn ts-btn--gold ss-btn-sm" type="button" onClick={img.replace}>{img.isCustom ? T.btn_replace : T.btn_upload}</button>
+                <button className="ts-btn ts-btn--ghost ss-btn-sm" type="button" onClick={img.clear} disabled={!img.isCustom}>{T.btn_reset}</button>
+              </div>
+              <div className="ss-control__hint">{T.image_hint}</div>
+            </div>
+
+            {/* COPY controls */}
+            <div className="ss-control">
+              <div className="ss-control__h">{T.copy_h} · {market.code} · {market.lang}</div>
+              <label className="ss-fld">
+                <span>{T.eyebrow}</span>
+                <input className="ts-input" value={copy.eyebrow} onChange={setCopyField(setEyebrow)} />
+              </label>
+              <label className="ss-fld">
+                <span>{T.headline} <em>{T.headline_hint}</em></span>
+                <textarea className="ts-input" rows={3} value={copy.headline} onChange={setCopyField(setHeadline)} />
+              </label>
+              <label className="ss-fld">
+                <span>{T.sub}</span>
+                <input className="ts-input" value={copy.sub} onChange={setCopyField(setSub)} />
+              </label>
+              <label className="ss-fld">
+                <span>{T.cta_label}</span>
+                <input className="ts-input" value={copy.cta} onChange={setCopyField(setCta)} />
+              </label>
+              <div className="ss-control__row">
+                <button className="ts-btn ts-btn--ghost ss-btn-sm" type="button" onClick={resetCopy} disabled={!touched}>{T.btn_restore}</button>
+              </div>
+            </div>
+          </aside>
+        </section>
+      </div>
+    );
+  }
+
+  // Expose
+  window.SocialStudio = SocialStudio;
+  window.SS_PLATFORMS = PLATFORMS;
+  window.SS_MARKETS   = MARKETS;
+
+  // ── EDITABLE PDF EXPORT ──────────────────────────────────────────────
+  // Clones the live .tp.tp--studio into a hidden iframe sized to a real
+  // print page (mm dimensions match the platform aspect), then triggers
+  // the browser's native print-to-PDF. Output: every text element stays
+  // as native PDF text (selectable, copyable, editable in Acrobat / etc),
+  // using the system's CJK font for Asian markets. The background image
+  // is embedded as a single PNG/JPEG. CSS backdrop-filter may render as
+  // a slightly stronger overlay in print — acceptable trade-off for full
+  // text-editability.
+  function printEditablePDF(filename) {
+    const tp = document.querySelector(".tmpl-canvas .tp.tp--studio");
+    if (!tp) {
+      console.warn("[SocialStudioExport] no .tp.tp--studio found");
+      return;
+    }
+
+    // Strip transient UI overlays (hover panel, drop veil) — they're
+    // tagged with data-html2canvas-ignore, but we want them gone too.
+    const tpClone = tp.cloneNode(true);
+    tpClone.querySelectorAll("[data-html2canvas-ignore]").forEach((n) => n.remove());
+
+    // Compute mm page size from on-screen aspect — long edge fixed to
+    // 210 mm so even 9:16 stays a comfortable physical page.
+    const w = tp.offsetWidth;
+    const h = tp.offsetHeight;
+    const ratio = w / h;
+    let pageW, pageH;
+    if (ratio >= 1) { pageW = 210; pageH = pageW / ratio; }
+    else            { pageH = 210; pageW = pageH * ratio; }
+
+    // Collect every stylesheet href from the host document so the print
+    // page renders with the exact same CSS. We resolve to absolute URLs
+    // because srcdoc resolves relative paths against the parent base.
+    const cssLinks = [...document.querySelectorAll('link[rel="stylesheet"]')]
+      .map((l) => `<link rel="stylesheet" href="${l.href}">`)
+      .join("\n");
+
+    const lang = document.documentElement.lang || "en";
+
+    const printHtml = `<!doctype html>
+<html lang="${lang}">
+<head>
+<meta charset="utf-8">
+<title>${filename.replace(/\.pdf$/i, "")}</title>
+<base href="${location.href}">
+${cssLinks}
+<style>
+  @page { size: ${pageW.toFixed(2)}mm ${pageH.toFixed(2)}mm; margin: 0; }
+  html, body {
+    margin: 0; padding: 0; background: #ffffff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  body { display: grid; place-items: center; min-height: 100vh; }
+  .tp.tp--studio {
+    width: ${pageW.toFixed(2)}mm !important;
+    height: ${pageH.toFixed(2)}mm !important;
+    max-width: none !important;
+    aspect-ratio: auto !important;
+    box-shadow: none !important;
+    container-type: inline-size;
+    container-name: ss;
+  }
+  /* Print engines often don't honour backdrop-filter; the overlay
+     colours still print via their alpha so type stays readable. */
+  @media print {
+    .ss-imghover, .ss-dropveil, .ss-stage__board-foot { display: none !important; }
+  }
+</style>
+</head>
+<body>${tpClone.outerHTML}</body>
+</html>`;
+
+    const iframe = document.createElement("iframe");
+    iframe.setAttribute("aria-hidden", "true");
+    // Off-screen but with real dimensions so the iframe has a viewport
+    // for layout (browsers won't paginate a 0×0 iframe). The @page rule
+    // overrides physical sizing at print-time.
+    iframe.style.cssText = "position:fixed;left:-9999px;top:0;width:794px;height:1123px;border:0;pointer-events:none;";
+    iframe.srcdoc = printHtml;
+    document.body.appendChild(iframe);
+
+    const launch = () => {
+      try {
+        const win = iframe.contentWindow;
+        if (!win) return;
+        // Wait for images inside the iframe before printing.
+        const imgs = [...win.document.images];
+        const ready = Promise.all(imgs.map((im) => (im.complete ? Promise.resolve() : new Promise((r) => { im.onload = im.onerror = () => r(); }))));
+        ready.then(() => {
+          // Give fonts + layout a tick to settle, then print.
+          setTimeout(() => {
+            win.focus();
+            win.print();
+            // Clean up after the print dialog closes / save completes.
+            setTimeout(() => iframe.remove(), 30000);
+          }, 250);
+        });
+      } catch (err) {
+        console.error("[SocialStudioExport] print failed", err);
+        iframe.remove();
+      }
+    };
+    iframe.addEventListener("load", launch, { once: true });
+  }
+
+  window.SocialStudioExport = { printPDF: printEditablePDF };
+})();

@@ -1,0 +1,2114 @@
+/* Touchstone Design Guide — Sections (home/logo/color/type/imagery/templates/downloads/guidelines) */
+const { useState: uS, useEffect: uE, useRef: uR, useMemo: uM } = React;
+
+// ── Brand tokens (mirrored from CSS for in-component use) ───────────────
+const TS = {
+  gold: "#ECB000", goldLight: "#FEF3B8", goldDark: "#B47C01",
+  brown: "#3E2D01", brown900: "#000000", brown700: "#3E2D01",
+  paper: "#FAF8F2", white: "#FFFFFF"
+};
+
+const GOLD_SCALE = ["100", "200", "300", "400", "500", "600", "700", "800"].map((k) => ({ k, v: getComputedStyle(document.documentElement).getPropertyValue(`--ts-gold-${k}`).trim() }));
+const BROWN_SCALE = ["100", "200", "300", "400", "500", "600", "700", "800", "900"].map((k) => ({ k, v: getComputedStyle(document.documentElement).getPropertyValue(`--ts-olive-${k}`).trim() }));
+const GRAY_SCALE = ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900"].map((k) => ({ k, v: getComputedStyle(document.documentElement).getPropertyValue(`--ts-gray-${k}`).trim() }));
+
+// Per-template editor schemas — only show fields that actually appear on the artwork.
+const FIELD_SCHEMAS = {
+  t_businesscard: ["card_name", "card_title", "card_phone", "card_email"],
+  t_letterhead: ["letter_date", "letter_ref", "letter_recipient", "letter_subject", "letter_body", "letter_signer", "letter_signer_title"],
+  t_label20: [
+  "label_family_short",
+  "label_desc",
+  "product_code",
+  "label_ratio",
+  "label_part",
+  "label_weight",
+  "label_unit",
+  "label_color",
+  "label_qty",
+  "label_made",
+  "label_mfg",
+  "label_mfg_addr",
+  "label_dist",
+  "label_dist_addr",
+  "label_food_note",
+  "label_shelf",
+  "label_ghs",
+  "date"]
+};
+const CARD_KEYS = new Set(["card_name", "card_title", "card_phone", "card_email"]);
+const LETTER_KEYS = new Set(["letter_date", "letter_ref", "letter_recipient", "letter_subject", "letter_body", "letter_signer", "letter_signer_title"]);
+const LABEL_KEYS = new Set(["label_family_short", "label_desc", "label_ratio", "label_part", "label_weight", "label_unit", "label_color", "label_qty", "label_made", "label_mfg", "label_mfg_addr", "label_dist", "label_dist_addr", "label_food_note", "label_shelf", "label_ghs"]);
+const TEMPLATE_ONLY_KEYS = new Set([...CARD_KEYS, ...LETTER_KEYS, ...LABEL_KEYS]);
+const MULTILINE_KEYS = new Set(["body", "letter_body", "label_mfg_addr", "label_dist_addr"]);
+function visibleFieldKeys(kind, fields) {
+  if (FIELD_SCHEMAS[kind]) return FIELD_SCHEMAS[kind];
+  // Default schemas exclude template-only fields so they don't pollute other editors.
+  return Object.keys(fields).filter((k) => !TEMPLATE_ONLY_KEYS.has(k));
+}
+const NO_PRODUCT_KINDS = new Set(["t_businesscard", "t_letterhead", "t_studio", "t_invitation"]);
+
+// ─────────────────────────────────────────────────────────────── HOME ──
+function HomeSection({ t, go }) {
+  const [headline, sub] = t.home.title.split("\n");
+  return (
+    <div className="page page--home">
+      <header className="hero">
+        <div className="hero__bg" />
+        <div className="hero__grain" />
+        <div className="hero__inner">
+          <div className="ts-spine hero__spine">
+            <span>{t.descriptor}</span>
+            <span>{t.common.version}</span>
+          </div>
+          <div className="hero__col">
+            <span className="ts-eyebrow hero__eyebrow">{t.home.eyebrow}</span>
+            <h1 className="hero__title">
+              <span>{headline}</span>
+              <span>{sub}</span>
+            </h1>
+            <p className="hero__lede">{t.home.lede}</p>
+            <div className="hero__cta">
+              <button className="ts-btn ts-btn--gold" onClick={() => go("logo")}>{t.home.cta_browse} →</button>
+            </div>
+          </div>
+        </div>
+        <div className="hero__stats">
+          <Stat n={t.home.stat1_n} l={t.home.stat1_l} />
+          <Stat n={t.home.stat2_n} l={t.home.stat2_l} />
+          <Stat n={t.home.stat3_n} l={t.home.stat3_l} />
+        </div>
+      </header>
+
+      <section className="shortcuts">
+        <div className="shortcuts__head">
+          <span className="ts-eyebrow">{t.home.shortcuts}</span>
+          <hr className="ts-rule-gold" />
+        </div>
+        <div className="shortcuts__grid">
+          <Shortcut to="downloads" go={go} t={t.home.sc1_t} d={t.home.sc1_d} icon="vendor" />
+          <Shortcut to="templates" go={go} t={t.home.sc2_t} d={t.home.sc2_d} icon="market" />
+          <Shortcut to="templates" go={go} t={t.home.sc3_t} d={t.home.sc3_d} icon="eng" />
+        </div>
+      </section>
+
+      <section className="map">
+        <div className="map__head">
+          <span className="ts-eyebrow">{t.common.system_map || "SYSTEM MAP"}</span><hr className="ts-rule-gold" />
+        </div>
+        <div className="map__grid">
+          {[
+          { k: "logo", n: "01", title: t.nav.logo, items: ["Wordmark", "Monogram", "Mono · dark/light", "Clear-space", "Don't-do"] },
+          { k: "color", n: "02", title: t.nav.color, items: ["4 official Pantones", "Gold scale", "Olive scale", "Neutral grey scale", "Build values"] },
+          { k: "type", n: "03", title: t.nav.type, items: ["Display · Georgia", "UI · Helvetica Neue", "Five-step scale", "Spine label", "Eyebrow caps"] },
+          { k: "imagery", n: "04", title: t.nav.imagery, items: ["Hero photography", "Application shots", "Product still-life", "Mood reference"] },
+          { k: "templates", n: "05", title: t.nav.templates, items: ["Brochure · spec sheet", "Letterhead · cards", "Social · email sig", "Packing label · dieline"] },
+          { k: "downloads", n: "06", title: t.nav.downloads, items: ["AI · EPS · SVG", "PNG · JPG", "PDF · DOCX · PPTX", "Filter by family"] },
+          { k: "guidelines", n: "07", title: t.nav.guidelines, items: ["Who can use", "Don'ts", "Approval flow", "Versioning"] }].
+          map((s) =>
+          <article key={s.k} className="map__card" onClick={() => go(s.k)}>
+              <div className="map__num">{s.n}</div>
+              <div className="map__title">{s.title}</div>
+              <ul className="map__items">{s.items.map((i, n) => <li key={n}>{i}</li>)}</ul>
+              <div className="map__arrow">→</div>
+            </article>
+          )}
+        </div>
+      </section>
+    </div>);
+
+}
+function Stat({ n, l }) {return <div className="stat"><div className="stat__n">{n}</div><div className="stat__l">{l}</div></div>;}
+function Shortcut({ to, go, t, d, icon }) {
+  return (
+    <button className="shortcut" onClick={() => go(to)}>
+      <ShortIcon kind={icon} />
+      <div className="shortcut__t">{t}</div>
+      <div className="shortcut__d">{d}</div>
+      <div className="shortcut__a">→</div>
+    </button>);
+
+}
+function ShortIcon({ kind }) {
+  const stroke = "var(--ts-gold-700)";
+  const common = { width: 28, height: 28, fill: "none", stroke, strokeWidth: 1.5, strokeLinecap: "round", strokeLinejoin: "round" };
+  if (kind === "vendor") return <svg {...common}><path d="M3 8 L21 8 L21 20 L3 20 Z" /><path d="M3 8 L7 4 L17 4 L21 8" /><path d="M9 14 H15" /></svg>;
+  if (kind === "market") return <svg {...common}><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18" /></svg>;
+  return <svg {...common}><path d="M4 20l8-16 8 16Z" /><path d="M9 14h6" /></svg>;
+}
+
+// ─────────────────────────────────────────────────────────────── LOGO ──
+function LogoSection({ t }) {
+  return (
+    <Page eyebrow={t.descriptor} title={t.logo.title} lede={t.logo.lede} spine={t.nav.logo}>
+      <div className="logo-grid">
+        <article className="logo-card logo-card--lg">
+          <header><span className="ts-eyebrow">01 · {t.logo.primary}</span></header>
+          <div className="logo-card__hero" style={{ background: TS.paper }}>
+            <img src="assets/logo-full-wordmark.jpg" alt="Touchstone wordmark" />
+          </div>
+          <footer className="logo-card__foot">
+            <span className="ts-mono">logo-full-wordmark · JPG · PNG · SVG · EPS · AI</span>
+            <DownloadCluster name="logo-wordmark" formats={["png", "svg", "eps", "ai", "pdf"]} />
+          </footer>
+        </article>
+
+        <article className="logo-card">
+          <header><span className="ts-eyebrow">02 · {t.logo.mark}</span></header>
+          <div className="logo-card__hero" style={{ background: TS.paper }}>
+            <img src="assets/logo-mark-transparent.png" alt="Touchstone monogram" />
+          </div>
+          <footer className="logo-card__foot">
+            <span className="ts-mono">logo-mark · PNG · SVG · EPS · AI</span>
+            <DownloadCluster name="logo-mark" formats={["png", "svg", "eps", "ai"]} />
+          </footer>
+        </article>
+
+        <article className="logo-card">
+          <header><span className="ts-eyebrow">03 · {t.logo.mono_dark}</span></header>
+          <div className="logo-card__hero" style={{ background: TS.brown900 }}>
+            <img src="assets/logo-mark-transparent.png" alt="" style={{ filter: "grayscale(1) brightness(2.5) contrast(1.2)" }} />
+          </div>
+          <footer className="logo-card__foot">
+            <span className="ts-mono">mono-light-on-dark</span>
+            <DownloadCluster name="logo-mono-dark" formats={["png", "svg", "eps"]} />
+          </footer>
+        </article>
+
+        <article className="logo-card">
+          <header><span className="ts-eyebrow">04 · {t.logo.mono_light}</span></header>
+          <div className="logo-card__hero" style={{ background: TS.gold }}>
+            <img src="assets/logo-mark-transparent.png" alt="" style={{ filter: "grayscale(1) brightness(0.05) contrast(2)" }} />
+          </div>
+          <footer className="logo-card__foot">
+            <span className="ts-mono">mono-dark-on-gold</span>
+            <DownloadCluster name="logo-mono-light" formats={["png", "svg", "eps"]} />
+          </footer>
+        </article>
+
+        <article className="logo-card logo-card--rule">
+          <header><span className="ts-eyebrow">05 · {t.logo.clearspace}</span></header>
+          <div className="logo-card__hero" style={{ background: TS.paper, position: "relative" }}>
+            <div className="cs-grid" />
+            <img src="assets/logo-mark-transparent.png" alt="" style={{ position: "relative", zIndex: 1 }} />
+          </div>
+          <footer className="logo-card__foot">
+            <span className="ts-body-sm" style={{ color: "var(--ts-fg-muted)" }}>{t.logo.clearspace_d}</span>
+          </footer>
+        </article>
+
+        <article className="logo-card logo-card--rule">
+          <header><span className="ts-eyebrow">06 · {t.logo.minsize}</span></header>
+          <div className="logo-card__hero logo-card__hero--minsize" style={{ background: TS.paper }}>
+            <div className="ms-stack">
+              <img src="assets/logo-mark-transparent.png" alt="" style={{ width: 32 }} />
+              <img src="assets/logo-mark-transparent.png" alt="" style={{ width: 56 }} />
+              <img src="assets/logo-mark-transparent.png" alt="" style={{ width: 96 }} />
+            </div>
+          </div>
+          <footer className="logo-card__foot"><span className="ts-body-sm" style={{ color: "var(--ts-fg-muted)" }}>{t.logo.minsize_d}</span></footer>
+        </article>
+      </div>
+
+      <section className="donts">
+        <div className="donts__head"><span className="ts-eyebrow">07 · {t.logo.donts}</span><hr className="ts-rule-gold" /></div>
+        <div className="donts__grid">
+          {[
+          { k: "d1", style: { filter: "hue-rotate(120deg)" } },
+          { k: "d2", style: { filter: "drop-shadow(0 0 0 #000) drop-shadow(0 0 0 #000)" }, outline: true },
+          { k: "d3", style: { transform: "scaleX(1.4) scaleY(0.7)" } },
+          { k: "d4", style: { filter: "drop-shadow(0 8px 14px rgba(0,0,0,.5))" } },
+          { k: "d5", style: { transform: "rotate(-12deg)" } },
+          { k: "d6", crowded: true }].
+          map((d, i) =>
+          <div key={i} className="dont">
+              <div className="dont__hero">
+                {d.crowded ?
+              <div style={{ position: "relative", display: "flex", gap: 6, alignItems: "center" }}>
+                    <div style={{ width: 60, height: 40, background: "#a83232" }} />
+                    <img src="assets/logo-mark-transparent.png" alt="" style={{ width: 50 }} />
+                    <div style={{ width: 60, height: 40, background: "#1f5e91" }} />
+                  </div> :
+
+              <img src="assets/logo-mark-transparent.png" alt="" style={{ width: 80, ...d.style, ...(d.outline ? { WebkitTextStroke: "2px #000" } : {}) }} />
+              }
+              </div>
+              <div className="dont__cross">✕</div>
+              <div className="dont__l">{t.logo[d.k]}</div>
+            </div>
+          )}
+        </div>
+      </section>
+    </Page>);
+
+}
+
+// ───────────────────────────────────────────────────────────── COLOR ──
+function ColorSection({ t }) {
+  const [copied, setCopied] = uS("");
+  const copy = (v) => {navigator.clipboard?.writeText(v);setCopied(v);setTimeout(() => setCopied(""), 1200);};
+
+  return (
+    <Page eyebrow={t.descriptor} title={t.color.title} lede={t.color.lede} spine={t.nav.color}>
+      <section className="color-primary">
+        <div className="color-primary__head"><span className="ts-eyebrow">01 · {t.color.primaries}</span><hr className="ts-rule-gold" /></div>
+        <div className="color-primary__grid color-primary__grid--quad">
+          <PrimaryCard name="Touchstone Gold" hex="#ECB000" cmyk="C0 M30 Y100 K0" pantone="PANTONE 131 C" rgb="236 176 0" copy={copy} copied={copied} fg="#3E2D01" />
+          <PrimaryCard name="Light Yellow" hex="#FEDA48" cmyk="C0 M14 Y75 K0" pantone="PANTONE 129 C" rgb="254 218 72" copy={copy} copied={copied} fg="#3E2D01" />
+          <PrimaryCard name="Dark Ochre" hex="#B47C01" cmyk="C20 M50 Y100 K15" pantone="PANTONE 1395 C" rgb="180 124 1" copy={copy} copied={copied} fg="#FEF3B8" />
+          <PrimaryCard name="Touchstone Olive" hex="#3E2D01" cmyk="C40 M50 Y100 K70" pantone="PANTONE BLACK 4 C" rgb="62 45 1" copy={copy} copied={copied} fg="#FEDA48" />
+        </div>
+      </section>
+
+      <section className="color-scale">
+        <div className="color-scale__head"><span className="ts-eyebrow">02 · {t.color.goldscale}</span><hr className="ts-rule-gold" /></div>
+        <div className="scale-row">
+          {GOLD_SCALE.map((c) => <ScaleCell key={c.k} k={c.k} v={c.v} prefix="gold" copy={copy} copied={copied} fg={parseInt(c.k) >= 500 ? "#000000" : "#000000"} />)}
+        </div>
+      </section>
+
+      <section className="color-scale">
+        <div className="color-scale__head"><span className="ts-eyebrow">03 · {t.color.brownscale}</span><hr className="ts-rule-gold" /></div>
+        <div className="scale-row">
+          {BROWN_SCALE.map((c) => <ScaleCell key={c.k} k={c.k} v={c.v} prefix="olive" copy={copy} copied={copied} fg={parseInt(c.k) >= 400 ? "#FEF3B8" : "#3E2D01"} />)}
+        </div>
+      </section>
+
+      <section className="color-scale">
+        <div className="color-scale__head"><span className="ts-eyebrow">04 · {t.color.grayscale}</span><hr className="ts-rule-gold" /></div>
+        <div className="scale-row">
+          {GRAY_SCALE.map((c) => <ScaleCell key={c.k} k={c.k} v={c.v} prefix="gray" copy={copy} copied={copied} fg={parseInt(c.k) >= 400 ? "#FEF3B8" : "#000000"} />)}
+        </div>
+      </section>
+    </Page>);
+
+}
+function PrimaryCard({ name, hex, cmyk, pantone, rgb, copy, copied, fg }) {
+  return (
+    <article className="primary-card" style={{ background: hex, color: fg }}>
+      <div className="primary-card__top">
+        <div className="primary-card__name">{name}</div>
+        <button className="primary-card__copy" onClick={() => copy(hex)}>{copied === hex ? "✓ copied" : "Copy HEX"}</button>
+      </div>
+      <div className="primary-card__hex">{hex}</div>
+      <dl className="primary-card__build">
+        <div><dt>RGB</dt><dd>{rgb}</dd></div>
+        <div><dt>CMYK</dt><dd>{cmyk}</dd></div>
+        <div><dt>PANTONE</dt><dd>{pantone}</dd></div>
+      </dl>
+    </article>);
+
+}
+function ScaleCell({ k, v, prefix, copy, copied, fg }) {
+  return (
+    <button className="scale-cell" style={{ background: v, color: fg }} onClick={() => copy(v)}>
+      <span className="scale-cell__k">{prefix}-{k}</span>
+      <span className="scale-cell__v">{copied === v ? "✓" : v}</span>
+    </button>);
+
+}
+
+// ─────────────────────────────────────────────────────────────── TYPE ──
+function TypeSection({ t }) {
+  return (
+    <Page eyebrow={t.descriptor} title={t.type.title} lede={t.type.lede} spine={t.nav.type}>
+      <section className="type-block">
+        <div className="type-block__head"><span className="ts-eyebrow">01 · {t.type.display}</span><hr className="ts-rule-gold" /></div>
+        <div className="type-specimen">
+          <div className="type-specimen__char">Tt</div>
+          <div className="type-specimen__sample" style={{ fontFamily: "var(--ts-font-display)", fontWeight: 700, fontSize: 64, lineHeight: 1.05 }}>
+            {t.type.sample_display.split("\n").map((l, i) => <div key={i}>{l}</div>)}
+          </div>
+        </div>
+      </section>
+
+      <section className="type-block">
+        <div className="type-block__head"><span className="ts-eyebrow">02 · {t.type.ui}</span><hr className="ts-rule-gold" /></div>
+        <div className="type-specimen type-specimen--sans">
+          <div className="type-specimen__char" style={{ fontFamily: "var(--ts-font-sans)", fontWeight: 700 }}>Aa</div>
+          <p className="type-specimen__body">{t.type.sample_body}</p>
+        </div>
+      </section>
+
+      <section className="type-block">
+        <div className="type-block__head"><span className="ts-eyebrow">03 · {t.type.scale}</span><hr className="ts-rule-gold" /></div>
+        <table className="type-scale">
+          <tbody>
+            {[
+            { px: 32, role: "Display / cover / product code", family: "Georgia", w: 700 },
+            { px: 24, role: "Section heads", family: "Georgia", w: 700 },
+            { px: 16, role: "Body", family: "Helvetica Neue", w: 400 },
+            { px: 14, role: "Secondary / UI", family: "Helvetica Neue", w: 400 },
+            { px: 10, role: "Spine / micro-caps", family: "Helvetica Neue", w: 700 }].
+            map((r) =>
+            <tr key={r.px}>
+                <td className="ts-mono" style={{ width: 64 }}>{r.px} px</td>
+                <td><span style={{ fontFamily: r.family === "Georgia" ? "var(--ts-font-display)" : "var(--ts-font-sans)", fontSize: r.px, fontWeight: r.w, textTransform: r.px === 10 ? "uppercase" : "none", letterSpacing: r.px === 10 ? "0.12em" : 0 }}>The quick brown fox · Touchstone · TOUCHSTONE</span></td>
+                <td className="ts-body-sm" style={{ color: "var(--ts-fg-muted)" }}>{r.role}</td>
+              </tr>
+            )}
+          </tbody>
+        </table>
+      </section>
+    </Page>);
+
+}
+
+// ────────────────────────────────────────────────────────────── IMAGERY ──
+function ImagerySection({ t }) {
+  return (
+    <Page eyebrow={t.descriptor} title={t.imagery.title} lede={t.imagery.lede} spine={t.nav.imagery}>
+      <div className="imagery-grid">
+        <figure className="imagery-card imagery-card--hero">
+          <img src="assets/hero-cinematic.png" alt="Cinematic mood reference" />
+          <figcaption>HERO · Cinematic, low-key, directional light</figcaption>
+        </figure>
+        <figure className="imagery-card imagery-card--mood">
+          <div className="imagery-card__mood">
+            <div className="mood-band mood-band--gold" />
+            <div className="mood-band mood-band--brown" />
+            <div className="mood-band mood-band--cream" />
+          </div>
+          <figcaption>GRADE · Warm gold highlights · deep brown shadows</figcaption>
+        </figure>
+      </div>
+
+      <aside className="imagery-rules">
+        <div className="ts-eyebrow">{t.common.do_label || "DO"}</div>
+        <ul>
+          <li>Real materials — concrete, tile, steel, water.</li>
+          <li>Directional, single-source light.</li>
+          <li>Negative space; let one subject lead.</li>
+          <li>Warm shadows, gold specular highlights.</li>
+        </ul>
+        <div className="ts-eyebrow">{t.common.dont_label || "DON'T"}</div>
+        <ul>
+          <li>Saturated blues or purple-tinted shadows.</li>
+          <li>Bright, even, "stock-photo cheerful" lighting.</li>
+          <li>Hand-drawn illustration or 3D render clip-art.</li>
+          <li>Filters, gradients-as-decoration, or texture overlays on photography.</li>
+        </ul>
+      </aside>
+    </Page>);
+
+}
+
+// ──────────────────────────────────────────────────────────── TEMPLATES ──
+// Filename convention for PDF/DOC exports (see CLAUDE.md):
+//   <product_article_code>_<print_type>_<lang>_<media>_<audience>_<YYYYMMDD>_<name>
+// Each template kind maps to a print_type / media / audience / name default.
+const TEMPLATE_NAMING = {
+  brochure: { printType: "Offset", media: "Brochure", audience: "Spec", name: "Brochure" },
+  specsheet: { printType: "Digital", media: "SpecSheet", audience: "Engineer", name: "SpecSheet" },
+  letterhead: { printType: "Digital", media: "Letterhead", audience: "Internal", name: "Letterhead" },
+  businesscard: { printType: "Offset", media: "Card", audience: "Sales", name: "BusinessCard" },
+  label20: { printType: "Flexo", media: "Label", audience: "EndUser", name: "BucketLabel20L" },
+  studio: { printType: "Digital", media: "Web", audience: "EndUser", name: "SocialStudio" },
+  invitation: { printType: "Digital", media: "Invitation", audience: "Distributor", name: "Invitation" }
+};
+
+function _ts_ymd() {
+  const d = new Date();
+  const p = (n) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}`;
+}
+
+function _ts_productCode(code) {
+  const cleaned = String(code || "GEN").replace(/[^A-Za-z0-9-]+/g, "").toUpperCase();
+  return cleaned || "GEN";
+}
+
+function buildExportStem(active, code, lang) {
+  // <product_article_code>_<print_type>_<lang>_<media>_<audience>_<name>_<YYYYMMDD>
+  const kind = String(active || "template").replace(/^t_/, "");
+  const meta = TEMPLATE_NAMING[kind] || { printType: "Digital", media: "Web", audience: "Internal", name: kind || "Template" };
+  const langCode = String(lang || "en").toUpperCase();
+  return [
+  _ts_productCode(code),
+  meta.printType,
+  langCode,
+  meta.media,
+  meta.audience,
+  meta.name,
+  _ts_ymd()].
+  join("_");
+}
+
+// Studio asset filename — also follows the project naming convention. The
+// platform/market context that previously lived in the filename now folds
+// into the <name> slot.
+// Example: GEN_Digital_EN_Web_EndUser_Studio-TikTok-Vertical-TW_20260526
+function buildStudioStem(lang) {
+  const tp = typeof document !== "undefined" ?
+  document.querySelector(".tmpl-canvas .tp.tp--studio") :
+  null;
+  const platId = tp ? tp.dataset.platform || "" : "";
+  const marketId = tp ? tp.dataset.market || "" : "";
+  const plat = (window.SS_PLATFORMS || []).find((p) => p.id === platId);
+  const mkt = (window.SS_MARKETS || []).find((m) => m.id === marketId);
+  const safe = (s) => String(s || "").replace(/[^A-Za-z0-9]+/g, "");
+  const platName = plat ? `${safe(plat.label)}-${safe(plat.sub)}` : "Platform";
+  const marketCode = mkt ? mkt.code : (marketId || "Market").toUpperCase();
+  const langCode = String(lang || "en").toUpperCase();
+  const meta = TEMPLATE_NAMING.studio;
+  return [
+  "GEN",
+  meta.printType,
+  langCode,
+  meta.media,
+  meta.audience,
+  `Studio-${platName}-${marketCode}`,
+  _ts_ymd()].
+  join("_");
+}
+
+// Invitation studio asset filename — folds event type and market into
+// the <name> slot. Example: GEN_Digital_EN_Invitation_Distributor_Invitation-Opening-A5Card-TW_20260528
+function buildInvitationStem(lang) {
+  const tp = typeof document !== "undefined" ?
+  document.querySelector(".tmpl-canvas .tp.tp--invite") :
+  null;
+  const fmtId = tp ? tp.dataset.format || "" : "";
+  const marketId = tp ? tp.dataset.market || "" : "";
+  const eventId = tp ? tp.dataset.event || "" : "";
+  const fmt = (window.IS_FORMATS || []).find((f) => f.id === fmtId);
+  const mkt = (window.IS_MARKETS || []).find((m) => m.id === marketId);
+  const ev = (window.IS_EVENTS || []).find((e) => e.id === eventId);
+  const safe = (s) => String(s || "").replace(/[^A-Za-z0-9]+/g, "");
+  const fmtName = fmt ? safe(fmt.label) : "Format";
+  const evName = ev ? safe(ev.label) : "Event";
+  const marketCode = mkt ? mkt.code : (marketId || "Market").toUpperCase();
+  const langCode = String(lang || "en").toUpperCase();
+  const meta = TEMPLATE_NAMING.invitation;
+  return [
+  "GEN",
+  meta.printType,
+  langCode,
+  meta.media,
+  meta.audience,
+  `Invitation-${evName}-${fmtName}-${marketCode}`,
+  _ts_ymd()].
+  join("_");
+}
+
+function TemplatesSection({ t, lang: langProp }) {
+  const lang = langProp || typeof document !== "undefined" && document.documentElement.lang || "en";
+  const cats = [
+  { key: "cat_print", items: ["t_brochure", "t_specsheet", "t_letterhead", "t_businesscard", "t_label20"] },
+  { key: "cat_digital", items: ["t_studio", "t_invitation"] }];
+
+
+  // Active builder
+  const [active, setActive] = uS("t_specsheet");
+
+  // Helper: pull localised overrides for a product in a given language.
+  // Order: hand-written i18n → VI legacy → cached auto-translation.
+  const localised = (productId, L) => {
+    const lang = (L || "en").toLowerCase();
+    const fromI18n = window.TS_PRODUCTS_I18N && window.TS_PRODUCTS_I18N[lang] && window.TS_PRODUCTS_I18N[lang][productId] || null;
+    const viLegacy = lang === "vi" ? (window.TS_PRODUCTS_VI || {})[productId] || null : null;
+    const auto = window.TsAutoTranslate && window.TsAutoTranslate.get ? window.TsAutoTranslate.get(productId, lang) : null;
+    if (!fromI18n && !viLegacy && !auto) return null;
+    return Object.assign({}, auto || {}, viLegacy || {}, fromI18n || {});
+  };
+
+  // Re-render bumper — increments whenever auto-translation lands so any
+  // memoised content re-pulls fresh data.
+  const [translationTick, setTranslationTick] = uS(0);
+
+  const initialProduct = () => window.TS_PRODUCT_BY_ID?.["UT-230"] || window.TS_PRODUCTS?.[0] || {};
+  const [fields, setFields] = uS(() => {
+    const p = initialProduct();
+    const loc = localised(p.id, lang);
+    const flatName = (s) => (s || "").replace(/\n/g, " ").replace(/\s+/g, " ").trim();
+    return {
+      product_code: p.id || "UT-230",
+      product_name: loc && loc.name ? flatName(loc.name) : p.name || "",
+      family: p.family || "WATERPROOF",
+      title: loc && loc.headline || p.headline || "",
+      subtitle: loc && loc.subheadline || p.subheadline || "",
+      body: loc && loc.description || p.description || "",
+      author: "TOUCHSTONE BRAND",
+      date: new Date().toLocaleDateString(),
+      volume: p.volume || "",
+      batch: "TS-" + Date.now().toString().slice(-6),
+      // Bucket-label (20 L) specific
+      ...buildLabelDefaults(p, lang),
+      // Business-card specific (independent of product)
+      card_name: "John Wick",
+      card_title: "Baba Yaga",
+      card_phone: "+886 999 888 777",
+      card_email: "touchstone@touchstone-paint.com",
+      // Letterhead specific (independent of product)
+      letter_date: new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }),
+      letter_ref: "",
+      letter_recipient: "Sofia",
+      letter_subject: "The High Table",
+      letter_body: "Sofia, we're not going in like the old days, just a conversation.",
+      letter_signer: "John Wick",
+      letter_signer_title: "Baba Yaga"
+    };
+  });
+  const update = (k) => (e) => setFields({ ...fields, [k]: e.target.value });
+
+  // Editable TDS sections (mirror of buildSections; updates flow live to preview + export)
+  const [tdsSections, setTdsSections] = uS(() => {
+    const p = initialProduct();
+    return window.TdsClassic?.buildSections(p, t, lang) || [];
+  });
+
+  // Re-build sections + reflow fields when product OR language changes
+  const rebuildFromProduct = (id, langOverride) => {
+    const p = window.TS_PRODUCT_BY_ID?.[id];
+    if (!p) return;
+    const L = (langOverride || lang).toLowerCase();
+    const loc = localised(id, L);
+    const flatName = (s) => (s || "").replace(/\n/g, " ").replace(/\s+/g, " ").trim();
+    setFields((cur) => ({
+      ...cur,
+      product_code: p.id,
+      product_name: loc && loc.name ? flatName(loc.name) : p.name,
+      family: p.family,
+      title: loc && loc.headline || p.headline || "",
+      subtitle: loc && loc.subheadline || p.subheadline || "",
+      body: loc && loc.description || p.description || "",
+      volume: p.volume || "",
+      ...buildLabelDefaults(p, L),
+      // Preserve the chosen Part (A/B) across a language re-pull; reset it only
+      // when switching to a different product.
+      label_part: cur.product_code === p.id ? cur.label_part : ""
+    }));
+    setTdsSections(window.TdsClassic?.buildSections(p, window.TS_I18N?.[L] || t, L) || []);
+  };
+  const applyProduct = (id) => rebuildFromProduct(id, lang);
+
+  // When the global language flips, re-pull section titles + bodies for the new locale.
+  uE(() => {rebuildFromProduct(fields.product_code, lang); /* eslint-disable-next-line */}, [lang, translationTick]);
+
+  // The Bucket-label (20 L) template is locked to the eleven liquid-compound
+  // pail SKUs. If the active product isn't one of them when we land here, snap
+  // to the first so the artwork + on-bucket wrap always show a valid label.
+  uE(() => {
+    if (active === "t_label20" && !LABEL20_CODES.includes(fields.product_code)) {
+      applyProduct(LABEL20_CODES[0]);
+    }
+    /* eslint-disable-next-line */
+  }, [active]);
+
+  // Kick off auto-translation if we don't have hand-written i18n for this
+  // product+lang. When it lands, bump translationTick to force a re-render.
+  uE(() => {
+    const L = (lang || "en").toLowerCase();
+    if (L === "en") return;
+    if (!window.TsAutoTranslate) return;
+    // Skip if we already have a translation (hand-written or cached)
+    if (window.TsAutoTranslate.get(fields.product_code, L)) return;
+    let cancelled = false;
+    window.TsAutoTranslate.fetch(fields.product_code, L, (result) => {
+      if (!cancelled && result) setTranslationTick((n) => n + 1);
+    });
+    return () => {cancelled = true;};
+  }, [lang, fields.product_code]);
+
+  const formatsFor = (k) => ({
+    t_brochure: ["pdf", "html"],
+    t_specsheet: ["pdf", "doc", "html"],
+    t_letterhead: ["doc", "pdf"],
+    t_businesscard: ["pdf"],
+    t_powerpoint: ["pdf"],
+    t_word: ["doc", "pdf"],
+    t_social_post: ["pdf"],
+    t_social_story: ["pdf"],
+    t_email_sig: ["html", "pdf"],
+    t_studio: ["png", "pdf"],
+    t_invitation: ["png", "pdf"],
+    t_label20: ["pdf"]
+  })[k] || ["pdf"];
+
+  return (
+    <Page eyebrow={t.descriptor} title={t.templates.title} lede={t.templates.lede} spine={t.nav.templates}>
+      <div className="tmpl-shell">
+        <aside className="tmpl-sidebar">
+          {cats.map((c) =>
+          <div key={c.key} className="tmpl-cat">
+              <div className="ts-eyebrow tmpl-cat__h">{t.templates[c.key]}</div>
+              <ul>
+                {c.items.map((id) =>
+              <li key={id}>
+                    <button className={"tmpl-pick" + (active === id ? " is-on" : "")} onClick={() => setActive(id)}>
+                      <span>{t.templates[id]}</span>
+                      <span className="tmpl-pick__fmts">{formatsFor(id).join("·")}</span>
+                    </button>
+                  </li>
+              )}
+              </ul>
+            </div>
+          )}
+        </aside>
+
+        <div className="tmpl-main">
+          <div className="tmpl-main__head">
+            <div>
+              <span className="ts-eyebrow">{t.common.preview_eyebrow || "PREVIEW"} · {t.templates[active]}</span>
+              <h2 className="ts-h2" style={{ marginTop: 8 }}>{t.templates[active]}</h2>
+            </div>
+            <div className="tmpl-main__actions">
+              {formatsFor(active).map((f) =>
+              <button key={f} className="ts-btn ts-btn--gold"
+              onClick={() => {
+                const code = fields.product_code || "template";
+                const stem = active === "t_studio" ?
+                buildStudioStem(lang) :
+                active === "t_invitation" ?
+                buildInvitationStem(lang) :
+                buildExportStem(active, code, lang);
+                const isA4Doc = active === "t_brochure" || active === "t_specsheet" || active === "t_letterhead" || active === "t_word";
+                if (f === "png") {
+                  // Single-canvas PNG export — grab the first .tp inside .tmpl-canvas.
+                  (async () => {
+                    try {
+                      const caps = await window.PreviewExport?.captureAll?.(".tmpl-canvas");
+                      if (!caps || !caps.length) return;
+                      const blob = await new Promise((res) => caps[0].canvas.toBlob(res, "image/png"));
+                      const a = document.createElement("a");
+                      a.href = URL.createObjectURL(blob);
+                      a.download = `${stem}.png`;
+                      document.body.appendChild(a);a.click();a.remove();
+                      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+                    } catch (err) {console.error(err);}
+                  })();
+                } else if (f === "pdf") {
+                  // Business card → vector text PDF (selectable / editable
+                  // words at any zoom + sharp vector rules / placeholder QR).
+                  // Studio → native print-to-PDF (every text element stays
+                  // as native PDF text, including CJK, via the browser's
+                  // print engine; image becomes a single embedded raster).
+                  // A4 docs (brochure, TDS, letterhead, Word) → native
+                  // multi-page print-to-PDF so the body text is editable
+                  // in any PDF tool and remains searchable in every locale.
+                  // Other templates keep the pixel-faithful capture path.
+                  // CJK locales (zh / ja / ko) bypass the jsPDF vector
+                  // business-card exporter because its built-in Helvetica /
+                  // Times fonts have no CJK glyphs (text would render as
+                  // boxes). The native print path uses system CJK fonts.
+                  const isCJK = /^(zh|ja|ko)/i.test(String(lang || ""));
+                  if (active === "t_businesscard" && !isCJK && window.BcardPdfExport) {
+                    window.BcardPdfExport.download(`${stem}.pdf`, ".tmpl-canvas");
+                  } else if (active === "t_businesscard" && window.PrintPdfExport) {
+                    window.PrintPdfExport.printCards(`${stem}.pdf`, ".tmpl-canvas");
+                  } else if (active === "t_studio" && window.SocialStudioExport) {
+                    window.SocialStudioExport.printPDF(`${stem}.pdf`);
+                  } else if (active === "t_invitation" && window.InvitationStudioExport) {
+                    window.InvitationStudioExport.printPDF(`${stem}.pdf`);
+                  } else if (isA4Doc && window.PrintPdfExport) {
+                    window.PrintPdfExport.printA4Pages(`${stem}.pdf`, ".tmpl-canvas");
+                  } else if (active === "t_label20" && window.PrintPdfExport) {
+                    // 16×10 cm editable, vector, print-ready bucket label.
+                    window.PrintPdfExport.printLabel(`${stem}.pdf`, ".tmpl-canvas");
+                  } else {
+                    window.PreviewExport?.downloadPDF?.(`${stem}.pdf`, ".tmpl-canvas");
+                  }
+                } else if (f === "doc" || f === "docx") {
+                  if (isA4Doc) {
+                    // Editable text-based Word doc for the A4 templates.
+                    window.DocxExport?.downloadEditableDOCX?.(`${stem}.docx`, ".tmpl-canvas");
+                  } else {
+                    // Image-per-page DOCX for other templates.
+                    window.PreviewExport?.downloadDOCX?.(`${stem}.docx`, ".tmpl-canvas");
+                  }
+                } else if (active === "t_specsheet" || active === "t_word") {
+                  window.TdsExport?.downloadTDS?.(f, fields, tdsSections, lang, stem);
+                } else {
+                  window.TdsExport?.downloadGeneric?.(f, fields, active, stem);
+                }
+              }}>{f.toUpperCase()}</button>
+              )}
+              <button className="ts-btn ts-btn--ghost"
+              onClick={() => {
+                const code = fields.product_code || "template";
+                const stem = active === "t_studio" ?
+                buildStudioStem(lang) :
+                active === "t_invitation" ?
+                buildInvitationStem(lang) :
+                buildExportStem(active, code, lang);
+                const isA4Doc = active === "t_brochure" || active === "t_specsheet" || active === "t_letterhead" || active === "t_word";
+                // CJK locales: route business card through native print
+                // (system CJK fonts) — jsPDF built-ins have no CJK glyphs.
+                const isCJK = /^(zh|ja|ko)/i.test(String(lang || ""));
+                if (active === "t_businesscard" && !isCJK && window.BcardPdfExport) {
+                  window.BcardPdfExport.download(`${stem}.pdf`, ".tmpl-canvas");
+                } else if (active === "t_businesscard" && window.PrintPdfExport) {
+                  window.PrintPdfExport.printCards(`${stem}.pdf`, ".tmpl-canvas");
+                } else if (active === "t_studio" && window.SocialStudioExport) {
+                  window.SocialStudioExport.printPDF(`${stem}.pdf`);
+                } else if (active === "t_invitation" && window.InvitationStudioExport) {
+                  window.InvitationStudioExport.printPDF(`${stem}.pdf`);
+                } else if (isA4Doc && window.PrintPdfExport) {
+                  window.PrintPdfExport.printA4Pages(`${stem}.pdf`, ".tmpl-canvas");
+                } else if (active === "t_label20" && window.PrintPdfExport) {
+                  window.PrintPdfExport.printLabel(`${stem}.pdf`, ".tmpl-canvas");
+                } else {
+                  window.PreviewExport?.downloadPDF?.(`${stem}.pdf`, ".tmpl-canvas");
+                }
+              }}>{t.templates.preview} ⤓ PDF</button>
+            </div>
+          </div>
+
+          <div className="tmpl-canvas">
+            <TemplatePreview
+              kind={active}
+              fields={fields}
+              tdsSections={tdsSections}
+              lang={lang}
+              onField={(k, v) => setFields((cur) => ({ ...cur, [k]: v }))} />
+          </div>
+
+          {(active === "t_specsheet" || active === "t_word") && window.TdsClassic &&
+          <window.TdsClassic.TdsSectionsEditor
+            sections={tdsSections}
+            setSections={setTdsSections}
+            t={t}
+            lang={lang}
+            onResetFromProduct={() => rebuildFromProduct(fields.product_code, lang)} />
+
+          }
+
+          {active !== "t_studio" && active !== "t_invitation" &&
+          <div className="tmpl-fields" data-comment-anchor="f0cddfcd8c-div-570-11">
+            {!NO_PRODUCT_KINDS.has(active) &&
+            <div className="tmpl-fields__head">
+                <span className="ts-eyebrow tmpl-fields__h">{t.common.product_eyebrow || "PRODUCT"}</span>
+                {active === "t_label20" ?
+              <select className="ts-input tmpl-fields__product"
+              value={LABEL20_PART_CODES.indexOf(fields.product_code) >= 0 ?
+              fields.product_code + "::" + (String(fields.label_part || "").trim().toUpperCase() === "A" ? "A" : "B") :
+              fields.product_code}
+              onChange={(e) => {
+                const [code, part] = e.target.value.split("::");
+                applyProduct(code);
+                setFields((cur) => ({ ...cur, label_part: part || "" }));
+              }}>
+                  {label20Options().map((o) =>
+                <option key={o.value} value={o.value}>{o.label}</option>
+                )}
+                </select> :
+              <select className="ts-input tmpl-fields__product" value={fields.product_code} onChange={(e) => applyProduct(e.target.value)}>
+                  {(window.TS_PRODUCTS || []).map((p) =>
+                <option key={p.id} value={p.id}>{p.id} — {p.name} · {p.family}</option>
+                )}
+                </select>
+              }
+              </div>
+            }
+            <div className="ts-eyebrow tmpl-fields__h" style={{ marginTop: NO_PRODUCT_KINDS.has(active) ? 0 : 16 }}>
+              {active === "t_businesscard" ? t.templates.fields.bcard_eyebrow || "CONTACT" :
+              active === "t_letterhead" ? t.templates.fields.letter_eyebrow || "LETTER CONTENT" :
+              t.common.fields_eyebrow || "FIELDS"}
+            </div>
+            <div className={`tmpl-fields__grid${active === "t_letterhead" ? " tmpl-fields__grid--letter" : ""}`}>
+              {visibleFieldKeys(active, fields).map((k) =>
+              <label key={k} className={`tweak-field${MULTILINE_KEYS.has(k) ? " tweak-field--wide" : ""}`}>
+                  <span className="tweak-field__l">{t.templates.fields[k] || k}</span>
+                  {MULTILINE_KEYS.has(k) ?
+                <textarea className="ts-input" rows={k === "letter_body" ? 8 : 3} value={fields[k]} onChange={update(k)} /> :
+
+                <input className="ts-input" value={fields[k]} onChange={update(k)} />
+                }
+                </label>
+              )}
+            </div>
+          </div>
+          }
+        </div>
+      </div>
+    </Page>);
+
+}
+
+function buildExport(kind, fmt, f) {
+  // Build a faithful, readable text file payload for non-binary "downloads".
+  const head = `TOUCHSTONE — ${kind} · ${fmt.toUpperCase()}\nGenerated: ${new Date().toISOString()}\n\n`;
+  const body = Object.entries(f).map(([k, v]) => `${k.padEnd(14)}: ${v}`).join("\n");
+  if (fmt === "html") {
+    return `<!doctype html><meta charset="utf-8"><div style="font:14px Helvetica;color:#3e2d01"><strong style="color:#ecb000">${f.product_code}</strong> · ${f.product_name}<br>${f.author}</div>`;
+  }
+  if (fmt === "svg") {
+    return `<?xml version="1.0"?><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 595 842" width="595" height="842"><rect width="595" height="842" fill="#faf8f2"/><rect x="48" y="48" width="120" height="3" fill="#ecb000"/><text x="48" y="120" font-family="Georgia" font-size="32" fill="#000000" font-weight="700">${f.product_code}</text><text x="48" y="160" font-family="Helvetica Neue" font-size="16" fill="#3e2d01">${f.product_name}</text><text x="48" y="200" font-family="Helvetica Neue" font-size="14" fill="#3e2d01">${f.body}</text></svg>`;
+  }
+  return head + body + `\n\n--- TOUCHSTONE BRAND · CIS-LOCKED ---\nThis file was generated by the Touchstone Design Guide.\nFonts: Georgia (display) · Helvetica Neue (UI).\nPrimaries: #ECB000 (gold) · #3E2D01 (brown).\n`;
+}
+
+function TemplatePreview({ kind, fields: f, tdsSections, lang, onField }) {
+  if (kind === "t_brochure") {
+    if (window.EditableBrochurePreview) return <window.EditableBrochurePreview f={f} lang={lang} />;
+    return <BrochurePreview f={f} lang={lang} />;
+  }
+  if (kind === "t_specsheet") return <SpecPreview f={f} tdsSections={tdsSections} lang={lang} />;
+  if (kind === "t_letterhead") return <LetterheadPreview f={f} lang={lang} />;
+  if (kind === "t_businesscard") return <CardPreview f={f} lang={lang} onField={onField} />;
+  if (kind === "t_powerpoint") return <SlidePreview f={f} lang={lang} />;
+  if (kind === "t_word") return <SpecPreview f={f} tdsSections={tdsSections} lang={lang} />;
+  if (kind === "t_studio") return window.SocialStudio ? <window.SocialStudio fields={f} lang={lang} /> : null;
+  if (kind === "t_invitation") return window.InvitationStudio ? <window.InvitationStudio lang={lang} /> : null;
+  if (kind === "t_social_post") return <SocialPreview f={f} lang={lang} square />;
+  if (kind === "t_social_story") return <SocialPreview f={f} lang={lang} />;
+  if (kind === "t_email_sig") return <SigPreview f={f} lang={lang} />;
+  if (kind === "t_label20") return <LabelStudio f={f} lang={lang} />;
+  return null;
+}
+
+// The eleven liquid-compound SKUs supplied in the standard 20 L pail. The
+// Bucket-label (20 L) template + its on-bucket simulation are locked to this
+// set (order preserved as provided).
+const LABEL20_CODES = [
+"UT-1006", "UT-1006I", "UT-202", "UT-202M", "KD-802",
+"UT-100", "UT-100F", "UT-302", "UT-233", "SP-168", "WP-714",
+"UT-1022M", "UT-1022T", "UT-501", "UT-501U", "DT-004", "DT-003A", "EP-700", "EP-703-8", "EP-6100", "EP-708", "UT-511"];
+
+// Two-component SKUs that ship as Part A + Part B in different cans — these
+// get explicit "PART A" / "PART B" entries in the bucket-label product list.
+const LABEL20_PART_CODES = ["UT-501", "UT-501U", "DT-003A", "EP-700", "EP-703-8", "EP-6100", "EP-708", "UT-511"];
+
+// Build the bucket-label product dropdown options, expanding the 2K SKUs into
+// selectable PART A / PART B entries (value encodes "<code>::<part>").
+function label20Options() {
+  const out = [];
+  LABEL20_CODES.forEach((id) => {
+    const p = window.TS_PRODUCT_BY_ID && window.TS_PRODUCT_BY_ID[id];
+    if (!p) return;
+    if (LABEL20_PART_CODES.indexOf(id) >= 0) {
+      out.push({ value: id + "::A", code: id, part: "A", label: id + " PART A — " + p.name });
+      out.push({ value: id + "::B", code: id, part: "B", label: id + " PART B — " + p.name });
+    } else {
+      out.push({ value: id, code: id, part: "", label: id + " — " + p.name + " · " + p.family });
+    }
+  });
+  return out;
+}
+
+function PageSurface({ children, ratio = "a4", page = 1, total = 1 }) {
+  return (
+    <div className={`tp tp--${ratio}`}>
+      {children}
+      <div className="tp__legal">
+        <span>© {new Date().getFullYear()} Touchstone Paint Group Ltd. All rights reserved.</span>
+        <span className="tp__legal-pg">{String(page).padStart(2, "0")} / {String(total).padStart(2, "0")}</span>
+      </div>
+    </div>);
+
+}
+
+function BrochurePreview({ f, lang }) {
+  const L = (lang || "en").toLowerCase();
+  const t = window.TS_I18N?.[L] || window.TS_I18N?.en || {};
+  const tt = t.templates || {};
+  const br = tt.brochure || {};
+  const p = window.TS_PRODUCT_BY_ID?.[f.product_code] || {};
+  const family = (window.TS_FAMILIES?.[p.family || f.family] || {}).short || p.family || f.family;
+  const loc = window.TS_PRODUCTS_I18N && window.TS_PRODUCTS_I18N[L] && window.TS_PRODUCTS_I18N[L][f.product_code] || null;
+  const viLegacy = L === "vi" ? (window.TS_PRODUCTS_VI || {})[f.product_code] || null : null;
+  const auto = window.TsAutoTranslate && window.TsAutoTranslate.get ? window.TsAutoTranslate.get(f.product_code, L) : null;
+  const lpick = (k) => loc && loc[k] || viLegacy && viLegacy[k] || auto && auto[k] || p[k];
+  const productHeadline = lpick("headline") || f.title || "";
+  const productSubheadline = lpick("subheadline") || f.subtitle || "";
+  const productDescription = lpick("description") || f.body || "";
+  const applications = (lpick("applications") || []).slice(0, 6);
+  const bd = window.TsBrochure && window.TsBrochure.get ? window.TsBrochure.get(f.product_code, L) : {};
+  const spineSubject = bd.spine_subject || br.spine_subject || "Concrete, masonry and natural stone structures";
+  const coverLede = bd.cover_lede || productSubheadline || br.cover_lede_fallback ||
+  "Two-component, durable and flexible polyurethane resin for permanent sealing";
+  const marketingTitle = bd.marketing_title || productHeadline || "";
+  const derivedPillars = (lpick("features") || []).slice(0, 3).map((x) => {
+    const m = x.match(/^([^—:.,(]+?)\s*[—:.,(](.*)$/);
+    return m ? { title: m[1].trim(), desc: m[2].replace(/\)$/, "").trim() } : { title: x, desc: "" };
+  });
+  const pillars = bd.pillars && bd.pillars.length ? bd.pillars.slice(0, 3) : derivedPillars;
+  const pageNum = (n) => `${String(n).padStart(2, "0")} / 04`;
+  const descriptor = t.descriptor || "Professional building material manufacturer";
+  const rights = tt.doc && tt.doc.rights || "All rights reserved.";
+  const telLabel = br.tel_label || "TEL";
+  const faxLabel = br.fax_label || "FAX";
+  const telValue = br.tel_value || "+886-3-3491199";
+  const faxValue = br.fax_value || "+886-3-3492299";
+  const emailValue = br.email_value || "touchstone@touchstone-paint.com";
+  const offices = [
+  { t: br.office_tw || "Taiwan Headquarters",
+    a: br.office_tw_addr || "No. 18, Ln. 949, Datong Rd., Gueishan Dist., Taoyuan City 33348, Taiwan",
+    p: `${telLabel} ${telValue} · ${faxLabel} ${faxValue}`,
+    e: emailValue },
+  { t: br.office_hk || "Hong Kong Branch",
+    a: br.office_hk_addr || "Room C02, 12/F, Ka Wing Factory Building, 19–21 Ng Fong St., San Po Kong, Hong Kong" },
+  { t: br.office_my || "Malaysia Branch",
+    a: br.office_my_addr || "No. 72-1, Jalan PJU 1/3B, Sunway Mas Commercial Center, 47301, PJ, Selangor" },
+  { t: br.office_vn || "Vietnam Branch",
+    a: br.office_vn_addr || "SAV3-18.09, The Sun Avenue, 28 Mai Chi Tho St., An Phu Ward, Dist. 2, Thu Duc City, HCMC" }];
+
+  const Band = () =>
+  <header className="br-band">
+      <div className="br-band__l">
+        <img src="assets/logo-mark-transparent.png" alt="" className="br-band__logo" />
+        <div className="br-band__brand">TOUCHSTONE<em>{descriptor}</em></div>
+      </div>
+      <span className="br-band__fam">{family}</span>
+    </header>;
+
+  const legalRights = br.legal_rights || rights;
+  const Legal = ({ n }) =>
+  <div className="tp__legal">
+      <span>© {new Date().getFullYear()} Touchstone Paint Group Ltd. {legalRights}</span>
+      <span className="tp__legal-pg">{f.product_code} · {pageNum(n)}</span>
+    </div>;
+
+  const pageWord = br.page_word || "page";
+  const Spine = ({ pageNo }) =>
+  <div className="br-mini-spine">
+      <b className="br-mini-spine__n">{String(pageNo).padStart(2, "0")}</b>
+      <span className="br-mini-spine__txt">{spineSubject} / {family}</span>
+      <span className="br-mini-spine__code">{f.product_code} <em>{pageWord}</em></span>
+    </div>;
+
+  const codeKey = (f.product_code || "X").replace(/[^A-Za-z0-9_-]/g, "_");
+  const slotId = `brochure-cover-${codeKey}`;
+  const slotId2 = `brochure-page2-${codeKey}`;
+  const slotId3 = `brochure-page3-${codeKey}`;
+  const slotId4 = `brochure-page4-${codeKey}`;
+  const ph2 = br.page2_image_placeholder || "Drop a product context photo · page 2 · JPG / PNG";
+  const ph3 = br.page3_image_placeholder || "Drop an application or jobsite photo · page 3 · JPG / PNG";
+  const ph4 = br.page4_image_placeholder || "Drop a facility, team or map photo · page 4 · JPG / PNG";
+  const phCover = br.cover_image_placeholder || "Drop a hero photo · page 1 · JPG / PNG";
+  const slotCaption = br.slot_caption || "Drag-and-drop or click to upload";
+  const uploadHint = br.upload_hint || "Upload one JPG or PNG per page — each image is automatically integrated into that page's layout.";
+  const uploadEyebrow = br.upload_eyebrow || "IMAGE UPLOADS · 4 PAGES";
+  return (
+    <div className="tds-doc">
+      <aside className="br-upload-bar">
+        <div className="br-upload-bar__head">
+          <span className="ts-eyebrow">{uploadEyebrow}</span>
+          <hr className="br-upload-bar__rule" />
+        </div>
+        <p className="br-upload-bar__copy">{uploadHint}</p>
+        <ol className="br-upload-bar__legend">
+          <li><b>01</b> {br.legend_cover || "Cover · full page"}</li>
+          <li><b>02</b> {br.legend_product || "Product · bottom half"}</li>
+          <li><b>03</b> {br.legend_apps || "Applications · wide strip"}</li>
+          <li><b>04</b> {br.legend_global || "Global · central 30%"}</li>
+        </ol>
+      </aside>
+      <div className="tp tp--a4 tds-page br-page br-page--cover">
+        <Band />
+        <div className="br-cover">
+          <image-slot
+            id={slotId}
+            shape="rect"
+            fit="cover"
+            class="br-cover__slot"
+            placeholder={phCover} />
+          
+          <div className="br-cover__shade" />
+          <div className="br-cover__inner">
+            <div className="br-cover__head">
+              <span className="br-eyebrow">{family}</span>
+            </div>
+            <div className="br-cover__foot">
+              <div className="br-cover__code">{p.id || f.product_code}</div>
+              <hr className="br-cover__rule" />
+              <p className="br-cover__lede">{coverLede}</p>
+              <span className="br-cover__sub">{spineSubject}</span>
+            </div>
+          </div>
+        </div>
+        <Legal n={1} />
+      </div>
+      <div className="tp tp--a4 tds-page br-page">
+        <Band />
+        <div className="br-body">
+          <div className="br-prod-code">{p.id || f.product_code}</div>
+          <h1 className="br-prod-h1">{marketingTitle}</h1>
+          <hr className="br-rule" />
+          <p className="br-lede">{productDescription}</p>
+          <div className="br-pillars">
+            {pillars.map((b, i) =>
+            <div key={i} className="br-pillar">
+                <div className="br-pillar__desc">{b.desc}</div>
+                <hr className="br-pillar__rule" />
+                <div className="br-pillar__title">{b.title}</div>
+              </div>
+            )}
+          </div>
+          <figure className="br-slot-wrap br-slot-wrap--half">
+            <image-slot
+              id={slotId2}
+              shape="rect"
+              fit="contain"
+              class="br-slot br-slot--half"
+              placeholder={ph2} />
+            
+            <figcaption className="br-slot-cap">
+              <span className="ts-mono">{slotCaption}</span>
+              <span className="ts-mono br-slot-cap__pg">{f.product_code} · 02 / 04</span>
+            </figcaption>
+          </figure>
+        </div>
+        <Legal n={2} />
+      </div>
+      <div className="tp tp--a4 tds-page br-page">
+        <Band />
+        <div className="br-body">
+          <h2 className="br-section-h">
+            {br.h_water_1 || "Extreme watertightness"}<em>{br.h_water_2 || "for all your projects"}</em>
+          </h2>
+          <hr className="br-rule" />
+          <figure className="br-slot-wrap br-slot-wrap--strip">
+            <image-slot
+              id={slotId3}
+              shape="rect"
+              fit="cover"
+              class="br-slot br-slot--strip"
+              placeholder={ph3} />
+            
+            <figcaption className="br-slot-cap">
+              <span className="ts-mono">{slotCaption}</span>
+              <span className="ts-mono br-slot-cap__pg">{f.product_code} · 03 / 04</span>
+            </figcaption>
+          </figure>
+          <ul className="br-list br-list--apps">
+            {applications.map((x, i) => <li key={i}>{x}</li>)}
+          </ul>
+          {bd.comparison && bd.comparison.rows &&
+          <table className="br-cmp">
+              <thead>
+                <tr>
+                  <th />
+                  {bd.comparison.headers.map((h, i) =>
+                <th key={i} className={i === 0 ? "br-cmp__self" : ""}>{h}</th>
+                )}
+                </tr>
+              </thead>
+              <tbody>
+                {bd.comparison.rows.map((r, i) =>
+              <tr key={i}>
+                    <td className="br-cmp__lbl">{r.label}</td>
+                    <td className={"br-cmp__self " + (r.check === 0 ? "is-checked" : "")}>
+                      {r.check === 0 && <span className="br-cmp__chk">✔</span>}
+                      <span className="br-cmp__val">{r.self}</span>
+                    </td>
+                    <td>
+                      {r.check === 1 && <span className="br-cmp__chk">✔</span>}
+                      <span className="br-cmp__val">{r.c1}</span>
+                    </td>
+                    <td>
+                      {r.check === 2 && <span className="br-cmp__chk">✔</span>}
+                      <span className="br-cmp__val">{r.c2}</span>
+                    </td>
+                  </tr>
+              )}
+              </tbody>
+            </table>
+          }
+        </div>
+        <Legal n={3} />
+      </div>
+      <div className="tp tp--a4 tds-page br-page br-page--contact">
+        <Band />
+        <div className="br-page__hero" />
+        <div className="br-body">
+          <h2 className="br-section-h">
+            {br.h_global_1 || "Global vision,"}<em>{br.h_global_2 || "local presence"}</em>
+          </h2>
+          <hr className="br-rule" />
+          <p className="br-lede" style={{ maxWidth: 620 }}>
+            {br.company_blurb ||
+            "Touchstone is a pioneering force in the construction chemicals industry, specializing in waterproofing, flooring, sport fields, structure reinforcement and runways for Taiwan, Hong Kong and Southeast Asia markets."}
+          </p>
+          <figure className="br-slot-wrap br-slot-wrap--mid">
+            <image-slot
+              id={slotId4}
+              shape="rect"
+              fit="cover"
+              class="br-slot br-slot--mid"
+              placeholder={ph4} />
+          </figure>
+          <div className="br-offices">
+            {offices.map((o) =>
+            <div key={o.t} className="br-office">
+                <div className="br-office__t">{o.t}</div>
+                <hr className="br-rule br-rule--mini" />
+                <div className="br-office__a">{o.a}</div>
+                {o.p && <div className="br-office__p ts-mono">{o.p}</div>}
+                {o.e && <div className="br-office__e ts-mono">{o.e}</div>}
+              </div>
+            )}
+          </div>
+        </div>
+        <Legal n={4} />
+      </div>
+    </div>);
+
+}
+function SpecPreview({ f, tdsSections, lang }) {
+  const p = window.TS_PRODUCT_BY_ID?.[f.product_code] || {};
+  const L = (lang || typeof document !== "undefined" && document.documentElement.lang || "en").toLowerCase();
+  const Preview = window.TdsClassic?.TdsClassicPreview;
+  // Fallback for very early renders
+  if (!Preview) return <div className="tds-doc" style={{ padding: 40 }}>Loading…</div>;
+  return <Preview p={p} fields={f} sections={tdsSections || []} lang={L} />;
+}
+
+function renderTdsSectionBody(s) {
+  if (s.kind === "para") return <p>{s.body}</p>;
+  if (s.kind === "list") return (
+    <ul className="tds__list">{s.body.map((x, i) => <li key={i}>{x}</li>)}</ul>);
+
+  if (s.kind === "table") return (
+    <table className="tds__tbl"><tbody>
+      {s.body.map((x, i) => <tr key={i}><td>{x.label}</td><td>{x.value}</td></tr>)}
+    </tbody></table>);
+
+  if (s.kind === "procedure") return (
+    <>
+      {s.body.prep.length > 0 && <>
+        <div className="tds__substep">a. Surface preparation</div>
+        <ul className="tds__list">{s.body.prep.map((x, i) => <li key={i}>{x}</li>)}</ul>
+      </>}
+      {s.body.apply.length > 0 && <>
+        <div className="tds__substep">b. Application</div>
+        <ul className="tds__list">{s.body.apply.map((x, i) => <li key={i}>{x}</li>)}</ul>
+      </>}
+    </>);
+
+  return null;
+}
+function TdsSection({ n, title, children }) {
+  return (
+    <section className="tds__sec">
+      <header className="tds__sec-h">
+        <span className="tds__sec-n">{n}</span>
+        <span className="tds__sec-t">{title}</span>
+        <hr className="tds__sec-rule" />
+      </header>
+      <div className="tds__sec-body">{children}</div>
+    </section>);
+
+}
+function LetterheadPreview({ f, lang }) {
+  const L = (lang || "en").toLowerCase();
+  const t = window.TS_I18N?.[L] || window.TS_I18N?.en || {};
+  const br = t.templates && t.templates.brochure || {};
+  const addr = window.TS_TDS_ADDR && (window.TS_TDS_ADDR[L] || window.TS_TDS_ADDR.en) || {};
+  const descriptor = addr.descriptor || t.descriptor || "Professional Building Material Manufacturer";
+  const rights = t.templates && t.templates.doc && t.templates.doc.rights || "All rights reserved.";
+
+  // Universal communication labels — no product references.
+  const LH = {
+    en: { eyebrow: "OFFICIAL COMMUNICATION", date: "DATE", ref: "REF",
+      to: "TO", re: "SUBJECT", salutation: "Dear Sir or Madam,",
+      closing: "Sincerely,", signed_by: "AUTHORISED SIGNATORY",
+      body_ph: "Use this letterhead for official communications, announcements, statements, partner letters and internal memos. Replace this paragraph with your message.",
+      recipient_ph: "Recipient name · Organisation · Address",
+      subject_ph: "Subject of this communication" },
+    zh: { eyebrow: "公務文件", date: "日期", ref: "文號",
+      to: "致", re: "主旨", salutation: "敬啟者，",
+      closing: "敬上", signed_by: "授權簽署人",
+      body_ph: "本信頭適用於公務通訊、公告、聲明、合作來函與內部備忘錄。請於此處撰寫文件內容。",
+      recipient_ph: "收件人姓名 · 單位 · 地址",
+      subject_ph: "本次通訊主旨" },
+    ja: { eyebrow: "公式通信", date: "日付", ref: "文書番号",
+      to: "宛先", re: "件名", salutation: "拝啓　関係各位",
+      closing: "敬具", signed_by: "署名権者",
+      body_ph: "本レターヘッドは公式通信・通知・声明・取引先宛文書・社内メモにご使用ください。この段落を本文に置き換えてください。",
+      recipient_ph: "宛名 · 組織 · 住所",
+      subject_ph: "本通信の件名" },
+    vi: { eyebrow: "VĂN BẢN CHÍNH THỨC", date: "NGÀY", ref: "SỐ",
+      to: "KÍNH GỬI", re: "V/V", salutation: "Kính gửi Quý vị,",
+      closing: "Trân trọng,", signed_by: "NGƯỜI KÝ CÓ THẨM QUYỀN",
+      body_ph: "Mẫu letterhead này dùng cho thư từ chính thức, thông báo, tuyên bố, công văn đối tác và ghi nhớ nội bộ. Thay đoạn này bằng nội dung thư của bạn.",
+      recipient_ph: "Tên người nhận · Đơn vị · Địa chỉ",
+      subject_ph: "Chủ đề văn bản" },
+    ms: { eyebrow: "KOMUNIKASI RASMI", date: "TARIKH", ref: "RUJ",
+      to: "KEPADA", re: "PERKARA", salutation: "Yang Berbahagia,",
+      closing: "Yang benar,", signed_by: "PENANDATANGAN BERKUASA",
+      body_ph: "Letterhead ini untuk surat rasmi, makluman, kenyataan, surat rakan kongsi dan memo dalaman. Gantikan perenggan ini dengan kandungan surat anda.",
+      recipient_ph: "Nama penerima · Organisasi · Alamat",
+      subject_ph: "Perkara komunikasi" }
+  }[L] || {};
+
+  // Universal defaults — fields default to neutral copy rather than product copy.
+  const date = (f.letter_date || f.date || "").trim();
+  const refRaw = (f.letter_ref || "").trim();
+  const ref = refRaw || `TS-${new Date().getFullYear()}-${(f.batch || "0001").toString().slice(-4)}`;
+  const recipient = (f.letter_recipient || f.subtitle || "").trim() || LH.recipient_ph;
+  const subject = (f.letter_subject || f.title || "").trim() || LH.subject_ph;
+  const body = (f.letter_body || f.body || "").trim() || LH.body_ph;
+  const signer = (f.letter_signer || f.author || "").trim() || "TOUCHSTONE BRAND";
+  const signerTitle = (f.letter_signer_title || "").trim() || LH.signed_by;
+
+  return (
+    <div className="tp tp--a4 lh-page">
+      {/* ── Masthead — identical to TDS header (logo + descriptor · capability bullets) ── */}
+      <header className="tdsc__head">
+        <div className="tdsc__head-brand">
+          <img src="assets/logo-mark-transparent.png" alt="" className="tdsc__head-logo" />
+          <div>
+            <div className="tdsc__head-name">TOUCHSTONE</div>
+            <div className="tdsc__head-sub">{descriptor}</div>
+          </div>
+        </div>
+        <ul className="tdsc__head-bullets">
+          {(addr.bullets || []).map((b, i) => <li key={i}>{b}</li>)}
+        </ul>
+      </header>
+
+      <div className="lh">
+        {/* ── Meta strip: date, ref ─────── */}
+        <div className="lh__meta">
+          <span className="lh__meta-pair"><b>{LH.date}</b><span>{date}</span></span>
+          <span className="lh__meta-pair"><b>{LH.ref}</b><span>{ref}</span></span>
+        </div>
+
+        {/* ── Recipient + Subject ────────────────── */}
+        <div className="lh__address">
+          <div className="lh__lbl">{LH.to}</div>
+          <div className="lh__to">{recipient}</div>
+        </div>
+        <div className="lh__subject">
+          <div className="lh__lbl">{LH.re}</div>
+          <div className="lh__re">{subject}</div>
+        </div>
+
+        {/* ── Body ──────────────────────────────── */}
+        <div className="lh__body">{body.split("\n").map((p, i) => <p key={i}>{p}</p>)}</div>
+
+        {/* ── Closing & signature block ─────────── */}
+        <div className="lh__signoff">
+          <div className="lh__closing">{LH.closing}</div>
+          <div className="lh__sig-space" />
+          <div className="lh__signer">{signer}</div>
+          <div className="lh__signed-by">{signerTitle}</div>
+        </div>
+      </div>
+
+      {/* ── Footer — TDS contact strip in selected language ─────── */}
+      <footer className="tdsc__foot">
+        <div className="tdsc__foot-brand">TOUCHSTONE</div>
+        <div className="tdsc__foot-lines">
+          {addr.addressLabel && <div><b>{addr.addressLabel}</b> {addr.address}</div>}
+          {addr.telLabel && <div><b>{addr.telLabel}</b> {addr.tel}</div>}
+          {addr.webLabel && <div><b>{addr.webLabel}</b> <span className="tdsc__foot-web">{addr.web}</span></div>}
+        </div>
+      </footer>
+    </div>);
+
+}
+// Deterministic 21×21 fake QR rendered to a data: URL — used as fallback
+// content inside the <image-slot>, so an unfilled card still prints with a
+// scannable-looking placeholder while preserving "drop to replace, clear to
+// remove" UX. The pattern matches the original QRPlaceholder algorithm.
+const QR_PLACEHOLDER_SVG_URL = (() => {
+  const N = 21;
+  const finder = (gx, gy) => (x, y) => {
+    const dx = x - gx,dy = y - gy;
+    if (dx < 0 || dy < 0 || dx > 6 || dy > 6) return null;
+    if (dx === 0 || dx === 6 || dy === 0 || dy === 6) return 1;
+    if (dx >= 2 && dx <= 4 && dy >= 2 && dy <= 4) return 1;
+    return 0;
+  };
+  const finders = [finder(0, 0), finder(N - 7, 0), finder(0, N - 7)];
+  const noise = (x, y) => (x * 73856093 ^ y * 19349663 ^ (x + y) * 83492791) >>> 5 & 1;
+  let rects = "";
+  for (let y = 0; y < N; y++) {
+    for (let x = 0; x < N; x++) {
+      let v = null;
+      for (const fn of finders) {const r = fn(x, y);if (r !== null) {v = r;break;}}
+      if (v === null) {
+        if (y === 6 && x >= 7 && x <= N - 8) v = x % 2 === 0 ? 1 : 0;else
+        if (x === 6 && y >= 7 && y <= N - 8) v = y % 2 === 0 ? 1 : 0;else
+        v = noise(x, y);
+      }
+      if (v === 1) rects += `<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="%232C1800"/>`;
+    }
+  }
+  return `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${N} ${N}' shape-rendering='crispEdges'>${rects}</svg>`;
+})();
+
+function CardPreview({ f, lang, onField }) {
+  const L = (lang || "en").toLowerCase();
+  const t = window.TS_I18N?.[L] || window.TS_I18N?.en || {};
+  const productId = "bcard";
+
+  // Subscribe so external override changes (reset etc) re-render the card
+  const [, bump] = uS(0);
+  uE(() => {
+    if (!window.TsBrochureEdit) return;
+    return window.TsBrochureEdit.subscribe((ev) => {
+      if (ev.productId === productId && (ev.lang === L || ev.lang == null)) bump((n) => n + 1);
+    });
+  }, [L]);
+
+  const overrides = window.TsBrochureEdit?.get?.(productId, L) || {};
+  const overrideCount = Object.keys(overrides).length;
+  const ov = (k, def) => overrides[k] != null && overrides[k] !== "" ? overrides[k] : def;
+  const saveOv = (k, value, def) => {
+    if (!window.TsBrochureEdit) return;
+    const next = value == null ? "" : String(value);
+    // Setting next === default clears the override (setOne treats "" as clear)
+    if (next === (def == null ? "" : String(def))) window.TsBrochureEdit.setOne(productId, L, k, "");else
+    window.TsBrochureEdit.setOne(productId, L, k, next);
+  };
+
+  // Edit-mode toggle — persists like the brochure version
+  const [edit, setEdit] = uS(() => {
+    try {return localStorage.getItem("ts.bcard.editmode") !== "0";} catch (_) {return true;}
+  });
+  uE(() => {try {localStorage.setItem("ts.bcard.editmode", edit ? "1" : "0");} catch (_) {}}, [edit]);
+
+  const langLabel = window.TS_I18N?.[L]?.label || L.toUpperCase();
+
+  // Editable text wrapper.
+  //   - formKey present → value lives in parent `f` state (the form below stays in sync)
+  //   - otherwise        → value lives in TsBrochureEdit("bcard", lang) override map
+  const E = ({ k, formKey, def, tag = "span", multiline = false, className = "", style, anchor, ...rest }) => {
+    const Tag = tag;
+    const rawValue = formKey ? f[formKey] != null && f[formKey] !== "" ? f[formKey] : def || "" : ov(k, def || "");
+    const value = rawValue == null ? "" : String(rawValue);
+    const handleBlur = (e) => {
+      const raw = (e.currentTarget.innerText || "").replace(/\r/g, "");
+      const next = multiline ? raw : raw.replace(/\n/g, " ").replace(/\s+/g, " ").trim();
+      if (next === value) return;
+      if (formKey) onField?.(formKey, next);else
+      saveOv(k, next, def);
+    };
+    const handleKey = (e) => {
+      if (!multiline && e.key === "Enter") {e.preventDefault();e.currentTarget.blur();}
+      if (e.key === "Escape") e.currentTarget.blur();
+    };
+    return (
+      <Tag
+        {...rest}
+        key={(k || formKey) + ":" + (edit ? "e" : "v") + ":" + value}
+        className={(edit ? "br-ed " : "") + className}
+        contentEditable={edit || undefined}
+        suppressContentEditableWarning
+        spellCheck={false}
+        data-ed-path={edit ? k || formKey : undefined}
+        data-comment-anchor={anchor}
+        onBlur={edit ? handleBlur : undefined}
+        onKeyDown={edit ? handleKey : undefined}
+        style={style}>
+
+        {value}
+      </Tag>);
+
+  };
+
+  const onResetLang = () => {
+    if (!window.TsBrochureEdit) return;
+    window.TsBrochureEdit.clearLang(productId, L);
+  };
+  const onResetAll = () => {
+    if (!window.TsBrochureEdit) return;
+    window.TsBrochureEdit.clearAll(productId);
+  };
+
+  // Localised defaults — pull labels/addresses from the brochure i18n block
+  // and service-line bullets from the TDS i18n block so the entire card
+  // back follows the active language. Anything the user types in the
+  // edit form (saveOv) still overrides per-language as before.
+  const br = t.templates && t.templates.brochure || {};
+  const tdsAddr = window.TS_TDS_ADDR && (window.TS_TDS_ADDR[L] || window.TS_TDS_ADDR.en) || {};
+  // Short city strings — kept short to fit the back-card layout (HK / MY / VN
+  // print real-life cards with just the city, not the full address).
+  const CITY_LINES = {
+    en: { hk: ["Kowloon"], my: ["Kuala Lumpur"], vn: ["Ho Chi Minh City", "Hanoi"] },
+    zh: { hk: ["九龍"], my: ["吉隆坡"], vn: ["胡志明市", "河內"] },
+    ja: { hk: ["九龍"], my: ["クアラルンプール"], vn: ["ホーチミン市", "ハノイ"] },
+    vi: { hk: ["Cửu Long, Hồng Kông"], my: ["Kuala Lumpur"], vn: ["TP. Hồ Chí Minh", "Hà Nội"] },
+    ms: { hk: ["Kowloon"], my: ["Kuala Lumpur"], vn: ["Ho Chi Minh City", "Hanoi"] }
+  };
+  // Two-line TW address (own translation per language — keeps formatting tight)
+  const TW_LINES = {
+    en: ["No.18, Ln. 949, Datong Rd., Gueishan Dist.,", "Taoyuan City 33348, Taiwan"],
+    zh: ["33348 桃園市龜山區", "大同路 949 巷 18 號"],
+    ja: ["33348 桃園市亀山区", "大同路 949 巷 18 号"],
+    vi: ["Số 18, Ngõ 949, đường Đại Đồng,", "Quận Quy Sơn, TP. Đào Viên 33348"],
+    ms: ["No. 18, Lorong 949, Jalan Datong,", "Daerah Gueishan, Bandar Taoyuan 33348"]
+  };
+  const cityLines = CITY_LINES[L] || CITY_LINES.en;
+  const twLines = TW_LINES[L] || TW_LINES.en;
+  const branchKeys = ["tw", "hk", "my", "vn"];
+  const branchDefaults = {
+    tw: { label: br.office_tw || "Taiwan headquarter", lines: twLines, tel: br.tel_value || "+886-3-3491199", fax: br.fax_value || "+886-3-3492299" },
+    hk: { label: br.office_hk || "Hong Kong branch", lines: cityLines.hk, tel: "", fax: "" },
+    my: { label: br.office_my || "Malaysia branch", lines: cityLines.my, tel: "", fax: "" },
+    vn: { label: br.office_vn || "Vietnam branch", lines: cityLines.vn, tel: "", fax: "" }
+  };
+  const telLabel = br.tel_label || "TEL";
+  const faxLabel = br.fax_label || "FAX";
+  const emailDefault = br.email_value || "touchstone@touchstone-paint.com";
+  // Localised "E-mail:" label
+  const emailLabel = { en: "E-mail", zh: "電子郵件", ja: "メール", vi: "Email", ms: "E-mel" }[L] || "E-mail";
+  // Company legal name is LANGUAGE-LOCKED to English (legal entity name
+  // appears the same on every locale's printed card).
+  const coName = "Touchstone Paint Group Ltd.";
+  // Localised footer lede ("Professional building material manufacturer of")
+  const descriptorTxt = tdsAddr.descriptor || t.descriptor || "Professional building material manufacturer";
+  const footLede = { en: descriptorTxt + " of", zh: descriptorTxt + " · 服務範圍", ja: descriptorTxt + " · 事業分野", vi: descriptorTxt + " — lĩnh vực", ms: descriptorTxt + " — bidang" }[L] || descriptorTxt + " of";
+  // Four service bullets — reuse the TDS bullets table (5 langs already exist).
+  const services = tdsAddr.bullets && tdsAddr.bullets.length === 4 ? tdsAddr.bullets : ["Waterproofing/Flooring", "Sports field", "Structure reinforcement", "Runway"];
+
+  return (
+    <div className="bcard-stack">
+      {/* Edit toolbar — mirrors the brochure pattern */}
+      <div className="br-edbar bcard-edbar">
+        <div className="br-edbar__l">
+          <span className="ts-eyebrow">EDIT MODE · {langLabel}</span>
+          <label className="br-edbar__toggle">
+            <input type="checkbox" checked={edit} onChange={(e) => setEdit(e.target.checked)} />
+            <span>{edit ? "ON · click any text to edit · drop a file on the QR" : "OFF · click to enable"}</span>
+          </label>
+        </div>
+        <div className="br-edbar__r">
+          <span className="br-edbar__count">
+            {overrideCount} {overrideCount === 1 ? "manual override" : "manual overrides"} · {langLabel}
+          </span>
+          <button className="ts-btn ts-btn--ghost" onClick={onResetLang} disabled={overrideCount === 0}>
+            Reset {langLabel}
+          </button>
+          <button className="ts-btn ts-btn--ghost" onClick={onResetAll}>
+            Reset all languages
+          </button>
+        </div>
+      </div>
+
+      {/* FRONT */}
+      <PageSurface ratio="card">
+        <div className="bcard-front">
+          <div className="bcard-front__lockup">
+            <img src="assets/logo-mark-transparent.png" alt="" className="bcard-front__mark" />
+            <div className="bcard-front__words">
+              {/* Brand wordmark + tagline are LANGUAGE-LOCKED to English
+                   (Touchstone's wordmark and English descriptor are part of
+                   the visual identity and never translate). */}
+              <E k="front.wordmark" def="TOUCHSTONE" tag="div" className="bcard-front__wordmark" />
+              <E k="front.tagline" def="Professional building material manufacturer" tag="div" className="bcard-front__tagline" />
+            </div>
+          </div>
+          <svg className="bcard-front__slash" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <line x1="62" y1="95" x2="88" y2="18" stroke="var(--ts-gold-600)" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+          </svg>
+        </div>
+      </PageSurface>
+
+      {/* BACK */}
+      <PageSurface ratio="card">
+        <div className="bcard-back">
+          <header className="bcard-back__head">
+            <img src="assets/logo-mark-transparent.png" alt="" className="bcard-back__mark" />
+            <E k="back.co" def={coName} className="bcard-back__co" />
+          </header>
+
+          <div className="bcard-back__body">
+            <div className="bcard-back__person">
+              <E formKey="card_name" def="John Wick" tag="div" className="bcard-back__name" anchor="47cff50020-div-1097-15" />
+              <E formKey="card_title" def="Baba Yaga" tag="div" className="bcard-back__title" />
+              <E formKey="card_phone" def="+886 999 888 777" tag="div" className="bcard-back__phone" anchor="ae6566f27f-div-1099-15" />
+
+              {/* QR — placeholder SVG underneath, user-uploadable image-slot
+                   on top. When the slot is empty (no upload) the placeholder
+                   shows through; a user-dropped image covers it; clearing
+                   reveals the placeholder again. Slot persists its image
+                   via .image-slots.state.json. */}
+              <div className="bcard-back__qr" aria-label="QR code">
+                <QRPlaceholder />
+                <image-slot
+                  id="ts-bcard-qr"
+                  shape="rect"
+                  fit="contain"
+                  placeholder=" ">
+                </image-slot>
+              </div>
+            </div>
+
+            <div className="bcard-back__contact">
+              {branchKeys.map((bk) => {
+                const d = branchDefaults[bk];
+                return (
+                  <div className="bcard-back__branch" key={bk}>
+                    <div className="bcard-back__branch-label">
+                      <E k={`back.branch.${bk}.label`} def={d.label} /> <span className="bcard-back__colon">:</span>
+                    </div>
+                    {d.lines.map((l, n) =>
+                    <E key={n} k={`back.branch.${bk}.line${n}`} def={l} tag="div" className="bcard-back__branch-line" />
+                    )}
+                    {(d.tel || ov(`back.branch.${bk}.tel`, "")) &&
+                    <div className="bcard-back__tf">
+                        <span className="bcard-back__tf-l">{telLabel}:</span>{" "}
+                        <E k={`back.branch.${bk}.tel`} def={d.tel} />
+                      </div>
+                    }
+                    {(d.fax || ov(`back.branch.${bk}.fax`, "")) &&
+                    <div className="bcard-back__tf">
+                        <span className="bcard-back__tf-l">{faxLabel}:</span>{" "}
+                        <E k={`back.branch.${bk}.fax`} def={d.fax} />
+                      </div>
+                    }
+                  </div>);
+
+              })}
+              <div className="bcard-back__email">
+                <span className="bcard-back__tf-l">{emailLabel}:</span>{" "}
+                <E formKey="card_email" def={emailDefault} />
+              </div>
+            </div>
+          </div>
+
+          <footer className="bcard-back__foot">
+            <E k="back.foot_lede" def={footLede} tag="div" className="bcard-back__foot-lede" />
+            <ul className="bcard-back__services">
+              <E k="back.svc.0" def={services[0]} tag="li" />
+              <E k="back.svc.1" def={services[1]} tag="li" />
+              <E k="back.svc.2" def={services[2]} tag="li" />
+              <E k="back.svc.3" def={services[3]} tag="li" />
+            </ul>
+          </footer>
+        </div>
+      </PageSurface>
+    </div>);
+
+}
+
+function QRPlaceholder() {
+  // 21×21 pseudo-QR with three finder patterns + random-looking data fill
+  const N = 21;
+  const finder = (gx, gy) => (x, y) => {
+    const dx = x - gx,dy = y - gy;
+    if (dx < 0 || dy < 0 || dx > 6 || dy > 6) return null;
+    if (dx === 0 || dx === 6 || dy === 0 || dy === 6) return 1;
+    if (dx >= 2 && dx <= 4 && dy >= 2 && dy <= 4) return 1;
+    return 0;
+  };
+  const finders = [finder(0, 0), finder(N - 7, 0), finder(0, N - 7)];
+  // simple deterministic pseudo-noise so it doesn't look like a real readable code
+  const noise = (x, y) => (x * 73856093 ^ y * 19349663 ^ (x + y) * 83492791) >>> 5 & 1;
+  const cells = [];
+  for (let y = 0; y < N; y++) {
+    for (let x = 0; x < N; x++) {
+      let v = null;
+      for (const f of finders) {const r = f(x, y);if (r !== null) {v = r;break;}}
+      if (v === null) {
+        // timing tracks
+        if (y === 6 && x >= 7 && x <= N - 8) v = x % 2 === 0 ? 1 : 0;else
+        if (x === 6 && y >= 7 && y <= N - 8) v = y % 2 === 0 ? 1 : 0;else
+        v = noise(x, y);
+      }
+      if (v === 1) cells.push(<rect key={`${x},${y}`} x={x} y={y} width="1.02" height="1.02" fill="currentColor" />);
+    }
+  }
+  return (
+    <svg viewBox={`0 0 ${N} ${N}`} className="bcard-back__qr-svg" aria-hidden="true">
+      {cells}
+    </svg>);
+
+}
+function SlidePreview({ f }) {
+  return (
+    <PageSurface ratio="slide">
+      <div className="tp-slide">
+        <div className="tp-slide__bg" />
+        <div className="tp-slide__inner">
+          <span className="ts-eyebrow" style={{ color: "var(--ts-gold-500)" }}>{f.family} · {f.product_code}</span>
+          <h1 style={{ fontFamily: "var(--ts-font-display)", color: "#FEF3B8", fontSize: 96, lineHeight: 1, fontWeight: 700, marginTop: 24 }}>{f.title}</h1>
+          <h2 style={{ fontFamily: "var(--ts-font-display)", color: "var(--ts-gold-500)", fontSize: 64, lineHeight: 1, fontStyle: "italic", marginTop: 8 }}>{f.subtitle}</h2>
+          <hr className="ts-rule-gold" style={{ marginTop: 24, width: 120, height: 4 }} />
+          <div style={{ marginTop: 24, color: "#FEF3B8", fontSize: 18, maxWidth: 720 }}>{f.body}</div>
+        </div>
+      </div>
+    </PageSurface>);
+
+}
+function WordPreview({ f }) {return <SpecPreview f={f} />;}
+function SocialPreview({ f, square }) {
+  return (
+    <PageSurface ratio={square ? "square" : "story"}>
+      <div className="tp-social">
+        <div className="tp-social__bg" />
+        <div className="tp-social__inner">
+          <span className="ts-eyebrow" style={{ color: "var(--ts-gold-500)" }}>{f.family}</span>
+          <h1 style={{ fontFamily: "var(--ts-font-display)", color: "#FEF3B8", fontSize: square ? 64 : 88, lineHeight: 1.05, fontWeight: 700, marginTop: 24 }}>{f.title}</h1>
+          <hr className="ts-rule-gold" style={{ marginTop: 24, width: 64, height: 3 }} />
+          <div style={{ marginTop: 24, color: "var(--ts-gold-500)", fontFamily: "var(--ts-font-display)", fontSize: square ? 32 : 44, fontStyle: "italic" }}>{f.subtitle}</div>
+        </div>
+        <div className="tp-social__foot">
+          <img src="assets/logo-mark-transparent.png" alt="" style={{ height: 28, filter: "brightness(2.5)" }} />
+          <span className="ts-spine" style={{ color: "var(--ts-gold-200)" }}>{f.product_code}</span>
+        </div>
+      </div>
+    </PageSurface>);
+
+}
+function SigPreview({ f, lang }) {
+  const L = (lang || "en").toLowerCase();
+  const t = window.TS_I18N?.[L] || window.TS_I18N?.en || {};
+  const regions = t.templates && t.templates.common_caption && t.templates.common_caption.regions_line || "TAOYUAN · HK · MALAYSIA · VIETNAM";
+  const rights = t.templates && t.templates.doc && t.templates.doc.rights || "All rights reserved.";
+  return (
+    <div className="tp-sig-wrap">
+    <div className="tp-sig">
+      <img src="assets/logo-mark-transparent.png" alt="" style={{ height: 48 }} />
+      <div className="tp-sig__rule" />
+      <div className="tp-sig__body">
+        <div style={{ fontFamily: "var(--ts-font-display)", fontWeight: 700, color: "#000000", fontSize: 18 }}>{f.author}</div>
+        <div className="ts-body-sm" style={{ color: "var(--ts-fg-muted)" }}>{f.title} · TOUCHSTONE</div>
+        <div className="ts-mono" style={{ marginTop: 6, fontSize: 12 }}>brand@touchstone.tw · +886 (0)3 ___ ____</div>
+        <div className="ts-spine" style={{ marginTop: 8 }}>{regions}</div>
+      </div>
+    </div>
+      <div className="tp-sig-legal">
+        <span>© {new Date().getFullYear()} Touchstone Paint Group Ltd. {rights}</span>
+        <span>01 / 01</span>
+      </div>
+    </div>);
+
+}
+// ── 20 L bucket-label helpers ────────────────────────────────────────────
+// Map a product family to the wordmark suffix used on the physical label:
+// the artwork only uses two systems (PU / EPOXY), so all WATERPROOF /
+// INJECTION products get "PU" and FLOORING / SPORT get "EPOXY".
+function familyShortFor(family) {
+  if (!family) return "PU";
+  const F = String(family).toUpperCase();
+  if (F === "FLOORING" || F === "SPORT" || F === "EPOXY") return "EPOXY";
+  return "PU";
+}
+
+// Vietnamese product-description strings, lifted verbatim from the source
+// 16 × 10 cm bucket-label artwork (Epoxy + PU). When a product appears in
+// this map, its label defaults to the artwork's exact wording — overriding
+// the auto-translated string which can add stray words like "GỐC".
+const SOURCE_LABEL_DESCS = {
+  "DT-004": "LỚP LÓT CHỐNG THẤM POLYURETHANE",
+  "UT-501": "SƠN CHỐNG THẤM POLYURETHANE",
+  "DT-003A": "SƠN PHỦ CHỐNG THẤM POLYURETHANE",
+  "UT-1022M": "KEO PU TRƯƠNG NỞ CHỐNG THẤM",
+  "EP-703-8": "LỚP LÓT EPOXY",
+  "EP-6100": "SƠN PHỦ EPOXY HỆ LĂN",
+  "EP-708": "KEO TRÁM KHE EPOXY"
+};
+
+// Pull a Vietnamese description string from whatever localisation source we
+// have. Source-artwork strings win; otherwise fall back to the localised
+// product name / subheadline, then to the uppercased English subheadline.
+function viDescFor(p, L) {
+  const code = p && p.id;
+  if (!code) return "";
+  if (SOURCE_LABEL_DESCS[code]) return SOURCE_LABEL_DESCS[code];
+  const vi = window.TS_PRODUCTS_VI && window.TS_PRODUCTS_VI[code] || null;
+  const ii = window.TS_PRODUCTS_I18N && window.TS_PRODUCTS_I18N.vi && window.TS_PRODUCTS_I18N.vi[code] || null;
+  const auto = window.TsAutoTranslate && window.TsAutoTranslate.get ? window.TsAutoTranslate.get(code, "vi") : null;
+  const pick = ii && (ii.subheadline || ii.headline || ii.name) ||
+  vi && (vi.subheadline || vi.headline || vi.name) ||
+  auto && (auto.subheadline || auto.headline || auto.name);
+  if (pick) return String(pick).toUpperCase();
+  const en = p.subheadline || p.headline || p.name || "";
+  return en.toUpperCase();
+}
+
+// Extract a kg figure from a product.volume string like "16 KG/PAIL" /
+// "30 KG/SET" / "8 / 30 KG/SET". Returns the first integer we find.
+function weightFromVolume(volume) {
+  if (!volume) return "";
+  const m = String(volume).match(/(\d+(?:\.\d+)?)/);
+  return m ? m[1] : "";
+}
+
+// Language-aware label description. Vietnamese keeps the verbatim source-
+// artwork wording; other locales pull the localised product subheadline /
+// headline (hand-written i18n or cached auto-translation), then fall back to
+// the English subheadline. Always uppercased to match the artwork.
+function langDescFor(p, lang) {
+  const L = (lang || "en").toLowerCase();
+  if (L === "vi") return viDescFor(p, L);
+  const code = p && p.id;
+  if (!code) return "";
+  const ii = window.TS_PRODUCTS_I18N && window.TS_PRODUCTS_I18N[L] && window.TS_PRODUCTS_I18N[L][code] || null;
+  const auto = window.TsAutoTranslate && window.TsAutoTranslate.get ? window.TsAutoTranslate.get(code, L) : null;
+  const pick = ii && (ii.subheadline || ii.headline || ii.name) ||
+  auto && (auto.subheadline || auto.headline || auto.name);
+  if (pick) return String(pick).toUpperCase();
+  const en = p.subheadline || p.headline || p.name || "";
+  return en.toUpperCase();
+}
+
+// Localised FIXED phrases for the bucket label (chrome / descriptors).
+const BL_L10N = {
+  en: { tagline: "Professional Building Material Manufacturer", warning: "Warning", origin: "Origin", made1: "MADE IN", made2: "TAIWAN", mfgLbl: "Manufacturer:", addrLbl: "Addr:", distLbl: "Imported & distributed by:", shelfLbl: "Shelf life", dateLbl: "Mfg. date" },
+  zh: { tagline: "專業建材製造商", warning: "警告", origin: "產地", made1: "台灣", made2: "製造", mfgLbl: "製造商:", addrLbl: "地址:", distLbl: "進口及經銷:", shelfLbl: "保存期限", dateLbl: "製造日期" },
+  ja: { tagline: "プロフェッショナル建材メーカー", warning: "警告", origin: "原産地", made1: "台湾", made2: "製造", mfgLbl: "製造元:", addrLbl: "住所:", distLbl: "輸入・販売元:", shelfLbl: "保存期間", dateLbl: "製造年月日" },
+  vi: { tagline: "Nhà sản xuất vật liệu xây dựng chuyên nghiệp", warning: "Cảnh báo", origin: "Xuất xứ", made1: "SẢN XUẤT", made2: "TẠI ĐÀI LOAN", mfgLbl: "Nhà sản xuất:", addrLbl: "ĐC:", distLbl: "Nhập khẩu và phân phối bởi:", shelfLbl: "Thời hạn sử dụng", dateLbl: "Ngày sản xuất" },
+  ms: { tagline: "Pengeluar Bahan Binaan Profesional", warning: "Amaran", origin: "Asal", made1: "DIBUAT DI", made2: "TAIWAN", mfgLbl: "Pengeluar:", addrLbl: "Alamat:", distLbl: "Diimport & diedar oleh:", shelfLbl: "Jangka hayat", dateLbl: "Tarikh dibuat" }
+};
+function blStrings(lang) {
+  return BL_L10N[(lang || "en").toLowerCase()] || BL_L10N.en;
+}
+
+// Localised values for the editable label fields (translated phrases — not
+// proper nouns / addresses, which stay as supplied data the user can edit).
+const BL_FIELD = {
+  en: { made: "MADE IN TAIWAN", food: "Not for food use", shelf: "2 years" },
+  zh: { made: "台灣製造", food: "禁止用於食品", shelf: "2 年" },
+  ja: { made: "台湾製造", food: "食品には使用不可", shelf: "2 年" },
+  vi: { made: "SẢN XUẤT TẠI ĐÀI LOAN", food: "Cấm sử dụng trong thực phẩm", shelf: "2 năm" },
+  ms: { made: "DIBUAT DI TAIWAN", food: "Bukan untuk kegunaan makanan", shelf: "2 tahun" }
+};
+
+function buildLabelDefaults(p, lang) {
+  const L = (lang || "en").toLowerCase();
+  const fld = BL_FIELD[L] || BL_FIELD.en;
+  return {
+    label_family_short: familyShortFor(p && p.family),
+    label_desc: langDescFor(p, L),
+    label_ratio: "",
+    label_part: "",
+    label_weight: weightFromVolume(p && p.volume) || "20",
+    label_unit: "Kg",
+    label_color: "",
+    label_qty: "",
+    label_made: fld.made,
+    label_mfg: "YU TAI PAINT CO.,LTD",
+    label_mfg_addr: "No.18, Ln. 949, Datong Rd., Guishan Township, Taoyuan County 333, Taiwan (R.O.C.)",
+    label_dist: "CÔNG TY TNHH SƠN TOUCHSTONE",
+    label_dist_addr: "Tầng 14, Tháp 1, Tòa Nhà Saigon Centre, 65 Lê Lợi, P. Bến Nghé, Q. 1, TP. Hồ Chí Minh, Việt Nam",
+    label_food_note: fld.food,
+    label_shelf: fld.shelf,
+    label_ghs: "flame,exclam,health"
+  };
+}
+
+// GHS hazard pictograms — rendered as the user-supplied PNG artwork
+// from /assets/ghs/. The PNG already includes the red diamond border and
+// dark icon, so the wrapper just sizes the image.
+const GHS_PICTOS = {
+  explosion: "assets/ghs/explosion.png",
+  flame: "assets/ghs/flame.png",
+  oxidizer: "assets/ghs/oxidizer.png",
+  gas: "assets/ghs/gas.png",
+  corrosive: "assets/ghs/corrosive.png",
+  toxic: "assets/ghs/toxic.png",
+  exclam: "assets/ghs/exclam.png",
+  health: "assets/ghs/health.png",
+  environment: "assets/ghs/environment.png"
+};
+function GHSPicto({ name }) {
+  const src = GHS_PICTOS[name];
+  if (!src) return null;
+  return <img className="tp-bl__ghs-img" src={src} alt={name} />;
+}
+function ForkOkIcon() {
+  // Small circular fork-and-spoon pictogram (food-contact).
+  return (
+    <svg viewBox="0 0 24 24" style={{ display: "block" }}>
+      <circle cx="12" cy="12" r="10.5" fill="#fff" stroke="#1a1300" strokeWidth="1.3" />
+      {/* fork (left) */}
+      <path d="M9 5 L9 10 M10.5 5 L10.5 10 M12 5 L12 10
+               M8 10 L13 10 L11 19 L10 19 Z"
+
+      fill="#1a1300" stroke="#1a1300" strokeWidth="0.4" strokeLinejoin="round" />
+      {/* spoon (right) */}
+      <path d="M16 5 C 18.5 6.5, 18.5 10, 16 11 L16 19 L14.6 19 L14.6 11
+               C 12 10, 12.5 6, 16 5 Z"
+
+      fill="#1a1300" />
+    </svg>);
+}
+function RecycleIcon() {
+  // Disposal pictogram: a rounded square with 4 small triangles in each
+  // corner pointing inward toward the centre — matches the source artwork.
+  return (
+    <svg viewBox="0 0 24 24" style={{ display: "block" }}>
+      <rect x="2.5" y="2.5" width="19" height="19" rx="3" ry="3"
+      fill="none" stroke="#1a1300" strokeWidth="1.6" />
+      {/* top-left triangle pointing down-right toward centre */}
+      <path d="M5.5 5.5 L10 5.5 L5.5 10 Z" fill="#1a1300" />
+      {/* top-right triangle pointing down-left toward centre */}
+      <path d="M18.5 5.5 L14 5.5 L18.5 10 Z" fill="#1a1300" />
+      {/* bottom-left triangle pointing up-right toward centre */}
+      <path d="M5.5 18.5 L10 18.5 L5.5 14 Z" fill="#1a1300" />
+      {/* bottom-right triangle pointing up-left toward centre */}
+      <path d="M18.5 18.5 L14 18.5 L18.5 14 Z" fill="#1a1300" />
+    </svg>);
+}
+
+function LabelStudio({ f, lang }) {
+  const L = (lang || "en").toLowerCase();
+  const t = window.TS_I18N && (window.TS_I18N[L] || window.TS_I18N.en) || {};
+  const tt = t.templates && t.templates.sim || {};
+  const flatRef = uR(null);
+  const boxRef = uR(null);
+  const scalerRef = uR(null);
+
+  // The flat artwork is authored at a fixed 720×450 with absolutely-positioned
+  // pixel coordinates, so it can't reflow. To stay usable on tablet/mobile we
+  // keep it at native size (sharp html2canvas capture for the wrap) and scale
+  // the whole thing down with a transform to fit the available width.
+  uE(() => {
+    const box = boxRef.current, scaler = scalerRef.current;
+    if (!box || !scaler || typeof ResizeObserver === "undefined") return;
+    const fit = () => {
+      const w = box.clientWidth || 720;
+      const s = Math.min(1, w / 720);
+      scaler.style.transform = "scale(" + s + ")";
+      box.style.height = (450 * s) + "px";
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(box);
+    window.addEventListener("resize", fit);
+    window.addEventListener("orientationchange", fit);
+    return () => { ro.disconnect(); window.removeEventListener("resize", fit); window.removeEventListener("orientationchange", fit); };
+  }, []);
+
+  // Signature that triggers a re-wrap when any visible label content changes.
+  const sig = JSON.stringify([
+  f.product_code, f.label_family_short, f.label_desc, f.label_ratio,
+  f.label_part, f.label_weight, f.label_unit, f.label_color, f.label_made,
+  f.date, L]
+  );
+
+  const getSrc = () => flatRef.current && flatRef.current.querySelector(".tp--label");
+
+  return (
+    <div className="bl-studio" data-screen-label="Bucket label 20L">
+      {/* 1 — original label generator: the flat 16×10 cm artwork. Scaled to
+          fit the viewport while keeping native pixel layout. */}
+      <div className="bl-studio__flat" ref={boxRef}>
+        <div className="bl-studio__flat-scaler" ref={scalerRef}>
+          <div ref={flatRef}>
+            <LabelPreview f={f} lang={lang} />
+          </div>
+        </div>
+      </div>
+
+      {/* 2 — added step: visual simulation of the label applied to the pail. */}
+      <div className="bl-studio__sim-head">
+        <span className="ts-eyebrow">{tt.eyebrow || "CONTAINER · LABEL APPLIED"}</span>
+        <span className="bl-studio__sim-sub" data-comment-anchor="86ec90542d-span-1865-9">
+          {tt.sub || "Visual simulation — artwork wrapped onto the standard packing container"}
+        </span>
+      </div>
+      {window.BucketLabelSim &&
+      <window.BucketLabelSim getSrc={getSrc} sig={sig} lang={lang} productCode={f.product_code} part={f.label_part} />}
+    </div>);
+
+}
+
+function LabelPreview({ f, lang }) {
+  const isEpoxy = (f.label_family_short || "").toUpperCase() === "EPOXY";
+  const colorWords = (f.label_color || "").trim().split(/\s+/).filter(Boolean);
+  const S = blStrings(lang);
+  return (
+    <PageSurface ratio="label">
+      <div className={`tp-bl ${isEpoxy ? "tp-bl--epoxy" : "tp-bl--pu"} tp-bl--code-${(f.product_code || "").replace(/[^A-Za-z0-9-]/g, "")}`}>
+        <div className="tp-bl__topbar" />
+
+        {/* Logo lockup */}
+        <div className="tp-bl__logo">
+          <img className="tp-bl__mark" src="assets/logo-mark-transparent.png" alt="" />
+          <div className="tp-bl__lockup">
+            <span className="tp-bl__wm">TOUCHSTONE</span>
+            <span className="tp-bl__tag">Professional Building Material Manufacturer</span>
+          </div>
+        </div>
+
+        {/* Family line + Made-in stamp */}
+        <div className="tp-bl__family">
+          <span className="tp-bl__fname">TOUCHSTONE&nbsp;&nbsp;{f.label_family_short || "PU"}</span>
+          <span className="tp-bl__madein">{f.label_made || "MADE IN TAIWAN"}</span>
+        </div>
+
+        {/* The big colored panel */}
+        <div className="tp-bl__panel">
+          <div className="tp-bl__desc">{f.label_desc}</div>
+          <div className="tp-bl__code">{f.product_code}</div>
+          {f.label_ratio &&
+          <div className="tp-bl__ratio">{f.label_ratio}</div>
+          }
+        </div>
+
+        {/* Right-side stack: color / part / weight */}
+        <div className="tp-bl__right">
+          {colorWords.length > 0 &&
+          <div className="tp-bl__color">
+              {colorWords.map((w, i) => <div key={i}>{w}</div>)}
+            </div>
+          }
+          {f.label_part &&
+          <div className="tp-bl__part">PART <span className="tp-bl__part-big">{f.label_part}</span></div>
+          }
+          <div className="tp-bl__weight">
+            <span className="tp-bl__weight-n">{f.label_weight || ""}</span>
+            <span className="tp-bl__weight-u">{f.label_unit || "Kg"}</span>
+          </div>
+        </div>
+
+        {/* Footer block */}
+        <div className="tp-bl__foot">
+          <div className="tp-bl__warn">
+            <div className="tp-bl__warn-l">{S.warning}</div>
+            <div className="tp-bl__warn-pics">
+              {(f.label_ghs || "").split(",").map((n, i) => {
+                const key = String(n || "").trim().toLowerCase();
+                if (!key) return null;
+                return <GHSPicto key={i} name={key} />;
+              })}
+            </div>
+          </div>
+          <div className="tp-bl__stamp">
+            <div className="tp-bl__stamp-h">{S.origin}</div>
+            <div className="tp-bl__stamp-box">{S.made1}<br />{S.made2}</div>
+          </div>
+          <div className="tp-bl__addrs">
+            <div><b>{S.mfgLbl}</b> {f.label_mfg}</div>
+            <div><b>{S.addrLbl}</b> {f.label_mfg_addr}</div>
+            <div><b>{S.distLbl}</b> {f.label_dist}</div>
+            <div><b>{S.addrLbl}</b> {f.label_dist_addr}</div>
+          </div>
+          <div className="tp-bl__fine">
+            <div className="tp-bl__food">
+              <span>{f.label_food_note}</span>
+              <span className="tp-bl__food-ic"><ForkOkIcon /></span>
+            </div>
+            <div>{S.shelfLbl} : {f.label_shelf}</div>
+            <div className="tp-bl__fine-row">
+              <span>{S.dateLbl}: {f.date}</span>
+              <span className="tp-bl__rec"><RecycleIcon /></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </PageSurface>);
+}
+
+// ──────────────────────────────────────────────────── DOWNLOADS / LIBRARY ──
+function DownloadsSection({ t }) {
+  const all = useMemoLib();
+  const [fmt, setFmt] = uS("ALL");
+  const [fam, setFam] = uS("ALL");
+  const formats = ["ALL", "AI", "EPS", "SVG", "PNG", "JPG", "PDF", "DOCX", "PPTX"];
+  const fams = ["ALL", "BRAND", "WATERPROOF", "INJECTION", "FLOORING", "SPORTS", "TEMPLATES"];
+  const filtered = all.filter((a) => (fmt === "ALL" || a.fmt === fmt) && (fam === "ALL" || a.fam === fam));
+
+  return (
+    <Page eyebrow={t.descriptor} title={t.downloads.title} lede={t.downloads.lede} spine={t.nav.downloads}>
+      <div className="dl-filters">
+        <div className="dl-filters__row">
+          <span className="ts-eyebrow">{t.downloads.filter_format}</span>
+          {formats.map((x) => <button key={x} className={"chip" + (fmt === x ? " is-on" : "")} onClick={() => setFmt(x)}>{x}</button>)}
+        </div>
+        <div className="dl-filters__row">
+          <span className="ts-eyebrow">{t.downloads.filter_family}</span>
+          {fams.map((x) => <button key={x} className={"chip" + (fam === x ? " is-on" : "")} onClick={() => setFam(x)}>{x}</button>)}
+        </div>
+      </div>
+      <table className="dl-table">
+        <thead>
+          <tr>
+            <th>NAME</th><th>{t.downloads.type}</th><th>FAMILY</th><th>{t.downloads.size}</th><th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {filtered.map((a) =>
+          <tr key={a.name}>
+              <td><span className="dl-thumb" style={{ background: a.bg }}>{a.label}</span> {a.name}</td>
+              <td className="ts-mono">{a.fmt}</td>
+              <td>{a.fam}</td>
+              <td className="ts-mono">{a.size}</td>
+              <td className="dl-actions">
+                <button className="ts-btn ts-btn--ghost-sm" onClick={() => navigator.clipboard?.writeText(a.name)}>{t.downloads.copy_link}</button>
+                <button className="ts-btn ts-btn--gold-sm" onClick={() => {
+                const ext = (a.name.match(/\.([^.]+)$/) || [, "pdf"])[1];
+                window.AssetGen?.download(a.name, ext, { family: a.fam });
+              }}>{t.downloads.download}</button>
+              </td>
+            </tr>
+          )}
+        </tbody>
+      </table>
+    </Page>);
+
+}
+function useMemoLib() {
+  return uM(() => [
+  { name: "touchstone-wordmark.ai", fmt: "AI", fam: "BRAND", size: "412 KB", bg: "var(--ts-paper)", label: "TS" },
+  { name: "touchstone-wordmark.eps", fmt: "EPS", fam: "BRAND", size: "318 KB", bg: "var(--ts-paper)", label: "TS" },
+  { name: "touchstone-wordmark.svg", fmt: "SVG", fam: "BRAND", size: "  9 KB", bg: "var(--ts-paper)", label: "TS" },
+  { name: "touchstone-wordmark.png", fmt: "PNG", fam: "BRAND", size: "286 KB", bg: "var(--ts-paper)", label: "TS" },
+  { name: "touchstone-mark.ai", fmt: "AI", fam: "BRAND", size: "204 KB", bg: "var(--ts-gold-100)", label: "ts" },
+  { name: "touchstone-mark.svg", fmt: "SVG", fam: "BRAND", size: "  6 KB", bg: "var(--ts-gold-100)", label: "ts" },
+  { name: "touchstone-mark-mono.eps", fmt: "EPS", fam: "BRAND", size: "188 KB", bg: "var(--ts-brown-900)", label: "ts" },
+  { name: "GEN_Offset_Multi_Guide_Spec_ColorPantoneBuildGuide_20260526.pdf", fmt: "PDF", fam: "BRAND", size: "1.2 MB", bg: "var(--ts-gold-500)", label: "Pn" },
+  { name: "SM-2420_Offset_EN_Brochure_Spec_ProductBrochure_20260526.pdf", fmt: "PDF", fam: "WATERPROOF", size: "4.8 MB", bg: "var(--ts-gold-500)", label: "SM" },
+  { name: "SM-2420-brochure.indd", fmt: "AI", fam: "WATERPROOF", size: "12 MB", bg: "var(--ts-gold-500)", label: "SM" },
+  { name: "SM-2420_Digital_EN_SpecSheet_Engineer_SpecSheet_20260526.docx", fmt: "DOCX", fam: "WATERPROOF", size: "186 KB", bg: "var(--ts-paper)", label: "SM" },
+  { name: "UT-230_Offset_EN_Brochure_Spec_ProductBrochure_20260526.pdf", fmt: "PDF", fam: "INJECTION", size: "3.1 MB", bg: "var(--ts-brown-900)", label: "UT" },
+  { name: "UT-230_Digital_EN_SpecSheet_Engineer_TechSheet_20260526.pdf", fmt: "PDF", fam: "INJECTION", size: "260 KB", bg: "var(--ts-paper)", label: "UT" },
+  { name: "LSS_Offset_EN_Catalog_Spec_LeakSealingCatalog_20260526.pdf", fmt: "PDF", fam: "INJECTION", size: "8.4 MB", bg: "var(--ts-brown-900)", label: "LS" },
+  { name: "20L-bucket-dieline.ai", fmt: "AI", fam: "TEMPLATES", size: "920 KB", bg: "var(--ts-gold-100)", label: "20" },
+  { name: "20L-bucket-dieline.eps", fmt: "EPS", fam: "TEMPLATES", size: "740 KB", bg: "var(--ts-gold-100)", label: "20" },
+  { name: "18LH-cap-dieline.ai", fmt: "AI", fam: "TEMPLATES", size: "412 KB", bg: "var(--ts-gold-100)", label: "LH" },
+  { name: "GEN_Digital_EN_Letterhead_Internal_LetterheadA4_20260526.docx", fmt: "DOCX", fam: "TEMPLATES", size: "92 KB", bg: "var(--ts-paper)", label: "Lh" },
+  { name: "businesscard-90x55.ai", fmt: "AI", fam: "TEMPLATES", size: "184 KB", bg: "var(--ts-gold-500)", label: "Bc" },
+  { name: "presentation-cover-16x9.pptx", fmt: "PPTX", fam: "TEMPLATES", size: "1.8 MB", bg: "var(--ts-brown-900)", label: "Pp" },
+  { name: "social-square-1080.png", fmt: "PNG", fam: "TEMPLATES", size: "740 KB", bg: "var(--ts-brown-900)", label: "Sq" },
+  { name: "hero-cinematic-2400.jpg", fmt: "JPG", fam: "BRAND", size: "2.4 MB", bg: "var(--ts-brown-900)", label: "Hr" }],
+  []);
+}
+
+// ─────────────────────────────────────────────────────────── GUIDELINES ──
+function GuidelinesSection({ t }) {
+  return (
+    <Page eyebrow={t.descriptor} title={t.guidelines.title} lede={t.guidelines.lede} spine={t.nav.guidelines}>
+      <div className="guide-grid">
+        {["g1", "g2", "g3", "g4"].map((k) =>
+        <article key={k} className="guide-card">
+            <div className="guide-card__num">{k.replace("g", "0")}</div>
+            <h3 className="guide-card__t">{t.guidelines[k + "_t"]}</h3>
+            <p className="guide-card__d">{t.guidelines[k + "_d"]}</p>
+          </article>
+        )}
+      </div>
+      <aside className="guide-contact">
+        <div className="ts-eyebrow">{t.guidelines.contact_t}</div>
+        <p style={{ maxWidth: 540, marginTop: 8 }}>{t.guidelines.contact_d}</p>
+        <div className="ts-mono" style={{ marginTop: 16 }}>brand@touchstone.tw</div>
+      </aside>
+    </Page>);
+
+}
+
+// ─── Page chrome ────────────────────────────────────────────────────────
+function Page({ eyebrow, title, lede, spine, children }) {
+  return (
+    <div className="page">
+      <div className="page__spine ts-spine"><span>{eyebrow}</span><span>{spine}</span></div>
+      <header className="page__head">
+        <span className="ts-eyebrow">{spine}</span>
+        <h1 className="page__title">{title}</h1>
+        <hr className="ts-rule-gold" />
+        <p className="page__lede">{lede}</p>
+      </header>
+      <div className="page__body">{children}</div>
+    </div>);
+
+}
+
+function DownloadCluster({ name, formats, family }) {
+  return (
+    <div className="dlc">
+      {formats.map((f) =>
+      <button key={f} type="button" className="dlc__btn"
+      onClick={() => window.AssetGen?.download(name, f, { family: family || "BRAND" })}>{f}</button>
+      )}
+    </div>);
+
+}
+
+Object.assign(window, { HomeSection, LogoSection, ColorSection, TypeSection, ImagerySection, TemplatesSection, DownloadsSection, GuidelinesSection });
