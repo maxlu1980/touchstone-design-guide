@@ -6,7 +6,36 @@
    Public:  window.EditableBrochurePreview({ f, lang })
 */
 (function () {
-  const { useState, useEffect, useMemo, useRef } = React;
+  const { useState, useEffect, useMemo, useRef, useLayoutEffect } = React;
+
+  // Plain-text editing keeps pasted formatting out and line breaks in.
+  // Falls back to a normal editable region where unsupported.
+  const EDIT_MODE = (() => {
+    try { const d = document.createElement("div"); d.contentEditable = "plaintext-only"; return d.contentEditable === "plaintext-only" ? "plaintext-only" : "true"; }
+    catch (e) { return "true"; }
+  })();
+  window.TsEditMode = EDIT_MODE;
+  const uiOf = (t) => (t && t.ui) || {};
+  const edOf = (t) => (t && t.ui && t.ui.ed) || {};
+
+  /* Two-step confirmation (works where window.confirm is blocked). */
+  function ConfirmButton({ onConfirm, children, className = "", disabled, confirmText, title }) {
+    const [armed, setArmed] = useState(false);
+    useEffect(() => {
+      if (!armed) return undefined;
+      const id = setTimeout(() => setArmed(false), 4000);
+      return () => clearTimeout(id);
+    }, [armed]);
+    return (
+      <button type="button" className={className + (armed ? " is-armed" : "")} disabled={disabled} title={title}
+        aria-live="polite"
+        onClick={() => { if (armed) { setArmed(false); onConfirm && onConfirm(); } else setArmed(true); }}
+        onBlur={() => setArmed(false)}>
+        {armed ? (confirmText || "Tap again to confirm") : children}
+      </button>
+    );
+  }
+  window.TsConfirmButton = ConfirmButton;
 
   /* ── Per-field editable text ────────────────────────────────────────── */
   function Ed({
@@ -32,8 +61,8 @@
         {...rest}
         ref={ref}
         key={path + ":" + (edit ? "e" : "v") + ":" + safe}
-        className={(edit ? "br-ed " : "") + className}
-        contentEditable={edit || undefined}
+        className={(edit ? "br-ed " : "") + (multiline ? "br-ml " : "") + className}
+        contentEditable={edit ? EDIT_MODE : undefined}
         suppressContentEditableWarning
         spellCheck={false}
         data-ed-path={edit ? path : undefined}
@@ -48,8 +77,9 @@
   }
 
   /* ── Toolbar above the brochure ─────────────────────────────────────── */
-  function EditBar({ edit, setEdit, overrideCount, onResetLang, onResetAll, lang, langLabel, t }) {
-    const U = (t && t.ui) || {};
+  function EditBar({ edit, setEdit, overrideCount, brandCount, onResetLang, onResetAll, onResetBrand, langLabel, t, fit }) {
+    const U = uiOf(t), ED = edOf(t);
+    const confirmText = ED.confirm_again || "Tap again to confirm";
     return (
       <div className="br-edbar">
         <div className="br-edbar__l">
@@ -62,16 +92,61 @@
         <div className="br-edbar__r">
           <span className="br-edbar__count">
             {overrideCount} {overrideCount === 1 ? (U.br_override_1 || "manual edit") : (U.br_override_n || "manual edits")} · {langLabel}
+            {brandCount > 0 && <> · {(ED.br_brand_n || "{n} company-wide").replace("{n}", brandCount)}</>}
           </span>
-          <button type="button" className="ts-btn ts-btn--ghost" onClick={onResetLang} disabled={overrideCount === 0}>
+          <ConfirmButton className="ts-btn ts-btn--ghost" onConfirm={onResetLang} disabled={overrideCount === 0} confirmText={confirmText}>
             {(U.br_reset_lang || "Reset {lang}").replace("{lang}", langLabel)}
-          </button>
-          <button type="button" className="ts-btn ts-btn--ghost" onClick={onResetAll}>
+          </ConfirmButton>
+          <ConfirmButton className="ts-btn ts-btn--ghost" onConfirm={onResetAll} confirmText={confirmText}>
             {U.br_reset_all || "Reset all languages"}
-          </button>
+          </ConfirmButton>
+          {brandCount > 0 &&
+            <ConfirmButton className="ts-btn ts-btn--ghost" onConfirm={onResetBrand} confirmText={confirmText}>
+              {ED.br_reset_brand || "Reset company details"}
+            </ConfirmButton>}
         </div>
+        <p className="br-edbar__note">{ED.br_brand_note || "Company details apply to every product."} {ED.saved || ""}</p>
+        {fit && fit.length > 0 &&
+          <ul className="br-edbar__fit" role="status">
+            {fit.map((x) => (
+              <li key={x.n} className={x.mm ? "is-over" : ""}>
+                {x.mm
+                  ? (ED.over || "Page {n}: content runs {mm} mm past the page.").replace("{n}", x.n).replace("{mm}", x.mm)
+                  : (ED.fit || "Page {n}: text set at {pct}% to fit the page.").replace("{n}", x.n).replace("{pct}", x.pct)}
+              </li>
+            ))}
+          </ul>}
       </div>
     );
+  }
+
+  /* Overflow of a page's body content past the legal line, in page px. */
+  function overflowPx(pg, body) {
+    const pr = pg.getBoundingClientRect();
+    const k = pr.height / (pg.offsetHeight || 1) || 1;
+    const legal = pg.querySelector(".tp__legal");
+    const limit = (legal ? legal.getBoundingClientRect().top : pr.bottom - 28 * k) - 4 * k;
+    let max = -Infinity;
+    body.querySelectorAll("*").forEach((el) => { const r = el.getBoundingClientRect(); if (r.height > 0 && r.bottom > max) max = r.bottom; });
+    return max === -Infinity ? 0 : (max - limit) / k;
+  }
+  const MIN_FIT = 0.8;
+  function fitPages(root) {
+    const info = [];
+    root.querySelectorAll(".br-page").forEach((pg, i) => {
+      const body = pg.querySelector(".br-body");
+      if (!body) return;
+      let s = 1;
+      body.style.setProperty("--brfit", "1");
+      let over = overflowPx(pg, body);
+      while (over > 0.5 && s > MIN_FIT + 1e-6) {
+        s = Math.max(MIN_FIT, Math.round((s - 0.03) * 100) / 100);
+        body.style.setProperty("--brfit", String(s));
+        over = overflowPx(pg, body);
+      }
+      if (s < 1 || over > 0.5) info.push({ n: i + 1, pct: Math.round(s * 100), mm: over > 0.5 ? Math.ceil(over * 25.4 / 96) : 0 });
+    });
+    return info;
   }
 
   /* ── Pull every default from the resolved sources ───────────────────── */
@@ -144,8 +219,8 @@
       slotCaption:   br.slot_caption   || "Drag-and-drop or click to upload",
       phCover: br.cover_image_placeholder || "Drop a hero photo · page 1 · JPG / PNG",
       ph2:     br.page2_image_placeholder || "Drop a product context photo · page 2 · JPG / PNG",
-      ph3:     br.page3_image_placeholder || "Drop an application or jobsite photo · page 3 · JPG / PNG",
-      ph4:     br.page4_image_placeholder || "Drop a facility, team or map photo · page 4 · JPG / PNG",
+      ph3:     (br.page3_image_placeholder || "Drop an application or jobsite photo · page 3 · JPG / PNG") + " · " + (edOf(t).slot_unprinted || "Not included in exports while empty"),
+      ph4:     (br.page4_image_placeholder || "Drop a facility, team or map photo · page 4 · JPG / PNG") + " · " + (edOf(t).slot_unprinted || "Not included in exports while empty"),
       legend_cover:  br.legend_cover  || "Cover · full page",
       legend_product: br.legend_product || "Product · bottom half",
       legend_apps:   br.legend_apps   || "Applications · wide strip",
@@ -154,7 +229,7 @@
   }
 
   /* ── Main component ─────────────────────────────────────────────────── */
-  function EditableBrochurePreview({ f, lang }) {
+  function EditableBrochurePreview({ f, lang, uiLang }) {
     const L = (lang || "en").toLowerCase();
     const productCode = f.product_code;
     const D = useMemo(() => resolveDefaults(f, L), [f, L]);
@@ -167,14 +242,34 @@
     const [tick, setTick] = useState(0);
     useEffect(() => window.TsBrochureEdit.subscribe(() => setTick((n) => n + 1)), []);
     const overrides = window.TsBrochureEdit.get(productCode, L);
-    const overrideCount = Object.keys(overrides).length;
+    const overrideCount = window.TsBrochureEdit.count(productCode, L);
+    const brandCount = window.TsBrochureEdit.brandCount(L);
 
+    // Typing the default back drops the override; an emptied field stays empty.
     const save = (path, val) => {
-      // If user typed the default back, drop the override.
       const def = defaultAt(D, path);
-      if (val === def || val === "") window.TsBrochureEdit.setOne(productCode, L, path, "");
-      else window.TsBrochureEdit.setOne(productCode, L, path, val);
+      window.TsBrochureEdit.setOne(productCode, L, path, val === def ? null : val);
     };
+
+    // Fit each page: image areas flex first (CSS); if text still runs past the
+    // page, scale the page's type down (min 80%) and report what happened.
+    const docRef = useRef(null);
+    const [fit, setFit] = useState([]);
+    const fitKey = productCode + "|" + L + "|" + tick + "|" + (edit ? 1 : 0);
+    useLayoutEffect(() => {
+      const root = docRef.current;
+      if (!root) return undefined;
+      let alive = true;
+      const run = () => {
+        if (!alive) return;
+        const info = fitPages(root);
+        setFit((cur) => (JSON.stringify(cur) === JSON.stringify(info) ? cur : info));
+      };
+      run();
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(run);
+      const t1 = setTimeout(run, 600);
+      return () => { alive = false; clearTimeout(t1); };
+    }, [fitKey, D]);
     const resolved = (path, def) => (overrides[path] != null ? overrides[path] : def);
 
     // Helper to render an editable field
@@ -233,24 +328,18 @@
     };
 
     return (
-      <div className="tds-doc br-doc">
+      <div className="tds-doc br-doc" ref={docRef}>
         <EditBar
           edit={edit}
           setEdit={setEdit}
           overrideCount={overrideCount}
-          lang={L}
+          brandCount={brandCount}
           langLabel={langLabel}
-          t={D.t}
-          onResetLang={() => {
-            const U = (D.t && D.t.ui) || {};
-            if (window.confirm((U.br_confirm_lang || "Clear all manual edits for {lang} on {code}?").replace("{lang}", langLabel).replace("{code}", productCode)))
-              window.TsBrochureEdit.clearLang(productCode, L);
-          }}
-          onResetAll={() => {
-            const U = (D.t && D.t.ui) || {};
-            if (window.confirm((U.br_confirm_all || "Clear all manual edits for every language on {code}?").replace("{code}", productCode)))
-              window.TsBrochureEdit.clearAll(productCode);
-          }}
+          t={(window.TS_I18N && window.TS_I18N[uiLang || L]) || D.t}
+          fit={fit}
+          onResetLang={() => window.TsBrochureEdit.clearLang(productCode, L)}
+          onResetAll={() => window.TsBrochureEdit.clearAll(productCode)}
+          onResetBrand={() => window.TsBrochureEdit.clearBrand()}
         />
 
         <aside className="br-upload-bar">
@@ -276,13 +365,14 @@
               shape="rect"
               fit="cover"
               class="br-cover__slot"
+              data-print-empty="panel"
               placeholder={D.phCover}
             />
             <div className="br-cover__shade" />
             <div className="br-cover__inner">
               <div className="br-cover__head" />
               <div className="br-cover__foot">
-                {E("cover.code", productCode, { className: "br-cover__code" })}
+                <span className="br-cover__code">{productCode}</span>
                 <hr className="br-cover__rule" />
                 {E("cover.lede", D.coverLede, { tag: "p", className: "br-cover__lede", multiline: true })}
                 {E("cover.sub", D.spineSubject, { className: "br-cover__sub" })}
@@ -296,7 +386,7 @@
         <div className="tp tp--a4 tds-page br-page">
           <Band />
           <div className="br-body">
-            {E("p2.code", productCode, { className: "br-prod-code" })}
+            <span className="br-prod-code">{productCode}</span>
             {E("p2.title", D.marketingTitle, { tag: "h1", className: "br-prod-h1", multiline: true })}
             <hr className="br-rule" />
             {E("p2.lede", D.productDescription, { tag: "p", className: "br-lede", multiline: true })}
@@ -318,6 +408,7 @@
                 shape="rect"
                 fit="contain"
                 class="br-slot br-slot--half"
+                data-print-empty="panel"
                 placeholder={D.ph2}
               />
             </figure>
@@ -340,6 +431,7 @@
                 shape="rect"
                 fit="cover"
                 class="br-slot br-slot--strip"
+                data-print-empty="hide"
                 placeholder={D.ph3}
               />
             </figure>
@@ -404,6 +496,7 @@
                 shape="rect"
                 fit="cover"
                 class="br-slot br-slot--mid"
+                data-print-empty="hide"
                 placeholder={D.ph4}
               />
             </figure>
@@ -434,7 +527,6 @@
       "band.family": D.family,
       "cover.eyebrow": D.family,
       "cover.lede": D.coverLede,
-      "cover.code": D.p && D.p.id,
       "cover.sub": D.spineSubject,
       "spine.subject": D.spineSubject,
       "upload.eyebrow": D.uploadEyebrow,
@@ -443,7 +535,6 @@
       "upload.legend.product": D.legend_product,
       "upload.legend.apps": D.legend_apps,
       "upload.legend.global": D.legend_global,
-      "p2.code": D.p && D.p.id,
       "p2.title": D.marketingTitle,
       "p2.lede": D.productDescription,
       "p3.h1": D.h_water_1, "p3.h2": D.h_water_2,

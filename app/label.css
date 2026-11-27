@@ -17,6 +17,9 @@
 }
 
 * { box-sizing: border-box; }
+/* Print the label colours exactly (the browser's "background graphics"
+   option is no longer needed). */
+html, body, .label, .label * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 
 body {
   margin: 0;
@@ -93,9 +96,24 @@ body {
   max-width: 1380px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: repeat(2, var(--label-w));
+  grid-template-columns: repeat(auto-fill, calc(var(--label-w) * var(--s, 1)));
   gap: 28px 40px;
   justify-content: center;
+}
+/* Narrow screens: the label keeps its 16 × 10 layout and is scaled to fit. */
+.label-scale { width: calc(var(--label-w) * var(--s, 1)); height: calc(var(--label-h) * var(--s, 1)); overflow: hidden; }
+.label-scale > .label { transform: scale(var(--s, 1)); transform-origin: 0 0; }
+.page-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 18px; }
+.page-nav__r { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.page-nav .edited { font-size: 12px; color: #8a7340; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 18px; border: 1px solid #3E2D01; background: #3E2D01; color: #FEF3B8; font: 600 13px/1 'Helvetica Neue', Helvetica, Arial, sans-serif; letter-spacing: 0.04em; text-decoration: none; cursor: pointer; border-radius: 2px; }
+.btn--ghost { background: transparent; color: #3E2D01; }
+.btn:focus-visible { outline: 3px solid #ECB000; outline-offset: 2px; }
+.btn.is-armed { background: #B42318; border-color: #B42318; color: #fff; }
+@media (max-width: 720px) {
+  body { padding: 16px 16px 48px; }
+  .page-head h1 { font-size: 24px; }
+  .label-grid { gap: 22px; }
 }
 
 .label-cell {
@@ -443,6 +461,8 @@ body {
   .page-head, .section-bar, .label-meta {
     display: none !important;
   }
+  .label-scale { width: auto; height: auto; overflow: visible; }
+  .label-scale > .label { transform: none; }
   .label-grid {
     display: block;
     margin: 0;

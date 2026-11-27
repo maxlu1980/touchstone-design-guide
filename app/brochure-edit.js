@@ -1,22 +1,33 @@
-/* Touchstone — Brochure manual-edit override store.
-   Holds per-language, per-product text overrides for the 4-page brochure.
+/* Touchstone — manual-edit override store (brochure, business card).
+   Holds per-language text overrides, saved in this browser.
 
-   Storage layout (one localStorage key per product+language):
-     ts.br.edits.{lang}.{productId} = { "cover.lede": "…", "pillars.0.title": "…", … }
+   Storage (one localStorage key per scope + language):
+     ts.br.edits.{lang}.{productId}  product-specific edits
+     ts.br.edits.{lang}.__brand      company-wide edits (office addresses,
+                                     phone, e-mail, brand line, company page)
+                                     shared by every product's brochure
+
+   Values: a string (an empty string is a deliberate blank, not "reset");
+           null / undefined removes the override (back to the default).
 
    API:
-     window.TsBrochureEdit.get(productId, lang)           // → { path: value, … } | {}
-     window.TsBrochureEdit.set(productId, lang, patch)    // merges + saves + emits 'change'
-     window.TsBrochureEdit.setOne(productId, lang, path, v)
-     window.TsBrochureEdit.clearLang(productId, lang)
-     window.TsBrochureEdit.clearAll(productId)
-     window.TsBrochureEdit.subscribe(fn) → unsubscribe
-     window.TsBrochureEdit.has(productId, lang)            // any overrides?
-     window.TsBrochureEdit.count(productId, lang)
+     get(productId, lang)              merged { path: value } (brand, then product)
+     setOne(productId, lang, path, v)  routes company-wide paths to __brand
+     set(productId, lang, patch)
+     count(productId, lang)            product-specific edits
+     brandCount(lang)                  company-wide edits
+     clearLang(productId, lang)        product edits in one language
+     clearAll(productId)               product edits in every language
+     clearBrand()                      company-wide edits in every language
+     isBrandPath(path)
+     subscribe(fn) → unsubscribe
 */
 (function () {
   const PREFIX = "ts.br.edits.";
+  const BRAND = "__brand";
   const LANGS = ["en", "zh", "ja", "vi", "ms"];
+  // Paths that describe the company, not the product: edit once, apply to all.
+  const BRAND_RX = /^(brand\.|office\.|p4\.|upload\.)/;
   const listeners = new Set();
   // Storage can be blocked or full (private mode, quota): keep edits in
   // memory for the session instead of losing them or throwing.
@@ -25,46 +36,63 @@
   const lsSet = (k, v) => { try { localStorage.setItem(k, v); delete mem[k]; } catch (e) { mem[k] = v; } };
   const lsDel = (k) => { try { localStorage.removeItem(k); } catch (e) {} delete mem[k]; };
 
-  function key(productId, lang) {
-    return PREFIX + (lang || "en").toLowerCase() + "." + productId;
-  }
-  function read(productId, lang) {
+  const norm = (l) => String(l || "en").toLowerCase().slice(0, 2);
+  const key = (scope, lang) => PREFIX + norm(lang) + "." + scope;
+  function read(scope, lang) {
     try {
-      const raw = lsGet(key(productId, lang));
-      return raw ? JSON.parse(raw) : {};
+      const raw = lsGet(key(scope, lang));
+      const o = raw ? JSON.parse(raw) : {};
+      return o && typeof o === "object" ? o : {};
     } catch (_) { return {}; }
   }
-  function write(productId, lang, obj) {
-    const k = key(productId, lang);
+  function write(scope, lang, obj, silent) {
+    const k = key(scope, lang);
     if (!obj || Object.keys(obj).length === 0) lsDel(k);
     else lsSet(k, JSON.stringify(obj));
-    emit({ productId, lang });
+    if (!silent) emit({ productId: scope, lang: norm(lang) });
   }
   function emit(ev) { listeners.forEach((fn) => { try { fn(ev); } catch (_) {} }); }
 
-  function get(productId, lang) { return read(productId, lang); }
-  function has(productId, lang) { return Object.keys(read(productId, lang)).length > 0; }
-  function count(productId, lang) { return Object.keys(read(productId, lang)).length; }
+  const isBrandPath = (path) => BRAND_RX.test(String(path || ""));
+  // The business card keeps its own scope ("bcard"); only brochures share brand edits.
+  const usesBrand = (productId) => productId !== "bcard" && productId !== BRAND;
+
+  function get(productId, lang) {
+    const own = read(productId, lang);
+    return usesBrand(productId) ? Object.assign({}, read(BRAND, lang), own) : own;
+  }
+  function count(productId, lang) {
+    const own = read(productId, lang);
+    return Object.keys(own).filter((p) => !(usesBrand(productId) && isBrandPath(p))).length;
+  }
+  function brandCount(lang) { return Object.keys(read(BRAND, lang)).length; }
+  function has(productId, lang) { return count(productId, lang) > 0; }
 
   function setOne(productId, lang, path, value) {
-    const cur = read(productId, lang);
-    const next = (value == null || value === "") ? omit(cur, path) : { ...cur, [path]: value };
-    write(productId, lang, next);
+    const toBrand = usesBrand(productId) && isBrandPath(path);
+    const scope = toBrand ? BRAND : productId;
+    const next = Object.assign({}, read(scope, lang));
+    if (value == null) delete next[path]; else next[path] = String(value);
+    if (toBrand) {
+      // A company-wide edit supersedes an older per-product edit of the same path.
+      const own = read(productId, lang);
+      if (path in own) { delete own[path]; write(productId, lang, own, true); }
+    }
+    write(scope, lang, next);
   }
   function set(productId, lang, patch) {
-    const cur = read(productId, lang);
-    const next = { ...cur, ...patch };
-    Object.keys(next).forEach((k) => { if (next[k] == null || next[k] === "") delete next[k]; });
-    write(productId, lang, next);
+    Object.keys(patch || {}).forEach((p) => setOne(productId, lang, p, patch[p]));
   }
   function clearLang(productId, lang) { write(productId, lang, {}); }
   function clearAll(productId) {
     LANGS.forEach((L) => lsDel(key(productId, L)));
     emit({ productId, all: true });
   }
+  function clearBrand() {
+    LANGS.forEach((L) => lsDel(key(BRAND, L)));
+    emit({ productId: BRAND, all: true });
+  }
   function subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn); }
 
-  function omit(obj, k) { const n = { ...obj }; delete n[k]; return n; }
-
-  window.TsBrochureEdit = { get, set, setOne, clearLang, clearAll, subscribe, has, count, LANGS };
+  window.TsBrochureEdit = { get, set, setOne, clearLang, clearAll, clearBrand, subscribe, has, count, brandCount, isBrandPath, LANGS, BRAND };
 })();

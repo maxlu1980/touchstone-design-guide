@@ -146,6 +146,7 @@ window.TS_I18N = {
         ov_error: "Preview unavailable",
       },
       fields: {
+        card_qr: "QR code link (URL)",
         product_code: "Product code",
         product_name: "Product name",
         family: "Family",
@@ -484,6 +485,7 @@ window.TS_I18N = {
         regions_line: "桃園 · 香港 · 馬來西亞 · 越南",
       },
       fields: {
+        card_qr: "QR Code 連結（網址）",
         label_ghs: "危害圖式（以逗號分隔：flame, exclam, health, corrosive, toxic, environment, gas, oxidizer, explosion）",
         label_shelf: "保存期限",
         label_food_note: "食品接觸警語",
@@ -722,6 +724,7 @@ window.TS_I18N = {
         regions_line: "桃園 · 香港 · マレーシア · ベトナム",
       },
       fields: {
+        card_qr: "QR コードのリンク（URL）",
         label_ghs: "GHS 絵表示（カンマ区切り：flame, exclam, health, corrosive, toxic, environment, gas, oxidizer, explosion）",
         label_shelf: "保存期間",
         label_food_note: "食品接触に関する注意",
@@ -915,6 +918,7 @@ window.TS_I18N = {
         regions_line: "ĐÀI LOAN · HỒNG KÔNG · MALAYSIA · VIỆT NAM",
       },
       fields: {
+        card_qr: "Liên kết mã QR (URL)",
         label_ghs: "Hình đồ cảnh báo (phân tách bằng dấu phẩy: flame, exclam, health, corrosive, toxic, environment, gas, oxidizer, explosion)",
         label_shelf: "Hạn sử dụng",
         label_food_note: "Cảnh báo tiếp xúc thực phẩm",
@@ -1105,6 +1109,7 @@ window.TS_I18N = {
         regions_line: "TAOYUAN · HK · MALAYSIA · VIETNAM",
       },
       fields: {
+        card_qr: "Pautan kod QR (URL)",
         label_ghs: "Piktogram bahaya (dipisahkan dengan koma: flame, exclam, health, corrosive, toxic, environment, gas, oxidizer, explosion)",
         label_shelf: "Jangka hayat simpanan",
         label_food_note: "Amaran sentuhan makanan",

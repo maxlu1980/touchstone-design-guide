@@ -58,6 +58,41 @@
   // Language the artwork copy is written in, per market.
   const MARKET_TEXT_LANG = { tw: "zh", hk: "zh", my: "en", ms: "ms", vn: "vi", jp: "ja" };
 
+  // ── Studio drafts, saved in this browser ──────────────────────────────
+  // Copy typed into a studio is kept per draft key (e.g. product × market)
+  // and survives language, market and template switches and reloads.
+  const lsRead = (key) => { try { const x = JSON.parse(localStorage.getItem(key) || "null"); return x && typeof x === "object" ? x : null; } catch (e) { return null; } };
+  const lsWrite = (key, v) => { try { localStorage.setItem(key, JSON.stringify(v)); } catch (e) {} };
+  function usePersistedState(key, init) {
+    const [v, setV] = useState(() => { const x = lsRead(key); return x != null ? x : init; });
+    useEffect(() => { lsWrite(key, v); }, [key, v]);
+    return [v, setV];
+  }
+  function useStudioDrafts(key) {
+    const [all, setAll] = usePersistedState(key, {});
+    const has = (dk) => !!(all[dk] && Object.keys(all[dk]).length);
+    const field = (dk, k, def) => (all[dk] && Object.prototype.hasOwnProperty.call(all[dk], k) ? all[dk][k] : def);
+    const set = (dk, k, v, def) => setAll((cur) => {
+      const o = Object.assign({}, cur[dk]);
+      if (v == null || v === def) delete o[k]; else o[k] = v;
+      const n = Object.assign({}, cur);
+      if (Object.keys(o).length) n[dk] = o; else delete n[dk];
+      return n;
+    });
+    const clear = (dk) => setAll((cur) => { const n = Object.assign({}, cur); delete n[dk]; return n; });
+    return { has, field, set, clear };
+  }
+  window.TsStudioHooks = { usePersistedState, useStudioDrafts };
+  // Platform chrome printed on the artwork follows the market's language.
+  const CARD_CHROME = {
+    en: { reply: "Reply", repost: "Repost", like: "Like", tag: "#Construction" },
+    zh: { reply: "回覆", repost: "轉發", like: "讚", tag: "#建築工程" },
+    ja: { reply: "返信", repost: "リポスト", like: "いいね", tag: "#建設" },
+    vi: { reply: "Trả lời", repost: "Đăng lại", like: "Thích", tag: "#XâyDựng" },
+    ms: { reply: "Balas", repost: "Siar semula", like: "Suka", tag: "#Pembinaan" },
+  };
+  const chromeOf = (market) => CARD_CHROME[MARKET_TEXT_LANG[market && market.id] || "en"] || CARD_CHROME.en;
+
   // Brand-level "promote the company itself" option in the product picker.
   const BRAND_PROMO = { id: "__BRAND__", name: "TOUCHSTONE · brand promotion", family: "DEFAULT", isBrand: true };
 
@@ -86,7 +121,7 @@
       regulator:      "Regulator / cred",  color:          "Color treatment",
       image_h:        "IMAGE",             copy_h:         "COPY",
       eyebrow:        "Eyebrow",           headline:       "Headline",
-      headline_hint:  "(use \\n for line breaks)",
+      headline_hint:  "(press Enter for a new line)",
       sub:            "Sub",               cta_label:      "CTA",
       btn_upload:     "Upload",            btn_replace:    "Replace",
       btn_remove:     "Remove",            btn_reset:      "Reset to default",
@@ -115,7 +150,7 @@
       regulator:      "法規 / 認證",      color:          "色彩搭配",
       image_h:        "圖片",             copy_h:         "文案",
       eyebrow:        "副標籤",           headline:       "主標題",
-      headline_hint:  "(換行請使用 \\n)",
+      headline_hint:  "（按 Enter 換行）",
       sub:            "說明文字",         cta_label:      "行動呼籲",
       btn_upload:     "上傳",             btn_replace:    "更換",
       btn_remove:     "移除",             btn_reset:      "還原預設",
@@ -144,7 +179,7 @@
       regulator:      "規格 / 認証",      color:          "カラー設計",
       image_h:        "イメージ",         copy_h:         "コピー",
       eyebrow:        "サブ見出し",       headline:       "見出し",
-      headline_hint:  "(改行は \\n)",
+      headline_hint:  "（Enter で改行）",
       sub:            "サブテキスト",     cta_label:      "CTA",
       btn_upload:     "アップロード",     btn_replace:    "差し替え",
       btn_remove:     "削除",             btn_reset:      "既定値に戻す",
@@ -173,7 +208,7 @@
       regulator:      "Tiêu chuẩn",       color:          "Tông màu",
       image_h:        "HÌNH ẢNH",         copy_h:         "NỘI DUNG",
       eyebrow:        "Phụ đề",           headline:       "Tiêu đề",
-      headline_hint:  "(xuống dòng dùng \\n)",
+      headline_hint:  "(nhấn Enter để xuống dòng)",
       sub:            "Mô tả",            cta_label:      "CTA",
       btn_upload:     "Tải lên",          btn_replace:    "Thay thế",
       btn_remove:     "Xóa",              btn_reset:      "Khôi phục mặc định",
@@ -202,7 +237,7 @@
       regulator:      "Pengawal selia",   color:          "Layanan warna",
       image_h:        "IMEJ",             copy_h:         "TEKS",
       eyebrow:        "Sub-tajuk",        headline:       "Tajuk utama",
-      headline_hint:  "(gunakan \\n untuk pemisah baris)",
+      headline_hint:  "(tekan Enter untuk baris baharu)",
       sub:            "Subteks",          cta_label:      "CTA",
       btn_upload:     "Muat naik",        btn_replace:    "Ganti",
       btn_remove:     "Buang",            btn_reset:      "Tetapkan semula",
@@ -465,7 +500,7 @@
             <ProductLine product={product} tone="light" />
           </div>
           <footer className="ss-l__thread-foot">
-            <span>↩ Reply</span><span>↻ Repost</span><span>♡ Like</span>
+            <span>↩ {chromeOf(market).reply}</span><span>↻ {chromeOf(market).repost}</span><span>♡ {chromeOf(market).like}</span>
             <span className="ss-l__thread-ts">{platform.label} · {market.code}</span>
           </footer>
         </div>
@@ -499,7 +534,7 @@
   // Image full-bleed background; gold tag pinned top-left, brand lockup
   // top-right. Bottom translucent cream card carries the headline + chips.
   function LayoutLifestyleCard({ copy, pal, market, platform, image, product }) {
-    const tags = [`#${copy.eyebrow.replace(/\s.*$/, "")}`, `#TOUCHSTONE`, `#${market.code}工程`];
+    const tags = [`#${copy.eyebrow.replace(/\s.*$/, "")}`, `#TOUCHSTONE`, chromeOf(market).tag];
     return (
       <div className="ss-l ss-l--rednote">
         <div className="ss-l__bg" style={{ backgroundImage: `url(${image})` }} />
@@ -545,21 +580,17 @@
     // Local product/brand picker — defaults to whatever the template editor
     // had, but the studio owns this state from here on.
     const [localProductId, setLocalProductId] = useState(inputProductCode || "__BRAND__");
-    const [headline,   setHeadline]   = useState(null);
-    const [sub,        setSub]        = useState(null);
-    const [eyebrow,    setEyebrow]    = useState(null);
-    const [cta,        setCta]        = useState(null);
-    const [touched,    setTouched]    = useState(false);
+    const drafts = useStudioDrafts("ts.social.drafts.v1");
     const [imgHover,   setImgHover]   = useState(false);
     // Manual override for the "Regulator / cred" row — stored as a per-market
     // map so each market keeps its own edit until reset / lang flip.
-    const [regOverrides, setRegOverrides] = useState({});
+    const [regOverrides, setRegOverrides] = usePersistedState("ts.social.reg.v1", {});
     // Manual override for the "Product name" row — stored per promoted item
     // (product id or __BRAND__) so each promotion keeps its own edit.
-    const [productNameOverrides, setProductNameOverrides] = useState({});
+    const [productNameOverrides, setProductNameOverrides] = usePersistedState("ts.social.name.v1", {});
     // Manual override for the "Product article code" row (the SKU). Stored
     // per promoted item so each promotion keeps its own edit.
-    const [productCodeOverrides, setProductCodeOverrides] = useState({});
+    const [productCodeOverrides, setProductCodeOverrides] = usePersistedState("ts.social.code.v1", {});
 
     // App-language → market auto-sync. Whenever the global language flips,
     // the studio market follows (unless the user has just picked a market
@@ -568,8 +599,6 @@
       const target = LANG_MARKET[(lang || "en").toLowerCase()] || "tw";
       setMarketId(target);
       setMarketTouched(false);
-      // Auto-suggested copy needs to refresh in the new locale.
-      setTouched(false);
     }, [lang]);
 
     // Resolve the family / product label from the studio-local picker.
@@ -595,13 +624,12 @@
       return { eyebrow: fill(row.eyebrow), headline: fill(row.headline), sub: fill(row.sub), cta: fill(row.cta) };
     }, [copyKey, marketId, shownCode, localName, productCode]);
 
-    useEffect(() => {
-      if (touched) return;
-      setHeadline(autoCopy.headline);
-      setSub(autoCopy.sub);
-      setEyebrow(autoCopy.eyebrow);
-      setCta(autoCopy.cta);
-    }, [autoCopy, touched]);
+    // Typed copy is kept per promoted item × market; untouched fields follow
+    // the auto-tuned copy.
+    const dk = localProductId + "|" + marketId;
+    const touched = drafts.has(dk);
+    const setF = (k) => (v) => drafts.set(dk, k, v, autoCopy[k]);
+    const setHeadline = setF("headline"), setSub = setF("sub"), setEyebrow = setF("eyebrow"), setCta = setF("cta");
 
     const platform = PLATFORMS.find((p) => p.id === platformId) || PLATFORMS[0];
     const baseMarket = MARKETS.find((m) => m.id === marketId)     || MARKETS[0];
@@ -616,18 +644,18 @@
     const img = useImageSlot(DEFAULT_IMAGE);
 
     const copy = {
-      eyebrow: eyebrow != null ? eyebrow : autoCopy.eyebrow,
-      headline: headline != null ? headline : autoCopy.headline,
-      sub: sub != null ? sub : autoCopy.sub,
-      cta: cta != null ? cta : autoCopy.cta,
+      eyebrow: drafts.field(dk, "eyebrow", autoCopy.eyebrow),
+      headline: drafts.field(dk, "headline", autoCopy.headline),
+      sub: drafts.field(dk, "sub", autoCopy.sub),
+      cta: drafts.field(dk, "cta", autoCopy.cta),
     };
 
     // Preview dims — adaptive to platform aspect.
     const dims = previewDims(platform.w, platform.h, 560, 560);
 
-    const setCopyField = (setter) => (e) => { setTouched(true); setter(e.target.value); };
-    const resetCopy = () => { setTouched(false); };
-    const pickMarket = (id) => { setMarketTouched(true); setMarketId(id); setTouched(false); };
+    const setCopyField = (setter) => (e) => { setter(String(e.target.value).replace(/\\n/g, "\n")); };
+    const resetCopy = () => { drafts.clear(dk); };
+    const pickMarket = (id) => { setMarketTouched(true); setMarketId(id); };
 
     return (
       <div className="ss-root">
@@ -801,8 +829,8 @@
               <div><dt>{T.aspect}</dt><dd>{platform.ratio}</dd></div>
               <div><dt>{T.layout}</dt><dd>{platform.layout.replace("-", " · ")}</dd></div>
               <div><dt>{T.audience}</dt><dd>{uiPick(uiOf(lang), "platform_audience", platform.id, platform.audience)}</dd></div>
-              <div><dt>{T.hook}</dt><dd>{platform.hookNote}</dd></div>
-              <div><dt>{T.cta}</dt><dd>{platform.cta}</dd></div>
+              <div><dt>{T.hook}</dt><dd>{uiPick(uiOf(lang), "platform_hook", platform.id, platform.hookNote)}</dd></div>
+              <div><dt>{T.cta}</dt><dd>{uiPick(uiOf(lang), "platform_cta", platform.id, platform.cta)}</dd></div>
               <div className="ss-tune__divider"><span /></div>
               <div><dt>{T.market}</dt><dd>{market.name} <span className="ss-tune__hint">{market.lang}</span></dd></div>
               <div><dt>{T.voice}</dt><dd>{uiPick(uiOf(lang), "market_voice_social", market.id, market.voice)}</dd></div>

@@ -72,7 +72,7 @@
       color:         "Color treatment",
       image_h:       "HERO IMAGE",       copy_h:         "INVITATION COPY",
       eyebrow:       "Eyebrow",          host:           "Host line",
-      title:         "Event title",      title_hint:     "(use \\n for line breaks)",
+      title:         "Event title",      title_hint:     "(press Enter for a new line)",
       tagline:       "Tagline",          date:           "Date",
       time:          "Time",             venue:          "Venue",
       address:       "Address",          dress:          "Dress code",
@@ -101,7 +101,7 @@
       color:         "色彩搭配",
       image_h:       "主視覺",           copy_h:         "邀請文案",
       eyebrow:       "副標籤",           host:           "邀請主體",
-      title:         "活動名稱",         title_hint:     "(換行請使用 \\n)",
+      title:         "活動名稱",         title_hint:     "（按 Enter 換行）",
       tagline:       "標語",            date:           "日期",
       time:          "時間",            venue:          "場地",
       address:       "地址",            dress:          "服裝建議",
@@ -130,7 +130,7 @@
       color:         "カラー設計",
       image_h:       "ヒーロー画像",   copy_h:         "招待状コピー",
       eyebrow:       "サブ見出し",     host:           "主催",
-      title:         "イベント名",     title_hint:     "(改行は \\n)",
+      title:         "イベント名",     title_hint:     "（Enter で改行）",
       tagline:       "タグライン",     date:           "日付",
       time:          "時間",          venue:          "会場",
       address:       "住所",          dress:          "ドレスコード",
@@ -159,7 +159,7 @@
       color:         "Tông màu",
       image_h:       "HÌNH HERO",      copy_h:         "NỘI DUNG THIỆP",
       eyebrow:       "Phụ đề",         host:           "Chủ trì",
-      title:         "Tên sự kiện",    title_hint:     "(xuống dòng dùng \\n)",
+      title:         "Tên sự kiện",    title_hint:     "(nhấn Enter để xuống dòng)",
       tagline:       "Tagline",        date:           "Ngày",
       time:          "Giờ",           venue:          "Địa điểm",
       address:       "Địa chỉ",        dress:          "Trang phục",
@@ -188,7 +188,7 @@
       color:         "Layanan warna",
       image_h:       "IMEJ HERO",      copy_h:         "TEKS JEMPUTAN",
       eyebrow:       "Sub-tajuk",      host:           "Penganjur",
-      title:         "Tajuk acara",    title_hint:     "(gunakan \\n untuk pemisah baris)",
+      title:         "Tajuk acara",    title_hint:     "(tekan Enter untuk baris baharu)",
       tagline:       "Tagline",        date:           "Tarikh",
       time:          "Masa",          venue:          "Tempat",
       address:       "Alamat",         dress:          "Pakaian",
@@ -310,6 +310,34 @@
   // Brand descriptor under the logo, in the artwork's (market's) language.
   const BRAND_DESC = { en: "Professional building materials", zh: "專業建材製造商", ja: "プロフェッショナル建材メーカー", vi: "Nhà sản xuất vật liệu xây dựng chuyên nghiệp", ms: "Pengeluar bahan binaan profesional" };
   const MARKET_TEXT_LANG_ALL = { tw: "zh", hk: "zh", my: "en", ms: "ms", vn: "vi", jp: "ja" };
+
+  // Event date in each market's house style, weekday derived from the date
+  // (so it can never disagree with the calendar).
+  const DATE_STYLE = { tw: "zh", hk: "en", my: "en", ms: "ms", vn: "vi", jp: "ja" };
+  const WD = {
+    zh: ["日", "一", "二", "三", "四", "五", "六"],
+    ja: ["日", "月", "火", "水", "木", "金", "土"],
+    en: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    ms: ["Ahad", "Isnin", "Selasa", "Rabu", "Khamis", "Jumaat", "Sabtu"],
+    vi: ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"],
+  };
+  const MON = {
+    en: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
+    ms: ["Januari", "Februari", "Mac", "April", "Mei", "Jun", "Julai", "Ogos", "September", "Oktober", "November", "Disember"],
+  };
+  function fmtEventDate(iso, marketId) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ""));
+    if (!m) return "";
+    const y = +m[1], mo = +m[2], d = +m[3];
+    const dow = new Date(Date.UTC(y, mo - 1, d)).getUTCDay();
+    switch (DATE_STYLE[marketId] || "en") {
+      case "zh": return `${y} 年 ${mo} 月 ${d} 日（週${WD.zh[dow]}）`;
+      case "ja": return `${y}年${mo}月${d}日（${WD.ja[dow]}）`;
+      case "vi": return `${WD.vi[dow]}, ${d} tháng ${mo} năm ${y}`;
+      case "ms": return `${WD.ms[dow]}, ${d} ${MON.ms[mo - 1]} ${y}`;
+      default: return `${WD.en[dow]}, ${d} ${MON.en[mo - 1]} ${y}`;
+    }
+  }
   const brandDesc = (market) => BRAND_DESC[MARKET_TEXT_LANG_ALL[market && market.id] || "en"] || BRAND_DESC.en;
   // Localised UI labels (app/i18n-ui.js → TS_I18N[lang].ui, English fallback).
   const uiOf = (l) => ((window.TS_I18N && (window.TS_I18N[(l || "en").toLowerCase()] || window.TS_I18N.en)) || {}).ui || {};
@@ -497,27 +525,17 @@
     const [formatId, setFormatId] = useState("card_a5p");
     const [marketId, setMarketId] = useState(LANG_MARKET[(lang || "en").toLowerCase()] || "tw");
 
-    // Editable copy state — null means "use auto-suggested copy".
-    const [eyebrow,  setEyebrow]  = useState(null);
-    const [host,     setHost]     = useState(null);
-    const [title,    setTitle]    = useState(null);
-    const [tagline,  setTagline]  = useState(null);
-    const [date,     setDate]     = useState(null);
-    const [time,     setTime]     = useState(null);
-    const [venue,    setVenue]    = useState(null);
-    const [address,  setAddress]  = useState(null);
-    const [dress,    setDress]    = useState(null);
-    const [rsvp,     setRsvp]     = useState(null);
-    const [cta,      setCta]      = useState(null);
-    const [touched,  setTouched]  = useState(false);
+    // Typed copy is kept per event × market (saved in this browser);
+    // untouched fields follow the suggested copy.
+    const H = window.TsStudioHooks;
+    const drafts = H.useStudioDrafts("ts.invite.drafts.v1");
     const [imgHover, setImgHover] = useState(false);
-    const [rsvpOverrides, setRsvpOverrides] = useState({});
+    const [rsvpOverrides, setRsvpOverrides] = H.usePersistedState("ts.invite.rsvp.v1", {});
 
     // App-language → market auto-sync.
     useEffect(() => {
       const target = LANG_MARKET[(lang || "en").toLowerCase()] || "tw";
       setMarketId(target);
-      setTouched(false);
     }, [lang]);
 
     // Auto-suggested copy for the chosen event × market.
@@ -526,20 +544,16 @@
       return ev[marketId] || ev.my || COPY.opening.my;
     }, [eventId, marketId]);
 
-    useEffect(() => {
-      if (touched) return;
-      setEyebrow(autoCopy.eyebrow);
-      setHost(autoCopy.host);
-      setTitle(autoCopy.title);
-      setTagline(autoCopy.tagline);
-      setDate(autoCopy.date);
-      setTime(autoCopy.time);
-      setVenue(autoCopy.venue);
-      setAddress(autoCopy.address);
-      setDress(autoCopy.dress);
-      setRsvp(autoCopy.rsvp);
-      setCta(autoCopy.cta);
-    }, [autoCopy, touched]);
+    const dk = eventId + "|" + marketId;
+    const isoKey = "@" + eventId;                 // picked date: shared by every market of this event
+    const pickedIso = drafts.field(isoKey, "iso", "");
+    const autoDate = pickedIso ? fmtEventDate(pickedIso, marketId) : autoCopy.date;
+    const touched = drafts.has(dk) || !!pickedIso;
+    const setF = (k) => (v) => drafts.set(dk, k, v, k === "date" ? autoDate : autoCopy[k]);
+    const setEyebrow = setF("eyebrow"), setHost = setF("host"), setTitle = setF("title"), setTagline = setF("tagline"),
+      setDate = setF("date"), setTime = setF("time"), setVenue = setF("venue"), setAddress = setF("address"),
+      setDress = setF("dress"), setRsvp = setF("rsvp"), setCta = setF("cta");
+    const pickDate = (iso) => { drafts.set(isoKey, "iso", iso || null, ""); drafts.set(dk, "date", null); };
 
     const format     = FORMATS.find((f) => f.id === formatId)  || FORMATS[0];
     const baseMarket = MARKETS.find((m) => m.id === marketId)  || MARKETS[0];
@@ -552,17 +566,17 @@
     const img = useImageSlot(DEFAULT_IMAGE);
 
     const copy = {
-      eyebrow: eyebrow != null ? eyebrow : autoCopy.eyebrow,
-      host:    host    != null ? host    : autoCopy.host,
-      title:   title   != null ? title   : autoCopy.title,
-      tagline: tagline != null ? tagline : autoCopy.tagline,
-      date:    date    != null ? date    : autoCopy.date,
-      time:    time    != null ? time    : autoCopy.time,
-      venue:   venue   != null ? venue   : autoCopy.venue,
-      address: address != null ? address : autoCopy.address,
-      dress:   dress   != null ? dress   : autoCopy.dress,
-      rsvp:    rsvp    != null ? rsvp    : autoCopy.rsvp,
-      cta:     cta     != null ? cta     : autoCopy.cta,
+      eyebrow: drafts.field(dk, "eyebrow", autoCopy.eyebrow),
+      host:    drafts.field(dk, "host",    autoCopy.host),
+      title:   drafts.field(dk, "title",   autoCopy.title),
+      tagline: drafts.field(dk, "tagline", autoCopy.tagline),
+      date:    drafts.field(dk, "date",    autoDate),
+      time:    drafts.field(dk, "time",    autoCopy.time),
+      venue:   drafts.field(dk, "venue",   autoCopy.venue),
+      address: drafts.field(dk, "address", autoCopy.address),
+      dress:   drafts.field(dk, "dress",   autoCopy.dress),
+      rsvp:    drafts.field(dk, "rsvp",    autoCopy.rsvp),
+      cta:     drafts.field(dk, "cta",     autoCopy.cta),
     };
 
     // Visual preview cap — print formats get a taller box; landscape
@@ -576,8 +590,8 @@
       isPortrait ? 720 : 540
     );
 
-    const onCopy = (setter) => (e) => { setTouched(true); setter(e.target.value); };
-    const resetCopy = () => { setTouched(false); };
+    const onCopy = (setter) => (e) => { setter(String(e.target.value).replace(/\\n/g, "\n")); };
+    const resetCopy = () => { drafts.clear(dk); drafts.clear(isoKey); };
 
     return (
       <div className="ss-root is-root">
@@ -605,7 +619,7 @@
                 key={ev.id}
                 type="button"
                 className={`is-event${ev.id === eventId ? " is-on" : ""}`}
-                onClick={() => { setEventId(ev.id); setTouched(false); }}
+                onClick={() => setEventId(ev.id)}
               >
                 <span className="is-event__glyph">{ev.glyph}</span>
                 <span className="is-event__label">
@@ -667,7 +681,7 @@
                 key={m.id}
                 type="button"
                 className={`ss-mcard${m.id === marketId ? " is-on" : ""}`}
-                onClick={() => { setMarketId(m.id); setTouched(false); }}
+                onClick={() => setMarketId(m.id)}
               >
                 <span className="ss-mcard__code">{m.code}</span>
                 <span className="ss-mcard__name">
@@ -803,6 +817,10 @@
                 <label className="ss-fld">
                   <span>{T.date}</span>
                   <input className="ts-input" value={copy.date} onChange={onCopy(setDate)} />
+                  <input className="ts-input is-date" type="date" value={pickedIso}
+                    aria-label={(uiOf(lang).ed || {}).pick_date || "Pick a date"}
+                    title={(uiOf(lang).ed || {}).pick_date || "Pick a date"}
+                    onChange={(e) => pickDate(e.target.value)} />
                 </label>
                 <label className="ss-fld">
                   <span>{T.time}</span>

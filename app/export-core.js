@@ -270,6 +270,27 @@
         target.getAttribute("style") || "",
       ].filter(Boolean).join(";"));
       if (target.className) box.className = target.className;
+      // Empty slots: "hide" leaves the image area (and its frame) out of the
+      // export; "panel" prints the slot's brand colour with a faint logo mark;
+      // anything else prints transparent (never the yellow edit placeholder).
+      if (!src) {
+        const mode = slot.getAttribute("data-print-empty");
+        if (mode === "hide") {
+          const wrap = target.closest("figure, [data-print-wrap]");
+          (wrap && wrap !== clone ? wrap : target).remove();
+          return;
+        }
+        if (mode === "panel") {
+          const mark = document.createElement("img");
+          mark.alt = "";
+          mark.src = new URL("assets/logo-mark-transparent.png", document.baseURI).href;
+          mark.setAttribute("style", "position:absolute;left:50%;top:50%;width:" + Math.round(Math.min(slot.offsetWidth, slot.offsetHeight) * 0.28) + "px;height:auto;transform:translate(-50%,-50%);opacity:.14;max-width:none");
+          box.appendChild(mark);
+        } else {
+          box.style.background = "transparent";
+          box.style.borderColor = "transparent";
+        }
+      }
       if (src && img) {
         const ics = getComputedStyle(img);
         const out = document.createElement("img");
@@ -448,22 +469,88 @@
     return spec;
   }
 
+  /* ── Print-ready bleed ────────────────────────────────────────────────
+     The captured page is extended by the bleed on every side by repeating
+     its edge pixels (backgrounds and bands that touch the trim continue into
+     the bleed). The PDF page gets room for crop marks, and each page carries
+     TrimBox / BleedBox so prepress software sees the finished size.        */
+  const SLUG_MM = 10;            // trim → media edge: bleed + mark offset + 5 mm marks
+  const MARK_MM = 5;
+  function extendCanvas(src, px) {
+    const W = src.width, H = src.height;
+    const c = document.createElement("canvas");
+    c.width = W + 2 * px; c.height = H + 2 * px;
+    const g = c.getContext("2d");
+    g.imageSmoothingEnabled = false;
+    g.drawImage(src, px, px);
+    g.drawImage(src, 0, 0, W, 1, px, 0, W, px);                 // top
+    g.drawImage(src, 0, H - 1, W, 1, px, H + px, W, px);        // bottom
+    g.drawImage(src, 0, 0, 1, H, 0, px, px, H);                 // left
+    g.drawImage(src, W - 1, 0, 1, H, W + px, px, px, H);        // right
+    g.drawImage(src, 0, 0, 1, 1, 0, 0, px, px);                 // corners
+    g.drawImage(src, W - 1, 0, 1, 1, W + px, 0, px, px);
+    g.drawImage(src, 0, H - 1, 1, 1, 0, H + px, px, px);
+    g.drawImage(src, W - 1, H - 1, 1, 1, W + px, H + px, px, px);
+    return c;
+  }
+  function cropMarks(doc, x, y, w, h, bleed, info) {
+    // Registration colour (all process inks), 0.25 pt hairlines.
+    doc.setDrawColor(1, 1, 1, 1);
+    doc.setLineWidth(0.25 * 25.4 / 72);
+    const o = bleed, L = MARK_MM;
+    [[x, y], [x + w, y], [x, y + h], [x + w, y + h]].forEach(([cx, cy]) => {
+      const sx = cx === x ? -1 : 1, sy = cy === y ? -1 : 1;
+      doc.line(cx + sx * o, cy, cx + sx * (o + L), cy);
+      doc.line(cx, cy + sy * o, cx, cy + sy * (o + L));
+    });
+    if (info) {
+      // Slug line between the bottom crop marks, shrunk to fit the trim width.
+      doc.setTextColor(0, 0, 0, 1);
+      doc.setFont("helvetica", "normal");
+      doc.setFontSize(5);
+      const room = w - 4;
+      const tw = doc.getTextWidth(info);
+      if (tw > room) doc.setFontSize(Math.max(3, 5 * room / tw));
+      doc.text(info, x + 2, y + h + o + 2.2, { baseline: "top" });
+    }
+  }
+  const PT = 72 / 25.4;
+  const box = (x0, y0, x1, y1, H) => ({ bottomLeftX: x0 * PT, bottomLeftY: (H - y1) * PT, topRightX: x1 * PT, topRightY: (H - y0) * PT });
+
   /* ── PDF (downloaded file, every device) ─────────────────────────── */
-  async function pdf({ pages, filename, title, subject, keywords, lang, onProgress, quality }) {
+  async function pdf({ pages, filename, title, subject, keywords, lang, onProgress, quality, bleed }) {
     if (!pages || !pages.length) throw new Error("Nothing to export");
     const jsPDF = await lib("jspdf");
     await lib("html2canvas");
+    const bl = bleed && bleed.mm > 0 ? +bleed.mm : 0;
     let doc = null;
     for (let i = 0; i < pages.length; i++) {
       const { el, spec } = pages[i];
       if (onProgress) onProgress(i + 1, pages.length);
-      const canvas = await capture(el, spec);
+      let canvas = await capture(el, spec);
+      if (bl) {
+        const px = Math.round(canvas.width / spec.mmW * bl);
+        const ext = extendCanvas(canvas, px);
+        canvas.width = canvas.height = 0;
+        canvas = ext;
+      }
       const bytes = await canvasBytes(canvas, "image/jpeg", quality || 0.92);
       canvas.width = canvas.height = 0;
-      const orient = spec.mmW > spec.mmH ? "l" : "p";
-      if (!doc) doc = new jsPDF({ unit: "mm", format: [spec.mmW, spec.mmH], orientation: orient, compress: true });
-      else doc.addPage([spec.mmW, spec.mmH], orient);
-      doc.addImage(bytes, "JPEG", 0, 0, spec.mmW, spec.mmH, "p" + i, "NONE");
+      const M = bl ? SLUG_MM : 0;
+      const pw = spec.mmW + 2 * M, ph = spec.mmH + 2 * M;
+      const orient = pw > ph ? "l" : "p";
+      if (!doc) doc = new jsPDF({ unit: "mm", format: [pw, ph], orientation: orient, compress: true });
+      else doc.addPage([pw, ph], orient);
+      if (bl) {
+        doc.addImage(bytes, "JPEG", M - bl, M - bl, spec.mmW + 2 * bl, spec.mmH + 2 * bl, "p" + i, "NONE");
+        cropMarks(doc, M, M, spec.mmW, spec.mmH, bl,
+          `${filename.replace(/\.pdf$/i, "")}  ·  ${i + 1}/${pages.length}  ·  Trim ${spec.mmW} x ${spec.mmH} mm  ·  Bleed ${bl} mm`);
+        const pc = doc.getCurrentPageInfo().pageContext;
+        pc.trimBox = box(M, M, M + spec.mmW, M + spec.mmH, ph);
+        pc.bleedBox = box(M - bl, M - bl, M + spec.mmW + bl, M + spec.mmH + bl, ph);
+      } else {
+        doc.addImage(bytes, "JPEG", 0, 0, spec.mmW, spec.mmH, "p" + i, "NONE");
+      }
     }
     doc.setProperties({
       title: title || filename.replace(/\.pdf$/i, ""),

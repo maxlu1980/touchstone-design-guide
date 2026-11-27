@@ -52,7 +52,8 @@
     },
     metal18: {
       id: "metal18", type: "cylinder", src: "assets/packaging-bucket-18L-metal.png", SW: 1086, SH: 1448,
-      RIM_Y: 300, BASE_Y: 1300, BODY_MM: 340, cx: 543, R: 330, curl: 50, capKey: "cap1m",
+      // Body 845 px wide at label height over 1000 px = 340 mm → Ø ≈ 287 mm (spec 284 / 273).
+      RIM_Y: 300, BASE_Y: 1300, BODY_MM: 340, cx: 543, R: 425, curl: 72, capKey: "cap1m",
     },
     roundGold: {
       id: "roundGold", type: "cylinder", src: "assets/packaging-can-round-gold.png", SW: 1254, SH: 1254,
@@ -64,11 +65,13 @@
     },
     drum200: {
       id: "drum200", type: "cylinder", src: "assets/packaging-drum-200L.png", SW: 1254, SH: 1254,
-      RIM_Y: 180, BASE_Y: 1150, BODY_MM: 880, cx: 628, R: 190, curl: 26, labelScale: 2, centreFrac: 0.60, capKey: "cap1d",
+      // Body 650 px wide over 970 px = 880 mm → Ø ≈ 590 mm (spec 57–59 cm).
+      // The 16 × 10 cm label is shown at true scale.
+      RIM_Y: 180, BASE_Y: 1150, BODY_MM: 880, cx: 628, R: 325, curl: 70, centreFrac: 0.60, capKey: "cap1d",
     },
     drum200red: {
       id: "drum200red", type: "cylinder", src: "assets/packaging-drum-200L-red.png", SW: 1254, SH: 1254,
-      RIM_Y: 180, BASE_Y: 1150, BODY_MM: 880, cx: 628, R: 190, curl: 26, labelScale: 2, centreFrac: 0.60, capKey: "cap1d",
+      RIM_Y: 180, BASE_Y: 1150, BODY_MM: 880, cx: 628, R: 325, curl: 70, centreFrac: 0.60, capKey: "cap1d",
     },
     // Rectangular tin can shown at 3/4 — the label sits on the FRONT face,
     // mapped by projective (perspective) warp onto the measured corner quad

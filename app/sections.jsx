@@ -1,5 +1,5 @@
 /* Touchstone Design Guide — Sections (home/logo/color/type/imagery/templates/downloads/guidelines) */
-const { useState: uS, useEffect: uE, useRef: uR, useMemo: uM } = React;
+const { useState: uS, useEffect: uE, useRef: uR, useMemo: uM, useLayoutEffect: uLE } = React;
 
 // ── Brand tokens (mirrored from CSS for in-component use) ───────────────
 const TS = {
@@ -14,12 +14,13 @@ const GRAY_SCALE = ["50", "100", "200", "300", "400", "500", "600", "700", "800"
 
 // Per-template editor schemas — only show fields that actually appear on the artwork.
 const FIELD_SCHEMAS = {
-  t_businesscard: ["card_name", "card_title", "card_phone", "card_email"],
+  t_specsheet: ["product_name", "subtitle"],
+  t_brochure: [],
+  t_businesscard: ["card_name", "card_title", "card_phone", "card_email", "card_qr"],
   t_letterhead: ["letter_date", "letter_ref", "letter_recipient", "letter_subject", "letter_body", "letter_signer", "letter_signer_title"],
   t_label20: [
   "label_family_short",
   "label_desc",
-  "product_code",
   "label_ratio",
   "label_part",
   "label_weight",
@@ -36,7 +37,7 @@ const FIELD_SCHEMAS = {
   "label_ghs",
   "date"]
 };
-const CARD_KEYS = new Set(["card_name", "card_title", "card_phone", "card_email"]);
+const CARD_KEYS = new Set(["card_name", "card_title", "card_phone", "card_email", "card_qr"]);
 const LETTER_KEYS = new Set(["letter_date", "letter_ref", "letter_recipient", "letter_subject", "letter_body", "letter_signer", "letter_signer_title"]);
 const LABEL_KEYS = new Set(["label_family_short", "label_desc", "label_ratio", "label_part", "label_weight", "label_unit", "label_color", "label_qty", "label_made", "label_mfg", "label_mfg_addr", "label_dist", "label_dist_addr", "label_food_note", "label_shelf", "label_ghs"]);
 const TEMPLATE_ONLY_KEYS = new Set([...CARD_KEYS, ...LETTER_KEYS, ...LABEL_KEYS]);
@@ -466,6 +467,75 @@ function shortDate(lang, d) {
   catch (e) { return (d || new Date()).toISOString().slice(0, 10); }
 }
 
+// ── Template drafts ──────────────────────────────────────────────────────
+// Everything typed in the template editors is kept in this browser and comes
+// back after a language switch, a template switch, leaving the page or a reload.
+//   g  contact, letter and label-date fields shared by every product
+//   p  product wording per product + language          ("UT-230|zh")
+//   l  bucket-label fields per product + part + language ("UT-501::A|vi")
+//   s  edited TDS sections per product + language
+//   ui last template, product and label selection
+const DRAFT_KEY = "ts.tmpl.drafts.v1";
+const BLEED_KINDS = new Set(["t_brochure", "t_businesscard", "t_label20", "t_invitation"]);
+const DOC_KINDS = new Set(["t_brochure", "t_specsheet", "t_letterhead", "t_businesscard", "t_label20"]);
+const DOC_LANGS = ["en", "zh", "ja", "vi", "ms"];
+const TsDrafts = (() => {
+  let d = null, timer = null;
+  const fresh = () => ({ g: {}, p: {}, l: {}, s: {}, ui: {} });
+  function load() {
+    if (d) return d;
+    let x = null;
+    try { x = JSON.parse(localStorage.getItem(DRAFT_KEY) || "null"); } catch (e) { x = null; }
+    d = fresh();
+    if (x && typeof x === "object") Object.keys(d).forEach((k) => { if (x[k] && typeof x[k] === "object") d[k] = x[k]; });
+    return d;
+  }
+  function flush() { clearTimeout(timer); timer = null; try { localStorage.setItem(DRAFT_KEY, JSON.stringify(load())); } catch (e) {} }
+  function save() { clearTimeout(timer); timer = setTimeout(flush, 250); }
+  try { window.addEventListener("pagehide", flush); } catch (e) {}
+  return { load, save, flush };
+})();
+window.TsDrafts = TsDrafts;
+const GLOBAL_DRAFT_KEYS = new Set([...CARD_KEYS, ...LETTER_KEYS, "author", "batch", "date"]);
+const DEFAULT_WEBSITE = "https://www.touchstonepaintgroup.com";
+const SESSION_BATCH = "TS-" + Date.now().toString().slice(-6);
+const SESSION_REF = "TS-" + new Date().toISOString().slice(0, 10).replace(/-/g, "") + "-01";
+const flatText = (s) => String(s || "").replace(/\n/g, " ").replace(/\s+/g, " ").trim();
+const DEFAULT_LABEL_SEL = { code: "UT-1006", part: "" };
+function normLabelSel(sel) {
+  const code = sel && LABEL20_CODES.indexOf(sel.code) >= 0 ? sel.code : DEFAULT_LABEL_SEL.code;
+  const isPart = LABEL20_PART_CODES.indexOf(code) >= 0;
+  const part = isPart ? (String(sel && sel.part || "").toUpperCase() === "B" ? "B" : "A") : "";
+  return { code, part };
+}
+function templateDefaults(id, L, part) {
+  const p = window.TS_PRODUCT_BY_ID?.[id] || {};
+  const loc = (window.TsProductText && window.TsProductText.get(id, L)) || p;
+  return {
+    product_code: p.id || id,
+    product_name: flatText(loc.name || p.name),
+    family: p.family || "",
+    title: loc.headline || p.headline || "",
+    subtitle: loc.subheadline || p.subheadline || "",
+    body: loc.description || p.description || "",
+    volume: p.volume || "",
+    ...buildLabelDefaults(p, L, part || ""),
+    ...(SAMPLE_CONTACT[L] || SAMPLE_CONTACT.en),
+    card_phone: "+886 3 349 1199",
+    card_email: "touchstone@touchstone-paint.com",
+    card_qr: DEFAULT_WEBSITE,
+    letter_date: longDate(L),
+    letter_ref: SESSION_REF,
+    author: "TOUCHSTONE",
+    date: shortDate(L),
+    batch: SESSION_BATCH
+  };
+}
+const draftScope = (k, id, L, part) =>
+  GLOBAL_DRAFT_KEYS.has(k) ? ["g", null] :
+  LABEL_KEYS.has(k) ? ["l", id + "::" + (part || "") + "|" + L] :
+  ["p", id + "|" + L];
+
 function TemplatesSection({ t, lang: langProp }) {
   const lang = langProp || typeof document !== "undefined" && (document.documentElement.getAttribute("data-ui-lang") || "en") || "en";
   const cats = [
@@ -473,101 +543,87 @@ function TemplatesSection({ t, lang: langProp }) {
   { key: "cat_digital", items: ["t_studio", "t_invitation"] }];
 
 
-  // Active builder
-  const [active, setActive] = uS("t_specsheet");
+  const dr = TsDrafts.load();
+  const UI_L = (lang || "en").toLowerCase();
+  const [rev, setRev] = uS(0);
+  const bump = () => { TsDrafts.save(); setRev((n) => n + 1); };
 
-  // Product wording in the active language (static, reviewed translations;
-  // field-level fallback to English). One resolver for every template.
-  const localised = (productId, L) => window.TsProductText ? window.TsProductText.get(productId, L) : window.TS_PRODUCT_BY_ID?.[productId] || null;
+  // Active template and product selections, restored from the last visit.
+  const ALL_KINDS = cats.reduce((a, c) => a.concat(c.items), []);
+  const [active, setActiveRaw] = uS(() => ALL_KINDS.indexOf(dr.ui.active) >= 0 ? dr.ui.active : "t_specsheet");
+  const setActive = (k) => { dr.ui.active = k; TsDrafts.save(); setActiveRaw(k); };
+  const mainId = window.TS_PRODUCT_BY_ID?.[dr.ui.main] ? dr.ui.main : window.TS_PRODUCT_BY_ID?.["UT-230"] ? "UT-230" : window.TS_PRODUCTS?.[0]?.id;
+  // The pail label has its own product list. It follows the main product when
+  // that product has a 20 L label; otherwise it shows its own last choice and
+  // never changes the product used by the other templates.
+  const labelSel = (() => {
+    const own = normLabelSel(dr.ui.label);
+    if (LABEL20_CODES.indexOf(mainId) >= 0) return normLabelSel({ code: mainId, part: own.code === mainId ? own.part : "" });
+    return own;
+  })();
+  const isLabel = active === "t_label20";
+  // Content language of the documents: follows the interface unless the
+  // user picks another one (e.g. a Chinese interface producing a Vietnamese TDS).
+  const docPref = DOC_LANGS.indexOf(dr.ui.docLang) >= 0 ? dr.ui.docLang : "";
+  const L0 = DOC_KINDS.has(active) && docPref ? docPref : UI_L;
+  const setDocLang = (v) => { dr.ui.docLang = v || ""; bump(); };
+  const curId = isLabel ? labelSel.code : mainId;
+  const curPart = isLabel ? labelSel.part : "";
+  const pk = curId + "|" + L0, lk = curId + "::" + curPart + "|" + L0;
 
-  const initialProduct = () => window.TS_PRODUCT_BY_ID?.["UT-230"] || window.TS_PRODUCTS?.[0] || {};
-  const [fields, setFields] = uS(() => {
-    const p = initialProduct();
-    const loc = localised(p.id, lang);
-    const flatName = (s) => (s || "").replace(/\n/g, " ").replace(/\s+/g, " ").trim();
-    return {
-      product_code: p.id || "UT-230",
-      product_name: loc && loc.name ? flatName(loc.name) : p.name || "",
-      family: p.family || "WATERPROOF",
-      title: loc && loc.headline || p.headline || "",
-      subtitle: loc && loc.subheadline || p.subheadline || "",
-      body: loc && loc.description || p.description || "",
-      author: "TOUCHSTONE",
-      date: shortDate(lang),
-      volume: p.volume || "",
-      batch: "TS-" + Date.now().toString().slice(-6),
-      // Bucket-label (20 L) specific
-      ...buildLabelDefaults(p, lang),
-      // Business card + letter: neutral sample content in the active language
-      ...(SAMPLE_CONTACT[lang] || SAMPLE_CONTACT.en),
-      card_phone: "+886 3 349 1199",
-      card_email: "touchstone@touchstone-paint.com",
-      letter_date: longDate(lang),
-      letter_ref: "TS-" + new Date().toISOString().slice(0, 10).replace(/-/g, "") + "-01"
-    };
-  });
-  const update = (k) => (e) => {
-    const v = e.target.value;
-    setFields((cur) => ({ ...cur, [k]: v, ...(k === "product_name" ? { _nameEdited: true } : k === "subtitle" ? { _subEdited: true } : null) }));
+  const fields = uM(() => {
+    const P = dr.p[pk] || {}, LB = dr.l[lk] || {};
+    return { ...templateDefaults(curId, L0, curPart), ...dr.g, ...P, ...LB,
+      _nameEdited: "product_name" in P, _subEdited: "subtitle" in P };
+    /* eslint-disable-next-line */}, [curId, curPart, L0, rev]);
+
+  // Record one field: equal to the default → no override; anything else
+  // (including an empty value) is kept.
+  const setField = (k, v) => {
+    const def = templateDefaults(curId, L0, curPart)[k];
+    const [bucket, key] = draftScope(k, curId, L0, curPart);
+    const tgt = bucket === "g" ? dr.g : dr[bucket][key] || (dr[bucket][key] = {});
+    if (v === def) delete tgt[k]; else tgt[k] = v;
+    if (key && !Object.keys(tgt).length) delete dr[bucket][key];
+    bump();
   };
-
-  // Editable TDS sections (mirror of buildSections; updates flow live to preview + export)
-  const [tdsSections, setTdsSections] = uS(() => {
-    const p = initialProduct();
-    return window.TdsClassic?.buildSections(p, t, lang) || [];
+  const update = (k) => (e) => setField(k, e.target.value);
+  const editedKeys = (keys) => keys.filter((k) => {
+    const [bucket, key] = draftScope(k, curId, L0, curPart);
+    const src = bucket === "g" ? dr.g : dr[bucket][key] || {};
+    return Object.prototype.hasOwnProperty.call(src, k);
   });
-
-  // Re-build sections + reflow fields when product OR language changes
-  const rebuildFromProduct = (id, langOverride, partOverride) => {
-    const p = window.TS_PRODUCT_BY_ID?.[id];
-    if (!p) return;
-    const L = (langOverride || lang).toLowerCase();
-    const loc = localised(id, L);
-    const flatName = (s) => (s || "").replace(/\n/g, " ").replace(/\s+/g, " ").trim();
-    setFields((cur) => ({
-      ...cur,
-      product_code: p.id,
-      _nameEdited: false,
-      _subEdited: false,
-      product_name: loc && loc.name ? flatName(loc.name) : p.name,
-      family: p.family,
-      title: loc && loc.headline || p.headline || "",
-      subtitle: loc && loc.subheadline || p.subheadline || "",
-      body: loc && loc.description || p.description || "",
-      volume: p.volume || "",
-      // Preserve the chosen Part (A/B) across a language re-pull; reset it only
-      // when switching to a different product.
-      ...buildLabelDefaults(p, L, partOverride != null ? partOverride : cur.product_code === p.id ? cur.label_part : "")
-    }));
-    setTdsSections(window.TdsClassic?.buildSections(p, window.TS_I18N?.[L] || t, L) || []);
-  };
-  const applyProduct = (id, part) => rebuildFromProduct(id, lang, part);
-
-  // When the global language flips, re-pull section titles + bodies for the new locale.
-  const prevLang = uR(lang);
-  uE(() => {
-    rebuildFromProduct(fields.product_code, lang);
-    const from = SAMPLE_CONTACT[prevLang.current] || SAMPLE_CONTACT.en, to = SAMPLE_CONTACT[lang] || SAMPLE_CONTACT.en;
-    const prevL = prevLang.current;
-    prevLang.current = lang;
-    setFields((cur) => {
-      const next = { ...cur };
-      Object.keys(to).forEach((k) => { if (cur[k] === from[k]) next[k] = to[k]; });
-      if (cur.letter_date === longDate(prevL)) next.letter_date = longDate(lang);
-      if (cur.date === shortDate(prevL)) next.date = shortDate(lang);
-      return next;
+  const restoreKeys = (keys) => {
+    keys.forEach((k) => {
+      const [bucket, key] = draftScope(k, curId, L0, curPart);
+      const tgt = bucket === "g" ? dr.g : dr[bucket][key];
+      if (tgt) delete tgt[k];
+      if (key && tgt && !Object.keys(tgt).length) delete dr[bucket][key];
     });
-    /* eslint-disable-next-line */}, [lang]);
+    bump();
+  };
 
-  // The Bucket-label (20 L) template is locked to the eleven liquid-compound
-  // pail SKUs. If the active product isn't one of them when we land here, snap
-  // to the first so the artwork + on-bucket wrap always show a valid label.
-  uE(() => {
-    if (active === "t_label20" && !LABEL20_CODES.includes(fields.product_code)) {
-      applyProduct(LABEL20_CODES[0]);
-    }
-    /* eslint-disable-next-line */
-  }, [active]);
+  // TDS sections: the edited copy for this product + language, else rebuilt.
+  const tdsSections = uM(() => {
+    if (Array.isArray(dr.s[pk])) return dr.s[pk];
+    const p = window.TS_PRODUCT_BY_ID?.[curId];
+    return p && window.TdsClassic ? window.TdsClassic.buildSections(p, window.TS_I18N?.[L0] || t, L0) || [] : [];
+    /* eslint-disable-next-line */}, [pk, rev]);
+  const setTdsSections = (next) => { dr.s[pk] = next; bump(); };
+  const resetTds = () => { delete dr.s[pk]; delete dr.p[pk]; bump(); };
+
+  // Product pickers. An explicit choice is remembered for next time.
+  const chooseMain = (id) => { dr.ui.main = id; bump(); };
+  const chooseLabel = (code, part) => {
+    dr.ui.label = normLabelSel({ code, part });
+    if (window.TS_PRODUCT_BY_ID?.[code]) dr.ui.main = code;
+    bump();
+  };
+  const labelFallback = isLabel && LABEL20_CODES.indexOf(mainId) < 0 ? mainId : null;
+
+  // Print-ready PDF (3 mm bleed + crop marks) for offset / flexo / label work.
+  const bleedOn = !!dr.ui.bleed && BLEED_KINDS.has(active);
+  const setBleed = (on) => { dr.ui.bleed = !!on; bump(); };
 
   // One entry point for every export button.
   const runExport = (fmt, btn) => {
@@ -578,21 +634,23 @@ function TemplatesSection({ t, lang: langProp }) {
     let els = [...root.querySelectorAll(EXPORT_SEL[kind])];
     if (kind !== "a4" && kind !== "card") els = els.slice(0, 1);
     if (!els.length) return;
-    const stemName = exportStem(active, fields, lang, els[0]);
-    const contentLang = els[0].getAttribute("lang") || E.langBcp(lang);
+    const stemName = exportStem(active, fields, L0, els[0]);
+    const contentLang = els[0].getAttribute("lang") || E.langBcp(L0);
     const pages = els.map((el) => ({ el, spec: E.specFor(kind, el, { lang: contentLang }) }));
     const p = window.TS_PRODUCT_BY_ID?.[fields.product_code] || {};
     const subject = NO_PRODUCT_KINDS.has(active) ? "Touchstone Paint Group" : `Touchstone ${p.id || ""} ${p.name || ""}`.trim();
     if (fmt === "print") { E.printVector({ pages, title: stemName, lang: contentLang }); return; }
     E.run(btn, fmt === "doc" ? "DOCX" : fmt.toUpperCase(), async (progress) => {
       if (fmt === "pdf") {
-        await E.pdf({ pages, filename: stemName + ".pdf", title: stemName, subject, keywords: "Touchstone", lang: contentLang, onProgress: progress, quality: kind === "studio" || kind === "invite" ? 0.92 : 0.95 });
+        const stemPdf = bleedOn ? stemName.replace(/_(\d{8})$/, "-Bleed3mm_$1") : stemName;
+        await E.pdf({ pages, filename: stemPdf + ".pdf", title: stemPdf, subject, keywords: "Touchstone", lang: contentLang, onProgress: progress,
+          quality: kind === "studio" || kind === "invite" ? 0.92 : 0.95, bleed: bleedOn ? { mm: 3 } : null });
       } else if (fmt === "png") {
         await E.png({ el: pages[0].el, spec: pages[0].spec, filename: stemName + ".png" });
       } else if (fmt === "html") {
         await E.html({ pages, filename: stemName + ".html", title: stemName, lang: contentLang });
       } else if (fmt === "doc") {
-        const L = (lang || "en").toLowerCase();
+        const L = L0;
         const i18n = window.TS_I18N?.[L] || window.TS_I18N?.en || {};
         const rights = i18n.templates?.doc?.rights || "All rights reserved.";
         const copyright = `© ${new Date().getFullYear()} Touchstone Paint Group Ltd. ${rights}`;
@@ -653,6 +711,15 @@ function TemplatesSection({ t, lang: langProp }) {
             <div>
               <span className="ts-eyebrow">{t.common.preview_eyebrow || "PREVIEW"} · {t.templates[active]}</span>
               <h2 className="ts-h2" style={{ marginTop: 8 }}>{t.templates[active]}</h2>
+              {DOC_KINDS.has(active) &&
+              <label className="tmpl-doclang">
+                  <span>{t.ui && t.ui.ed && t.ui.ed.doc_lang || "Document language"}</span>
+                  <select className="ts-input" value={docPref} onChange={(e) => setDocLang(e.target.value)}>
+                    <option value="">{(t.ui && t.ui.ed && t.ui.ed.doc_lang_auto || "Same as interface ({lang})").replace("{lang}", window.TS_I18N?.[UI_L]?.label || UI_L)}</option>
+                    {DOC_LANGS.map((k) => <option key={k} value={k}>{window.TS_I18N?.[k]?.label || k}</option>)}
+                  </select>
+                </label>
+              }
             </div>
             <div className="tmpl-main__actions">
               {formatsFor(active).map((f) =>
@@ -663,17 +730,25 @@ function TemplatesSection({ t, lang: langProp }) {
               <button type="button" className="ts-btn ts-btn--ghost ts-btn--print"
               title={exportUI(lang).printHint}
               onClick={(e) => runExport("print", e.currentTarget)}>{exportUI(lang).print}</button>
+              {BLEED_KINDS.has(active) &&
+              <label className="tmpl-bleed" title={t.ui && t.ui.ed && t.ui.ed.bleed_hint || ""}>
+                  <input type="checkbox" checked={bleedOn} onChange={(e) => setBleed(e.target.checked)} />
+                  <span>{t.ui && t.ui.ed && t.ui.ed.bleed || "Print-ready: 3 mm bleed + crop marks"}</span>
+                </label>
+              }
             </div>
           </div>
 
-          <div className={"tmpl-canvas" + (FIT_KINDS.has(active) ? " tmpl-canvas--fit" : "")}>
+          <div className={"tmpl-canvas" + (FIT_KINDS.has(active) ? " tmpl-canvas--fit" : "")}
+          lang={DOC_KINDS.has(active) ? window.TsExport ? window.TsExport.langBcp(L0) : L0 : undefined}>
             <FitBox enabled={FIT_KINDS.has(active)} watch={active}>
               <TemplatePreview
                 kind={active}
                 fields={fields}
                 tdsSections={tdsSections}
-                lang={lang}
-                onField={(k, v) => setFields((cur) => ({ ...cur, [k]: v }))} />
+                lang={DOC_KINDS.has(active) ? L0 : lang}
+                uiLang={UI_L}
+                onField={setField} />
             </FitBox>
           </div>
 
@@ -683,29 +758,30 @@ function TemplatesSection({ t, lang: langProp }) {
             setSections={setTdsSections}
             t={t}
             lang={lang}
-            onResetFromProduct={() => rebuildFromProduct(fields.product_code, lang)} />
+            onResetFromProduct={resetTds} />
 
           }
 
-          {active !== "t_studio" && active !== "t_invitation" &&
+          {active !== "t_studio" && active !== "t_invitation" && (() => {
+            const ED = t.ui && t.ui.ed || {};
+            const keys = visibleFieldKeys(active, fields);
+            const edited = editedKeys(keys);
+            const opts = label20Options();
+            const labelOpt = opts.find((o) => o.code === labelSel.code && o.part === labelSel.part);
+            return (
           <div className="tmpl-fields" data-comment-anchor="f0cddfcd8c-div-570-11">
             {!NO_PRODUCT_KINDS.has(active) &&
             <div className="tmpl-fields__head">
                 <span className="ts-eyebrow tmpl-fields__h">{t.common.product_eyebrow || "PRODUCT"}</span>
-                {active === "t_label20" ?
+                {isLabel ?
               <select className="ts-input tmpl-fields__product"
-              value={LABEL20_PART_CODES.indexOf(fields.product_code) >= 0 ?
-              fields.product_code + "::" + (String(fields.label_part || "").trim().toUpperCase() === "A" ? "A" : "B") :
-              fields.product_code}
-              onChange={(e) => {
-                const [code, part] = e.target.value.split("::");
-                applyProduct(code, part || "");
-              }}>
-                  {label20Options().map((o) =>
+              value={labelSel.code + (labelSel.part ? "::" + labelSel.part : "")}
+              onChange={(e) => { const [code, part] = e.target.value.split("::"); chooseLabel(code, part || ""); }}>
+                  {opts.map((o) =>
                 <option key={o.value} value={o.value}>{o.label}</option>
                 )}
                 </select> :
-              <select className="ts-input tmpl-fields__product" value={fields.product_code} onChange={(e) => applyProduct(e.target.value)}>
+              <select className="ts-input tmpl-fields__product" value={mainId} onChange={(e) => chooseMain(e.target.value)}>
                   {(window.TS_PRODUCTS || []).map((p) =>
                 <option key={p.id} value={p.id}>{p.id} — {p.name} · {p.family}</option>
                 )}
@@ -713,25 +789,47 @@ function TemplatesSection({ t, lang: langProp }) {
               }
               </div>
             }
-            <div className="ts-eyebrow tmpl-fields__h" style={{ marginTop: NO_PRODUCT_KINDS.has(active) ? 0 : 16 }}>
-              {active === "t_businesscard" ? t.templates.fields.bcard_eyebrow || "CONTACT" :
-              active === "t_letterhead" ? t.templates.fields.letter_eyebrow || "LETTER CONTENT" :
-              t.common.fields_eyebrow || "FIELDS"}
+            {labelFallback &&
+            <p className="tmpl-fields__note" role="status">{(ED.label_fallback || "{code} has no 20 L pail label, so {label} is shown here.").replace("{code}", labelFallback).replace("{label}", labelOpt ? labelOpt.label.split(" — ")[0] : labelSel.code)}</p>
+            }
+            {isLabel &&
+            <p className="tmpl-fields__note"><a className="tmpl-fields__link" href="Touchstone%2020L%20Bucket%20Labels.html" target="_blank" rel="noopener">{ED.label_sheet || "Vietnam distribution label sheet (17 labels) ↗"}</a></p>
+            }
+            {active === "t_brochure" && <p className="tmpl-fields__note">{ED.br_hint}</p>}
+            {active === "t_specsheet" && <p className="tmpl-fields__note">{ED.tds_hint}</p>}
+            {keys.length > 0 &&
+            <div className="tmpl-fields__bar" style={{ marginTop: NO_PRODUCT_KINDS.has(active) ? 0 : 16 }}>
+              <span className="ts-eyebrow tmpl-fields__h">
+                {active === "t_businesscard" ? t.templates.fields.bcard_eyebrow || "CONTACT" :
+                active === "t_letterhead" ? t.templates.fields.letter_eyebrow || "LETTER CONTENT" :
+                t.common.fields_eyebrow || "FIELDS"}
+              </span>
+              <span className="tmpl-fields__saved">
+                {edited.length > 0 && <b>{(ED.edited_n || "{n} edited").replace("{n}", edited.length)} · </b>}
+                {ED.saved || "Edits are saved automatically in this browser."}
+              </span>
+              {edited.length > 0 && window.TsConfirmButton &&
+              <window.TsConfirmButton className="ts-btn ts-btn--ghost-sm" onConfirm={() => restoreKeys(edited)} confirmText={ED.confirm_again || "Tap again to confirm"}>
+                  {ED.restore || "Restore defaults"}
+                </window.TsConfirmButton>
+              }
             </div>
+            }
+            {keys.length > 0 &&
             <div className={`tmpl-fields__grid${active === "t_letterhead" ? " tmpl-fields__grid--letter" : ""}`}>
-              {visibleFieldKeys(active, fields).map((k) =>
-              <label key={k} className={`tweak-field${MULTILINE_KEYS.has(k) ? " tweak-field--wide" : ""}`}>
+              {keys.map((k) =>
+              <label key={k} className={`tweak-field${MULTILINE_KEYS.has(k) ? " tweak-field--wide" : ""}${edited.indexOf(k) >= 0 ? " is-edited" : ""}`}>
                   <span className="tweak-field__l">{t.templates.fields[k] || k}</span>
                   {MULTILINE_KEYS.has(k) ?
-                <textarea className="ts-input" rows={k === "letter_body" ? 8 : 3} value={fields[k]} onChange={update(k)} /> :
-
-                <input className="ts-input" value={fields[k]} onChange={update(k)} />
+                <textarea className="ts-input" rows={k === "letter_body" ? 8 : 3} value={fields[k] == null ? "" : fields[k]} onChange={update(k)} /> :
+                <input className="ts-input" value={fields[k] == null ? "" : fields[k]} onChange={update(k)} inputMode={k === "card_phone" ? "tel" : k === "card_email" ? "email" : k === "card_qr" ? "url" : undefined} />
                 }
                 </label>
               )}
             </div>
-          </div>
-          }
+            }
+          </div>);
+          })()}
         </div>
       </div>
     </Page>);
@@ -782,14 +880,14 @@ function FitBox({ children, enabled, watch }) {
     </div>);
 }
 
-function TemplatePreview({ kind, fields: f, tdsSections, lang, onField }) {
+function TemplatePreview({ kind, fields: f, tdsSections, lang, uiLang, onField }) {
   if (kind === "t_brochure") {
-    if (window.EditableBrochurePreview) return <window.EditableBrochurePreview f={f} lang={lang} />;
+    if (window.EditableBrochurePreview) return <window.EditableBrochurePreview f={f} lang={lang} uiLang={uiLang} />;
     return <BrochurePreview f={f} lang={lang} />;
   }
   if (kind === "t_specsheet") return <SpecPreview f={f} tdsSections={tdsSections} lang={lang} />;
-  if (kind === "t_letterhead") return <LetterheadPreview f={f} lang={lang} />;
-  if (kind === "t_businesscard") return <CardPreview f={f} lang={lang} onField={onField} />;
+  if (kind === "t_letterhead") return <LetterheadPreview f={f} lang={lang} uiLang={uiLang} />;
+  if (kind === "t_businesscard") return <CardPreview f={f} lang={lang} uiLang={uiLang} onField={onField} />;
   if (kind === "t_powerpoint") return <SlidePreview f={f} lang={lang} />;
   if (kind === "t_word") return <SpecPreview f={f} tdsSections={tdsSections} lang={lang} />;
   if (kind === "t_studio") return window.SocialStudio ? <window.SocialStudio fields={f} lang={lang} /> : null;
@@ -1186,98 +1284,194 @@ function letterheadModel(f, lang) {
   return { L, t, addr, descriptor, rights, LH, date, ref, recipient, subject, body, signer, signerTitle };
 }
 
-function LetterheadPreview({ f, lang }) {
+// Split text into progressively finer units for page breaking:
+// sentences → words → characters (CJK has no spaces between words).
+function lhTokens(txt, level) {
+  if (level === 0) return txt.match(/[^.!?。！？；;]+[.!?。！？；;]+[\s"”’)）]*|[^.!?。！？；;]+$/g) || [txt];
+  if (level === 1) return txt.match(/\S+\s*/g) || [txt];
+  return Array.from(txt);
+}
+
+function LetterheadPreview({ f, lang, uiLang }) {
   const { addr, descriptor, LH, date, ref, recipient, subject, body, signer, signerTitle } = letterheadModel(f, lang);
+  const L = (lang || "en").toLowerCase();
+  const ED = window.TS_I18N?.[L]?.ui?.ed || {};
+  const paras = uM(() => String(body || "").split("\n"), [body]);
+  const [plan, setPlan] = uS(null);
+  const probeRef = uR(null);
 
-  return (
-    <div className="tp tp--a4 lh-page">
-      {/* ── Masthead — identical to TDS header (logo + descriptor · capability bullets) ── */}
-      <header className="tdsc__head">
-        <div className="tdsc__head-brand">
-          <img src="assets/logo-mark-transparent.png" alt="" className="tdsc__head-logo" />
-          <div>
-            <div className="tdsc__head-name">TOUCHSTONE</div>
-            <div className="tdsc__head-sub">{descriptor}</div>
-          </div>
-        </div>
-        <ul className="tdsc__head-bullets">
-          {(addr.bullets || []).map((b, i) => <li key={i}>{b}</li>)}
-        </ul>
-      </header>
+  // Paginate: fill page 1 below the address block, continue on further pages
+  // (masthead + "continued" line), keep the signature block whole on the last.
+  uLE(() => {
+    let alive = true;
+    const run = () => {
+      const P = probeRef.current;
+      if (!alive || !P) return;
+      const first = P.querySelector(".lh-probe--first"), cont = P.querySelector(".lh-probe--cont");
+      const top = (el, page) => { let y = 0; while (el && el !== page) { y += el.offsetTop; el = el.offsetParent; } return y; };
+      const avail = (page) => top(page.querySelector(".tdsc__foot"), page) - 28 - top(page.querySelector(".lh__body"), page) - 4;
+      const pm = first.querySelector(".lh__body p");
+      const sg = first.querySelector(".lh__signoff");
+      const signH = sg.offsetHeight + 28;
+      const A1 = avail(first), AN = avail(cont), GAP = 8;
+      const hOf = (txt) => { pm.textContent = txt; return pm.offsetHeight; };
+      const out = [[]];
+      let rem = A1;
+      const q = paras.slice();
+      let guard = 0;
+      while (q.length && guard++ < 4000) {
+        const txt = q.shift();
+        const cur = out[out.length - 1];
+        const gap = cur.length ? GAP : 0;
+        if (gap + hOf(txt) <= rem) { cur.push(txt); rem -= gap + hOf(txt); continue; }
+        let placed = false;
+        for (let level = 0; level < 3 && !placed; level++) {
+          const toks = lhTokens(txt, level);
+          if (toks.length < 2) continue;
+          let lo = 1, hi = toks.length - 1, best = 0;
+          while (lo <= hi) {
+            const mid = (lo + hi) >> 1;
+            if (gap + hOf(toks.slice(0, mid).join("").trim()) <= rem) { best = mid; lo = mid + 1; } else hi = mid - 1;
+          }
+          if (best > 0) {
+            cur.push(toks.slice(0, best).join("").trim());
+            q.unshift(toks.slice(best).join("").trim());
+            placed = true;
+          } else if (cur.length) break; // try the whole paragraph on a fresh page
+        }
+        if (!placed) {
+          if (!cur.length) { cur.push(txt); rem = 0; } // cannot break further: keep it
+          else q.unshift(txt);
+        }
+        out.push([]);
+        rem = AN;
+      }
+      // The signature never stands alone: if it does not fit under the last
+      // paragraph, that paragraph moves to the next page with it.
+      if (signH > rem) {
+        const last = out[out.length - 1];
+        if (last.length > 1) out.push([last.pop()]);
+        else out.push([]);
+      }
+      pm.textContent = "";
+      const next = JSON.stringify(out);
+      setPlan((cur) => (cur && JSON.stringify(cur) === next ? cur : out));
+    };
+    run();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(run);
+    return () => { alive = false; };
+  }, [body, recipient, subject, date, ref, signer, signerTitle, L, descriptor]);
 
-      <div className="lh">
-        {/* ── Meta strip: date, ref ─────── */}
-        <div className="lh__meta">
-          <span className="lh__meta-pair"><b>{LH.date}</b><span>{date}</span></span>
-          <span className="lh__meta-pair"><b>{LH.ref}</b><span>{ref}</span></span>
-        </div>
+  const pages = plan || [paras];
+  const total = pages.length;
 
-        {/* ── Recipient + Subject ────────────────── */}
-        <div className="lh__address">
-          <div className="lh__lbl">{LH.to}</div>
-          <div className="lh__to">{recipient}</div>
-        </div>
-        <div className="lh__subject">
-          <div className="lh__lbl">{LH.re}</div>
-          <div className="lh__re">{subject}</div>
-        </div>
-
-        {/* ── Body ──────────────────────────────── */}
-        <div className="lh__body">{body.split("\n").map((p, i) => <p key={i}>{p}</p>)}</div>
-
-        {/* ── Closing & signature block ─────────── */}
-        <div className="lh__signoff">
-          <div className="lh__closing">{LH.closing}</div>
-          <div className="lh__sig-space" />
-          <div className="lh__signer">{signer}</div>
-          <div className="lh__signed-by">{signerTitle}</div>
+  const Masthead = () =>
+  <header className="tdsc__head">
+      <div className="tdsc__head-brand">
+        <img src="assets/logo-mark-transparent.png" alt="" className="tdsc__head-logo" />
+        <div>
+          <div className="tdsc__head-name">TOUCHSTONE</div>
+          <div className="tdsc__head-sub">{descriptor}</div>
         </div>
       </div>
+      <ul className="tdsc__head-bullets">
+        {(addr.bullets || []).map((b, i) => <li key={i}>{b}</li>)}
+      </ul>
+    </header>;
+  const Footer = () =>
+  <footer className="tdsc__foot">
+      <div className="tdsc__foot-brand">TOUCHSTONE</div>
+      <div className="tdsc__foot-lines">
+        {addr.addressLabel && <div><b>{addr.addressLabel}</b> {addr.address}</div>}
+        {addr.telLabel && <div><b>{addr.telLabel}</b> {addr.tel}</div>}
+        {addr.webLabel && <div><b>{addr.webLabel}</b> <span className="tdsc__foot-web">{addr.web}</span></div>}
+      </div>
+    </footer>;
+  const Opening = () =>
+  <>
+      <div className="lh__meta">
+        <span className="lh__meta-pair"><b>{LH.date}</b><span>{date}</span></span>
+        <span className="lh__meta-pair"><b>{LH.ref}</b><span>{ref}</span></span>
+      </div>
+      <div className="lh__address">
+        <div className="lh__lbl">{LH.to}</div>
+        <div className="lh__to">{recipient}</div>
+      </div>
+      <div className="lh__subject">
+        <div className="lh__lbl">{LH.re}</div>
+        <div className="lh__re">{subject}</div>
+      </div>
+    </>;
+  const Signoff = () =>
+  <div className="lh__signoff">
+      <div className="lh__closing">{LH.closing}</div>
+      <div className="lh__sig-space" />
+      <div className="lh__signer">{signer}</div>
+      <div className="lh__signed-by">{signerTitle}</div>
+    </div>;
+  const Cont = ({ n }) =>
+  <div className="lh__cont">
+      <span>{subject}</span>
+      <span>{ED.lh_cont || "continued"} · {n} / {total}</span>
+    </div>;
 
-      {/* ── Footer — TDS contact strip in selected language ─────── */}
-      <footer className="tdsc__foot">
-        <div className="tdsc__foot-brand">TOUCHSTONE</div>
-        <div className="tdsc__foot-lines">
-          {addr.addressLabel && <div><b>{addr.addressLabel}</b> {addr.address}</div>}
-          {addr.telLabel && <div><b>{addr.telLabel}</b> {addr.tel}</div>}
-          {addr.webLabel && <div><b>{addr.webLabel}</b> <span className="tdsc__foot-web">{addr.web}</span></div>}
+  return (
+    <div className="lh-stack">
+      {total > 1 && <p className="lh-status" data-export-ignore="">{((window.TS_I18N?.[uiLang || L]?.ui?.ed || ED).lh_pages || "The letter runs to {n} pages.").replace("{n}", total)}</p>}
+      {pages.map((ps, i) =>
+      <div key={i} className="tp tp--a4 lh-page">
+          <Masthead />
+          <div className="lh">
+            {i === 0 ? <Opening /> : <Cont n={i + 1} />}
+            {ps.length > 0 && <div className="lh__body">{ps.map((p, j) => <p key={j}>{p}</p>)}</div>}
+            {i === total - 1 && <Signoff />}
+          </div>
+          <Footer />
         </div>
-      </footer>
+      )}
+      {/* Hidden measuring pages (same layout, never exported). */}
+      <div className="lh-probe" ref={probeRef} aria-hidden="true">
+        <div className="lh-page lh-probe--first">
+          <Masthead />
+          <div className="lh"><Opening /><div className="lh__body"><p /></div><Signoff /></div>
+          <Footer />
+        </div>
+        <div className="lh-page lh-probe--cont">
+          <Masthead />
+          <div className="lh"><Cont n={2} /><div className="lh__body"><p /></div></div>
+          <Footer />
+        </div>
+      </div>
     </div>);
 
 }
-// Deterministic 21×21 fake QR rendered to a data: URL — used as fallback
-// content inside the <image-slot>, so an unfilled card still prints with a
-// scannable-looking placeholder while preserving "drop to replace, clear to
-// remove" UX. The pattern matches the original QRPlaceholder algorithm.
-const QR_PLACEHOLDER_SVG_URL = (() => {
-  const N = 21;
-  const finder = (gx, gy) => (x, y) => {
-    const dx = x - gx,dy = y - gy;
-    if (dx < 0 || dy < 0 || dx > 6 || dy > 6) return null;
-    if (dx === 0 || dx === 6 || dy === 0 || dy === 6) return 1;
-    if (dx >= 2 && dx <= 4 && dy >= 2 && dy <= 4) return 1;
-    return 0;
-  };
-  const finders = [finder(0, 0), finder(N - 7, 0), finder(0, N - 7)];
-  const noise = (x, y) => (x * 73856093 ^ y * 19349663 ^ (x + y) * 83492791) >>> 5 & 1;
-  let rects = "";
-  for (let y = 0; y < N; y++) {
-    for (let x = 0; x < N; x++) {
-      let v = null;
-      for (const fn of finders) {const r = fn(x, y);if (r !== null) {v = r;break;}}
-      if (v === null) {
-        if (y === 6 && x >= 7 && x <= N - 8) v = x % 2 === 0 ? 1 : 0;else
-        if (x === 6 && y >= 7 && y <= N - 8) v = y % 2 === 0 ? 1 : 0;else
-        v = noise(x, y);
-      }
-      if (v === 1) rects += `<rect x="${x}" y="${y}" width="1.02" height="1.02" fill="%232C1800"/>`;
-    }
-  }
-  return `data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 ${N} ${N}' shape-rendering='crispEdges'>${rects}</svg>`;
-})();
+// Real, scannable QR code (qrcode-generator, byte mode UTF-8, ECC level M)
+// drawn as one SVG path so it stays sharp in the 600 ppi card export.
+function QRCodeSvg({ text }) {
+  const m = uM(() => {
+    try {
+      const Q = window.qrcode;
+      if (!Q || !text) return null;
+      if (Q.stringToBytesFuncs && Q.stringToBytesFuncs["UTF-8"]) Q.stringToBytes = Q.stringToBytesFuncs["UTF-8"];
+      const q = Q(0, "M");
+      q.addData(String(text));
+      q.make();
+      const n = q.getModuleCount();
+      let d = "";
+      for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) if (q.isDark(y, x)) d += "M" + x + " " + y + "h1v1h-1z";
+      return { n, d };
+    } catch (e) { return null; }
+  }, [text]);
+  if (!m) return null;
+  const qz = 2;
+  return (
+    <svg viewBox={`${-qz} ${-qz} ${m.n + 2 * qz} ${m.n + 2 * qz}`} className="bcard-back__qr-svg" role="img" aria-label={"QR: " + text}>
+      <rect x={-qz} y={-qz} width={m.n + 2 * qz} height={m.n + 2 * qz} fill="#fff" />
+      <path d={m.d} fill="currentColor" shapeRendering="crispEdges" />
+    </svg>);
+}
 
-function CardPreview({ f, lang, onField }) {
+function CardPreview({ f, lang, uiLang, onField }) {
   const L = (lang || "en").toLowerCase();
   const t = window.TS_I18N?.[L] || window.TS_I18N?.en || {};
   const productId = "bcard";
@@ -1293,13 +1487,12 @@ function CardPreview({ f, lang, onField }) {
 
   const overrides = window.TsBrochureEdit?.get?.(productId, L) || {};
   const overrideCount = Object.keys(overrides).length;
-  const ov = (k, def) => overrides[k] != null && overrides[k] !== "" ? overrides[k] : def;
+  // An override may be a deliberate blank; typing the default back removes it.
+  const ov = (k, def) => Object.prototype.hasOwnProperty.call(overrides, k) ? overrides[k] : def;
   const saveOv = (k, value, def) => {
     if (!window.TsBrochureEdit) return;
     const next = value == null ? "" : String(value);
-    // Setting next === default clears the override (setOne treats "" as clear)
-    if (next === (def == null ? "" : String(def))) window.TsBrochureEdit.setOne(productId, L, k, "");else
-    window.TsBrochureEdit.setOne(productId, L, k, next);
+    window.TsBrochureEdit.setOne(productId, L, k, next === (def == null ? "" : String(def)) ? null : next);
   };
 
   // Edit-mode toggle — persists like the brochure version
@@ -1309,13 +1502,14 @@ function CardPreview({ f, lang, onField }) {
   uE(() => {try {localStorage.setItem("ts.bcard.editmode", edit ? "1" : "0");} catch (_) {}}, [edit]);
 
   const langLabel = window.TS_I18N?.[L]?.label || L.toUpperCase();
+  const U = window.TS_I18N?.[uiLang || L]?.ui || t.ui || {}, UE = U.ed || {};
 
   // Editable text wrapper.
   //   - formKey present → value lives in parent `f` state (the form below stays in sync)
   //   - otherwise        → value lives in TsBrochureEdit("bcard", lang) override map
   const E = ({ k, formKey, def, tag = "span", multiline = false, className = "", style, anchor, ...rest }) => {
     const Tag = tag;
-    const rawValue = formKey ? f[formKey] != null && f[formKey] !== "" ? f[formKey] : def || "" : ov(k, def || "");
+    const rawValue = formKey ? f[formKey] != null ? f[formKey] : def || "" : ov(k, def || "");
     const value = rawValue == null ? "" : String(rawValue);
     const handleBlur = (e) => {
       const raw = (e.currentTarget.innerText || "").replace(/\r/g, "");
@@ -1332,8 +1526,8 @@ function CardPreview({ f, lang, onField }) {
       <Tag
         {...rest}
         key={(k || formKey) + ":" + (edit ? "e" : "v") + ":" + value}
-        className={(edit ? "br-ed " : "") + className}
-        contentEditable={edit || undefined}
+        className={(edit ? "br-ed " : "") + (multiline ? "br-ml " : "") + className}
+        contentEditable={edit ? window.TsEditMode || "true" : undefined}
         suppressContentEditableWarning
         spellCheck={false}
         data-ed-path={edit ? k || formKey : undefined}
@@ -1407,22 +1601,24 @@ function CardPreview({ f, lang, onField }) {
       {/* Edit toolbar — mirrors the brochure pattern */}
       <div className="br-edbar bcard-edbar">
         <div className="br-edbar__l">
-          <span className="ts-eyebrow">EDIT MODE · {langLabel}</span>
+          <span className="ts-eyebrow">{U.br_edit_mode || "EDIT MODE"} · {langLabel}</span>
           <label className="br-edbar__toggle">
             <input type="checkbox" checked={edit} onChange={(e) => setEdit(e.target.checked)} />
-            <span>{edit ? "ON · click any text to edit · drop a file on the QR" : "OFF · click to enable"}</span>
+            <span>{edit ? U.br_on || "ON · tap any text to edit" : U.br_off || "OFF · tap to enable editing"}</span>
           </label>
         </div>
         <div className="br-edbar__r">
           <span className="br-edbar__count">
-            {overrideCount} {overrideCount === 1 ? "manual override" : "manual overrides"} · {langLabel}
+            {overrideCount} {overrideCount === 1 ? U.br_override_1 || "manual edit" : U.br_override_n || "manual edits"} · {langLabel}
           </span>
-          <button className="ts-btn ts-btn--ghost" onClick={onResetLang} disabled={overrideCount === 0}>
-            Reset {langLabel}
-          </button>
-          <button className="ts-btn ts-btn--ghost" onClick={onResetAll}>
-            Reset all languages
-          </button>
+          {window.TsConfirmButton && <>
+            <window.TsConfirmButton className="ts-btn ts-btn--ghost" onConfirm={onResetLang} disabled={overrideCount === 0} confirmText={UE.confirm_again || "Tap again to confirm"}>
+              {(U.br_reset_lang || "Reset {lang}").replace("{lang}", langLabel)}
+            </window.TsConfirmButton>
+            <window.TsConfirmButton className="ts-btn ts-btn--ghost" onConfirm={onResetAll} confirmText={UE.confirm_again || "Tap again to confirm"}>
+              {U.br_reset_all || "Reset all languages"}
+            </window.TsConfirmButton>
+          </>}
         </div>
       </div>
 
@@ -1459,13 +1655,11 @@ function CardPreview({ f, lang, onField }) {
               <E formKey="card_title" def={(SAMPLE_CONTACT[L] || SAMPLE_CONTACT.en).card_title} tag="div" className="bcard-back__title" />
               <E formKey="card_phone" def="+886 3 349 1199" tag="div" className="bcard-back__phone" anchor="ae6566f27f-div-1099-15" />
 
-              {/* QR — placeholder SVG underneath, user-uploadable image-slot
-                   on top. When the slot is empty (no upload) the placeholder
-                   shows through; a user-dropped image covers it; clearing
-                   reveals the placeholder again. Slot persists its image
-                   via .image-slots.state.json. */}
-              <div className="bcard-back__qr" aria-label="QR code">
-                <QRPlaceholder />
+              {/* QR — a real code for the "QR code link" field; an uploaded
+                   image (e.g. a vCard or LINE QR) covers it. Empty link and
+                   no upload → no QR on the card. */}
+              <div className={"bcard-back__qr" + (String(f.card_qr || "").trim() ? "" : " is-empty")} aria-label="QR code">
+                <QRCodeSvg text={String(f.card_qr || "").trim()} />
                 <image-slot
                   id="ts-bcard-qr"
                   shape="rect"
@@ -1523,39 +1717,6 @@ function CardPreview({ f, lang, onField }) {
 
 }
 
-function QRPlaceholder() {
-  // 21×21 pseudo-QR with three finder patterns + random-looking data fill
-  const N = 21;
-  const finder = (gx, gy) => (x, y) => {
-    const dx = x - gx,dy = y - gy;
-    if (dx < 0 || dy < 0 || dx > 6 || dy > 6) return null;
-    if (dx === 0 || dx === 6 || dy === 0 || dy === 6) return 1;
-    if (dx >= 2 && dx <= 4 && dy >= 2 && dy <= 4) return 1;
-    return 0;
-  };
-  const finders = [finder(0, 0), finder(N - 7, 0), finder(0, N - 7)];
-  // simple deterministic pseudo-noise so it doesn't look like a real readable code
-  const noise = (x, y) => (x * 73856093 ^ y * 19349663 ^ (x + y) * 83492791) >>> 5 & 1;
-  const cells = [];
-  for (let y = 0; y < N; y++) {
-    for (let x = 0; x < N; x++) {
-      let v = null;
-      for (const f of finders) {const r = f(x, y);if (r !== null) {v = r;break;}}
-      if (v === null) {
-        // timing tracks
-        if (y === 6 && x >= 7 && x <= N - 8) v = x % 2 === 0 ? 1 : 0;else
-        if (x === 6 && y >= 7 && y <= N - 8) v = y % 2 === 0 ? 1 : 0;else
-        v = noise(x, y);
-      }
-      if (v === 1) cells.push(<rect key={`${x},${y}`} x={x} y={y} width="1.02" height="1.02" fill="currentColor" />);
-    }
-  }
-  return (
-    <svg viewBox={`0 0 ${N} ${N}`} className="bcard-back__qr-svg" aria-hidden="true">
-      {cells}
-    </svg>);
-
-}
 function SlidePreview({ f }) {
   return (
     <PageSurface ratio="slide">

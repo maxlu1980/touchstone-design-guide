@@ -48,9 +48,12 @@
 
 (() => {
   const STATE_FILE = '.image-slots.state.json';
-  // 2× a ~600px slot in a 1920-wide deck — retina-sharp without making the
-  // sidecar enormous. A 1200px WebP at q=0.85 is ~150-300KB.
-  const MAX_DIM = 1200;
+  // Uploads are kept at print resolution: 300 ppi for the slot's physical
+  // size on the 96-px-per-inch page layout (≈3.125 × its CSS width), at
+  // least 1200 px and at most 3600 px on the long side.
+  const MIN_DIM = 1200;
+  const MAX_DIM = 3600;
+  const PRINT_FACTOR = 300 / 96;
   // Raster formats only. SVG is excluded (can carry script; createImageBitmap
   // on SVG blobs is inconsistent). GIF is excluded because the canvas
   // re-encode keeps only the first frame, so an animated GIF would silently
@@ -71,10 +74,47 @@
   let loaded = false;
   let loadP = null;
 
+  // ── Browser persistence (IndexedDB) ─────────────────────────────────────
+  // On a static host there is no file bridge, so uploads are kept in this
+  // browser. A removed image is stored as a tombstone so a default shipped
+  // in the sidecar does not come back.
+  const IDB = (() => {
+    let dbp = null;
+    const open = () => dbp || (dbp = new Promise((res, rej) => {
+      try {
+        const r = indexedDB.open('ts-image-slots', 1);
+        r.onupgradeneeded = () => r.result.createObjectStore('slots');
+        r.onsuccess = () => res(r.result);
+        r.onerror = () => rej(r.error);
+      } catch (e) { rej(e); }
+    }));
+    const all = () => open().then((db) => new Promise((res) => {
+      const out = {};
+      try {
+        const c = db.transaction('slots', 'readonly').objectStore('slots').openCursor();
+        c.onsuccess = () => { const cur = c.result; if (cur) { out[cur.key] = cur.value; cur.continue(); } else res(out); };
+        c.onerror = () => res(out);
+      } catch (e) { res(out); }
+    })).catch(() => ({}));
+    const put = (k, v) => open().then((db) => new Promise((res) => {
+      try { const t = db.transaction('slots', 'readwrite'); t.objectStore('slots').put(v, k); t.oncomplete = res; t.onerror = res; t.onabort = res; }
+      catch (e) { res(); }
+    })).catch(() => {});
+    return { all, put };
+  })();
+  const bridge = () => window.omelette && window.omelette.writeFile;
+
   function load() {
     if (loadP) return loadP;
-    loadP = fetch(STATE_FILE)
-      .then((r) => (r.ok ? r.json() : null))
+    loadP = Promise.all([
+      fetch(STATE_FILE).then((r) => (r.ok ? r.json() : null)).catch(() => null),
+      bridge() ? Promise.resolve({}) : IDB.all(),
+    ])
+      .then(([side, local]) => {
+        const j = Object.assign({}, side && typeof side === 'object' ? side : {});
+        for (const k in local) { if (local[k] && local[k].deleted) delete j[k]; else j[k] = local[k]; }
+        return j;
+      })
       .then((j) => {
         // Merge: sidecar loses to any in-memory change that raced ahead of
         // the fetch (drop or clear) so neither is clobbered by hydration.
@@ -130,6 +170,7 @@
     if (val) { slots[id] = val; tombstones.delete(id); }
     else { delete slots[id]; if (!loaded) tombstones.add(id); }
     subs.forEach((fn) => fn());
+    if (!bridge()) { IDB.put(id, val || { deleted: true }); return; }
     // A drop is rare + high-value — write immediately so nav-away can't lose
     // it. Gate on the initial read so we don't overwrite a sidecar we haven't
     // merged yet; the merge in load() keeps this change once the read lands.
@@ -141,17 +182,31 @@
   // raw upload. Longest side is capped at 2× the slot's rendered width
   // (retina) and at MAX_DIM. WebP keeps alpha and is ~10× smaller than PNG
   // for photos, so there's no need for per-image format picking.
+  // WebP where the browser can encode it; otherwise JPEG for photos and PNG
+  // only when the image really has transparency (Safari cannot encode WebP).
   async function toDataUrl(file, targetW) {
     const bitmap = await createImageBitmap(file);
     try {
-      const cap = Math.min(MAX_DIM, Math.max(1, Math.round(targetW * 2)) || MAX_DIM);
+      const want = Math.round((targetW || 0) * PRINT_FACTOR);
+      const cap = Math.max(MIN_DIM, Math.min(MAX_DIM, want || MAX_DIM));
       const scale = Math.min(1, cap / Math.max(bitmap.width, bitmap.height));
       const w = Math.max(1, Math.round(bitmap.width * scale));
       const h = Math.max(1, Math.round(bitmap.height * scale));
       const canvas = document.createElement('canvas');
       canvas.width = w; canvas.height = h;
-      canvas.getContext('2d').drawImage(bitmap, 0, 0, w, h);
-      return canvas.toDataURL('image/webp', 0.85);
+      const g = canvas.getContext('2d');
+      g.imageSmoothingQuality = 'high';
+      g.drawImage(bitmap, 0, 0, w, h);
+      const webp = canvas.toDataURL('image/webp', 0.9);
+      if (webp.indexOf('data:image/webp') === 0) return webp;
+      let alpha = false;
+      if (file.type === 'image/png' || file.type === 'image/webp' || file.type === 'image/avif') {
+        const t = document.createElement('canvas'); t.width = t.height = 64;
+        const tg = t.getContext('2d'); tg.drawImage(bitmap, 0, 0, 64, 64);
+        const d = tg.getImageData(0, 0, 64, 64).data;
+        for (let i = 3; i < d.length; i += 4) if (d[i] < 250) { alpha = true; break; }
+      }
+      return alpha ? canvas.toDataURL('image/png') : canvas.toDataURL('image/jpeg', 0.9);
     } finally {
       bitmap.close && bitmap.close();
     }

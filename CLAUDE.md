@@ -30,6 +30,10 @@ exact pattern (underscore-separated, no spaces). The date appears LAST:
 - Product-agnostic templates (business card, letterhead, studio assets that
   promote the brand) use `GEN`. Two-component labels add the part to the
   name slot: `BucketLabel20L-PartA` / `BucketLabel20L-PartB`.
+- **Print-ready PDFs** (3 mm bleed + crop marks) add `-Bleed3mm` to the name
+  slot: `GEN_Offset_EN_Card_Sales_BusinessCard-Bleed3mm_20260526.pdf`.
+- **Language slot = the document's content language**, which can differ from
+  the interface language (Templates → Document language).
 - Applies to **PDF, DOCX, HTML and PNG exports** from the Templates surface and from
   any embedded studio (Packaging, Social). HTML source files, third-party
   imagery and design-tool working files keep their existing names.
