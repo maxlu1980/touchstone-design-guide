@@ -457,9 +457,20 @@
     );
   }
 
+  // Localised product name + subtitle exactly as the preview shows them.
+  function titleParts(p, fields, lang) {
+    const L = (lang || "en").toLowerCase();
+    const loc = (window.TS_PRODUCTS_I18N && window.TS_PRODUCTS_I18N[L] && window.TS_PRODUCTS_I18N[L][fields.product_code]) || null;
+    const viLegacy = L === "vi" ? ((window.TS_PRODUCTS_VI || {})[fields.product_code] || null) : null;
+    const auto = (window.TsAutoTranslate && window.TsAutoTranslate.get) ? window.TsAutoTranslate.get(fields.product_code, L) : null;
+    const sub = (loc && loc.subheadline) || (viLegacy && viLegacy.subtitle) || (auto && auto.subheadline) || fields.subtitle || (p && p.subheadline) || "";
+    const name = (loc && loc.name) || (viLegacy && viLegacy.name) || (auto && auto.name) || fields.product_name || (p && p.name) || "";
+    return { name, sub };
+  }
+
   /* ───────────────────────── export ───────────────────────── */
   window.TdsClassic = {
-    parseBody, buildSections, buildProductTitle,
+    parseBody, buildSections, buildProductTitle, titleParts,
     paginate, paginateByHeight,
     TdsClassicPreview, TdsSectionsEditor,
     PAGE_BUDGET_FIRST, PAGE_BUDGET, A4_PAGE_HEIGHT_PX,

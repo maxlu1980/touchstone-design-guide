@@ -394,102 +394,61 @@ function ImagerySection({ t }) {
 }
 
 // ──────────────────────────────────────────────────────────── TEMPLATES ──
-// Filename convention for PDF/DOC exports (see CLAUDE.md):
-//   <product_article_code>_<print_type>_<lang>_<media>_<audience>_<YYYYMMDD>_<name>
-// Each template kind maps to a print_type / media / audience / name default.
+// File names follow CLAUDE.md:
+//   <product_article_code>_<print_type>_<lang>_<media>_<audience>_<name>_<YYYYMMDD>
 const TEMPLATE_NAMING = {
-  brochure: { printType: "Offset", media: "Brochure", audience: "Spec", name: "Brochure" },
-  specsheet: { printType: "Digital", media: "SpecSheet", audience: "Engineer", name: "SpecSheet" },
-  letterhead: { printType: "Digital", media: "Letterhead", audience: "Internal", name: "Letterhead" },
+  brochure: { printType: "Offset", media: "Brochure", audience: "Spec", name: "ProductBrochure" },
+  specsheet: { printType: "Digital", media: "Datasheet", audience: "Engineer", name: "TDS" },
+  letterhead: { printType: "Laser", media: "Letterhead", audience: "Internal", name: "Letter" },
   businesscard: { printType: "Offset", media: "Card", audience: "Sales", name: "BusinessCard" },
-  label20: { printType: "Flexo", media: "Label", audience: "EndUser", name: "BucketLabel20L" },
-  studio: { printType: "Digital", media: "Web", audience: "EndUser", name: "SocialStudio" },
+  label20: { printType: "Label", media: "Label", audience: "EndUser", name: "BucketLabel20L" },
+  studio: { printType: "Digital", media: "Social", audience: "EndUser", name: "Social" },
   invitation: { printType: "Digital", media: "Invitation", audience: "Distributor", name: "Invitation" }
 };
+// Which page surfaces each template exports, and how they are sized.
+const EXPORT_KIND = { t_brochure: "a4", t_specsheet: "a4", t_word: "a4", t_letterhead: "a4", t_businesscard: "card", t_label20: "label", t_studio: "studio", t_invitation: "invite" };
+const EXPORT_SEL = { a4: ".tp.tp--a4", card: ".tp.tp--card", label: ".tp.tp--label", studio: ".tp.tp--studio", invite: ".tp.tp--invite" };
 
-function _ts_ymd() {
-  const d = new Date();
-  const p = (n) => String(n).padStart(2, "0");
-  return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}`;
-}
-
-function _ts_productCode(code) {
-  const cleaned = String(code || "GEN").replace(/[^A-Za-z0-9-]+/g, "").toUpperCase();
-  return cleaned || "GEN";
-}
-
-function buildExportStem(active, code, lang) {
-  // <product_article_code>_<print_type>_<lang>_<media>_<audience>_<name>_<YYYYMMDD>
-  const kind = String(active || "template").replace(/^t_/, "");
+function exportStem(active, f, lang, el) {
+  const E = window.TsExport;
+  const kind = String(active || "").replace(/^t_/, "");
   const meta = TEMPLATE_NAMING[kind] || { printType: "Digital", media: "Web", audience: "Internal", name: kind || "Template" };
-  const langCode = String(lang || "en").toUpperCase();
-  return [
-  _ts_productCode(code),
-  meta.printType,
-  langCode,
-  meta.media,
-  meta.audience,
-  meta.name,
-  _ts_ymd()].
-  join("_");
+  const safe = (v) => String(v || "").replace(/[^A-Za-z0-9]+/g, "");
+  if (active === "t_studio" || active === "t_invitation") {
+    const ds = el ? el.dataset : {};
+    const mkt = (active === "t_studio" ? window.SS_MARKETS : window.IS_MARKETS || []).find((m) => m.id === ds.market);
+    const L = (E && E.MARKET_LANG[ds.market]) || (E ? E.langCode(lang) : "EN");
+    const mcode = mkt ? mkt.code : String(ds.market || "XX").toUpperCase();
+    let name = meta.name, code = "GEN", media = meta.media, printType = meta.printType;
+    if (active === "t_studio") {
+      const plat = (window.SS_PLATFORMS || []).find((x) => x.id === ds.platform);
+      name = `Social-${plat ? safe(plat.label) + "-" + safe(plat.sub) : "Asset"}-${mcode}`;
+      code = ds.product || "GEN";
+    } else {
+      const fmt = (window.IS_FORMATS || []).find((x) => x.id === ds.format);
+      const ev = (window.IS_EVENTS || []).find((x) => x.id === ds.event);
+      name = `Invitation-${ev ? safe(ev.label) : "Event"}-${fmt ? safe(fmt.label) : "Format"}-${mcode}`;
+      if (fmt && fmt.group === "PRINT") { media = "Card"; }
+      else if (fmt && fmt.id === "banner") { media = "Email"; }
+    }
+    return E.stem({ code, printType, lang: L, media, audience: meta.audience, name });
+  }
+  const code = NO_PRODUCT_KINDS.has(active) ? "GEN" : f.product_code;
+  let name = meta.name;
+  const part = String(f.label_part || "").trim().toUpperCase();
+  if (active === "t_label20" && (part === "A" || part === "B")) name += "-Part" + part;
+  return E.stem({ code, printType: meta.printType, lang: E.langCode(lang), media: meta.media, audience: meta.audience, name });
 }
 
-// Studio asset filename — also follows the project naming convention. The
-// platform/market context that previously lived in the filename now folds
-// into the <name> slot.
-// Example: GEN_Digital_EN_Web_EndUser_Studio-TikTok-Vertical-TW_20260526
-function buildStudioStem(lang) {
-  const tp = typeof document !== "undefined" ?
-  document.querySelector(".tmpl-canvas .tp.tp--studio") :
-  null;
-  const platId = tp ? tp.dataset.platform || "" : "";
-  const marketId = tp ? tp.dataset.market || "" : "";
-  const plat = (window.SS_PLATFORMS || []).find((p) => p.id === platId);
-  const mkt = (window.SS_MARKETS || []).find((m) => m.id === marketId);
-  const safe = (s) => String(s || "").replace(/[^A-Za-z0-9]+/g, "");
-  const platName = plat ? `${safe(plat.label)}-${safe(plat.sub)}` : "Platform";
-  const marketCode = mkt ? mkt.code : (marketId || "Market").toUpperCase();
-  const langCode = String(lang || "en").toUpperCase();
-  const meta = TEMPLATE_NAMING.studio;
-  return [
-  "GEN",
-  meta.printType,
-  langCode,
-  meta.media,
-  meta.audience,
-  `Studio-${platName}-${marketCode}`,
-  _ts_ymd()].
-  join("_");
-}
-
-// Invitation studio asset filename — folds event type and market into
-// the <name> slot. Example: GEN_Digital_EN_Invitation_Distributor_Invitation-Opening-A5Card-TW_20260528
-function buildInvitationStem(lang) {
-  const tp = typeof document !== "undefined" ?
-  document.querySelector(".tmpl-canvas .tp.tp--invite") :
-  null;
-  const fmtId = tp ? tp.dataset.format || "" : "";
-  const marketId = tp ? tp.dataset.market || "" : "";
-  const eventId = tp ? tp.dataset.event || "" : "";
-  const fmt = (window.IS_FORMATS || []).find((f) => f.id === fmtId);
-  const mkt = (window.IS_MARKETS || []).find((m) => m.id === marketId);
-  const ev = (window.IS_EVENTS || []).find((e) => e.id === eventId);
-  const safe = (s) => String(s || "").replace(/[^A-Za-z0-9]+/g, "");
-  const fmtName = fmt ? safe(fmt.label) : "Format";
-  const evName = ev ? safe(ev.label) : "Event";
-  const marketCode = mkt ? mkt.code : (marketId || "Market").toUpperCase();
-  const langCode = String(lang || "en").toUpperCase();
-  const meta = TEMPLATE_NAMING.invitation;
-  return [
-  "GEN",
-  meta.printType,
-  langCode,
-  meta.media,
-  meta.audience,
-  `Invitation-${evName}-${fmtName}-${marketCode}`,
-  _ts_ymd()].
-  join("_");
-}
+// Localised export button labels and hints.
+const EXPORT_UI = {
+  en: { print: "Print · vector PDF", pdf: "Download a print-resolution PDF — works on phones, tablets and computers", printHint: "Open the print dialog to save a text-selectable vector PDF (best on a computer)", doc: "Download an editable Word document (.docx)", html: "Download a single self-contained HTML file", png: "Download a PNG at the platform's native resolution" },
+  zh: { print: "列印・向量 PDF", pdf: "下載印刷解析度 PDF——手機、平板、電腦皆可使用", printHint: "開啟列印對話框，另存為可選取文字的向量 PDF（建議使用電腦）", doc: "下載可編輯的 Word 文件（.docx）", html: "下載單一、可離線開啟的 HTML 檔", png: "以平台原生解析度下載 PNG" },
+  ja: { print: "印刷・ベクター PDF", pdf: "印刷解像度の PDF をダウンロード（スマホ・タブレット・PC 対応）", printHint: "印刷ダイアログを開き、文字を選択できるベクター PDF として保存（PC 推奨）", doc: "編集可能な Word 文書（.docx）をダウンロード", html: "単一ファイルの HTML（オフライン表示可）をダウンロード", png: "各プラットフォームのネイティブ解像度で PNG をダウンロード" },
+  vi: { print: "In · PDF vector", pdf: "Tải PDF độ phân giải in — dùng được trên điện thoại, máy tính bảng và máy tính", printHint: "Mở hộp thoại in để lưu PDF vector có thể chọn chữ (nên dùng máy tính)", doc: "Tải tài liệu Word có thể chỉnh sửa (.docx)", html: "Tải một tệp HTML độc lập (mở được khi ngoại tuyến)", png: "Tải PNG theo độ phân giải gốc của nền tảng" },
+  ms: { print: "Cetak · PDF vektor", pdf: "Muat turun PDF resolusi cetakan — berfungsi pada telefon, tablet dan komputer", printHint: "Buka dialog cetak untuk menyimpan PDF vektor yang teksnya boleh dipilih (terbaik pada komputer)", doc: "Muat turun dokumen Word boleh sunting (.docx)", html: "Muat turun satu fail HTML lengkap (boleh dibuka luar talian)", png: "Muat turun PNG pada resolusi asal platform" }
+};
+const exportUI = (lang) => EXPORT_UI[String(lang || "en").slice(0, 2)] || EXPORT_UI.en;
 
 function TemplatesSection({ t, lang: langProp }) {
   const lang = langProp || typeof document !== "undefined" && document.documentElement.lang || "en";
@@ -610,6 +569,49 @@ function TemplatesSection({ t, lang: langProp }) {
     return () => {cancelled = true;};
   }, [lang, fields.product_code]);
 
+  // One entry point for every export button.
+  const runExport = (fmt, btn) => {
+    const E = window.TsExport;
+    const kind = EXPORT_KIND[active];
+    const root = document.querySelector(".tmpl-canvas");
+    if (!E || !kind || !root) return;
+    let els = [...root.querySelectorAll(EXPORT_SEL[kind])];
+    if (kind !== "a4" && kind !== "card") els = els.slice(0, 1);
+    if (!els.length) return;
+    const stemName = exportStem(active, fields, lang, els[0]);
+    const contentLang = els[0].getAttribute("lang") || E.langBcp(lang);
+    const pages = els.map((el) => ({ el, spec: E.specFor(kind, el, { lang: contentLang }) }));
+    const p = window.TS_PRODUCT_BY_ID?.[fields.product_code] || {};
+    const subject = NO_PRODUCT_KINDS.has(active) ? "Touchstone Paint Group" : `Touchstone ${p.id || ""} ${p.name || ""}`.trim();
+    if (fmt === "print") { E.printVector({ pages, title: stemName, lang: contentLang }); return; }
+    E.run(btn, fmt === "doc" ? "DOCX" : fmt.toUpperCase(), async (progress) => {
+      if (fmt === "pdf") {
+        await E.pdf({ pages, filename: stemName + ".pdf", title: stemName, subject, keywords: "Touchstone", lang: contentLang, onProgress: progress, quality: kind === "studio" || kind === "invite" ? 0.92 : 0.95 });
+      } else if (fmt === "png") {
+        await E.png({ el: pages[0].el, spec: pages[0].spec, filename: stemName + ".png" });
+      } else if (fmt === "html") {
+        await E.html({ pages, filename: stemName + ".html", title: stemName, lang: contentLang });
+      } else if (fmt === "doc") {
+        const L = (lang || "en").toLowerCase();
+        const i18n = window.TS_I18N?.[L] || window.TS_I18N?.en || {};
+        const rights = i18n.templates?.doc?.rights || "All rights reserved.";
+        const copyright = `© ${new Date().getFullYear()} Touchstone Paint Group Ltd. ${rights}`;
+        const addr = window.TS_TDS_ADDR?.[L] || window.TS_TDS_ADDR?.en || {};
+        let blob;
+        if (active === "t_letterhead") {
+          const m = letterheadModel(fields, L);
+          blob = await window.TsDocx.letter({ lang: L, addr: { ...addr, descriptor: m.descriptor }, labels: { date: m.LH.date, ref: m.LH.ref, to: m.LH.to, re: m.LH.re },
+            date: m.date, ref: m.ref, recipient: m.recipient, subject: m.subject, bodyText: m.body, closing: m.LH.closing,
+            signer: m.signer, signerTitle: m.signerTitle, copyright, title: stemName });
+        } else {
+          const tp = window.TdsClassic.titleParts(p, fields, L);
+          blob = await window.TsDocx.tds({ lang: L, code: fields.product_code, name: tp.name, sub: tp.sub, sections: tdsSections, addr, copyright, title: stemName });
+        }
+        await E.save(blob, stemName + ".docx");
+      }
+    });
+  };
+
   const formatsFor = (k) => ({
     t_brochure: ["pdf", "html"],
     t_specsheet: ["pdf", "doc", "html"],
@@ -654,113 +656,25 @@ function TemplatesSection({ t, lang: langProp }) {
             </div>
             <div className="tmpl-main__actions">
               {formatsFor(active).map((f) =>
-              <button key={f} className="ts-btn ts-btn--gold"
-              onClick={() => {
-                const code = fields.product_code || "template";
-                const stem = active === "t_studio" ?
-                buildStudioStem(lang) :
-                active === "t_invitation" ?
-                buildInvitationStem(lang) :
-                buildExportStem(active, code, lang);
-                const isA4Doc = active === "t_brochure" || active === "t_specsheet" || active === "t_letterhead" || active === "t_word";
-                if (f === "png") {
-                  // Single-canvas PNG export — grab the first .tp inside .tmpl-canvas.
-                  (async () => {
-                    try {
-                      const caps = await window.PreviewExport?.captureAll?.(".tmpl-canvas");
-                      if (!caps || !caps.length) return;
-                      const blob = await new Promise((res) => caps[0].canvas.toBlob(res, "image/png"));
-                      const a = document.createElement("a");
-                      a.href = URL.createObjectURL(blob);
-                      a.download = `${stem}.png`;
-                      document.body.appendChild(a);a.click();a.remove();
-                      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-                    } catch (err) {console.error(err);}
-                  })();
-                } else if (f === "pdf") {
-                  // Business card → vector text PDF (selectable / editable
-                  // words at any zoom + sharp vector rules / placeholder QR).
-                  // Studio → native print-to-PDF (every text element stays
-                  // as native PDF text, including CJK, via the browser's
-                  // print engine; image becomes a single embedded raster).
-                  // A4 docs (brochure, TDS, letterhead, Word) → native
-                  // multi-page print-to-PDF so the body text is editable
-                  // in any PDF tool and remains searchable in every locale.
-                  // Other templates keep the pixel-faithful capture path.
-                  // CJK locales (zh / ja / ko) bypass the jsPDF vector
-                  // business-card exporter because its built-in Helvetica /
-                  // Times fonts have no CJK glyphs (text would render as
-                  // boxes). The native print path uses system CJK fonts.
-                  const isCJK = /^(zh|ja|ko)/i.test(String(lang || ""));
-                  if (active === "t_businesscard" && !isCJK && window.BcardPdfExport) {
-                    window.BcardPdfExport.download(`${stem}.pdf`, ".tmpl-canvas");
-                  } else if (active === "t_businesscard" && window.PrintPdfExport) {
-                    window.PrintPdfExport.printCards(`${stem}.pdf`, ".tmpl-canvas");
-                  } else if (active === "t_studio" && window.SocialStudioExport) {
-                    window.SocialStudioExport.printPDF(`${stem}.pdf`);
-                  } else if (active === "t_invitation" && window.InvitationStudioExport) {
-                    window.InvitationStudioExport.printPDF(`${stem}.pdf`);
-                  } else if (isA4Doc && window.PrintPdfExport) {
-                    window.PrintPdfExport.printA4Pages(`${stem}.pdf`, ".tmpl-canvas");
-                  } else if (active === "t_label20" && window.PrintPdfExport) {
-                    // 16×10 cm editable, vector, print-ready bucket label.
-                    window.PrintPdfExport.printLabel(`${stem}.pdf`, ".tmpl-canvas");
-                  } else {
-                    window.PreviewExport?.downloadPDF?.(`${stem}.pdf`, ".tmpl-canvas");
-                  }
-                } else if (f === "doc" || f === "docx") {
-                  if (isA4Doc) {
-                    // Editable text-based Word doc for the A4 templates.
-                    window.DocxExport?.downloadEditableDOCX?.(`${stem}.docx`, ".tmpl-canvas");
-                  } else {
-                    // Image-per-page DOCX for other templates.
-                    window.PreviewExport?.downloadDOCX?.(`${stem}.docx`, ".tmpl-canvas");
-                  }
-                } else if (active === "t_specsheet" || active === "t_word") {
-                  window.TdsExport?.downloadTDS?.(f, fields, tdsSections, lang, stem);
-                } else {
-                  window.TdsExport?.downloadGeneric?.(f, fields, active, stem);
-                }
-              }}>{f.toUpperCase()}</button>
+              <button key={f} type="button" className="ts-btn ts-btn--gold"
+              title={exportUI(lang)[f] || ""}
+              onClick={(e) => runExport(f, e.currentTarget)}>{f === "doc" ? "DOCX" : f.toUpperCase()}</button>
               )}
-              <button className="ts-btn ts-btn--ghost"
-              onClick={() => {
-                const code = fields.product_code || "template";
-                const stem = active === "t_studio" ?
-                buildStudioStem(lang) :
-                active === "t_invitation" ?
-                buildInvitationStem(lang) :
-                buildExportStem(active, code, lang);
-                const isA4Doc = active === "t_brochure" || active === "t_specsheet" || active === "t_letterhead" || active === "t_word";
-                // CJK locales: route business card through native print
-                // (system CJK fonts) — jsPDF built-ins have no CJK glyphs.
-                const isCJK = /^(zh|ja|ko)/i.test(String(lang || ""));
-                if (active === "t_businesscard" && !isCJK && window.BcardPdfExport) {
-                  window.BcardPdfExport.download(`${stem}.pdf`, ".tmpl-canvas");
-                } else if (active === "t_businesscard" && window.PrintPdfExport) {
-                  window.PrintPdfExport.printCards(`${stem}.pdf`, ".tmpl-canvas");
-                } else if (active === "t_studio" && window.SocialStudioExport) {
-                  window.SocialStudioExport.printPDF(`${stem}.pdf`);
-                } else if (active === "t_invitation" && window.InvitationStudioExport) {
-                  window.InvitationStudioExport.printPDF(`${stem}.pdf`);
-                } else if (isA4Doc && window.PrintPdfExport) {
-                  window.PrintPdfExport.printA4Pages(`${stem}.pdf`, ".tmpl-canvas");
-                } else if (active === "t_label20" && window.PrintPdfExport) {
-                  window.PrintPdfExport.printLabel(`${stem}.pdf`, ".tmpl-canvas");
-                } else {
-                  window.PreviewExport?.downloadPDF?.(`${stem}.pdf`, ".tmpl-canvas");
-                }
-              }}>{t.templates.preview} ⤓ PDF</button>
+              <button type="button" className="ts-btn ts-btn--ghost ts-btn--print"
+              title={exportUI(lang).printHint}
+              onClick={(e) => runExport("print", e.currentTarget)}>{exportUI(lang).print}</button>
             </div>
           </div>
 
-          <div className="tmpl-canvas">
-            <TemplatePreview
-              kind={active}
-              fields={fields}
-              tdsSections={tdsSections}
-              lang={lang}
-              onField={(k, v) => setFields((cur) => ({ ...cur, [k]: v }))} />
+          <div className={"tmpl-canvas" + (FIT_KINDS.has(active) ? " tmpl-canvas--fit" : "")}>
+            <FitBox enabled={FIT_KINDS.has(active)} watch={active}>
+              <TemplatePreview
+                kind={active}
+                fields={fields}
+                tdsSections={tdsSections}
+                lang={lang}
+                onField={(k, v) => setFields((cur) => ({ ...cur, [k]: v }))} />
+            </FitBox>
           </div>
 
           {(active === "t_specsheet" || active === "t_word") && window.TdsClassic &&
@@ -836,6 +750,37 @@ function buildExport(kind, fmt, f) {
     return `<?xml version="1.0"?><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 595 842" width="595" height="842"><rect width="595" height="842" fill="#faf8f2"/><rect x="48" y="48" width="120" height="3" fill="#ecb000"/><text x="48" y="120" font-family="Georgia" font-size="32" fill="#000000" font-weight="700">${f.product_code}</text><text x="48" y="160" font-family="Helvetica Neue" font-size="16" fill="#3e2d01">${f.product_name}</text><text x="48" y="200" font-family="Helvetica Neue" font-size="14" fill="#3e2d01">${f.body}</text></svg>`;
   }
   return head + body + `\n\n--- TOUCHSTONE BRAND · CIS-LOCKED ---\nThis file was generated by the Touchstone Design Guide.\nFonts: Georgia (display) · Helvetica Neue (UI).\nPrimaries: #ECB000 (gold) · #3E2D01 (brown).\n`;
+}
+
+// Document pages keep one fixed layout everywhere. On narrow screens the
+// preview is scaled down visually (layout untouched) so it fits the width;
+// exports always render from the unscaled page.
+const FIT_KINDS = new Set(["t_brochure", "t_specsheet", "t_letterhead", "t_businesscard", "t_word"]);
+function FitBox({ children, enabled, watch }) {
+  const outer = uR(null), inner = uR(null);
+  const [st, setSt] = uS({ s: 1, h: null });
+  uE(() => {
+    const o = outer.current, i = inner.current;
+    if (!o || !i) return;
+    const measure = () => {
+      if (!enabled) { setSt((c) => (c.s === 1 && c.h == null ? c : { s: 1, h: null })); return; }
+      const avail = o.clientWidth;
+      const natural = i.scrollWidth;
+      const s = natural > avail + 1 ? Math.max(0.2, avail / natural) : 1;
+      const h = s < 1 ? Math.ceil(i.offsetHeight * s) : null;
+      setSt((c) => (Math.abs(c.s - s) < 0.002 && c.h === h ? c : { s, h }));
+    };
+    measure();
+    if (typeof ResizeObserver === "undefined") { window.addEventListener("resize", measure); return () => window.removeEventListener("resize", measure); }
+    const ro = new ResizeObserver(measure);
+    ro.observe(o); ro.observe(i);
+    return () => ro.disconnect();
+  }, [enabled, watch]);
+  const scaled = enabled && st.s < 1;
+  return (
+    <div ref={outer} className={"tmpl-fit" + (scaled ? " is-scaled" : "")} style={scaled ? { height: st.h } : undefined}>
+      <div ref={inner} className="tmpl-fit__inner" style={scaled ? { transform: `scale(${st.s})` } : undefined}>{children}</div>
+    </div>);
 }
 
 function TemplatePreview({ kind, fields: f, tdsSections, lang, onField }) {
@@ -1190,7 +1135,7 @@ function TdsSection({ n, title, children }) {
     </section>);
 
 }
-function LetterheadPreview({ f, lang }) {
+function letterheadModel(f, lang) {
   const L = (lang || "en").toLowerCase();
   const t = window.TS_I18N?.[L] || window.TS_I18N?.en || {};
   const br = t.templates && t.templates.brochure || {};
@@ -1241,6 +1186,11 @@ function LetterheadPreview({ f, lang }) {
   const body = (f.letter_body || f.body || "").trim() || LH.body_ph;
   const signer = (f.letter_signer || f.author || "").trim() || "TOUCHSTONE BRAND";
   const signerTitle = (f.letter_signer_title || "").trim() || LH.signed_by;
+  return { L, t, addr, descriptor, rights, LH, date, ref, recipient, subject, body, signer, signerTitle };
+}
+
+function LetterheadPreview({ f, lang }) {
+  const { addr, descriptor, LH, date, ref, recipient, subject, body, signer, signerTitle } = letterheadModel(f, lang);
 
   return (
     <div className="tp tp--a4 lh-page">
@@ -1870,7 +1820,8 @@ function LabelStudio({ f, lang }) {
   const sig = JSON.stringify([
   f.product_code, f.label_family_short, f.label_desc, f.label_ratio,
   f.label_part, f.label_weight, f.label_unit, f.label_color, f.label_made,
-  f.date, L]
+  f.label_qty, f.label_mfg, f.label_mfg_addr, f.label_dist, f.label_dist_addr,
+  f.label_food_note, f.label_shelf, f.label_ghs, f.date, L]
   );
 
   const getSrc = () => flatRef.current && flatRef.current.querySelector(".tp--label");

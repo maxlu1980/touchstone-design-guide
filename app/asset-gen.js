@@ -31,8 +31,8 @@
     });
     return _loaded[url];
   }
-  const needJsPDF = () => loadScript("https://unpkg.com/jspdf@2.5.1/dist/jspdf.umd.min.js");
-  const needJSZip = () => loadScript("https://unpkg.com/jszip@3.10.1/dist/jszip.min.js");
+  const needJsPDF = () => window.TsExport.lib("jspdf");
+  const needJSZip = () => window.TsExport.lib("jszip");
 
   // ────────── trigger ──────────
   function triggerBlob(blob, filename) {

@@ -10,7 +10,6 @@
    removable, and drop-anywhere on the canvas.
 
    Public component:  window.InvitationStudio
-   Native print PDF:  window.InvitationStudioExport.printPDF(name)
    ───────────────────────────────────────────────────────────────────── */
 (() => {
   const { useState, useRef, useEffect, useMemo, useCallback } = React;
@@ -22,8 +21,8 @@
   // but the .tp stores native w/h so the PrintPDF pipeline emits a real
   // physical page (A5 / square / banner / story).
   const FORMATS = [
-    { id: "card_a5p", group: "PRINT",   label: "A5 Card",        sub: "Portrait · 148×210mm",   glyph: "A5",  w: 1240, h: 1748, ratio: "5:7",     layout: "editorial-portrait", paper: "Coated 250 gsm · gold spot",        useCase: "Mailed / handed at event" },
-    { id: "card_a6l", group: "PRINT",   label: "A6 Card",        sub: "Landscape · 148×105mm",  glyph: "A6",  w: 1748, h: 1240, ratio: "7:5",     layout: "banner-wide",        paper: "Coated 250 gsm",                    useCase: "Place card · table card" },
+    { id: "card_a5p", group: "PRINT",   label: "A5 Card",        sub: "Portrait · 148×210mm",   glyph: "A5",  w: 1748, h: 2480, mmW: 148, mmH: 210, ratio: "5:7",     layout: "editorial-portrait", paper: "Coated 250 gsm · gold spot",        useCase: "Mailed / handed at event" },
+    { id: "card_a6l", group: "PRINT",   label: "A6 Card",        sub: "Landscape · 148×105mm",  glyph: "A6",  w: 1748, h: 1240, mmW: 148, mmH: 105, ratio: "7:5",     layout: "banner-wide",        paper: "Coated 250 gsm",                    useCase: "Place card · table card" },
     { id: "square",   group: "DIGITAL", label: "Square",         sub: "1080 · Email · Line",    glyph: "□",   w: 1080, h: 1080, ratio: "1:1",     layout: "square-poster",      paper: "Digital · email-friendly",          useCase: "Email · WhatsApp · Line" },
     { id: "story",    group: "DIGITAL", label: "Story",          sub: "1080×1920 · Vertical",   glyph: "9:16", w: 1080, h: 1920, ratio: "9:16",   layout: "vertical-hero",      paper: "Digital · social story",            useCase: "IG / Line / WeChat story" },
     { id: "banner",   group: "DIGITAL", label: "Email Banner",   sub: "1920×1080 · Wide",       glyph: "16:9",w: 1920, h: 1080, ratio: "16:9",    layout: "banner-wide",        paper: "Digital · email hero",              useCase: "Email · Slide title" },
@@ -678,6 +677,11 @@
               data-format={format.id}
               data-market={market.id}
               data-event={eventId}
+              data-native-w={format.w}
+              data-native-h={format.h}
+              data-mm-w={format.mmW || undefined}
+              data-mm-h={format.mmH || undefined}
+              lang={market.lang}
               onMouseEnter={() => setImgHover(true)}
               onMouseLeave={() => setImgHover(false)}
             >
@@ -828,77 +832,5 @@
   window.IS_EVENTS  = EVENTS;
 
   // ── EDITABLE PDF EXPORT (native print, system CJK fonts) ─────────────
-  function printEditablePDF(filename) {
-    const tp = document.querySelector(".tmpl-canvas .tp.tp--invite");
-    if (!tp) { console.warn("[InvitationStudioExport] no .tp.tp--invite found"); return; }
-
-    const tpClone = tp.cloneNode(true);
-    tpClone.querySelectorAll("[data-html2canvas-ignore]").forEach((n) => n.remove());
-
-    const w = tp.offsetWidth, h = tp.offsetHeight;
-    const ratio = w / h;
-    let pageW, pageH;
-    if (ratio >= 1) { pageW = 210; pageH = pageW / ratio; }
-    else            { pageH = 210; pageW = pageH * ratio; }
-
-    const cssLinks = [...document.querySelectorAll('link[rel="stylesheet"]')]
-      .map((l) => `<link rel="stylesheet" href="${l.href}">`).join("\n");
-
-    const lang = document.documentElement.lang || "en";
-
-    const printHtml = `<!doctype html>
-<html lang="${lang}">
-<head>
-<meta charset="utf-8">
-<title>${filename.replace(/\.pdf$/i, "")}</title>
-<base href="${location.href}">
-${cssLinks}
-<style>
-  @page { size: ${pageW.toFixed(2)}mm ${pageH.toFixed(2)}mm; margin: 0; }
-  html, body { margin: 0; padding: 0; background: #ffffff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  body { display: grid; place-items: center; min-height: 100vh; }
-  .tp.tp--invite {
-    width: ${pageW.toFixed(2)}mm !important;
-    height: ${pageH.toFixed(2)}mm !important;
-    max-width: none !important;
-    aspect-ratio: auto !important;
-    box-shadow: none !important;
-    container-type: inline-size;
-    container-name: iv;
-  }
-  @media print {
-    .ss-imghover, .ss-dropveil, .ss-stage__board-foot { display: none !important; }
-  }
-</style>
-</head>
-<body>${tpClone.outerHTML}</body>
-</html>`;
-
-    const iframe = document.createElement("iframe");
-    iframe.setAttribute("aria-hidden", "true");
-    iframe.style.cssText = "position:fixed;left:-9999px;top:0;width:794px;height:1123px;border:0;pointer-events:none;";
-    iframe.srcdoc = printHtml;
-    document.body.appendChild(iframe);
-
-    const launch = () => {
-      try {
-        const win = iframe.contentWindow;
-        if (!win) return;
-        const imgs = [...win.document.images];
-        const ready = Promise.all(imgs.map((im) => (im.complete ? Promise.resolve() : new Promise((r) => { im.onload = im.onerror = () => r(); }))));
-        ready.then(() => {
-          setTimeout(() => {
-            win.focus(); win.print();
-            setTimeout(() => iframe.remove(), 30000);
-          }, 250);
-        });
-      } catch (err) {
-        console.error("[InvitationStudioExport] print failed", err);
-        iframe.remove();
-      }
-    };
-    iframe.addEventListener("load", launch, { once: true });
-  }
-
-  window.InvitationStudioExport = { printPDF: printEditablePDF };
+  // Export (PNG / PDF / print) is handled by app/export-core.js.
 })();

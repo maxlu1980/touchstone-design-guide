@@ -18,26 +18,16 @@
 (function () {
   const { useState, useEffect, useRef, useCallback, useMemo } = React;
 
-  // ── html2canvas loader (shared CDN, matches preview-export) ──────────────
-  let _h2cPromise = null;
+  // ── html2canvas (vendored, shared with the export engine) ────────────────
   function ensureH2C() {
-    if (window.html2canvas) return Promise.resolve(window.html2canvas);
-    if (_h2cPromise) return _h2cPromise;
-    _h2cPromise = new Promise((res, rej) => {
-      const s = document.createElement("script");
-      s.src = "https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js";
-      s.crossOrigin = "anonymous";
-      s.onload = () => res(window.html2canvas);
-      s.onerror = () => rej(new Error("html2canvas failed to load"));
-      document.head.appendChild(s);
-    });
-    return _h2cPromise;
+    if (window.TsExport) return window.TsExport.lib("html2canvas");
+    return Promise.reject(new Error("Export engine not loaded"));
   }
 
   // ── Pail photos, loaded once each (cached by src) ────────────────────────
   const _imgCache = {};
   function ensureBucket(src) {
-    if (_imgCache[src]) return _imgCache[src];
+    if (_imgCache[src]) return _imgCache[src].catch(() => { delete _imgCache[src]; return ensureBucket(src); });
     _imgCache[src] = new Promise((res, rej) => {
       const img = new Image();
       img.crossOrigin = "anonymous";
@@ -445,9 +435,11 @@
         const [h2c, bucket] = await Promise.all([ensureH2C(), ensureBucket(prof.src)]);
         bucketRef.current = bucket;
         if (my !== seq.current) return;
-        const label = await h2c(el, {
-          backgroundColor: "#ffffff", scale: 2, useCORS: true, allowTaint: true, logging: false,
-        });
+        // Capture an unscaled off-screen copy (the on-screen label may be
+        // scaled down to fit a phone), at 1440 px wide.
+        const label = window.TsExport
+          ? await window.TsExport.capture(el, Object.assign(window.TsExport.specFor("label", el), { outW: 1440 }))
+          : await h2c(el, { backgroundColor: "#ffffff", scale: 2, useCORS: true, logging: false });
         if (my !== seq.current) return;
         labelBmp.current = label;
         compose(canvas, bucket, label, posRef.current, prof, geo);

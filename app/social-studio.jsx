@@ -687,6 +687,10 @@
               style={{ width: dims.W, height: dims.H, "--ss-w": platform.w, "--ss-h": platform.h }}
               data-platform={platform.id}
               data-market={market.id}
+              data-native-w={platform.w}
+              data-native-h={platform.h}
+              data-product={picked.isBrand ? "" : ((productCodeOverrides[localProductId] != null ? productCodeOverrides[localProductId] : picked.id) || "")}
+              lang={market.lang}
               onMouseEnter={() => setImgHover(true)}
               onMouseLeave={() => setImgHover(false)}
             >
@@ -838,102 +842,5 @@
   // is embedded as a single PNG/JPEG. CSS backdrop-filter may render as
   // a slightly stronger overlay in print — acceptable trade-off for full
   // text-editability.
-  function printEditablePDF(filename) {
-    const tp = document.querySelector(".tmpl-canvas .tp.tp--studio");
-    if (!tp) {
-      console.warn("[SocialStudioExport] no .tp.tp--studio found");
-      return;
-    }
-
-    // Strip transient UI overlays (hover panel, drop veil) — they're
-    // tagged with data-html2canvas-ignore, but we want them gone too.
-    const tpClone = tp.cloneNode(true);
-    tpClone.querySelectorAll("[data-html2canvas-ignore]").forEach((n) => n.remove());
-
-    // Compute mm page size from on-screen aspect — long edge fixed to
-    // 210 mm so even 9:16 stays a comfortable physical page.
-    const w = tp.offsetWidth;
-    const h = tp.offsetHeight;
-    const ratio = w / h;
-    let pageW, pageH;
-    if (ratio >= 1) { pageW = 210; pageH = pageW / ratio; }
-    else            { pageH = 210; pageW = pageH * ratio; }
-
-    // Collect every stylesheet href from the host document so the print
-    // page renders with the exact same CSS. We resolve to absolute URLs
-    // because srcdoc resolves relative paths against the parent base.
-    const cssLinks = [...document.querySelectorAll('link[rel="stylesheet"]')]
-      .map((l) => `<link rel="stylesheet" href="${l.href}">`)
-      .join("\n");
-
-    const lang = document.documentElement.lang || "en";
-
-    const printHtml = `<!doctype html>
-<html lang="${lang}">
-<head>
-<meta charset="utf-8">
-<title>${filename.replace(/\.pdf$/i, "")}</title>
-<base href="${location.href}">
-${cssLinks}
-<style>
-  @page { size: ${pageW.toFixed(2)}mm ${pageH.toFixed(2)}mm; margin: 0; }
-  html, body {
-    margin: 0; padding: 0; background: #ffffff;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
-  }
-  body { display: grid; place-items: center; min-height: 100vh; }
-  .tp.tp--studio {
-    width: ${pageW.toFixed(2)}mm !important;
-    height: ${pageH.toFixed(2)}mm !important;
-    max-width: none !important;
-    aspect-ratio: auto !important;
-    box-shadow: none !important;
-    container-type: inline-size;
-    container-name: ss;
-  }
-  /* Print engines often don't honour backdrop-filter; the overlay
-     colours still print via their alpha so type stays readable. */
-  @media print {
-    .ss-imghover, .ss-dropveil, .ss-stage__board-foot { display: none !important; }
-  }
-</style>
-</head>
-<body>${tpClone.outerHTML}</body>
-</html>`;
-
-    const iframe = document.createElement("iframe");
-    iframe.setAttribute("aria-hidden", "true");
-    // Off-screen but with real dimensions so the iframe has a viewport
-    // for layout (browsers won't paginate a 0×0 iframe). The @page rule
-    // overrides physical sizing at print-time.
-    iframe.style.cssText = "position:fixed;left:-9999px;top:0;width:794px;height:1123px;border:0;pointer-events:none;";
-    iframe.srcdoc = printHtml;
-    document.body.appendChild(iframe);
-
-    const launch = () => {
-      try {
-        const win = iframe.contentWindow;
-        if (!win) return;
-        // Wait for images inside the iframe before printing.
-        const imgs = [...win.document.images];
-        const ready = Promise.all(imgs.map((im) => (im.complete ? Promise.resolve() : new Promise((r) => { im.onload = im.onerror = () => r(); }))));
-        ready.then(() => {
-          // Give fonts + layout a tick to settle, then print.
-          setTimeout(() => {
-            win.focus();
-            win.print();
-            // Clean up after the print dialog closes / save completes.
-            setTimeout(() => iframe.remove(), 30000);
-          }, 250);
-        });
-      } catch (err) {
-        console.error("[SocialStudioExport] print failed", err);
-        iframe.remove();
-      }
-    };
-    iframe.addEventListener("load", launch, { once: true });
-  }
-
-  window.SocialStudioExport = { printPDF: printEditablePDF };
+  // Export (PNG / PDF / print) is handled by app/export-core.js.
 })();
