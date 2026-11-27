@@ -44,13 +44,14 @@ const MULTILINE_KEYS = new Set(["body", "letter_body", "label_mfg_addr", "label_
 function visibleFieldKeys(kind, fields) {
   if (FIELD_SCHEMAS[kind]) return FIELD_SCHEMAS[kind];
   // Default schemas exclude template-only fields so they don't pollute other editors.
-  return Object.keys(fields).filter((k) => !TEMPLATE_ONLY_KEYS.has(k));
+  return Object.keys(fields).filter((k) => !TEMPLATE_ONLY_KEYS.has(k) && k.charAt(0) !== "_");
 }
 const NO_PRODUCT_KINDS = new Set(["t_businesscard", "t_letterhead", "t_studio", "t_invitation"]);
 
 // ─────────────────────────────────────────────────────────────── HOME ──
 function HomeSection({ t, go }) {
   const [headline, sub] = t.home.title.split("\n");
+  const MI = (t.ui && t.ui.map) || {};
   return (
     <div className="page page--home">
       <header className="hero">
@@ -98,13 +99,13 @@ function HomeSection({ t, go }) {
         </div>
         <div className="map__grid">
           {[
-          { k: "logo", n: "01", title: t.nav.logo, items: ["Wordmark", "Monogram", "Mono · dark/light", "Clear-space", "Don't-do"] },
-          { k: "color", n: "02", title: t.nav.color, items: ["4 official Pantones", "Gold scale", "Olive scale", "Neutral grey scale", "Build values"] },
-          { k: "type", n: "03", title: t.nav.type, items: ["Display · Georgia", "UI · Helvetica Neue", "Five-step scale", "Spine label", "Eyebrow caps"] },
-          { k: "imagery", n: "04", title: t.nav.imagery, items: ["Hero photography", "Application shots", "Product still-life", "Mood reference"] },
-          { k: "templates", n: "05", title: t.nav.templates, items: ["Brochure · spec sheet", "Letterhead · cards", "Social · email sig", "Packing label · dieline"] },
-          { k: "downloads", n: "06", title: t.nav.downloads, items: ["AI · EPS · SVG", "PNG · JPG", "PDF · DOCX · PPTX", "Filter by family"] },
-          { k: "guidelines", n: "07", title: t.nav.guidelines, items: ["Who can use", "Don'ts", "Approval flow", "Versioning"] }].
+          { k: "logo", n: "01", title: t.nav.logo, items: MI.logo || ["Wordmark", "Monogram", "Mono · dark/light", "Clear-space", "Don't-do"] },
+          { k: "color", n: "02", title: t.nav.color, items: MI.color || ["4 official Pantones", "Gold scale", "Olive scale", "Neutral grey scale", "Build values"] },
+          { k: "type", n: "03", title: t.nav.type, items: MI.type || ["Display · Georgia", "UI · Helvetica Neue", "Five-step scale", "Spine label", "Eyebrow caps"] },
+          { k: "imagery", n: "04", title: t.nav.imagery, items: MI.imagery || ["Hero photography", "Application shots", "Product still-life", "Mood reference"] },
+          { k: "templates", n: "05", title: t.nav.templates, items: MI.templates || ["Brochure · spec sheet", "Letterhead · cards", "Social · email sig", "Packing label · dieline"] },
+          { k: "downloads", n: "06", title: t.nav.downloads, items: MI.downloads || ["AI · EPS · SVG", "PNG · JPG", "PDF · DOCX · PPTX", "Filter by family"] },
+          { k: "guidelines", n: "07", title: t.nav.guidelines, items: MI.guidelines || ["Who can use", "Don'ts", "Approval flow", "Versioning"] }].
           map((s) =>
           <article key={s.k} className="map__card" onClick={() => go(s.k)}>
               <div className="map__num">{s.n}</div>
@@ -253,10 +254,10 @@ function ColorSection({ t }) {
       <section className="color-primary">
         <div className="color-primary__head"><span className="ts-eyebrow">01 · {t.color.primaries}</span><hr className="ts-rule-gold" /></div>
         <div className="color-primary__grid color-primary__grid--quad">
-          <PrimaryCard name="Touchstone Gold" hex="#ECB000" cmyk="C0 M30 Y100 K0" pantone="PANTONE 131 C" rgb="236 176 0" copy={copy} copied={copied} fg="#3E2D01" />
-          <PrimaryCard name="Light Yellow" hex="#FEDA48" cmyk="C0 M14 Y75 K0" pantone="PANTONE 129 C" rgb="254 218 72" copy={copy} copied={copied} fg="#3E2D01" />
-          <PrimaryCard name="Dark Ochre" hex="#B47C01" cmyk="C20 M50 Y100 K15" pantone="PANTONE 1395 C" rgb="180 124 1" copy={copy} copied={copied} fg="#FEF3B8" />
-          <PrimaryCard name="Touchstone Olive" hex="#3E2D01" cmyk="C40 M50 Y100 K70" pantone="PANTONE BLACK 4 C" rgb="62 45 1" copy={copy} copied={copied} fg="#FEDA48" />
+          <PrimaryCard name="Touchstone Gold" hex="#ECB000" cmyk="C0 M30 Y100 K0" pantone="PANTONE 131 C" rgb="236 176 0" copy={copy} copied={copied} fg="#3E2D01" ui={t.ui} />
+          <PrimaryCard name="Light Yellow" hex="#FEDA48" cmyk="C0 M14 Y75 K0" pantone="PANTONE 129 C" rgb="254 218 72" copy={copy} copied={copied} fg="#3E2D01" ui={t.ui} />
+          <PrimaryCard name="Dark Ochre" hex="#B47C01" cmyk="C20 M50 Y100 K15" pantone="PANTONE 1395 C" rgb="180 124 1" copy={copy} copied={copied} fg="#FEF3B8" ui={t.ui} />
+          <PrimaryCard name="Touchstone Olive" hex="#3E2D01" cmyk="C40 M50 Y100 K70" pantone="PANTONE BLACK 4 C" rgb="62 45 1" copy={copy} copied={copied} fg="#FEDA48" ui={t.ui} />
         </div>
       </section>
 
@@ -283,12 +284,13 @@ function ColorSection({ t }) {
     </Page>);
 
 }
-function PrimaryCard({ name, hex, cmyk, pantone, rgb, copy, copied, fg }) {
+function PrimaryCard({ name, hex, cmyk, pantone, rgb, copy, copied, fg, ui }) {
+  const U = ui || {};
   return (
     <article className="primary-card" style={{ background: hex, color: fg }}>
       <div className="primary-card__top">
         <div className="primary-card__name">{name}</div>
-        <button className="primary-card__copy" onClick={() => copy(hex)}>{copied === hex ? "✓ copied" : "Copy HEX"}</button>
+        <button className="primary-card__copy" onClick={() => copy(hex)}>{copied === hex ? "✓ " + (U.copied || "Copied") : U.copy_hex || "Copy HEX"}</button>
       </div>
       <div className="primary-card__hex">{hex}</div>
       <dl className="primary-card__build">
@@ -310,6 +312,8 @@ function ScaleCell({ k, v, prefix, copy, copied, fg }) {
 
 // ─────────────────────────────────────────────────────────────── TYPE ──
 function TypeSection({ t }) {
+  const U = t.ui || {};
+  const roles = U.type_roles || ["Display / cover / product code", "Section heads", "Body", "Secondary / UI", "Spine / micro-caps"];
   return (
     <Page eyebrow={t.descriptor} title={t.type.title} lede={t.type.lede} spine={t.nav.type}>
       <section className="type-block">
@@ -335,15 +339,15 @@ function TypeSection({ t }) {
         <table className="type-scale">
           <tbody>
             {[
-            { px: 32, role: "Display / cover / product code", family: "Georgia", w: 700 },
-            { px: 24, role: "Section heads", family: "Georgia", w: 700 },
-            { px: 16, role: "Body", family: "Helvetica Neue", w: 400 },
-            { px: 14, role: "Secondary / UI", family: "Helvetica Neue", w: 400 },
-            { px: 10, role: "Spine / micro-caps", family: "Helvetica Neue", w: 700 }].
+            { px: 32, role: roles[0], family: "Georgia", w: 700 },
+            { px: 24, role: roles[1], family: "Georgia", w: 700 },
+            { px: 16, role: roles[2], family: "Helvetica Neue", w: 400 },
+            { px: 14, role: roles[3], family: "Helvetica Neue", w: 400 },
+            { px: 10, role: roles[4], family: "Helvetica Neue", w: 700 }].
             map((r) =>
             <tr key={r.px}>
                 <td className="ts-mono" style={{ width: 64 }}>{r.px} px</td>
-                <td><span style={{ fontFamily: r.family === "Georgia" ? "var(--ts-font-display)" : "var(--ts-font-sans)", fontSize: r.px, fontWeight: r.w, textTransform: r.px === 10 ? "uppercase" : "none", letterSpacing: r.px === 10 ? "0.12em" : 0 }}>The quick brown fox · Touchstone · TOUCHSTONE</span></td>
+                <td><span style={{ fontFamily: r.family === "Georgia" ? "var(--ts-font-display)" : "var(--ts-font-sans)", fontSize: r.px, fontWeight: r.w, textTransform: r.px === 10 ? "uppercase" : "none", letterSpacing: r.px === 10 ? "0.12em" : 0 }}>{U.type_sample || "Durable waterproofing · Touchstone · TOUCHSTONE"}</span></td>
                 <td className="ts-body-sm" style={{ color: "var(--ts-fg-muted)" }}>{r.role}</td>
               </tr>
             )}
@@ -356,12 +360,15 @@ function TypeSection({ t }) {
 
 // ────────────────────────────────────────────────────────────── IMAGERY ──
 function ImagerySection({ t }) {
+  const U = t.ui || {};
+  const DO = U.img_do || ["Real materials — concrete, tile, steel, water.", "Directional, single-source light.", "Negative space; let one subject lead.", "Warm shadows, gold specular highlights."];
+  const DONT = U.img_dont || ["Saturated blues or purple-tinted shadows.", "Bright, even, \"stock-photo cheerful\" lighting.", "Hand-drawn illustration or 3D render clip-art.", "Filters, gradients used as decoration, or texture overlays on photography."];
   return (
     <Page eyebrow={t.descriptor} title={t.imagery.title} lede={t.imagery.lede} spine={t.nav.imagery}>
       <div className="imagery-grid">
         <figure className="imagery-card imagery-card--hero">
-          <img src="assets/hero-cinematic.png" alt="Cinematic mood reference" />
-          <figcaption>HERO · Cinematic, low-key, directional light</figcaption>
+          <img src="assets/hero-cinematic.png" alt="" loading="lazy" />
+          <figcaption>{U.img_hero || "HERO · Cinematic, low-key, directional light"}</figcaption>
         </figure>
         <figure className="imagery-card imagery-card--mood">
           <div className="imagery-card__mood">
@@ -369,25 +376,15 @@ function ImagerySection({ t }) {
             <div className="mood-band mood-band--brown" />
             <div className="mood-band mood-band--cream" />
           </div>
-          <figcaption>GRADE · Warm gold highlights · deep brown shadows</figcaption>
+          <figcaption>{U.img_grade || "GRADE · Warm gold highlights · deep brown shadows"}</figcaption>
         </figure>
       </div>
 
       <aside className="imagery-rules">
         <div className="ts-eyebrow">{t.common.do_label || "DO"}</div>
-        <ul>
-          <li>Real materials — concrete, tile, steel, water.</li>
-          <li>Directional, single-source light.</li>
-          <li>Negative space; let one subject lead.</li>
-          <li>Warm shadows, gold specular highlights.</li>
-        </ul>
+        <ul>{DO.map((x, i) => <li key={i}>{x}</li>)}</ul>
         <div className="ts-eyebrow">{t.common.dont_label || "DON'T"}</div>
-        <ul>
-          <li>Saturated blues or purple-tinted shadows.</li>
-          <li>Bright, even, "stock-photo cheerful" lighting.</li>
-          <li>Hand-drawn illustration or 3D render clip-art.</li>
-          <li>Filters, gradients-as-decoration, or texture overlays on photography.</li>
-        </ul>
+        <ul>{DONT.map((x, i) => <li key={i}>{x}</li>)}</ul>
       </aside>
     </Page>);
 
@@ -450,8 +447,27 @@ const EXPORT_UI = {
 };
 const exportUI = (lang) => EXPORT_UI[String(lang || "en").slice(0, 2)] || EXPORT_UI.en;
 
+// Neutral sample content for the card and letter, per language. Swapped on a
+// language change only while the user has not typed over it.
+const SAMPLE_CONTACT = {
+  en: { card_name: "Alex Chen", card_title: "Sales Manager", letter_recipient: "Ms. Lin, Procurement Department, ABC Construction Co., Ltd.", letter_subject: "Quotation for waterproofing materials", letter_body: "Thank you for your enquiry. Please find our quotation and the technical data sheets attached.\nWe would be glad to arrange a site visit or a product demonstration at your convenience.", letter_signer: "Alex Chen", letter_signer_title: "Sales Manager" },
+  zh: { card_name: "陳大文", card_title: "業務經理", letter_recipient: "ABC 營造股份有限公司 採購部 林小姐", letter_subject: "防水材料報價", letter_body: "感謝貴公司來函詢價，隨函檢附報價單及產品技術資料表，敬請參閱。\n如需安排現場勘查或產品示範，歡迎隨時與我們聯繫。", letter_signer: "陳大文", letter_signer_title: "業務經理" },
+  ja: { card_name: "陳 大文", card_title: "営業マネージャー", letter_recipient: "ABC建設株式会社 購買部 林様", letter_subject: "防水材のお見積りについて", letter_body: "このたびはお問い合わせいただき誠にありがとうございます。お見積書と製品の技術資料を添付いたしますので、ご査収ください。\n現場調査や製品デモのご希望がございましたら、お気軽にお申し付けください。", letter_signer: "陳 大文", letter_signer_title: "営業マネージャー" },
+  vi: { card_name: "Trần Minh An", card_title: "Trưởng phòng kinh doanh", letter_recipient: "Bà Lâm, Phòng Mua hàng, Công ty TNHH Xây dựng ABC", letter_subject: "Báo giá vật liệu chống thấm", letter_body: "Cảm ơn Quý công ty đã quan tâm. Chúng tôi xin gửi kèm báo giá và phiếu kỹ thuật sản phẩm để Quý công ty tham khảo.\nChúng tôi sẵn sàng sắp xếp khảo sát hiện trường hoặc trình diễn sản phẩm theo thời gian thuận tiện của Quý công ty.", letter_signer: "Trần Minh An", letter_signer_title: "Trưởng phòng kinh doanh" },
+  ms: { card_name: "Ahmad Faizal", card_title: "Pengurus Jualan", letter_recipient: "Puan Lim, Jabatan Perolehan, ABC Construction Sdn. Bhd.", letter_subject: "Sebut harga bahan kalis air", letter_body: "Terima kasih atas pertanyaan tuan/puan. Bersama-sama ini kami lampirkan sebut harga dan lembaran data teknikal produk untuk rujukan.\nKami sedia mengatur lawatan tapak atau demonstrasi produk pada masa yang sesuai.", letter_signer: "Ahmad Faizal", letter_signer_title: "Pengurus Jualan" }
+};
+const DATE_LOCALE = { en: "en-GB", zh: "zh-TW", ja: "ja-JP", vi: "vi-VN", ms: "ms-MY" };
+function longDate(lang, d) {
+  try { return new Intl.DateTimeFormat(DATE_LOCALE[lang] || "en-GB", { year: "numeric", month: "long", day: "numeric" }).format(d || new Date()); }
+  catch (e) { return (d || new Date()).toISOString().slice(0, 10); }
+}
+function shortDate(lang, d) {
+  try { return new Intl.DateTimeFormat(DATE_LOCALE[lang] || "en-GB", { year: "numeric", month: "2-digit", day: "2-digit" }).format(d || new Date()); }
+  catch (e) { return (d || new Date()).toISOString().slice(0, 10); }
+}
+
 function TemplatesSection({ t, lang: langProp }) {
-  const lang = langProp || typeof document !== "undefined" && document.documentElement.lang || "en";
+  const lang = langProp || typeof document !== "undefined" && (document.documentElement.getAttribute("data-ui-lang") || "en") || "en";
   const cats = [
   { key: "cat_print", items: ["t_brochure", "t_specsheet", "t_letterhead", "t_businesscard", "t_label20"] },
   { key: "cat_digital", items: ["t_studio", "t_invitation"] }];
@@ -460,20 +476,9 @@ function TemplatesSection({ t, lang: langProp }) {
   // Active builder
   const [active, setActive] = uS("t_specsheet");
 
-  // Helper: pull localised overrides for a product in a given language.
-  // Order: hand-written i18n → VI legacy → cached auto-translation.
-  const localised = (productId, L) => {
-    const lang = (L || "en").toLowerCase();
-    const fromI18n = window.TS_PRODUCTS_I18N && window.TS_PRODUCTS_I18N[lang] && window.TS_PRODUCTS_I18N[lang][productId] || null;
-    const viLegacy = lang === "vi" ? (window.TS_PRODUCTS_VI || {})[productId] || null : null;
-    const auto = window.TsAutoTranslate && window.TsAutoTranslate.get ? window.TsAutoTranslate.get(productId, lang) : null;
-    if (!fromI18n && !viLegacy && !auto) return null;
-    return Object.assign({}, auto || {}, viLegacy || {}, fromI18n || {});
-  };
-
-  // Re-render bumper — increments whenever auto-translation lands so any
-  // memoised content re-pulls fresh data.
-  const [translationTick, setTranslationTick] = uS(0);
+  // Product wording in the active language (static, reviewed translations;
+  // field-level fallback to English). One resolver for every template.
+  const localised = (productId, L) => window.TsProductText ? window.TsProductText.get(productId, L) : window.TS_PRODUCT_BY_ID?.[productId] || null;
 
   const initialProduct = () => window.TS_PRODUCT_BY_ID?.["UT-230"] || window.TS_PRODUCTS?.[0] || {};
   const [fields, setFields] = uS(() => {
@@ -487,28 +492,24 @@ function TemplatesSection({ t, lang: langProp }) {
       title: loc && loc.headline || p.headline || "",
       subtitle: loc && loc.subheadline || p.subheadline || "",
       body: loc && loc.description || p.description || "",
-      author: "TOUCHSTONE BRAND",
-      date: new Date().toLocaleDateString(),
+      author: "TOUCHSTONE",
+      date: shortDate(lang),
       volume: p.volume || "",
       batch: "TS-" + Date.now().toString().slice(-6),
       // Bucket-label (20 L) specific
       ...buildLabelDefaults(p, lang),
-      // Business-card specific (independent of product)
-      card_name: "John Wick",
-      card_title: "Baba Yaga",
-      card_phone: "+886 999 888 777",
+      // Business card + letter: neutral sample content in the active language
+      ...(SAMPLE_CONTACT[lang] || SAMPLE_CONTACT.en),
+      card_phone: "+886 3 349 1199",
       card_email: "touchstone@touchstone-paint.com",
-      // Letterhead specific (independent of product)
-      letter_date: new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }),
-      letter_ref: "",
-      letter_recipient: "Sofia",
-      letter_subject: "The High Table",
-      letter_body: "Sofia, we're not going in like the old days, just a conversation.",
-      letter_signer: "John Wick",
-      letter_signer_title: "Baba Yaga"
+      letter_date: longDate(lang),
+      letter_ref: "TS-" + new Date().toISOString().slice(0, 10).replace(/-/g, "") + "-01"
     };
   });
-  const update = (k) => (e) => setFields({ ...fields, [k]: e.target.value });
+  const update = (k) => (e) => {
+    const v = e.target.value;
+    setFields((cur) => ({ ...cur, [k]: v, ...(k === "product_name" ? { _nameEdited: true } : k === "subtitle" ? { _subEdited: true } : null) }));
+  };
 
   // Editable TDS sections (mirror of buildSections; updates flow live to preview + export)
   const [tdsSections, setTdsSections] = uS(() => {
@@ -517,7 +518,7 @@ function TemplatesSection({ t, lang: langProp }) {
   });
 
   // Re-build sections + reflow fields when product OR language changes
-  const rebuildFromProduct = (id, langOverride) => {
+  const rebuildFromProduct = (id, langOverride, partOverride) => {
     const p = window.TS_PRODUCT_BY_ID?.[id];
     if (!p) return;
     const L = (langOverride || lang).toLowerCase();
@@ -526,23 +527,37 @@ function TemplatesSection({ t, lang: langProp }) {
     setFields((cur) => ({
       ...cur,
       product_code: p.id,
+      _nameEdited: false,
+      _subEdited: false,
       product_name: loc && loc.name ? flatName(loc.name) : p.name,
       family: p.family,
       title: loc && loc.headline || p.headline || "",
       subtitle: loc && loc.subheadline || p.subheadline || "",
       body: loc && loc.description || p.description || "",
       volume: p.volume || "",
-      ...buildLabelDefaults(p, L),
       // Preserve the chosen Part (A/B) across a language re-pull; reset it only
       // when switching to a different product.
-      label_part: cur.product_code === p.id ? cur.label_part : ""
+      ...buildLabelDefaults(p, L, partOverride != null ? partOverride : cur.product_code === p.id ? cur.label_part : "")
     }));
     setTdsSections(window.TdsClassic?.buildSections(p, window.TS_I18N?.[L] || t, L) || []);
   };
-  const applyProduct = (id) => rebuildFromProduct(id, lang);
+  const applyProduct = (id, part) => rebuildFromProduct(id, lang, part);
 
   // When the global language flips, re-pull section titles + bodies for the new locale.
-  uE(() => {rebuildFromProduct(fields.product_code, lang); /* eslint-disable-next-line */}, [lang, translationTick]);
+  const prevLang = uR(lang);
+  uE(() => {
+    rebuildFromProduct(fields.product_code, lang);
+    const from = SAMPLE_CONTACT[prevLang.current] || SAMPLE_CONTACT.en, to = SAMPLE_CONTACT[lang] || SAMPLE_CONTACT.en;
+    const prevL = prevLang.current;
+    prevLang.current = lang;
+    setFields((cur) => {
+      const next = { ...cur };
+      Object.keys(to).forEach((k) => { if (cur[k] === from[k]) next[k] = to[k]; });
+      if (cur.letter_date === longDate(prevL)) next.letter_date = longDate(lang);
+      if (cur.date === shortDate(prevL)) next.date = shortDate(lang);
+      return next;
+    });
+    /* eslint-disable-next-line */}, [lang]);
 
   // The Bucket-label (20 L) template is locked to the eleven liquid-compound
   // pail SKUs. If the active product isn't one of them when we land here, snap
@@ -553,21 +568,6 @@ function TemplatesSection({ t, lang: langProp }) {
     }
     /* eslint-disable-next-line */
   }, [active]);
-
-  // Kick off auto-translation if we don't have hand-written i18n for this
-  // product+lang. When it lands, bump translationTick to force a re-render.
-  uE(() => {
-    const L = (lang || "en").toLowerCase();
-    if (L === "en") return;
-    if (!window.TsAutoTranslate) return;
-    // Skip if we already have a translation (hand-written or cached)
-    if (window.TsAutoTranslate.get(fields.product_code, L)) return;
-    let cancelled = false;
-    window.TsAutoTranslate.fetch(fields.product_code, L, (result) => {
-      if (!cancelled && result) setTranslationTick((n) => n + 1);
-    });
-    return () => {cancelled = true;};
-  }, [lang, fields.product_code]);
 
   // One entry point for every export button.
   const runExport = (fmt, btn) => {
@@ -699,8 +699,7 @@ function TemplatesSection({ t, lang: langProp }) {
               fields.product_code}
               onChange={(e) => {
                 const [code, part] = e.target.value.split("::");
-                applyProduct(code);
-                setFields((cur) => ({ ...cur, label_part: part || "" }));
+                applyProduct(code, part || "");
               }}>
                   {label20Options().map((o) =>
                 <option key={o.value} value={o.value}>{o.label}</option>
@@ -849,11 +848,9 @@ function BrochurePreview({ f, lang }) {
   const tt = t.templates || {};
   const br = tt.brochure || {};
   const p = window.TS_PRODUCT_BY_ID?.[f.product_code] || {};
-  const family = (window.TS_FAMILIES?.[p.family || f.family] || {}).short || p.family || f.family;
-  const loc = window.TS_PRODUCTS_I18N && window.TS_PRODUCTS_I18N[L] && window.TS_PRODUCTS_I18N[L][f.product_code] || null;
-  const viLegacy = L === "vi" ? (window.TS_PRODUCTS_VI || {})[f.product_code] || null : null;
-  const auto = window.TsAutoTranslate && window.TsAutoTranslate.get ? window.TsAutoTranslate.get(f.product_code, L) : null;
-  const lpick = (k) => loc && loc[k] || viLegacy && viLegacy[k] || auto && auto[k] || p[k];
+  const family = window.TsProductText ? window.TsProductText.family(p.family || f.family, L, true) : p.family || f.family;
+  const P = window.TsProductText && window.TsProductText.get(f.product_code, L) || p;
+  const lpick = (k) => P[k];
   const productHeadline = lpick("headline") || f.title || "";
   const productSubheadline = lpick("subheadline") || f.subtitle || "";
   const productDescription = lpick("description") || f.body || "";
@@ -878,7 +875,7 @@ function BrochurePreview({ f, lang }) {
   const emailValue = br.email_value || "touchstone@touchstone-paint.com";
   const offices = [
   { t: br.office_tw || "Taiwan Headquarters",
-    a: br.office_tw_addr || "No. 18, Ln. 949, Datong Rd., Gueishan Dist., Taoyuan City 33348, Taiwan",
+    a: br.office_tw_addr || "No. 18, Ln. 949, Datong Rd., Guishan Dist., Taoyuan City 33348, Taiwan",
     p: `${telLabel} ${telValue} · ${faxLabel} ${faxValue}`,
     e: emailValue },
   { t: br.office_hk || "Hong Kong Branch",
@@ -886,7 +883,7 @@ function BrochurePreview({ f, lang }) {
   { t: br.office_my || "Malaysia Branch",
     a: br.office_my_addr || "No. 72-1, Jalan PJU 1/3B, Sunway Mas Commercial Center, 47301, PJ, Selangor" },
   { t: br.office_vn || "Vietnam Branch",
-    a: br.office_vn_addr || "SAV3-18.09, The Sun Avenue, 28 Mai Chi Tho St., An Phu Ward, Dist. 2, Thu Duc City, HCMC" }];
+    a: br.office_vn_addr || "Floor 14, Tower 1, Saigon Centre, 65 Le Loi St., Ben Nghe Ward, District 1, Ho Chi Minh City, Vietnam" }];
 
   const Band = () =>
   <header className="br-band">
@@ -1092,7 +1089,7 @@ function BrochurePreview({ f, lang }) {
 }
 function SpecPreview({ f, tdsSections, lang }) {
   const p = window.TS_PRODUCT_BY_ID?.[f.product_code] || {};
-  const L = (lang || typeof document !== "undefined" && document.documentElement.lang || "en").toLowerCase();
+  const L = (lang || typeof document !== "undefined" && (document.documentElement.getAttribute("data-ui-lang") || "en") || "en").toLowerCase();
   const Preview = window.TdsClassic?.TdsClassicPreview;
   // Fallback for very early renders
   if (!Preview) return <div className="tds-doc" style={{ padding: 40 }}>Loading…</div>;
@@ -1368,19 +1365,19 @@ function CardPreview({ f, lang, onField }) {
   // Short city strings — kept short to fit the back-card layout (HK / MY / VN
   // print real-life cards with just the city, not the full address).
   const CITY_LINES = {
-    en: { hk: ["Kowloon"], my: ["Kuala Lumpur"], vn: ["Ho Chi Minh City", "Hanoi"] },
-    zh: { hk: ["九龍"], my: ["吉隆坡"], vn: ["胡志明市", "河內"] },
-    ja: { hk: ["九龍"], my: ["クアラルンプール"], vn: ["ホーチミン市", "ハノイ"] },
-    vi: { hk: ["Cửu Long, Hồng Kông"], my: ["Kuala Lumpur"], vn: ["TP. Hồ Chí Minh", "Hà Nội"] },
-    ms: { hk: ["Kowloon"], my: ["Kuala Lumpur"], vn: ["Ho Chi Minh City", "Hanoi"] }
+    en: { hk: ["Kowloon, Hong Kong"], my: ["Petaling Jaya, Selangor"], vn: ["Ho Chi Minh City"] },
+    zh: { hk: ["香港九龍"], my: ["雪蘭莪州八打靈再也"], vn: ["胡志明市"] },
+    ja: { hk: ["香港 九龍"], my: ["セランゴール州 ペタリンジャヤ"], vn: ["ホーチミン市"] },
+    vi: { hk: ["Cửu Long, Hồng Kông"], my: ["Petaling Jaya, Selangor"], vn: ["TP. Hồ Chí Minh"] },
+    ms: { hk: ["Kowloon, Hong Kong"], my: ["Petaling Jaya, Selangor"], vn: ["Bandar Ho Chi Minh"] }
   };
   // Two-line TW address (own translation per language — keeps formatting tight)
   const TW_LINES = {
-    en: ["No.18, Ln. 949, Datong Rd., Gueishan Dist.,", "Taoyuan City 33348, Taiwan"],
+    en: ["No. 18, Ln. 949, Datong Rd., Guishan Dist.,", "Taoyuan City 33348, Taiwan"],
     zh: ["33348 桃園市龜山區", "大同路 949 巷 18 號"],
     ja: ["33348 桃園市亀山区", "大同路 949 巷 18 号"],
     vi: ["Số 18, Ngõ 949, đường Đại Đồng,", "Quận Quy Sơn, TP. Đào Viên 33348"],
-    ms: ["No. 18, Lorong 949, Jalan Datong,", "Daerah Gueishan, Bandar Taoyuan 33348"]
+    ms: ["No. 18, Lorong 949, Jalan Datong,", "Daerah Guishan, Bandar Taoyuan 33348"]
   };
   const cityLines = CITY_LINES[L] || CITY_LINES.en;
   const twLines = TW_LINES[L] || TW_LINES.en;
@@ -1458,9 +1455,9 @@ function CardPreview({ f, lang, onField }) {
 
           <div className="bcard-back__body">
             <div className="bcard-back__person">
-              <E formKey="card_name" def="John Wick" tag="div" className="bcard-back__name" anchor="47cff50020-div-1097-15" />
-              <E formKey="card_title" def="Baba Yaga" tag="div" className="bcard-back__title" />
-              <E formKey="card_phone" def="+886 999 888 777" tag="div" className="bcard-back__phone" anchor="ae6566f27f-div-1099-15" />
+              <E formKey="card_name" def={(SAMPLE_CONTACT[L] || SAMPLE_CONTACT.en).card_name} tag="div" className="bcard-back__name" anchor="47cff50020-div-1097-15" />
+              <E formKey="card_title" def={(SAMPLE_CONTACT[L] || SAMPLE_CONTACT.en).card_title} tag="div" className="bcard-back__title" />
+              <E formKey="card_phone" def="+886 3 349 1199" tag="div" className="bcard-back__phone" anchor="ae6566f27f-div-1099-15" />
 
               {/* QR — placeholder SVG underneath, user-uploadable image-slot
                    on top. When the slot is empty (no upload) the placeholder
@@ -1608,7 +1605,7 @@ function SigPreview({ f, lang }) {
       <div className="tp-sig__body">
         <div style={{ fontFamily: "var(--ts-font-display)", fontWeight: 700, color: "#000000", fontSize: 18 }}>{f.author}</div>
         <div className="ts-body-sm" style={{ color: "var(--ts-fg-muted)" }}>{f.title} · TOUCHSTONE</div>
-        <div className="ts-mono" style={{ marginTop: 6, fontSize: 12 }}>brand@touchstone.tw · +886 (0)3 ___ ____</div>
+        <div className="ts-mono" style={{ marginTop: 6, fontSize: 12 }}>touchstone@touchstone-paint.com · +886-3-3491199</div>
         <div className="ts-spine" style={{ marginTop: 8 }}>{regions}</div>
       </div>
     </div>
@@ -1623,11 +1620,9 @@ function SigPreview({ f, lang }) {
 // Map a product family to the wordmark suffix used on the physical label:
 // the artwork only uses two systems (PU / EPOXY), so all WATERPROOF /
 // INJECTION products get "PU" and FLOORING / SPORT get "EPOXY".
-function familyShortFor(family) {
-  if (!family) return "PU";
-  const F = String(family).toUpperCase();
-  if (F === "FLOORING" || F === "SPORT" || F === "EPOXY") return "EPOXY";
-  return "PU";
+// Chemistry word on the label ("TOUCHSTONE PU", "TOUCHSTONE EPOXY", …).
+function familyShortFor(p) {
+  return window.TsProductText ? window.TsProductText.labelSystem(p) : "PU";
 }
 
 // Vietnamese product-description strings, lifted verbatim from the source
@@ -1644,48 +1639,15 @@ const SOURCE_LABEL_DESCS = {
   "EP-708": "KEO TRÁM KHE EPOXY"
 };
 
-// Pull a Vietnamese description string from whatever localisation source we
-// have. Source-artwork strings win; otherwise fall back to the localised
-// product name / subheadline, then to the uppercased English subheadline.
-function viDescFor(p, L) {
-  const code = p && p.id;
-  if (!code) return "";
-  if (SOURCE_LABEL_DESCS[code]) return SOURCE_LABEL_DESCS[code];
-  const vi = window.TS_PRODUCTS_VI && window.TS_PRODUCTS_VI[code] || null;
-  const ii = window.TS_PRODUCTS_I18N && window.TS_PRODUCTS_I18N.vi && window.TS_PRODUCTS_I18N.vi[code] || null;
-  const auto = window.TsAutoTranslate && window.TsAutoTranslate.get ? window.TsAutoTranslate.get(code, "vi") : null;
-  const pick = ii && (ii.subheadline || ii.headline || ii.name) ||
-  vi && (vi.subheadline || vi.headline || vi.name) ||
-  auto && (auto.subheadline || auto.headline || auto.name);
-  if (pick) return String(pick).toUpperCase();
-  const en = p.subheadline || p.headline || p.name || "";
-  return en.toUpperCase();
-}
-
-// Extract a kg figure from a product.volume string like "16 KG/PAIL" /
-// "30 KG/SET" / "8 / 30 KG/SET". Returns the first integer we find.
-function weightFromVolume(volume) {
-  if (!volume) return "";
-  const m = String(volume).match(/(\d+(?:\.\d+)?)/);
-  return m ? m[1] : "";
-}
-
-// Language-aware label description. Vietnamese keeps the verbatim source-
-// artwork wording; other locales pull the localised product subheadline /
-// headline (hand-written i18n or cached auto-translation), then fall back to
-// the English subheadline. Always uppercased to match the artwork.
+// Label description = the product type in the label language (the localised
+// product name). Vietnamese keeps the verbatim wording of the source label
+// artwork where it exists.
 function langDescFor(p, lang) {
   const L = (lang || "en").toLowerCase();
-  if (L === "vi") return viDescFor(p, L);
-  const code = p && p.id;
-  if (!code) return "";
-  const ii = window.TS_PRODUCTS_I18N && window.TS_PRODUCTS_I18N[L] && window.TS_PRODUCTS_I18N[L][code] || null;
-  const auto = window.TsAutoTranslate && window.TsAutoTranslate.get ? window.TsAutoTranslate.get(code, L) : null;
-  const pick = ii && (ii.subheadline || ii.headline || ii.name) ||
-  auto && (auto.subheadline || auto.headline || auto.name);
-  if (pick) return String(pick).toUpperCase();
-  const en = p.subheadline || p.headline || p.name || "";
-  return en.toUpperCase();
+  if (!p || !p.id) return "";
+  if (L === "vi" && SOURCE_LABEL_DESCS[p.id]) return SOURCE_LABEL_DESCS[p.id];
+  const P = window.TsProductText ? window.TsProductText.get(p.id, L) : p;
+  return String(P && P.name || p.name || "").replace(/\s+/g, " ").toUpperCase();
 }
 
 // Localised FIXED phrases for the bucket label (chrome / descriptors).
@@ -1710,23 +1672,40 @@ const BL_FIELD = {
   ms: { made: "DIBUAT DI TAIWAN", food: "Bukan untuk kegunaan makanan", shelf: "2 tahun" }
 };
 
-function buildLabelDefaults(p, lang) {
+// Manufacturer / importer blocks per label language. Manufacturer and the
+// Vietnamese importer come from the source label artwork; the Malaysian
+// branch from the official brochures. Markets without an importer of record
+// leave the block empty (it is then hidden on the label).
+const BL_PARTIES = {
+  en: { mfg: "YU TAI PAINT CO., LTD.", mfgAddr: "No. 18, Ln. 949, Datong Rd., Guishan Dist., Taoyuan City 33348, Taiwan (R.O.C.)", dist: "", distAddr: "" },
+  zh: { mfg: "宇泰塗料股份有限公司", mfgAddr: "33348 桃園市龜山區大同路 949 巷 18 號", dist: "", distAddr: "" },
+  ja: { mfg: "YU TAI PAINT CO., LTD.", mfgAddr: "33348 台湾 桃園市亀山区大同路 949 巷 18 号", dist: "", distAddr: "" },
+  vi: { mfg: "YU TAI PAINT CO., LTD.", mfgAddr: "No. 18, Ln. 949, Datong Rd., Guishan Dist., Taoyuan City 33348, Taiwan (R.O.C.)", dist: "CÔNG TY TNHH SƠN TOUCHSTONE", distAddr: "Tầng 14, Tháp 1, Tòa Nhà Saigon Centre, 65 Lê Lợi, P. Bến Nghé, Q. 1, TP. Hồ Chí Minh, Việt Nam" },
+  ms: { mfg: "YU TAI PAINT CO., LTD.", mfgAddr: "No. 18, Ln. 949, Datong Rd., Guishan Dist., Taoyuan City 33348, Taiwan (R.O.C.)", dist: "Touchstone Paint Group Ltd. (Cawangan Malaysia)", distAddr: "No. 72-1, Jalan PJU 1/3B, Sunway Mas Commercial Center, 47301 Petaling Jaya, Selangor, Malaysia" }
+};
+
+function buildLabelDefaults(p, lang, part) {
   const L = (lang || "en").toLowerCase();
   const fld = BL_FIELD[L] || BL_FIELD.en;
+  const who = BL_PARTIES[L] || BL_PARTIES.en;
+  const T = window.TsProductText;
+  const w = T ? T.partWeights(p) : {};
+  const P = String(part || "").toUpperCase();
+  const weight = P === "A" || P === "B" ? (w[P] || w.single || "") : (w.single || (w.A && w.B ? String(+w.A + +w.B) : ""));
   return {
-    label_family_short: familyShortFor(p && p.family),
+    label_family_short: familyShortFor(p),
     label_desc: langDescFor(p, L),
-    label_ratio: "",
-    label_part: "",
-    label_weight: weightFromVolume(p && p.volume) || "20",
+    label_ratio: T && (w.A || P) ? T.mixRatio(p) : "",
+    label_part: P === "A" || P === "B" ? P : "",
+    label_weight: weight,
     label_unit: "Kg",
     label_color: "",
     label_qty: "",
     label_made: fld.made,
-    label_mfg: "YU TAI PAINT CO.,LTD",
-    label_mfg_addr: "No.18, Ln. 949, Datong Rd., Guishan Township, Taoyuan County 333, Taiwan (R.O.C.)",
-    label_dist: "CÔNG TY TNHH SƠN TOUCHSTONE",
-    label_dist_addr: "Tầng 14, Tháp 1, Tòa Nhà Saigon Centre, 65 Lê Lợi, P. Bến Nghé, Q. 1, TP. Hồ Chí Minh, Việt Nam",
+    label_mfg: who.mfg,
+    label_mfg_addr: who.mfgAddr,
+    label_dist: who.dist,
+    label_dist_addr: who.distAddr,
     label_food_note: fld.food,
     label_shelf: fld.shelf,
     label_ghs: "flame,exclam,health"
@@ -1865,13 +1844,13 @@ function LabelPreview({ f, lang }) {
           <img className="tp-bl__mark" src="assets/logo-mark-transparent.png" alt="" />
           <div className="tp-bl__lockup">
             <span className="tp-bl__wm">TOUCHSTONE</span>
-            <span className="tp-bl__tag">Professional Building Material Manufacturer</span>
+            <span className="tp-bl__tag">{S.tagline}</span>
           </div>
         </div>
 
         {/* Family line + Made-in stamp */}
         <div className="tp-bl__family">
-          <span className="tp-bl__fname">TOUCHSTONE&nbsp;&nbsp;{f.label_family_short || "PU"}</span>
+          <span className="tp-bl__fname">TOUCHSTONE{(f.label_family_short || "").trim() ? <>&nbsp;&nbsp;{f.label_family_short}</> : null}</span>
           <span className="tp-bl__madein">{f.label_made || "MADE IN TAIWAN"}</span>
         </div>
 
@@ -1919,8 +1898,8 @@ function LabelPreview({ f, lang }) {
           <div className="tp-bl__addrs">
             <div><b>{S.mfgLbl}</b> {f.label_mfg}</div>
             <div><b>{S.addrLbl}</b> {f.label_mfg_addr}</div>
-            <div><b>{S.distLbl}</b> {f.label_dist}</div>
-            <div><b>{S.addrLbl}</b> {f.label_dist_addr}</div>
+            {(f.label_dist || "").trim() && <div><b>{S.distLbl}</b> {f.label_dist}</div>}
+            {(f.label_dist_addr || "").trim() && <div><b>{S.addrLbl}</b> {f.label_dist_addr}</div>}
           </div>
           <div className="tp-bl__fine">
             <div className="tp-bl__food">
@@ -1944,7 +1923,9 @@ function DownloadsSection({ t }) {
   const [fmt, setFmt] = uS("ALL");
   const [fam, setFam] = uS("ALL");
   const formats = ["ALL", "AI", "EPS", "SVG", "PNG", "JPG", "PDF", "DOCX", "PPTX"];
-  const fams = ["ALL", "BRAND", "WATERPROOF", "INJECTION", "FLOORING", "SPORTS", "TEMPLATES"];
+  const fams = ["ALL", "BRAND", "WATERPROOF", "INJECTION", "FLOORING", "TEMPLATES"];
+  const U = t.ui || {};
+  const famLabel = (x) => x === "ALL" ? (U.dl_all || "ALL") : ((U.fam && U.fam[x]) || x);
   const filtered = all.filter((a) => (fmt === "ALL" || a.fmt === fmt) && (fam === "ALL" || a.fam === fam));
 
   return (
@@ -1952,17 +1933,17 @@ function DownloadsSection({ t }) {
       <div className="dl-filters">
         <div className="dl-filters__row">
           <span className="ts-eyebrow">{t.downloads.filter_format}</span>
-          {formats.map((x) => <button key={x} className={"chip" + (fmt === x ? " is-on" : "")} onClick={() => setFmt(x)}>{x}</button>)}
+          {formats.map((x) => <button key={x} type="button" aria-pressed={fmt === x} className={"chip" + (fmt === x ? " is-on" : "")} onClick={() => setFmt(x)}>{x === "ALL" ? (U.dl_all || "ALL") : x}</button>)}
         </div>
         <div className="dl-filters__row">
           <span className="ts-eyebrow">{t.downloads.filter_family}</span>
-          {fams.map((x) => <button key={x} className={"chip" + (fam === x ? " is-on" : "")} onClick={() => setFam(x)}>{x}</button>)}
+          {fams.map((x) => <button key={x} type="button" aria-pressed={fam === x} className={"chip" + (fam === x ? " is-on" : "")} onClick={() => setFam(x)}>{famLabel(x)}</button>)}
         </div>
       </div>
       <table className="dl-table">
         <thead>
           <tr>
-            <th>NAME</th><th>{t.downloads.type}</th><th>FAMILY</th><th>{t.downloads.size}</th><th></th>
+            <th>{U.dl_name || "NAME"}</th><th>{t.downloads.type}</th><th>{U.dl_family || "FAMILY"}</th><th>{t.downloads.size}</th><th></th>
           </tr>
         </thead>
         <tbody>
@@ -1970,7 +1951,7 @@ function DownloadsSection({ t }) {
           <tr key={a.name}>
               <td><span className="dl-thumb" style={{ background: a.bg }}>{a.label}</span> {a.name}</td>
               <td className="ts-mono">{a.fmt}</td>
-              <td>{a.fam}</td>
+              <td>{famLabel(a.fam)}</td>
               <td className="ts-mono">{a.size}</td>
               <td className="dl-actions">
                 <button className="ts-btn ts-btn--ghost-sm" onClick={() => navigator.clipboard?.writeText(a.name)}>{t.downloads.copy_link}</button>
@@ -2029,7 +2010,7 @@ function GuidelinesSection({ t }) {
       <aside className="guide-contact">
         <div className="ts-eyebrow">{t.guidelines.contact_t}</div>
         <p style={{ maxWidth: 540, marginTop: 8 }}>{t.guidelines.contact_d}</p>
-        <div className="ts-mono" style={{ marginTop: 16 }}>brand@touchstone.tw</div>
+        <div className="ts-mono" style={{ marginTop: 16 }}>touchstone@touchstone-paint.com</div>
       </aside>
     </Page>);
 

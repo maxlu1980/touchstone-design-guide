@@ -143,8 +143,11 @@
      UI / body: Helvetica Neue sans — instructions, spec tables.
      Mono: ui-monospace — spec values / code.
      ----------------------------------------------------------- */
-  --ts-font-display:    Georgia, "Times New Roman", "Noto Serif TC", "Songti TC", serif;
-  --ts-font-sans:       "Helvetica Neue", Helvetica, Arial, "PingFang TC", "Microsoft JhengHei", sans-serif;
+  /* Georgia / Helvetica on desktop; Gelasio (Georgia-metric) and Arimo
+     (Helvetica/Arial-metric) web fonts keep line breaks identical on
+     Android and other systems without them. CJK fonts follow per :lang(). */
+  --ts-font-display:    Georgia, Gelasio, "Times New Roman", serif;
+  --ts-font-sans:       "Helvetica Neue", Helvetica, Arimo, Arial, sans-serif;
   --ts-font-mono:       ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   /* Type scale (5 steps, per brand spec) */
@@ -329,3 +332,19 @@
 
 ::selection { background: var(--ts-selection-bg); color: var(--ts-fg-strong); }
 :focus-visible { outline: 2px solid var(--ts-focus-ring); outline-offset: 2px; }
+
+
+/* ── Per-language font stacks ───────────────────────────────────────────
+   Latin glyphs stay on the brand faces; Han/kana fall through to the
+   right regional font, so Japanese never renders with Traditional-Chinese
+   glyph shapes and vice versa. */
+:lang(zh) {
+  --ts-font-display: Georgia, Gelasio, "Songti TC", "PMingLiU", "Noto Serif TC", serif;
+  --ts-font-sans: "Helvetica Neue", Helvetica, Arimo, Arial, "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+}
+:lang(ja) {
+  --ts-font-display: Georgia, Gelasio, "Hiragino Mincho ProN", "Yu Mincho", YuMincho, "Noto Serif JP", serif;
+  --ts-font-sans: "Helvetica Neue", Helvetica, Arimo, Arial, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", YuGothic, Meiryo, "Noto Sans JP", sans-serif;
+}
+/* Italic is a Latin convention; CJK headings stay upright. */
+:lang(zh) em, :lang(ja) em, :lang(zh) .tdsc__title-sub, :lang(ja) .tdsc__title-sub { font-style: normal; }

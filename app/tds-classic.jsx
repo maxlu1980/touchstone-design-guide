@@ -14,7 +14,7 @@
       descriptor: "Professional Building Material Manufacturer",
       bullets: ["Waterproofing / Flooring", "Structure Reinforcement", "Sport Field", "Runway"],
       addressLabel: "Address:",
-      address: "Taiwan HQ — No. 18, Ln. 949, Datong Rd., Gueishan Dist., Taoyuan City 33348, Taiwan",
+      address: "Taiwan HQ — No. 18, Ln. 949, Datong Rd., Guishan Dist., Taoyuan City 33348, Taiwan",
       telLabel: "Tel:",
       tel: "+886-3-3491199",
       webLabel: "Website:",
@@ -58,7 +58,7 @@
       descriptor: "Pengeluar Bahan Binaan Profesional",
       bullets: ["Kalis Air / Lantai", "Pengukuhan Struktur", "Padang Sukan", "Landasan"],
       addressLabel: "Alamat:",
-      address: "Ibu Pejabat Taiwan — No. 18, Lorong 949, Jalan Datong, Daerah Gueishan, Bandar Taoyuan 33348, Taiwan",
+      address: "Ibu Pejabat Taiwan — No. 18, Lorong 949, Jalan Datong, Daerah Guishan, Bandar Taoyuan 33348, Taiwan",
       telLabel: "Tel:",
       tel: "+886-3-3491199",
       webLabel: "Laman:",
@@ -114,21 +114,11 @@
     const subApply= t?.templates?.doc?.sub_apply || "b. Application:";
     if (!p) return [];
 
-    const lang = (langOverride || (typeof document !== "undefined" && document.documentElement.lang) || "en").toLowerCase();
-    // Localised overrides for the current language (en/zh/ja/vi/ms).
-    // English stays on the base product (products.js is the EN source of truth).
-    const loc = (window.TS_PRODUCTS_I18N && window.TS_PRODUCTS_I18N[lang] && window.TS_PRODUCTS_I18N[lang][p.id]) || null;
-    // Vietnamese has an additional legacy bag (TS_PRODUCTS_VI) carried over
-    // from the source PDF — keep using it as a fallback.
-    const viLegacy = lang === "vi" ? ((window.TS_PRODUCTS_VI || {})[p.id] || null) : null;
-    // Auto-translation cache — used for products without hand-written i18n.
-    const auto = (window.TsAutoTranslate && window.TsAutoTranslate.get) ? window.TsAutoTranslate.get(p.id, lang) : null;
-    const pick = (key) => {
-      if (loc && loc[key] != null && !(Array.isArray(loc[key]) && !loc[key].length)) return loc[key];
-      if (viLegacy && viLegacy[key] != null && !(Array.isArray(viLegacy[key]) && !viLegacy[key].length)) return viLegacy[key];
-      if (auto && auto[key] != null && !(Array.isArray(auto[key]) && !auto[key].length)) return auto[key];
-      return p[key];
-    };
+    const lang = (langOverride || (typeof document !== "undefined" && (document.documentElement.getAttribute("data-ui-lang") || "en")) || "en").toLowerCase();
+    // Product wording in this language (static, reviewed translations with
+    // field-level fallback to the English source).
+    const P = (window.TsProductText && window.TsProductText.get(p.id, lang)) || p;
+    const pick = (key) => P[key];
 
     const sections = [];
     let n = 1;
@@ -161,13 +151,7 @@
   }
 
   function buildProductTitle(p, fields, lang) {
-    const L = (lang || "en").toLowerCase();
-    const loc = (window.TS_PRODUCTS_I18N && window.TS_PRODUCTS_I18N[L] && window.TS_PRODUCTS_I18N[L][fields.product_code]) || null;
-    const viLegacy = L === "vi" ? ((window.TS_PRODUCTS_VI || {})[fields.product_code] || null) : null;
-    const auto = (window.TsAutoTranslate && window.TsAutoTranslate.get) ? window.TsAutoTranslate.get(fields.product_code, L) : null;
-    const localisedName = (loc && loc.name) || (viLegacy && viLegacy.name) || (auto && auto.name) || null;
-    const name = localisedName || fields.product_name || p?.name || "";
-    return `Touchstone ${fields.product_code} ${name}`.trim();
+    return `Touchstone ${fields.product_code} ${titleParts(p, fields, lang).name}`.trim();
   }
 
   /* ───────────────────────── PREVIEW ─────────────────────────
@@ -251,13 +235,7 @@
     const i18n = window.TS_I18N?.[lang] || window.TS_I18N?.en || {};
     const addr = window.TS_TDS_ADDR?.[lang] || window.TS_TDS_ADDR?.en;
     const productTitle = buildProductTitle(p, fields, lang);
-    const loc = (window.TS_PRODUCTS_I18N && window.TS_PRODUCTS_I18N[lang] && window.TS_PRODUCTS_I18N[lang][fields.product_code]) || null;
-    const viLegacy = lang === "vi" ? ((window.TS_PRODUCTS_VI || {})[fields.product_code] || null) : null;
-    const auto = (window.TsAutoTranslate && window.TsAutoTranslate.get) ? window.TsAutoTranslate.get(fields.product_code, lang) : null;
-    const productSub = (loc && loc.subheadline) || (viLegacy && viLegacy.subtitle) || (auto && auto.subheadline) ||
-                       fields.subtitle || p?.subheadline || "";
-    const productName = (loc && loc.name) || (viLegacy && viLegacy.name) || (auto && auto.name) ||
-                        fields.product_name || p?.name || "";
+    const { name: productName, sub: productSub } = titleParts(p, fields, lang);
 
     // ── Measurement-driven pagination ─────────────────────────────────
     const probeRef = tdsUR(null);
@@ -397,6 +375,7 @@
   /* ───────────────────────── EDITOR ───────────────────────── */
   function TdsSectionsEditor({ sections, setSections, t, lang, onResetFromProduct }) {
     const tt = t?.templates || {};
+    const U = (t && t.ui) || {};
     const update = (i, key, val) => {
       const next = sections.slice();
       next[i] = { ...next[i], [key]: val };
@@ -439,9 +418,9 @@
                 <input className="ts-input tdsc-edit__title" value={s.title}
                        onChange={(e) => update(i, "title", e.target.value)} />
                 <div className="tdsc-edit__sec-actions">
-                  <button className="tdsc-edit__icon" title="Move up"   onClick={() => move(i, -1)} disabled={i === 0}>↑</button>
-                  <button className="tdsc-edit__icon" title="Move down" onClick={() => move(i, +1)} disabled={i === sections.length - 1}>↓</button>
-                  <button className="tdsc-edit__icon tdsc-edit__icon--rm" title="Remove" onClick={() => remove(i)}>✕</button>
+                  <button type="button" className="tdsc-edit__icon" title={U.tds_up || "Move section up"} aria-label={U.tds_up || "Move section up"} onClick={() => move(i, -1)} disabled={i === 0}>↑</button>
+                  <button type="button" className="tdsc-edit__icon" title={U.tds_down || "Move section down"} aria-label={U.tds_down || "Move section down"} onClick={() => move(i, +1)} disabled={i === sections.length - 1}>↓</button>
+                  <button type="button" className="tdsc-edit__icon tdsc-edit__icon--rm" title={U.tds_remove || "Remove section"} aria-label={U.tds_remove || "Remove section"} onClick={() => remove(i)}>✕</button>
                 </div>
               </div>
               <textarea
@@ -458,13 +437,16 @@
   }
 
   // Localised product name + subtitle exactly as the preview shows them.
+  // Product name + subtitle shown on the TDS. A value the user typed into the
+  // form (product_name / subtitle differing from the product default in this
+  // language) wins; otherwise the localised product text is used.
   function titleParts(p, fields, lang) {
     const L = (lang || "en").toLowerCase();
-    const loc = (window.TS_PRODUCTS_I18N && window.TS_PRODUCTS_I18N[L] && window.TS_PRODUCTS_I18N[L][fields.product_code]) || null;
-    const viLegacy = L === "vi" ? ((window.TS_PRODUCTS_VI || {})[fields.product_code] || null) : null;
-    const auto = (window.TsAutoTranslate && window.TsAutoTranslate.get) ? window.TsAutoTranslate.get(fields.product_code, L) : null;
-    const sub = (loc && loc.subheadline) || (viLegacy && viLegacy.subtitle) || (auto && auto.subheadline) || fields.subtitle || (p && p.subheadline) || "";
-    const name = (loc && loc.name) || (viLegacy && viLegacy.name) || (auto && auto.name) || fields.product_name || (p && p.name) || "";
+    const P = (window.TsProductText && window.TsProductText.get(fields.product_code, L)) || p || {};
+    const flat = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const typedName = flat(fields.product_name), typedSub = flat(fields.subtitle);
+    const name = typedName && fields._nameEdited ? typedName : flat(P.name) || typedName;
+    const sub = typedSub && fields._subEdited ? typedSub : (P.subheadline || typedSub || "");
     return { name, sub };
   }
 

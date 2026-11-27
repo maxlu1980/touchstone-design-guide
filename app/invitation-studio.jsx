@@ -46,11 +46,12 @@
     { id: "tw", code: "TW", name: "Taiwan",     native: "台灣", lang: "zh-TW", palette: "olive",  voice: "Formal · cordial · technical-respect",  culture: "Bilingual (TC + EN) is welcomed for executive-level. Honorifics for VIPs. Lunar-calendar awareness for date framing.", reg: "RSVP · 請回覆" },
     { id: "hk", code: "HK", name: "Hong Kong",  native: "香港", lang: "zh-HK", palette: "black",  voice: "Bilingual · concise · urban-pro",       culture: "TC + EN side-by-side. WhatsApp + email co-RSVP. Punctual, premium framing; venue address in both English and Chinese.",   reg: "RSVP · 敬請賜覆" },
     { id: "my", code: "MY", name: "Malaysia",   native: "MY",   lang: "en-MY", palette: "warm",   voice: "English-led · pan-Asian · pragmatic",   culture: "English primary, light multilingual touches. Halal-aware catering note where relevant. Smart-casual / batik options.",       reg: "Kindly RSVP" },
+    { id: "ms", code: "MY", name: "Malaysia", native: "BM",   lang: "ms",    palette: "warm",   voice: "Bahasa Melayu · courteous · respectful",   culture: "Formal Malay invitation phrasing; halal-aware catering; RSVP by WhatsApp and email.", reg: "Kindly RSVP" },
     { id: "vn", code: "VN", name: "Vietnam",    native: "VN",   lang: "vi",    palette: "brown",  voice: "Direct · respectful · project-led",     culture: "Vietnamese hero copy. Office hierarchy matters; address VIP by full title. Tea-reception openings are standard.",            reg: "Vui lòng xác nhận" },
     { id: "jp", code: "JP", name: "Japan",      native: "日本", lang: "ja",    palette: "paper",  voice: "Restrained · keigo · precision",        culture: "Quiet hero, plenty of negative space. Keigo throughout. Map / nearest station expected. Punctuality non-negotiable.",         reg: "ご出席のほどお願い申し上げます" },
   ];
 
-  const LANG_MARKET = { en: "my", zh: "tw", ja: "jp", vi: "vn", ms: "my" };
+  const LANG_MARKET = { en: "my", zh: "tw", ja: "jp", vi: "vn", ms: "ms" };
 
   // ── STUDIO UI STRINGS ────────────────────────────────────────────────
   const IS_T = {
@@ -208,53 +209,60 @@
   // the user has not yet typed (see `touched` state).
   const COPY = {
     opening: {
-      tw: { eyebrow: "盛大開幕",         host: "TOUCHSTONE 誠摯邀請您",        title: "新據點開幕\n剪綵典禮",       tagline: "Sustainable Protection · Lasting Confidence",      date: "2026 年 9 月 18 日(週五)", time: "下午 3:00 – 7:00",         venue: "TOUCHSTONE 桃園展示中心",   address: "桃園市龜山區大同路 949 巷 18 號", dress: "商務正式",        rsvp: "請於 9 月 10 日前回覆 · events@touchstone-paint.com", cta: "敬請光臨" },
-      hk: { eyebrow: "GRAND OPENING",   host: "TOUCHSTONE cordially invites you", title: "Showroom\nGrand Opening",   tagline: "新陳列館開幕禮",                                   date: "Friday, 18 September 2026", time: "3:00 – 7:00 PM",            venue: "Touchstone HK Showroom",     address: "Room C02, 12/F, Ka Wing Factory Bldg, 19-21 Ng Fong St, San Po Kong, HK", dress: "Business attire", rsvp: "RSVP by 10 Sep · WhatsApp +852 9000 0000",            cta: "敬請賜覆" },
-      my: { eyebrow: "GRAND OPENING",   host: "TOUCHSTONE cordially invites you", title: "Branch Office\nGrand Opening", tagline: "Sustainable Protection · Lasting Confidence",   date: "Friday, 18 September 2026", time: "3:00 – 7:00 PM",            venue: "Touchstone Malaysia Office", address: "No. 72-1, Jln PJU 1/3B, Sunway Mas Commercial Center, 47301 PJ, Selangor", dress: "Smart casual",    rsvp: "Kindly RSVP by 10 Sep · events@touchstone-paint.com", cta: "We look forward to seeing you" },
-      vn: { eyebrow: "LỄ KHAI TRƯƠNG",  host: "TOUCHSTONE trân trọng kính mời",   title: "Khai trương\nChi nhánh mới", tagline: "Tầm nhìn toàn cầu — hiện diện địa phương",          date: "Thứ Sáu, 18 tháng 9 năm 2026", time: "15:00 – 19:00",      venue: "Touchstone Việt Nam",         address: "SAV3-18.09, The Sun Avenue, 28 Mai Chí Thọ, An Phú, TP. Thủ Đức, TP.HCM",  dress: "Trang trọng",     rsvp: "Vui lòng xác nhận trước 10/9 · events@touchstone-paint.com", cta: "Hân hạnh đón tiếp" },
-      jp: { eyebrow: "オープニング",     host: "TOUCHSTONE よりご案内申し上げます", title: "オフィス\nオープニング・セレモニー", tagline: "確かな防水。25年のあんしん。",                       date: "2026年9月18日(金)",           time: "15:00 – 19:00",          venue: "タッチストーン 東京オフィス", address: "東京都港区(詳細は別途お送りいたします)",                                dress: "ビジネスフォーマル", rsvp: "9月10日までに events@touchstone-paint.com までお願いいたします",            cta: "ご来場をお待ちしております" },
+      tw: { eyebrow: "盛大開幕", host: "TOUCHSTONE 誠摯邀請您", title: "新據點開幕\n剪綵典禮", tagline: "Sustainable Protection · Lasting Confidence", date: "2027 年 9 月 17 日（週五）", time: "下午 3:00 – 7:00", venue: "TOUCHSTONE 桃園展示中心", address: "桃園市龜山區大同路 949 巷 18 號", dress: "商務正式", rsvp: "請於 9 月 10 日前回覆 · events@touchstone-paint.com", cta: "敬請光臨" },
+      hk: { eyebrow: "GRAND OPENING", host: "TOUCHSTONE cordially invites you", title: "Showroom\nGrand Opening", tagline: "新陳列館開幕禮", date: "Friday, 17 September 2027", time: "3:00 – 7:00 PM", venue: "Touchstone HK Showroom", address: "Room C02, 12/F, Ka Wing Factory Bldg, 19-21 Ng Fong St, San Po Kong, HK", dress: "Business attire", rsvp: "RSVP by 10 Sep · WhatsApp +852 9000 0000", cta: "敬請賜覆" },
+      my: { eyebrow: "GRAND OPENING", host: "TOUCHSTONE cordially invites you", title: "Branch Office\nGrand Opening", tagline: "Sustainable Protection · Lasting Confidence", date: "Friday, 17 September 2027", time: "3:00 – 7:00 PM", venue: "Touchstone Malaysia Office", address: "No. 72-1, Jln PJU 1/3B, Sunway Mas Commercial Center, 47301 PJ, Selangor", dress: "Smart casual", rsvp: "Kindly RSVP by 10 Sep · events@touchstone-paint.com", cta: "We look forward to seeing you" },
+      ms: { eyebrow: "MAJLIS PERASMIAN", host: "TOUCHSTONE dengan hormatnya menjemput anda", title: "Perasmian\nPejabat Cawangan", tagline: "Perlindungan Mampan · Keyakinan Berpanjangan", date: "Jumaat, 17 September 2027", time: "3.00 – 7.00 petang", venue: "Pejabat Touchstone Malaysia", address: "No. 72-1, Jln PJU 1/3B, Sunway Mas Commercial Center, 47301 PJ, Selangor", dress: "Kasual kemas", rsvp: "Sila RSVP sebelum 10 Sep · events@touchstone-paint.com", cta: "Kami menantikan kehadiran anda" },
+      vn: { eyebrow: "LỄ KHAI TRƯƠNG", host: "TOUCHSTONE trân trọng kính mời", title: "Khai trương\nChi nhánh mới", tagline: "Tầm nhìn toàn cầu — hiện diện địa phương", date: "Thứ Sáu, 17 tháng 9 năm 2027", time: "15:00 – 19:00", venue: "Touchstone Việt Nam", address: "Tầng 14, Tháp 1, Tòa nhà Saigon Centre, 65 Lê Lợi, P. Bến Nghé, Q. 1, TP. Hồ Chí Minh", dress: "Trang trọng", rsvp: "Vui lòng xác nhận trước 10/9 · events@touchstone-paint.com", cta: "Hân hạnh đón tiếp" },
+      jp: { eyebrow: "オープニング", host: "TOUCHSTONE よりご案内申し上げます", title: "オフィス\nオープニング・セレモニー", tagline: "確かな防水。長く続く安心。", date: "2027年9月17日（金）", time: "15:00 – 19:00", venue: "Touchstone 東京オフィス", address: "東京都港区（詳細は別途お送りいたします）", dress: "ビジネスフォーマル", rsvp: "9月10日までに events@touchstone-paint.com までお願いいたします", cta: "ご来場をお待ちしております" },
     },
     launch: {
-      tw: { eyebrow: "新品發表",         host: "TOUCHSTONE 邀您一同見證",       title: "SM-2420\n防水系統新品發表", tagline: "Engineered to Endure · 25 年設計壽命",              date: "2026 年 10 月 24 日(週五)", time: "下午 2:00 – 5:00",        venue: "台北國際會議中心 101 室",   address: "台北市信義路五段 1 號",                                                   dress: "商務便裝",        rsvp: "請於 10 月 17 日前回覆 · events@touchstone-paint.com", cta: "立即報名" },
-      hk: { eyebrow: "PRODUCT LAUNCH",  host: "TOUCHSTONE invites you to",       title: "SM-2420\nLaunch Event",       tagline: "Seal it once. 滴水不漏。",                          date: "Friday, 24 October 2026", time: "2:00 – 5:00 PM",            venue: "Convention Centre, Wan Chai",  address: "1 Expo Drive, Wan Chai, HK",                                              dress: "Business casual", rsvp: "RSVP by 17 Oct · WhatsApp +852 9000 0000",                cta: "Register now" },
-      my: { eyebrow: "PRODUCT LAUNCH",  host: "TOUCHSTONE invites you to",       title: "SM-2420\nWaterproofing Launch", tagline: "Seal once. Trust for 25 years.",                    date: "Friday, 24 October 2026", time: "2:00 – 5:00 PM",            venue: "Touchstone Innovation Hub",    address: "No. 72-1, Jln PJU 1/3B, Sunway Mas Commercial Center, PJ",                dress: "Smart casual",    rsvp: "Kindly RSVP by 17 Oct · events@touchstone-paint.com",     cta: "Register your seat" },
-      vn: { eyebrow: "RA MẮT SẢN PHẨM", host: "TOUCHSTONE trân trọng kính mời",  title: "SM-2420\nRa mắt hệ chống thấm", tagline: "Chống thấm bền vững. Tự tin lâu dài.",              date: "Thứ Sáu, 24 tháng 10 năm 2026", time: "14:00 – 17:00",     venue: "Trung tâm hội nghị TP.HCM",    address: "92-96 Nguyễn Huệ, Q.1, TP.HCM",                                           dress: "Lịch sự",         rsvp: "Vui lòng xác nhận trước 17/10 · events@touchstone-paint.com", cta: "Đăng ký ngay" },
-      jp: { eyebrow: "新製品発表",        host: "TOUCHSTONE よりご案内申し上げます", title: "SM-2420\n防水システム発表会", tagline: "25年、確かな防水。",                                date: "2026年10月24日(金)",         time: "14:00 – 17:00",          venue: "東京コンベンションセンター",   address: "東京都港区台場 2 丁目",                                                  dress: "ビジネスカジュアル", rsvp: "10月17日までに events@touchstone-paint.com まで",                              cta: "お申し込み" },
+      tw: { eyebrow: "新品發表", host: "TOUCHSTONE 邀您一同見證", title: "新一代防水系統\n新品發表會", tagline: "Engineered to Endure · 長效防水保護", date: "2027 年 10 月 22 日（週五）", time: "下午 2:00 – 5:00", venue: "台北國際會議中心 101 室", address: "台北市信義路五段 1 號", dress: "商務便裝", rsvp: "請於 10 月 15 日前回覆 · events@touchstone-paint.com", cta: "立即報名" },
+      hk: { eyebrow: "PRODUCT LAUNCH", host: "TOUCHSTONE invites you to", title: "New Waterproofing\nSystem Launch", tagline: "Seal it once. 滴水不漏。", date: "Friday, 22 October 2027", time: "2:00 – 5:00 PM", venue: "Convention Centre, Wan Chai", address: "1 Expo Drive, Wan Chai, HK", dress: "Business casual", rsvp: "RSVP by 15 Oct · WhatsApp +852 9000 0000", cta: "Register now" },
+      my: { eyebrow: "PRODUCT LAUNCH", host: "TOUCHSTONE invites you to", title: "New Waterproofing\nSystem Launch", tagline: "Seal once. Built to last.", date: "Friday, 22 October 2027", time: "2:00 – 5:00 PM", venue: "Touchstone Innovation Hub", address: "No. 72-1, Jln PJU 1/3B, Sunway Mas Commercial Center, PJ", dress: "Smart casual", rsvp: "Kindly RSVP by 15 Oct · events@touchstone-paint.com", cta: "Register your seat" },
+      ms: { eyebrow: "PELANCARAN PRODUK", host: "TOUCHSTONE menjemput anda ke", title: "Pelancaran Sistem\nKalis Air Baharu", tagline: "Kalis air yang kukuh. Keyakinan berpanjangan.", date: "Jumaat, 22 Oktober 2027", time: "2.00 – 5.00 petang", venue: "Touchstone Innovation Hub", address: "No. 72-1, Jln PJU 1/3B, Sunway Mas Commercial Center, PJ", dress: "Kasual kemas", rsvp: "Sila RSVP sebelum 15 Okt · events@touchstone-paint.com", cta: "Tempah tempat anda" },
+      vn: { eyebrow: "RA MẮT SẢN PHẨM", host: "TOUCHSTONE trân trọng kính mời", title: "Ra mắt\nhệ chống thấm mới", tagline: "Chống thấm bền vững. Tự tin lâu dài.", date: "Thứ Sáu, 22 tháng 10 năm 2027", time: "14:00 – 17:00", venue: "Trung tâm hội nghị TP.HCM", address: "92-96 Nguyễn Huệ, Q.1, TP.HCM", dress: "Lịch sự", rsvp: "Vui lòng xác nhận trước 15/10 · events@touchstone-paint.com", cta: "Đăng ký ngay" },
+      jp: { eyebrow: "新製品発表", host: "TOUCHSTONE よりご案内申し上げます", title: "新防水システム\n発表会", tagline: "確かな防水を、長く。", date: "2027年10月22日（金）", time: "14:00 – 17:00", venue: "東京コンベンションセンター", address: "東京都港区台場 2 丁目", dress: "ビジネスカジュアル", rsvp: "10月15日までに events@touchstone-paint.com まで", cta: "お申し込み" },
     },
     summit: {
-      tw: { eyebrow: "經銷商峰會",       host: "TOUCHSTONE 全球經銷商部",         title: "2026 年度\n經銷商峰會",      tagline: "Global vision · 在地實踐",                          date: "2026 年 11 月 14 – 15 日",   time: "全日",                     venue: "台北萬豪酒店",                address: "台北市中山區樂群二路 199 號",                                            dress: "商務正式",        rsvp: "請於 10 月 31 日前確認出席",                                 cta: "確認出席" },
-      hk: { eyebrow: "PARTNER SUMMIT",  host: "TOUCHSTONE Distributor Network", title: "2026 Annual\nPartner Summit",  tagline: "Global vision, local presence.",                    date: "14 – 15 November 2026",     time: "Full day",                  venue: "Grand Hyatt, Wan Chai",        address: "1 Harbour Rd, Wan Chai, Hong Kong",                                       dress: "Business attire", rsvp: "Confirm by 31 Oct · partners@touchstone-paint.com",       cta: "Confirm attendance" },
-      my: { eyebrow: "PARTNER SUMMIT",  host: "TOUCHSTONE Distributor Network", title: "2026 Annual\nPartner Summit",  tagline: "Global vision, local presence.",                    date: "14 – 15 November 2026",     time: "Full day",                  venue: "Mandarin Oriental KL",         address: "Kuala Lumpur City Centre, 50088 KL",                                      dress: "Business attire", rsvp: "Confirm by 31 Oct · partners@touchstone-paint.com",       cta: "Confirm attendance" },
-      vn: { eyebrow: "HỘI NGHỊ NPP",    host: "Hệ thống nhà phân phối TOUCHSTONE", title: "Hội nghị nhà phân phối\n2026", tagline: "Tầm nhìn toàn cầu — hiện diện địa phương",       date: "14 – 15 / 11 / 2026",         time: "Cả ngày",                  venue: "Sheraton Sài Gòn",             address: "88 Đồng Khởi, Q.1, TP.HCM",                                               dress: "Trang trọng",     rsvp: "Xác nhận trước 31/10 · partners@touchstone-paint.com",    cta: "Xác nhận tham dự" },
-      jp: { eyebrow: "パートナーサミット", host: "TOUCHSTONE パートナーネットワーク", title: "2026年度\nパートナーサミット", tagline: "グローバル視点、現地に根ざす。",                    date: "2026年11月14 – 15日",         time: "終日",                     venue: "ザ・ペニンシュラ東京",          address: "東京都千代田区有楽町 1-8-1",                                              dress: "ビジネスフォーマル", rsvp: "10月31日までにご確認をお願いいたします",                                       cta: "ご出席を" },
+      tw: { eyebrow: "經銷商峰會", host: "TOUCHSTONE 全球經銷商部", title: "2027 年度\n經銷商峰會", tagline: "Global vision · 在地實踐", date: "2027 年 11 月 11 – 12 日", time: "全日", venue: "台北萬豪酒店", address: "台北市中山區樂群二路 199 號", dress: "商務正式", rsvp: "請於 10 月 29 日前確認出席", cta: "確認出席" },
+      hk: { eyebrow: "PARTNER SUMMIT", host: "TOUCHSTONE Distributor Network", title: "2027 Annual\nPartner Summit", tagline: "Global vision, local presence.", date: "11 – 12 November 2027", time: "Full day", venue: "Grand Hyatt, Wan Chai", address: "1 Harbour Rd, Wan Chai, Hong Kong", dress: "Business attire", rsvp: "Confirm by 29 Oct · partners@touchstone-paint.com", cta: "Confirm attendance" },
+      my: { eyebrow: "PARTNER SUMMIT", host: "TOUCHSTONE Distributor Network", title: "2027 Annual\nPartner Summit", tagline: "Global vision, local presence.", date: "11 – 12 November 2027", time: "Full day", venue: "Mandarin Oriental KL", address: "Kuala Lumpur City Centre, 50088 KL", dress: "Business attire", rsvp: "Confirm by 29 Oct · partners@touchstone-paint.com", cta: "Confirm attendance" },
+      ms: { eyebrow: "SIDANG KEMUNCAK RAKAN", host: "Rangkaian Pengedar TOUCHSTONE", title: "Sidang Kemuncak\nRakan Niaga 2027", tagline: "Visi global, kehadiran tempatan.", date: "11 – 12 November 2027", time: "Sepanjang hari", venue: "Mandarin Oriental KL", address: "Kuala Lumpur City Centre, 50088 KL", dress: "Pakaian perniagaan", rsvp: "Sahkan sebelum 29 Okt · partners@touchstone-paint.com", cta: "Sahkan kehadiran" },
+      vn: { eyebrow: "HỘI NGHỊ NPP", host: "Hệ thống nhà phân phối TOUCHSTONE", title: "Hội nghị nhà phân phối\n2027", tagline: "Tầm nhìn toàn cầu — hiện diện địa phương", date: "11 – 12 / 11 / 2027", time: "Cả ngày", venue: "Sheraton Sài Gòn", address: "88 Đồng Khởi, Q.1, TP.HCM", dress: "Trang trọng", rsvp: "Xác nhận trước 29/10 · partners@touchstone-paint.com", cta: "Xác nhận tham dự" },
+      jp: { eyebrow: "パートナーサミット", host: "TOUCHSTONE パートナーネットワーク", title: "2027年度\nパートナーサミット", tagline: "グローバル視点、現地に根ざす。", date: "2027年11月11 – 12日", time: "終日", venue: "ザ・ペニンシュラ東京", address: "東京都千代田区有楽町 1-8-1", dress: "ビジネスフォーマル", rsvp: "10月29日までにご確認をお願いいたします", cta: "ご出席を" },
     },
     exhibition: {
-      tw: { eyebrow: "展覽邀請",         host: "TOUCHSTONE 展覽團隊",            title: "台北建材展\n邀請參觀",        tagline: "全系列防水、灌注、地坪解決方案",                    date: "2026 年 12 月 4 – 7 日",     time: "10:00 – 17:00",            venue: "台北南港展覽館 2 館 · A 區 1024", address: "台北市南港區經貿二路 2 號",                                     dress: "便裝",            rsvp: "歡迎隨時蒞臨展位",                                          cta: "蒞臨展位 A1024" },
-      hk: { eyebrow: "EXHIBITION",       host: "TOUCHSTONE Exhibition Team",      title: "HK Build Expo\nBooth Visit",   tagline: "Full waterproofing · injection · flooring",         date: "4 – 7 December 2026",        time: "10am – 5pm",                venue: "HKCEC · Hall 3, Booth A1024",  address: "1 Expo Drive, Wan Chai, HK",                                              dress: "Casual",          rsvp: "Walk-ins welcome · WhatsApp for VIP tour",                cta: "Visit Booth A1024" },
-      my: { eyebrow: "EXHIBITION",       host: "TOUCHSTONE Exhibition Team",      title: "ARCHIDEX 2026\nBooth Visit",   tagline: "Full waterproofing · injection · flooring",         date: "4 – 7 December 2026",        time: "10am – 5pm",                venue: "KLCC · Hall 4, Booth A1024",    address: "Kuala Lumpur Convention Centre",                                         dress: "Smart casual",    rsvp: "Walk-ins welcome · events@touchstone-paint.com",          cta: "Visit Booth A1024" },
-      vn: { eyebrow: "TRIỂN LÃM",        host: "Đội triển lãm TOUCHSTONE",        title: "VietBuild 2026\nMời tham quan", tagline: "Chống thấm · Bơm trám · Sàn công nghiệp",            date: "4 – 7 / 12 / 2026",            time: "9:00 – 17:00",             venue: "SECC · Gian A1024",             address: "799 Nguyễn Văn Linh, Q.7, TP.HCM",                                       dress: "Lịch sự",         rsvp: "Vui lòng inbox để được hướng dẫn VIP",                    cta: "Ghé gian A1024" },
-      jp: { eyebrow: "展示会",           host: "TOUCHSTONE 展示会チーム",         title: "ジャパン建築展\nブース来場のご案内", tagline: "防水・注入・床材ソリューション",                  date: "2026年12月4 – 7日",          time: "10:00 – 17:00",            venue: "東京ビッグサイト · A1024 ブース", address: "東京都江東区有明 3-11-1",                                                dress: "平服",            rsvp: "ご来場前にご一報いただけますと幸いです",                                       cta: "A1024 ブースへ" },
+      tw: { eyebrow: "展覽邀請", host: "TOUCHSTONE 展覽團隊", title: "台北建材展\n邀請參觀", tagline: "全系列防水、灌注、地坪解決方案", date: "2027 年 12 月 2 – 5 日", time: "10:00 – 17:00", venue: "台北南港展覽館 2 館 · A 區 1024", address: "台北市南港區經貿二路 2 號", dress: "便裝", rsvp: "歡迎隨時蒞臨展位", cta: "蒞臨展位 A1024" },
+      hk: { eyebrow: "EXHIBITION", host: "TOUCHSTONE Exhibition Team", title: "HK Build Expo\nBooth Visit", tagline: "Full waterproofing · injection · flooring", date: "2 – 5 December 2027", time: "10am – 5pm", venue: "HKCEC · Hall 3, Booth A1024", address: "1 Expo Drive, Wan Chai, HK", dress: "Casual", rsvp: "Walk-ins welcome · WhatsApp for VIP tour", cta: "Visit Booth A1024" },
+      my: { eyebrow: "EXHIBITION", host: "TOUCHSTONE Exhibition Team", title: "ARCHIDEX 2027\nBooth Visit", tagline: "Full waterproofing · injection · flooring", date: "2 – 5 December 2027", time: "10am – 5pm", venue: "KLCC · Hall 4, Booth A1024", address: "Kuala Lumpur Convention Centre", dress: "Smart casual", rsvp: "Walk-ins welcome · events@touchstone-paint.com", cta: "Visit Booth A1024" },
+      ms: { eyebrow: "PAMERAN", host: "Pasukan Pameran TOUCHSTONE", title: "ARCHIDEX 2027\nKunjungi Gerai Kami", tagline: "Kalis air · suntikan · lantai — penyelesaian lengkap", date: "2 – 5 Disember 2027", time: "10 pagi – 5 petang", venue: "KLCC · Dewan 4, Gerai A1024", address: "Kuala Lumpur Convention Centre", dress: "Kasual kemas", rsvp: "Pengunjung tanpa temu janji dialu-alukan · events@touchstone-paint.com", cta: "Kunjungi Gerai A1024" },
+      vn: { eyebrow: "TRIỂN LÃM", host: "Đội triển lãm TOUCHSTONE", title: "VietBuild 2027\nMời tham quan", tagline: "Chống thấm · Bơm trám · Sàn công nghiệp", date: "2 – 5 / 12 / 2027", time: "9:00 – 17:00", venue: "SECC · Gian A1024", address: "799 Nguyễn Văn Linh, Q.7, TP.HCM", dress: "Lịch sự", rsvp: "Vui lòng inbox để được hướng dẫn VIP", cta: "Ghé gian A1024" },
+      jp: { eyebrow: "展示会", host: "TOUCHSTONE 展示会チーム", title: "ジャパン建築展\nブース来場のご案内", tagline: "防水・注入・床材ソリューション", date: "2027年12月2 – 5日", time: "10:00 – 17:00", venue: "東京ビッグサイト · A1024 ブース", address: "東京都江東区有明 3-11-1", dress: "平服", rsvp: "ご来場前にご一報いただけますと幸いです", cta: "A1024 ブースへ" },
     },
     training: {
-      tw: { eyebrow: "技術研習",          host: "TOUCHSTONE 技術部",              title: "施工技術\n研習工作坊",        tagline: "從膜材到角隅、衣領到膠帶 — 細節決定壽命",            date: "2026 年 9 月 26 日(週六)", time: "上午 9:00 – 下午 4:00",   venue: "TOUCHSTONE 訓練中心",         address: "桃園市龜山區大同路 949 巷 18 號",                                       dress: "工地服 · 安全鞋",  rsvp: "請於 9 月 18 日前報名 · training@touchstone-paint.com",   cta: "立即報名" },
-      hk: { eyebrow: "TECHNICAL TRAINING", host: "TOUCHSTONE Technical Dept.",     title: "Applicator\nWorkshop",         tagline: "Membrane · corners · collars · tape",               date: "Saturday, 26 September 2026", time: "9 AM – 4 PM",              venue: "Touchstone HK Training Room",   address: "Room C02, 12/F, Ka Wing Factory Bldg, San Po Kong",                       dress: "Site wear",       rsvp: "RSVP by 18 Sep · training@touchstone-paint.com",         cta: "Sign up" },
-      my: { eyebrow: "TECHNICAL TRAINING", host: "TOUCHSTONE Technical Dept.",     title: "Applicator\nWorkshop",         tagline: "Membrane · corners · collars · tape",               date: "Saturday, 26 September 2026", time: "9 AM – 4 PM",              venue: "Touchstone Innovation Hub",     address: "No. 72-1, Jln PJU 1/3B, Sunway Mas, PJ",                                 dress: "Site wear",       rsvp: "Kindly RSVP by 18 Sep · training@touchstone-paint.com",   cta: "Sign up" },
-      vn: { eyebrow: "ĐÀO TẠO KỸ THUẬT", host: "Phòng kỹ thuật TOUCHSTONE",        title: "Đào tạo\nThi công ứng dụng", tagline: "Màng · góc · cổ ống · băng dán — chi tiết quyết định",  date: "Thứ Bảy, 26 / 9 / 2026",     time: "9:00 – 16:00",             venue: "Trung tâm đào tạo Touchstone",  address: "SAV3-18.09, The Sun Avenue, TP. Thủ Đức",                                dress: "Đồ công trường",   rsvp: "Đăng ký trước 18/9 · training@touchstone-paint.com",      cta: "Đăng ký" },
-      jp: { eyebrow: "技術研修",          host: "TOUCHSTONE 技術部",              title: "施工技術\nワークショップ",     tagline: "メンブレン・コーナー・カラー・テープ — 細部が寿命を決める",  date: "2026年9月26日(土)",        time: "9:00 – 16:00",             venue: "タッチストーン トレーニングセンター", address: "東京都港区(詳細別途)",                                                  dress: "現場着用",        rsvp: "9月18日までにお申し込みください",                                              cta: "お申し込み" },
+      tw: { eyebrow: "技術研習", host: "TOUCHSTONE 技術部", title: "施工技術\n研習工作坊", tagline: "塗膜 · 角隅 · 管路穿越 · 補強膠帶 — 細節決定壽命", date: "2027 年 9 月 25 日（週六）", time: "上午 9:00 – 下午 4:00", venue: "TOUCHSTONE 訓練中心", address: "桃園市龜山區大同路 949 巷 18 號", dress: "工地服 · 安全鞋", rsvp: "請於 9 月 17 日前報名 · training@touchstone-paint.com", cta: "立即報名" },
+      hk: { eyebrow: "TECHNICAL TRAINING", host: "TOUCHSTONE Technical Dept.", title: "Applicator\nWorkshop", tagline: "Membrane · corners · collars · tape", date: "Saturday, 25 September 2027", time: "9 AM – 4 PM", venue: "Touchstone HK Training Room", address: "Room C02, 12/F, Ka Wing Factory Bldg, San Po Kong", dress: "Site wear", rsvp: "RSVP by 17 Sep · training@touchstone-paint.com", cta: "Sign up" },
+      my: { eyebrow: "TECHNICAL TRAINING", host: "TOUCHSTONE Technical Dept.", title: "Applicator\nWorkshop", tagline: "Membrane · corners · collars · tape", date: "Saturday, 25 September 2027", time: "9 AM – 4 PM", venue: "Touchstone Innovation Hub", address: "No. 72-1, Jln PJU 1/3B, Sunway Mas, PJ", dress: "Site wear", rsvp: "Kindly RSVP by 17 Sep · training@touchstone-paint.com", cta: "Sign up" },
+      ms: { eyebrow: "LATIHAN TEKNIKAL", host: "Jabatan Teknikal TOUCHSTONE", title: "Bengkel\nAplikator", tagline: "Membran · sudut · kolar paip · pita", date: "Sabtu, 25 September 2027", time: "9 pagi – 4 petang", venue: "Touchstone Innovation Hub", address: "No. 72-1, Jln PJU 1/3B, Sunway Mas, PJ", dress: "Pakaian kerja tapak", rsvp: "Sila RSVP sebelum 17 Sep · training@touchstone-paint.com", cta: "Daftar sekarang" },
+      vn: { eyebrow: "ĐÀO TẠO KỸ THUẬT", host: "Phòng kỹ thuật TOUCHSTONE", title: "Đào tạo\nThi công ứng dụng", tagline: "Màng · góc · cổ ống · băng dán — chi tiết quyết định", date: "Thứ Bảy, 25 / 9 / 2027", time: "9:00 – 16:00", venue: "Trung tâm đào tạo Touchstone", address: "Tầng 14, Tháp 1, Tòa nhà Saigon Centre, 65 Lê Lợi, P. Bến Nghé, Q. 1, TP. Hồ Chí Minh", dress: "Đồ công trường", rsvp: "Đăng ký trước 17/9 · training@touchstone-paint.com", cta: "Đăng ký" },
+      jp: { eyebrow: "技術研修", host: "TOUCHSTONE 技術部", title: "施工技術\nワークショップ", tagline: "塗膜・入隅・配管まわり・補強テープ — 細部が寿命を決める", date: "2027年9月25日（土）", time: "9:00 – 16:00", venue: "Touchstone トレーニングセンター", address: "東京都港区（詳細別途）", dress: "現場着用", rsvp: "9月17日までにお申し込みください", cta: "お申し込み" },
     },
     anniversary: {
-      tw: { eyebrow: "週年慶典",          host: "TOUCHSTONE 全體同仁誠摯邀請",      title: "30 週年\n慶祝酒會",            tagline: "Thirty years of engineered trust",                  date: "2026 年 12 月 12 日(週六)", time: "晚上 7:00 – 10:00",       venue: "台北君悅大酒店 · 凱悅廳",      address: "台北市信義區松壽路 2 號",                                                 dress: "正式禮服",        rsvp: "請於 11 月 28 日前回覆 · anniversary@touchstone-paint.com", cta: "敬請光臨" },
-      hk: { eyebrow: "ANNIVERSARY",       host: "TOUCHSTONE proudly invites you",  title: "30th\nAnniversary Gala",        tagline: "Thirty years of engineered trust",                  date: "Saturday, 12 December 2026", time: "7:00 – 10:00 PM",         venue: "Grand Hyatt Hong Kong · Grand Ballroom", address: "1 Harbour Rd, Wan Chai, HK",                                  dress: "Black tie",       rsvp: "RSVP by 28 Nov · anniversary@touchstone-paint.com",      cta: "Reply requested" },
-      my: { eyebrow: "ANNIVERSARY",       host: "TOUCHSTONE proudly invites you",  title: "30th\nAnniversary Gala",        tagline: "Thirty years of engineered trust",                  date: "Saturday, 12 December 2026", time: "7:00 – 10:00 PM",         venue: "Mandarin Oriental KL · Grand Ballroom",  address: "Kuala Lumpur City Centre",                                              dress: "Black tie",       rsvp: "Kindly RSVP by 28 Nov · anniversary@touchstone-paint.com", cta: "Reply requested" },
-      vn: { eyebrow: "KỶ NIỆM",          host: "TOUCHSTONE trân trọng kính mời",   title: "Lễ kỷ niệm\n30 năm",            tagline: "Ba mươi năm vững niềm tin",                         date: "Thứ Bảy, 12 / 12 / 2026",    time: "19:00 – 22:00",           venue: "Park Hyatt Saigon",            address: "2 Lam Sơn, Q.1, TP.HCM",                                                  dress: "Lễ phục",         rsvp: "Xác nhận trước 28/11 · anniversary@touchstone-paint.com", cta: "Hồi đáp" },
-      jp: { eyebrow: "周年記念",          host: "TOUCHSTONE 一同より謹んでご案内申し上げます", title: "30周年\n記念ガラ・パーティー", tagline: "ものづくりの信頼、30年。",                 date: "2026年12月12日(土)",        time: "19:00 – 22:00",           venue: "ザ・ペニンシュラ東京 · ザ・ボールルーム", address: "東京都千代田区有楽町 1-8-1",                                              dress: "ブラックタイ",     rsvp: "11月28日までにお願い申し上げます",                                              cta: "ご出席を" },
+      tw: { eyebrow: "週年慶典", host: "TOUCHSTONE 全體同仁誠摯邀請", title: "30 週年\n慶祝酒會", tagline: "Thirty years of engineered trust", date: "2027 年 12 月 11 日（週六）", time: "晚上 7:00 – 10:00", venue: "台北君悅大酒店 · 凱悅廳", address: "台北市信義區松壽路 2 號", dress: "正式禮服", rsvp: "請於 11 月 26 日前回覆 · anniversary@touchstone-paint.com", cta: "敬請光臨" },
+      hk: { eyebrow: "ANNIVERSARY", host: "TOUCHSTONE proudly invites you", title: "30th\nAnniversary Gala", tagline: "Thirty years of engineered trust", date: "Saturday, 11 December 2027", time: "7:00 – 10:00 PM", venue: "Grand Hyatt Hong Kong · Grand Ballroom", address: "1 Harbour Rd, Wan Chai, HK", dress: "Black tie", rsvp: "RSVP by 26 Nov · anniversary@touchstone-paint.com", cta: "Reply requested" },
+      my: { eyebrow: "ANNIVERSARY", host: "TOUCHSTONE proudly invites you", title: "30th\nAnniversary Gala", tagline: "Thirty years of engineered trust", date: "Saturday, 11 December 2027", time: "7:00 – 10:00 PM", venue: "Mandarin Oriental KL · Grand Ballroom", address: "Kuala Lumpur City Centre", dress: "Black tie", rsvp: "Kindly RSVP by 26 Nov · anniversary@touchstone-paint.com", cta: "Reply requested" },
+      ms: { eyebrow: "ULANG TAHUN", host: "TOUCHSTONE dengan bangganya menjemput anda", title: "Gala Ulang Tahun\nKe-30", tagline: "Tiga puluh tahun membina kepercayaan", date: "Sabtu, 11 Disember 2027", time: "7.00 – 10.00 malam", venue: "Mandarin Oriental KL · Grand Ballroom", address: "Kuala Lumpur City Centre", dress: "Black tie (pakaian formal)", rsvp: "Sila RSVP sebelum 26 Nov · anniversary@touchstone-paint.com", cta: "Sila sahkan kehadiran" },
+      vn: { eyebrow: "KỶ NIỆM", host: "TOUCHSTONE trân trọng kính mời", title: "Lễ kỷ niệm\n30 năm", tagline: "Ba mươi năm vững niềm tin", date: "Thứ Bảy, 11 / 12 / 2027", time: "19:00 – 22:00", venue: "Park Hyatt Saigon", address: "2 Lam Sơn, Q.1, TP.HCM", dress: "Lễ phục", rsvp: "Xác nhận trước 26/11 · anniversary@touchstone-paint.com", cta: "Hồi đáp" },
+      jp: { eyebrow: "周年記念", host: "TOUCHSTONE 一同より謹んでご案内申し上げます", title: "30周年\n記念ガラ・パーティー", tagline: "ものづくりの信頼、30年。", date: "2027年12月11日（土）", time: "19:00 – 22:00", venue: "ザ・ペニンシュラ東京 · ザ・ボールルーム", address: "東京都千代田区有楽町 1-8-1", dress: "ブラックタイ", rsvp: "11月26日までにお願い申し上げます", cta: "ご出席を" },
     },
     dinner: {
-      tw: { eyebrow: "感謝晚宴",          host: "TOUCHSTONE 業務部誠摯邀請",        title: "夥伴感謝\n年終晚宴",          tagline: "感謝您過去一年的同行",                              date: "2026 年 12 月 19 日(週五)", time: "晚上 6:30 – 9:30",        venue: "台北福華大飯店 · 江南春",       address: "台北市仁愛路三段 160 號",                                                dress: "商務正式",        rsvp: "請於 12 月 5 日前回覆 · events@touchstone-paint.com",    cta: "敬請光臨" },
-      hk: { eyebrow: "APPRECIATION DINNER", host: "TOUCHSTONE Sales · cordially",   title: "Partner\nAppreciation Dinner",  tagline: "Thank you for a year together",                     date: "Friday, 19 December 2026",   time: "6:30 – 9:30 PM",          venue: "Hong Kong Club · 5/F",         address: "1 Jackson Rd, Central, HK",                                              dress: "Business attire", rsvp: "RSVP by 5 Dec · events@touchstone-paint.com",            cta: "Reply requested" },
-      my: { eyebrow: "APPRECIATION DINNER", host: "TOUCHSTONE Sales · cordially",   title: "Partner\nAppreciation Dinner",  tagline: "Thank you for a year together",                     date: "Friday, 19 December 2026",   time: "6:30 – 9:30 PM",          venue: "Shangri-La KL · The Crystal Ballroom", address: "11 Jalan Sultan Ismail, 50250 KL",                              dress: "Smart formal",    rsvp: "Kindly RSVP by 5 Dec · events@touchstone-paint.com",      cta: "Reply requested" },
-      vn: { eyebrow: "TIỆC TRI ÂN",      host: "Phòng kinh doanh TOUCHSTONE",       title: "Tiệc tri ân\nKhách hàng",      tagline: "Cảm ơn một năm đồng hành",                          date: "Thứ Sáu, 19 / 12 / 2026",    time: "18:30 – 21:30",           venue: "Khách sạn REX Saigon",          address: "141 Nguyễn Huệ, Q.1, TP.HCM",                                            dress: "Trang trọng",     rsvp: "Xác nhận trước 5/12 · events@touchstone-paint.com",       cta: "Hồi đáp" },
-      jp: { eyebrow: "感謝の夕べ",         host: "TOUCHSTONE 営業部より謹んで",       title: "パートナー\n感謝の夕べ",        tagline: "一年のご愛顧に、心より感謝を込めて。",              date: "2026年12月19日(金)",       time: "18:30 – 21:30",           venue: "ホテルニューオータニ · 鶴の間", address: "東京都千代田区紀尾井町 4-1",                                              dress: "ビジネスフォーマル", rsvp: "12月5日までにご返信をお願い申し上げます",                                       cta: "ご出席を" },
+      tw: { eyebrow: "感謝晚宴", host: "TOUCHSTONE 業務部誠摯邀請", title: "夥伴感謝\n年終晚宴", tagline: "感謝您過去一年的同行", date: "2027 年 12 月 17 日（週五）", time: "晚上 6:30 – 9:30", venue: "台北福華大飯店 · 江南春", address: "台北市仁愛路三段 160 號", dress: "商務正式", rsvp: "請於 12 月 3 日前回覆 · events@touchstone-paint.com", cta: "敬請光臨" },
+      hk: { eyebrow: "APPRECIATION DINNER", host: "TOUCHSTONE Sales · cordially", title: "Partner\nAppreciation Dinner", tagline: "Thank you for a year together", date: "Friday, 17 December 2027", time: "6:30 – 9:30 PM", venue: "Hong Kong Club · 5/F", address: "1 Jackson Rd, Central, HK", dress: "Business attire", rsvp: "RSVP by 3 Dec · events@touchstone-paint.com", cta: "Reply requested" },
+      my: { eyebrow: "APPRECIATION DINNER", host: "TOUCHSTONE Sales · cordially", title: "Partner\nAppreciation Dinner", tagline: "Thank you for a year together", date: "Friday, 17 December 2027", time: "6:30 – 9:30 PM", venue: "Shangri-La KL · The Crystal Ballroom", address: "11 Jalan Sultan Ismail, 50250 KL", dress: "Smart formal", rsvp: "Kindly RSVP by 3 Dec · events@touchstone-paint.com", cta: "Reply requested" },
+      ms: { eyebrow: "MAKAN MALAM PENGHARGAAN", host: "Jabatan Jualan TOUCHSTONE · dengan hormatnya", title: "Makan Malam\nPenghargaan Rakan Niaga", tagline: "Terima kasih atas setahun bersama", date: "Jumaat, 17 Disember 2027", time: "6.30 – 9.30 malam", venue: "Shangri-La KL · The Crystal Ballroom", address: "11 Jalan Sultan Ismail, 50250 KL", dress: "Formal kemas", rsvp: "Sila RSVP sebelum 3 Dis · events@touchstone-paint.com", cta: "Sila sahkan kehadiran" },
+      vn: { eyebrow: "TIỆC TRI ÂN", host: "Phòng kinh doanh TOUCHSTONE", title: "Tiệc tri ân\nKhách hàng", tagline: "Cảm ơn một năm đồng hành", date: "Thứ Sáu, 17 / 12 / 2027", time: "18:30 – 21:30", venue: "Khách sạn REX Saigon", address: "141 Nguyễn Huệ, Q.1, TP.HCM", dress: "Trang trọng", rsvp: "Xác nhận trước 3/12 · events@touchstone-paint.com", cta: "Hồi đáp" },
+      jp: { eyebrow: "感謝の夕べ", host: "TOUCHSTONE 営業部より謹んで", title: "パートナー\n感謝の夕べ", tagline: "一年のご愛顧に、心より感謝を込めて。", date: "2027年12月17日（金）", time: "18:30 – 21:30", venue: "ホテルニューオータニ · 鶴の間", address: "東京都千代田区紀尾井町 4-1", dress: "ビジネスフォーマル", rsvp: "12月3日までにご返信をお願い申し上げます", cta: "ご出席を" },
     },
   };
 
@@ -299,6 +307,13 @@
   }
 
   // ── BRAND LOCKUP ─────────────────────────────────────────────────────
+  // Brand descriptor under the logo, in the artwork's (market's) language.
+  const BRAND_DESC = { en: "Professional building materials", zh: "專業建材製造商", ja: "プロフェッショナル建材メーカー", vi: "Nhà sản xuất vật liệu xây dựng chuyên nghiệp", ms: "Pengeluar bahan binaan profesional" };
+  const MARKET_TEXT_LANG_ALL = { tw: "zh", hk: "zh", my: "en", ms: "ms", vn: "vi", jp: "ja" };
+  const brandDesc = (market) => BRAND_DESC[MARKET_TEXT_LANG_ALL[market && market.id] || "en"] || BRAND_DESC.en;
+  // Localised UI labels (app/i18n-ui.js → TS_I18N[lang].ui, English fallback).
+  const uiOf = (l) => ((window.TS_I18N && (window.TS_I18N[(l || "en").toLowerCase()] || window.TS_I18N.en)) || {}).ui || {};
+  const uiPick = (U, group, id, fallback) => (U[group] && U[group][id]) || fallback;
   function BrandLockup({ size = "lg", tone = "dark", market }) {
     return (
       <div className={`ss-brand ss-brand--${size} ss-brand--${tone}`}>
@@ -306,7 +321,7 @@
         <div className="ss-brand__text">
           <div className="ss-brand__name">TOUCHSTONE</div>
           <div className="ss-brand__desc">
-            Professional building materials{market ? ` · ${market.native}` : ""}
+            {brandDesc(market)}
           </div>
         </div>
       </div>
@@ -340,7 +355,7 @@
           </>
         )}
         <header className="iv-l__top">
-          <BrandLockup size="m" tone="dark" market={market} />
+          <BrandLockup size="m" tone={pal.bg === "var(--ts-paper)" ? "light" : "dark"} market={market} />
           <span className="iv-l__eyebrow" style={{ color: pal.hi }}>{copy.eyebrow}</span>
         </header>
         <div className="iv-l__body">
@@ -376,7 +391,7 @@
         )}
         <div className="iv-l__sq-stack">
           <header className="iv-l__sq-top">
-            <BrandLockup size="m" tone="dark" market={market} />
+            <BrandLockup size="m" tone={pal.bg === "var(--ts-paper)" ? "light" : "dark"} market={market} />
             <span className="iv-l__eyebrow" style={{ color: pal.hi }}>{copy.eyebrow}</span>
           </header>
           <p className="iv-l__host iv-l__host--sq" style={{ color: pal.ink }}>{copy.host}</p>
@@ -410,7 +425,7 @@
         )}
         <div className="iv-l__wide-text">
           <header className="iv-l__wide-top">
-            <BrandLockup size="m" tone="dark" market={market} />
+            <BrandLockup size="m" tone={pal.bg === "var(--ts-paper)" ? "light" : "dark"} market={market} />
             <span className="iv-l__eyebrow" style={{ color: pal.hi }}>{copy.eyebrow}</span>
           </header>
           <p className="iv-l__host" style={{ color: pal.ink }}>{copy.host}</p>
@@ -442,7 +457,7 @@
           </>
         )}
         <header className="iv-l__top">
-          <BrandLockup size="lg" tone="dark" market={market} />
+          <BrandLockup size="lg" tone={pal.bg === "var(--ts-paper)" ? "light" : "dark"} market={market} />
           <span className="iv-l__eyebrow" style={{ color: pal.hi }}>{copy.eyebrow}</span>
         </header>
         <div className="iv-l__vert-body">
@@ -594,8 +609,8 @@
               >
                 <span className="is-event__glyph">{ev.glyph}</span>
                 <span className="is-event__label">
-                  <span>{ev.label}</span>
-                  <span className="is-event__hint">{ev.hint}</span>
+                  <span>{uiPick(uiOf(lang), "event_label", ev.id, ev.label)}</span>
+                  <span className="is-event__hint">{uiPick(uiOf(lang), "event_hint", ev.id, ev.hint)}</span>
                 </span>
               </button>
             ))}
@@ -625,8 +640,8 @@
                     >
                       <span className="ss-pcard__glyph is-pcard__glyph">{f.glyph}</span>
                       <span className="ss-pcard__label">
-                        <span>{f.label}</span>
-                        <span className="ss-pcard__sub">{f.sub}</span>
+                        <span>{uiPick(uiOf(lang), "format_label", f.id, f.label)}</span>
+                        <span className="ss-pcard__sub">{uiPick(uiOf(lang), "format_sub", f.id, f.sub)}</span>
                       </span>
                       <span className="ss-pcard__ratio">{f.ratio}</span>
                     </button>
@@ -656,10 +671,10 @@
               >
                 <span className="ss-mcard__code">{m.code}</span>
                 <span className="ss-mcard__name">
-                  <span>{m.name}</span>
+                  <span>{uiPick(uiOf(lang), "market_name", m.id, m.name)}</span>
                   <span className="ss-mcard__native">{m.native}</span>
                 </span>
-                <span className="ss-mcard__voice">{m.voice}</span>
+                <span className="ss-mcard__voice">{uiPick(uiOf(lang), "market_voice_invite", m.id, m.voice)}</span>
               </button>
             ))}
           </div>
@@ -685,7 +700,7 @@
               onMouseEnter={() => setImgHover(true)}
               onMouseLeave={() => setImgHover(false)}
             >
-              <Layout copy={copy} pal={pal} market={market} format={format} image={img.src} T={T} />
+              <Layout copy={copy} pal={pal} market={market} format={format} image={img.src} T={isT(MARKET_TEXT_LANG_ALL[market.id] || lang)} />
 
               {imgHover && !img.drag && (
                 <div className="ss-imghover" data-html2canvas-ignore="true">
@@ -720,7 +735,7 @@
               <span className="ss-tune__bar" />
             </div>
             <dl className="ss-tune__rows">
-              <div><dt>{T.format}</dt>     <dd>{format.label} · {format.sub}</dd></div>
+              <div><dt>{T.format}</dt>     <dd>{uiPick(uiOf(lang), "format_label", format.id, format.label)} · {uiPick(uiOf(lang), "format_sub", format.id, format.sub)}</dd></div>
               <div><dt>{T.resolution}</dt> <dd>{format.w} × {format.h} <span className="ss-tune__hint">px</span></dd></div>
               <div><dt>{T.aspect}</dt>     <dd>{format.ratio}</dd></div>
               <div><dt>{T.layout}</dt>     <dd>{format.layout.replace(/-/g, " · ")}</dd></div>
@@ -728,8 +743,8 @@
               <div><dt>{T.use_case}</dt>   <dd>{format.useCase}</dd></div>
               <div className="ss-tune__divider"><span /></div>
               <div><dt>{T.market}</dt>     <dd>{market.name} <span className="ss-tune__hint">{market.lang}</span></dd></div>
-              <div><dt>{T.voice}</dt>      <dd>{market.voice}</dd></div>
-              <div><dt>{T.culture}</dt>    <dd>{market.culture}</dd></div>
+              <div><dt>{T.voice}</dt>      <dd>{uiPick(uiOf(lang), "market_voice_invite", market.id, market.voice)}</dd></div>
+              <div><dt>{T.culture}</dt>    <dd>{uiPick(uiOf(lang), "market_culture_invite", market.id, market.culture)}</dd></div>
               <div><dt>{T.rsvp}</dt><dd>
                 <input
                   className="ss-tune__input"

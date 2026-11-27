@@ -18,20 +18,26 @@
   const PREFIX = "ts.br.edits.";
   const LANGS = ["en", "zh", "ja", "vi", "ms"];
   const listeners = new Set();
+  // Storage can be blocked or full (private mode, quota): keep edits in
+  // memory for the session instead of losing them or throwing.
+  const mem = {};
+  const lsGet = (k) => { try { const v = localStorage.getItem(k); return v != null ? v : (mem[k] != null ? mem[k] : null); } catch (e) { return mem[k] != null ? mem[k] : null; } };
+  const lsSet = (k, v) => { try { localStorage.setItem(k, v); delete mem[k]; } catch (e) { mem[k] = v; } };
+  const lsDel = (k) => { try { localStorage.removeItem(k); } catch (e) {} delete mem[k]; };
 
   function key(productId, lang) {
     return PREFIX + (lang || "en").toLowerCase() + "." + productId;
   }
   function read(productId, lang) {
     try {
-      const raw = localStorage.getItem(key(productId, lang));
+      const raw = lsGet(key(productId, lang));
       return raw ? JSON.parse(raw) : {};
     } catch (_) { return {}; }
   }
   function write(productId, lang, obj) {
     const k = key(productId, lang);
-    if (!obj || Object.keys(obj).length === 0) localStorage.removeItem(k);
-    else localStorage.setItem(k, JSON.stringify(obj));
+    if (!obj || Object.keys(obj).length === 0) lsDel(k);
+    else lsSet(k, JSON.stringify(obj));
     emit({ productId, lang });
   }
   function emit(ev) { listeners.forEach((fn) => { try { fn(ev); } catch (_) {} }); }
@@ -53,7 +59,7 @@
   }
   function clearLang(productId, lang) { write(productId, lang, {}); }
   function clearAll(productId) {
-    LANGS.forEach((L) => localStorage.removeItem(key(productId, L)));
+    LANGS.forEach((L) => lsDel(key(productId, L)));
     emit({ productId, all: true });
   }
   function subscribe(fn) { listeners.add(fn); return () => listeners.delete(fn); }

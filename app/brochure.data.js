@@ -24,8 +24,8 @@
       cover_lede: "2 components, durable and flexible polyurethane injection resin for permanent sealing",
       marketing_title: "The Ultimate Solution for Crack Sealing and Waterproofing",
       pillars: [
-        { title: "Ultra-low Viscosity",   desc: "Ensures a long-lasting, dense seal without shrinkage." },
-        { title: "100% Solid Content",    desc: "Facilitates fast and deep penetration for effective sealing." },
+        { title: "100% Solid Content",   desc: "Ensures a long-lasting, dense seal without shrinkage." },
+        { title: "Ultra-low Viscosity",    desc: "Facilitates fast and deep penetration for effective sealing." },
         { title: "Great flexibility",     desc: "Adapts to structural movements without compromising integrity." },
       ],
       comparison_caption: "Extreme watertightness for all your projects",
@@ -74,19 +74,19 @@
       cover_lede: "雙組份、耐久且柔韌之聚氨酯灌注樹脂,提供永久密封",
       marketing_title: "裂縫密封與防水的終極解決方案",
       pillars: [
-        { title: "極低黏度",   desc: "確保長效、緻密的密封,且無收縮。" },
-        { title: "100% 固含量", desc: "快速深層滲透,達成有效密封。" },
+        { title: "100% 固含量",   desc: "確保長效、緻密的密封,且無收縮。" },
+        { title: "極低黏度", desc: "快速深層滲透,達成有效密封。" },
         { title: "高度柔韌性", desc: "適應結構位移,完整性不受影響。" },
       ],
       comparison_caption: "極致防水,適用於所有工程",
       comparison: {
         headers: ["UT-230", "水反應型 PU 發泡樹脂", "丙烯酸樹脂"],
         rows: [
-          { label: "灌注泵",      self: "單組份或雙組份", c1: "單組份",     c2: "雙組份", check: 0 },
+          { label: "灌注機具",      self: "單組份或雙組份", c1: "單組份",     c2: "雙組份", check: 0 },
           { label: "黏度",        self: "低",            c1: "中至高",     c2: "低",     check: 0 },
-          { label: "收縮",        self: "無",            c1: "隨時間收縮", c2: "親水組脫水時收縮", check: 0 },
+          { label: "收縮",        self: "無",            c1: "隨時間收縮", c2: "親水基乾燥時收縮", check: 0 },
           { label: "可使用時間",  self: "長(深層滲透)", c1: "中等",       c2: "短",     check: 0 },
-          { label: "水密性",      self: "高(緻密實心結構)", c1: "低(開/閉孔泡沫)", c2: "親水組脫水時下降", check: 0 },
+          { label: "水密性",      self: "高(緻密實心結構)", c1: "低(開/閉孔泡沫)", c2: "親水基乾燥時下降", check: 0 },
           { label: "易用性",      self: "1:1 體積比簡便", c1: "可單組份或雙組份", c2: "多組份不便", check: 0 },
           { label: "耐化學性",    self: "高",            c1: "低",         c2: "對鹼性偏弱", check: 0 },
           { label: "黏著力",      self: "對多種基材高",  c1: "差",         c2: "對礦物基材強", check: 0 },
@@ -96,7 +96,7 @@
     },
     "SM-2420": {
       spine_subject: "混凝土、砌體與天然石材結構",
-      cover_lede: "三層防水膜系統,專為瓷磚潮濕區設計",
+      cover_lede: "三層防水膜系統,專為磁磚潮濕區設計",
       marketing_title: "無縫防水,工程級耐久",
       pillars: [
         { title: "裂縫橋接",     desc: "適應基材位移,維持連續防水。" },
@@ -124,8 +124,8 @@
       cover_lede: "2 液型、高耐久・柔軟性ポリウレタン注入樹脂 — 恒久シール用",
       marketing_title: "ひび割れシール・防水の決定版ソリューション",
       pillars: [
-        { title: "超低粘度",     desc: "収縮なく、長期にわたる緻密なシールを実現します。" },
-        { title: "固形分 100%",  desc: "深部まで素早く浸透し、効果的にシールします。" },
+        { title: "固形分 100%",     desc: "収縮なく、長期にわたる緻密なシールを実現します。" },
+        { title: "超低粘度",  desc: "深部まで素早く浸透し、効果的にシールします。" },
         { title: "優れた柔軟性", desc: "躯体の挙動に追従し、健全性を損ないません。" },
       ],
       comparison_caption: "圧倒的な水密性で、あらゆる現場に対応",
@@ -174,15 +174,15 @@
       cover_lede: "Nhựa Polyurethane bơm hai thành phần, đàn hồi và bền lâu cho bịt kín vĩnh viễn",
       marketing_title: "Giải pháp tối ưu cho bịt vết nứt và chống thấm",
       pillars: [
-        { title: "Độ nhớt cực thấp",     desc: "Đảm bảo lớp bịt đặc, lâu dài, không co ngót." },
-        { title: "Hàm lượng rắn 100%",   desc: "Thẩm thấu sâu và nhanh để bịt kín hiệu quả." },
+        { title: "Hàm lượng rắn 100%",     desc: "Đảm bảo lớp bịt đặc, lâu dài, không co ngót." },
+        { title: "Độ nhớt cực thấp",   desc: "Thẩm thấu sâu và nhanh để bịt kín hiệu quả." },
         { title: "Độ đàn hồi cao",       desc: "Thích ứng với chuyển vị kết cấu, không ảnh hưởng tính toàn vẹn." },
       ],
       comparison_caption: "Kín nước tuyệt đối cho mọi công trình",
       comparison: {
         headers: ["UT-230", "Nhựa PU phản ứng với nước (foam)", "Nhựa Acrylate"],
         rows: [
-          { label: "Bơm bơm",            self: "1K hoặc 2K",          c1: "1K",            c2: "2K",            check: 0 },
+          { label: "Máy bơm",            self: "1K hoặc 2K",          c1: "1K",            c2: "2K",            check: 0 },
           { label: "Độ nhớt",            self: "Thấp",                c1: "Trung bình tới cao", c2: "Thấp",     check: 0 },
           { label: "Co ngót",            self: "Không",               c1: "Theo thời gian", c2: "Khi nhóm ưa nước khô", check: 0 },
           { label: "Thời gian sống",     self: "Dài (thẩm thấu sâu)", c1: "Trung bình",     c2: "Ngắn",         check: 0 },
@@ -224,8 +224,8 @@
       cover_lede: "Resin suntikan poliuretana dua-komponen, fleksibel dan tahan lama untuk kedap kekal",
       marketing_title: "Penyelesaian Muktamad bagi Kedap Retak & Kalis Air",
       pillars: [
-        { title: "Kelikatan amat rendah", desc: "Lapisan kedap padat dan tahan lama, tanpa pengecutan." },
-        { title: "Kandungan pepejal 100%", desc: "Tembusan dalam yang pantas untuk kedap berkesan." },
+        { title: "Kandungan pepejal 100%", desc: "Lapisan kedap padat dan tahan lama, tanpa pengecutan." },
+        { title: "Kelikatan amat rendah", desc: "Tembusan dalam yang pantas untuk kedap berkesan." },
         { title: "Fleksibiliti tinggi",   desc: "Menyesuaikan diri dengan pergerakan struktur tanpa kompromi." },
       ],
       comparison_caption: "Kekedapan air ekstrem untuk semua projek anda",
@@ -235,7 +235,7 @@
           { label: "Pam suntikan",         self: "1K atau 2K",          c1: "1K",            c2: "2K",            check: 0 },
           { label: "Kelikatan",            self: "Rendah",              c1: "Sederhana ke tinggi", c2: "Rendah",  check: 0 },
           { label: "Pengecutan",           self: "Tiada",               c1: "Berlaku dari masa", c2: "Bila kumpulan hidrofilik kering", check: 0 },
-          { label: "Pot life",             self: "Panjang (tembus dalam)", c1: "Sederhana",   c2: "Pendek",        check: 0 },
+          { label: "Jangka hayat periuk",  self: "Panjang (tembus dalam)", c1: "Sederhana",   c2: "Pendek",        check: 0 },
           { label: "Kekedapan air",        self: "Tinggi (struktur padat)", c1: "Rendah (sel terbuka/tutup)", c2: "Rendah bila kering", check: 0 },
           { label: "Mesra pengguna",       self: "1:1 isipadu, mudah",  c1: "1K atau 2K",     c2: "Multi-komponen", check: 0 },
           { label: "Rintangan kimia",      self: "Tinggi",              c1: "Rendah",         c2: "Lemah pada alkali", check: 0 },
@@ -268,6 +268,45 @@
     },
   };
 
+
+  // Family copy for products without a dedicated brochure entry.
+  const FAMILY = {
+    en: {
+      INJECTION:  { spine: "Cracks, joints and leaks in concrete structures", h1: "Seal the leak,", h2: "protect the structure" },
+      WATERPROOF: { spine: "Roofs, wet areas, basements and water-retaining structures", h1: "Reliable waterproofing", h2: "for every project" },
+      FLOORING:   { spine: "Industrial, commercial and public floors", h1: "Durable floors", h2: "built for daily use" },
+      SPORT:      { spine: "Sport courts, tracks and playgrounds", h1: "Performance surfaces", h2: "for every game" },
+      OTHER:      { spine: "Specialty protection for tiles, wood and building surfaces", h1: "Specialised protection", h2: "for lasting surfaces" },
+    },
+    zh: {
+      INJECTION:  { spine: "混凝土結構之裂縫、接縫與滲漏", h1: "即時止漏", h2: "守護結構安全" },
+      WATERPROOF: { spine: "屋頂、濕區、地下室與儲水結構", h1: "可靠防水", h2: "適用每一項工程" },
+      FLOORING:   { spine: "工業、商業與公共空間地坪", h1: "耐用地坪", h2: "經得起日常考驗" },
+      SPORT:      { spine: "球場、跑道與遊戲場", h1: "高性能運動場面", h2: "為每一場比賽而生" },
+      OTHER:      { spine: "磁磚、木材與建築表面之特殊防護", h1: "專業防護", h2: "延長表面壽命" },
+    },
+    ja: {
+      INJECTION:  { spine: "コンクリート構造物のひび割れ・目地・漏水", h1: "漏水を止め、", h2: "構造を守る" },
+      WATERPROOF: { spine: "屋上・水まわり・地下室・貯水構造物", h1: "確かな防水を、", h2: "あらゆる現場に" },
+      FLOORING:   { spine: "工場・商業施設・公共空間の床", h1: "長く使える床を、", h2: "日々の現場に" },
+      SPORT:      { spine: "コート・トラック・遊び場", h1: "高性能サーフェスを、", h2: "すべての競技に" },
+      OTHER:      { spine: "タイル・木部・建物表面の特殊保護", h1: "特殊保護で、", h2: "表面を長持ちさせる" },
+    },
+    vi: {
+      INJECTION:  { spine: "Vết nứt, khe nối và rò rỉ trong kết cấu bê tông", h1: "Chặn rò rỉ,", h2: "bảo vệ kết cấu" },
+      WATERPROOF: { spine: "Mái, khu vực ẩm ướt, tầng hầm và bể chứa nước", h1: "Chống thấm tin cậy", h2: "cho mọi công trình" },
+      FLOORING:   { spine: "Sàn công nghiệp, thương mại và công cộng", h1: "Sàn bền vững", h2: "cho sử dụng hằng ngày" },
+      SPORT:      { spine: "Sân thể thao, đường chạy và sân chơi", h1: "Bề mặt hiệu suất cao", h2: "cho mọi trận đấu" },
+      OTHER:      { spine: "Bảo vệ chuyên dụng cho gạch, gỗ và bề mặt công trình", h1: "Bảo vệ chuyên dụng", h2: "cho bề mặt bền lâu" },
+    },
+    ms: {
+      INJECTION:  { spine: "Retakan, sambungan dan kebocoran dalam struktur konkrit", h1: "Hentikan kebocoran,", h2: "lindungi struktur" },
+      WATERPROOF: { spine: "Bumbung, kawasan basah, ruang bawah tanah dan struktur takungan air", h1: "Kalis air yang boleh dipercayai", h2: "untuk setiap projek" },
+      FLOORING:   { spine: "Lantai industri, komersial dan awam", h1: "Lantai tahan lama", h2: "untuk kegunaan harian" },
+      SPORT:      { spine: "Gelanggang sukan, trek dan taman permainan", h1: "Permukaan berprestasi tinggi", h2: "untuk setiap permainan" },
+      OTHER:      { spine: "Perlindungan khas untuk jubin, kayu dan permukaan bangunan", h1: "Perlindungan khas", h2: "untuk permukaan yang tahan lama" },
+    },
+  };
   window.TS_BROCHURE = { en: EN, zh: ZH, ja: JA, vi: VI, ms: MS };
 
   /* Resolver — fills missing fields by deriving from product data. */
@@ -277,5 +316,10 @@
     const fromEn   = (window.TS_BROCHURE.en && window.TS_BROCHURE.en[productId]) || null;
     return Object.assign({}, fromEn || {}, fromLang || {});
   }
-  window.TsBrochure = { get };
+  function family(key, lang) {
+    const L = (lang || "en").toLowerCase();
+    const t = FAMILY[L] || FAMILY.en;
+    return t[key] || t.WATERPROOF;
+  }
+  window.TsBrochure = { get, family };
 })();

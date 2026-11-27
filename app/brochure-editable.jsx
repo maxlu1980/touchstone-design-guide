@@ -49,24 +49,25 @@
 
   /* ── Toolbar above the brochure ─────────────────────────────────────── */
   function EditBar({ edit, setEdit, overrideCount, onResetLang, onResetAll, lang, langLabel, t }) {
+    const U = (t && t.ui) || {};
     return (
       <div className="br-edbar">
         <div className="br-edbar__l">
-          <span className="ts-eyebrow">EDIT MODE · {langLabel}</span>
+          <span className="ts-eyebrow">{U.br_edit_mode || "EDIT MODE"} · {langLabel}</span>
           <label className="br-edbar__toggle">
             <input type="checkbox" checked={edit} onChange={(e) => setEdit(e.target.checked)} />
-            <span>{edit ? "ON · click any text to edit" : "OFF · click to enable"}</span>
+            <span>{edit ? (U.br_on || "ON · tap any text to edit") : (U.br_off || "OFF · tap to enable editing")}</span>
           </label>
         </div>
         <div className="br-edbar__r">
           <span className="br-edbar__count">
-            {overrideCount} {overrideCount === 1 ? "manual override" : "manual overrides"} · {langLabel}
+            {overrideCount} {overrideCount === 1 ? (U.br_override_1 || "manual edit") : (U.br_override_n || "manual edits")} · {langLabel}
           </span>
-          <button className="ts-btn ts-btn--ghost" onClick={onResetLang} disabled={overrideCount === 0}>
-            Reset {langLabel}
+          <button type="button" className="ts-btn ts-btn--ghost" onClick={onResetLang} disabled={overrideCount === 0}>
+            {(U.br_reset_lang || "Reset {lang}").replace("{lang}", langLabel)}
           </button>
-          <button className="ts-btn ts-btn--ghost" onClick={onResetAll}>
-            Reset all languages
+          <button type="button" className="ts-btn ts-btn--ghost" onClick={onResetAll}>
+            {U.br_reset_all || "Reset all languages"}
           </button>
         </div>
       </div>
@@ -80,12 +81,10 @@
     const tt = t.templates || {};
     const br = tt.brochure || {};
     const p = (window.TS_PRODUCT_BY_ID || {})[f.product_code] || {};
-    const family = ((window.TS_FAMILIES || {})[p.family || f.family] || {}).short || (p.family || f.family || "");
+    const family = window.TsProductText ? window.TsProductText.family(p.family || f.family, L, true) : (p.family || f.family || "");
 
-    const loc = (window.TS_PRODUCTS_I18N && window.TS_PRODUCTS_I18N[L] && window.TS_PRODUCTS_I18N[L][f.product_code]) || null;
-    const viLegacy = L === "vi" ? ((window.TS_PRODUCTS_VI || {})[f.product_code] || null) : null;
-    const auto = (window.TsAutoTranslate && window.TsAutoTranslate.get) ? window.TsAutoTranslate.get(f.product_code, L) : null;
-    const lpick = (k) => (loc && loc[k]) || (viLegacy && viLegacy[k]) || (auto && auto[k]) || p[k];
+    const P = (window.TsProductText && window.TsProductText.get(f.product_code, L)) || p;
+    const lpick = (k) => P[k];
 
     const productHeadline    = lpick("headline")    || f.title    || "";
     const productSubheadline = lpick("subheadline") || f.subtitle || "";
@@ -93,6 +92,10 @@
     const applications = (lpick("applications") || []).slice(0, 6);
 
     const bd = (window.TsBrochure && window.TsBrochure.get) ? window.TsBrochure.get(f.product_code, L) : {};
+    // Products without dedicated brochure copy get wording for their own
+    // family (injection / waterproofing / flooring / sport / specialty).
+    const famKey = p.category === "Injection" ? "INJECTION" : (p.family || "WATERPROOF");
+    const famCopy = (window.TsBrochure && window.TsBrochure.family) ? window.TsBrochure.family(famKey, L) : { spine: br.spine_subject || "", h1: br.h_water_1 || "", h2: br.h_water_2 || "" };
 
     return {
       lang: L, t, tt, br, p, family,
@@ -100,19 +103,19 @@
       descriptor: t.descriptor || "Professional building material manufacturer",
       brandName:  t.brand     || "TOUCHSTONE",
       rights:     (tt.doc && tt.doc.rights) || "All rights reserved.",
-      spineSubject: bd.spine_subject || br.spine_subject || "Concrete, masonry and natural stone structures",
+      spineSubject: bd.spine_subject || famCopy.spine,
       coverLede: bd.cover_lede || productSubheadline || br.cover_lede_fallback ||
         "Two-component, durable and flexible polyurethane resin for permanent sealing",
       marketingTitle: bd.marketing_title || productHeadline || "",
       pillars: (() => {
         if (bd.pillars && bd.pillars.length) return bd.pillars.slice(0, 3);
         return (lpick("features") || []).slice(0, 3).map((x) => {
-          const m = x.match(/^([^—:.,(]+?)\s*[—:.,(](.*)$/);
+          const m = x.match(/^([^—:.,(：，（、]+?)\s*[—:.,(：，（、](.*)$/);
           return m ? { title: m[1].trim(), desc: m[2].replace(/\)$/, "").trim() } : { title: x, desc: "" };
         });
       })(),
-      h_water_1: br.h_water_1 || "Extreme watertightness",
-      h_water_2: br.h_water_2 || "for all your projects",
+      h_water_1: bd.pillars ? (br.h_water_1 || "Extreme watertightness") : famCopy.h1,
+      h_water_2: bd.pillars ? (br.h_water_2 || "for all your projects") : famCopy.h2,
       h_global_1: br.h_global_1 || "Global vision,",
       h_global_2: br.h_global_2 || "local presence",
       companyBlurb: br.company_blurb ||
@@ -122,7 +125,7 @@
       offices: [
         { id: "tw",
           t: br.office_tw      || "Taiwan Headquarters",
-          a: br.office_tw_addr || "No. 18, Ln. 949, Datong Rd., Gueishan Dist., Taoyuan City 33348, Taiwan",
+          a: br.office_tw_addr || "No. 18, Ln. 949, Datong Rd., Guishan Dist., Taoyuan City 33348, Taiwan",
           p: `${br.tel_label || "TEL"} ${br.tel_value || "+886-3-3491199"} · ${br.fax_label || "FAX"} ${br.fax_value || "+886-3-3492299"}`,
           e: br.email_value || "touchstone@touchstone-paint.com" },
         { id: "hk",
@@ -133,7 +136,8 @@
           a: br.office_my_addr || "No. 72-1, Jalan PJU 1/3B, Sunway Mas Commercial Center, 47301, PJ, Selangor" },
         { id: "vn",
           t: br.office_vn      || "Vietnam Branch",
-          a: br.office_vn_addr || "SAV3-18.09, The Sun Avenue, 28 Mai Chi Tho St., An Phu Ward, Dist. 2, Thu Duc City, HCMC" },
+          a: br.office_vn_addr || "Floor 14, Tower 1, Saigon Centre, 65 Le Loi St., Ben Nghe Ward, District 1, Ho Chi Minh City, Vietnam",
+          p: `${br.tel_label || "TEL"} ${br.office_vn_tel || "+84 901 376 711 / +84 903 843 828"}` },
       ],
       uploadEyebrow: br.upload_eyebrow || "IMAGE UPLOADS · 4 PAGES",
       uploadHint:    br.upload_hint    || "Upload one JPG or PNG per page — each image is automatically integrated into that page's layout.",
@@ -156,8 +160,8 @@
     const D = useMemo(() => resolveDefaults(f, L), [f, L]);
     const langLabel = (window.TS_I18N && window.TS_I18N[L] && window.TS_I18N[L].label) || L.toUpperCase();
 
-    const [edit, setEdit] = useState(() => localStorage.getItem("ts.br.editmode") === "1");
-    useEffect(() => { localStorage.setItem("ts.br.editmode", edit ? "1" : "0"); }, [edit]);
+    const [edit, setEdit] = useState(() => { try { return localStorage.getItem("ts.br.editmode") === "1"; } catch (e) { return false; } });
+    useEffect(() => { try { localStorage.setItem("ts.br.editmode", edit ? "1" : "0"); } catch (e) {} }, [edit]);
 
     // Overrides (re-render on store change)
     const [tick, setTick] = useState(0);
@@ -236,12 +240,15 @@
           overrideCount={overrideCount}
           lang={L}
           langLabel={langLabel}
+          t={D.t}
           onResetLang={() => {
-            if (window.confirm(`Clear all manual edits for ${langLabel} on ${productCode}?`))
+            const U = (D.t && D.t.ui) || {};
+            if (window.confirm((U.br_confirm_lang || "Clear all manual edits for {lang} on {code}?").replace("{lang}", langLabel).replace("{code}", productCode)))
               window.TsBrochureEdit.clearLang(productCode, L);
           }}
           onResetAll={() => {
-            if (window.confirm(`Clear all manual edits for every language on ${productCode}?`))
+            const U = (D.t && D.t.ui) || {};
+            if (window.confirm((U.br_confirm_all || "Clear all manual edits for every language on {code}?").replace("{code}", productCode)))
               window.TsBrochureEdit.clearAll(productCode);
           }}
         />

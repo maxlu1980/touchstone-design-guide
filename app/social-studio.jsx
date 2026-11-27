@@ -46,6 +46,7 @@
     { id: "tw", code: "TW", name: "Taiwan",     native: "台灣", lang: "zh-TW", palette: "olive",  voice: "Formal authoritative · technical proof",  culture: "Spec-led, trusts manufacturer credentials. Bilingual labels welcomed; metric units; tolerances expected.",      reg: "CNS · BSMI" },
     { id: "hk", code: "HK", name: "Hong Kong",  native: "香港", lang: "zh-HK", palette: "black",  voice: "Punchy bilingual · urban-pro",            culture: "Bilingual headlines (TC + EN). Concise, value-led, urban contractor tone. WhatsApp is the standard quote channel.", reg: "BD · HKHA" },
     { id: "my", code: "MY", name: "Malaysia",   native: "MY",   lang: "en-MY", palette: "warm",   voice: "Pan-Asian English · jobsite-pragmatic",   culture: "English-led with light multilingual notes. ROI / project-value framing; CIDB · SIRIM credentials reassure.",       reg: "CIDB · SIRIM" },
+    { id: "ms", code: "MY", name: "Malaysia", native: "BM",   lang: "ms",    palette: "warm",   voice: "Bahasa Melayu · practical, project-led",   culture: "Malay-language copy for local contractors, developers and public-sector projects. Keep technical terms and product codes recognisable.", reg: "CIDB · SIRIM" },
     { id: "vn", code: "VN", name: "Vietnam",    native: "VN",   lang: "vi",    palette: "brown",  voice: "Direct · project- and value-led",          culture: "Vietnamese hero copy. Clear unit pricing; \"Made for big projects\" framing; metric, no imperial.",                 reg: "TCVN" },
     { id: "jp", code: "JP", name: "Japan",      native: "日本", lang: "ja",    palette: "paper",  voice: "Restrained · craftsmanship-precise",       culture: "Quiet hero, no shouting. Precise specs and long-form trust; JIS / JASS references valued; serif precision.",      reg: "JIS · JASS" },
   ];
@@ -53,7 +54,9 @@
   // App language → default market mapping. When the user changes the
   // global language switcher at the top, the studio defaults its market
   // to the closest cultural match. User can still override after.
-  const LANG_MARKET = { en: "my", zh: "tw", ja: "jp", vi: "vn", ms: "my" };
+  const LANG_MARKET = { en: "my", zh: "tw", ja: "jp", vi: "vn", ms: "ms" };
+  // Language the artwork copy is written in, per market.
+  const MARKET_TEXT_LANG = { tw: "zh", hk: "zh", my: "en", ms: "ms", vn: "vi", jp: "ja" };
 
   // Brand-level "promote the company itself" option in the product picker.
   const BRAND_PROMO = { id: "__BRAND__", name: "TOUCHSTONE · brand promotion", family: "DEFAULT", isBrand: true };
@@ -212,34 +215,57 @@
   const ssT = (lang) => SS_T[(lang || "en").toLowerCase()] || SS_T.en;
 
   // ── AUTO-SUGGEST COPY (family × market) ──────────────────────────────
+  // Copy by product category × market. {code} and {name} are filled with
+  // the selected product (localised to the market's language). No numeric
+  // performance claims here: one row serves many products.
   const COPY = {
-    WATERPROOF: {
-      tw: { eyebrow: "防水系統",            headline: "極致防水\n為每一項工程而生",         sub: "Engineered to Endure · 25 年設計壽命",     cta: "查看 SM-2420 規範" },
-      hk: { eyebrow: "WATERPROOF · 防水",   headline: "Seal it once.\n滴水不漏。",            sub: "25-year design life · 抗水壓 ≥ 1.5 bar",     cta: "WhatsApp 報價" },
-      my: { eyebrow: "WATERPROOF SYSTEM",   headline: "Seal once.\nTrust for 25 years.",     sub: "Concrete · masonry · natural stone",         cta: "Request datasheet" },
-      vn: { eyebrow: "HỆ THỐNG CHỐNG THẤM", headline: "Chống thấm bền vững.\nTự tin lâu dài.",sub: "Tuổi thọ thiết kế ≥ 25 năm",                cta: "Xem TDS" },
-      jp: { eyebrow: "防水システム",        headline: "25年、\n確かな防水。",                sub: "長期保護・高耐久性・低 VOC",                cta: "TDS を見る" },
-    },
     INJECTION: {
-      tw: { eyebrow: "裂縫灌注",            headline: "即時封堵\n結構長存",                  sub: "2K PU · 親水性 · 高彈性灌注樹脂",          cta: "瞭解 UT-230" },
-      hk: { eyebrow: "INJECTION · 灌注",    headline: "Stop the leak.\n即刻止漏。",          sub: "2K 聚胺酯灌注樹脂 · 高彈性",                cta: "WhatsApp 查詢" },
-      my: { eyebrow: "INJECTION RESINS",    headline: "Stop the crack.\nSeal the source.",   sub: "2K PU · hydrophobic · flexible",            cta: "See UT-230" },
-      vn: { eyebrow: "NHỰA BƠM TRÁM NỨT",   headline: "Bịt kín nguồn rò.\nVĩnh viễn.",       sub: "PU 2 thành phần · kỵ nước · đàn hồi",       cta: "Tài liệu UT-230" },
-      jp: { eyebrow: "注入材",              headline: "漏れを、\nその場で止める。",          sub: "2K PU · 疎水性 · 可撓性",                   cta: "UT-230 詳細" },
+      tw: { eyebrow: "裂縫灌注止漏", headline: "即時封堵\n結構長存", sub: "{name} · 專業 PU 灌注止漏系統", cta: "查看 {code} 技術資料" },
+      hk: { eyebrow: "INJECTION · 灌注", headline: "Stop the leak.\n即刻止漏。", sub: "{name} · PU 灌注止漏", cta: "WhatsApp 查詢 {code}" },
+      my: { eyebrow: "INJECTION RESINS", headline: "Stop the leak.\nSeal the source.", sub: "{name} · PU injection for leak sealing", cta: "See {code} datasheet" },
+      ms: { eyebrow: "RESIN SUNTIKAN", headline: "Hentikan kebocoran.\nTutup puncanya.", sub: "{name} · sistem suntikan PU profesional", cta: "Lihat TDS {code}" },
+      vn: { eyebrow: "NHỰA BƠM TRÁM NỨT", headline: "Bịt kín nguồn rò.\nXử lý tận gốc.", sub: "{name} · giải pháp bơm PU chống rò rỉ", cta: "Tài liệu kỹ thuật {code}" },
+      jp: { eyebrow: "注入材", headline: "漏れを、\nその場で止める。", sub: "{name} · ポリウレタン系注入材", cta: "{code} の技術資料を見る" },
+    },
+    WATERPROOF: {
+      tw: { eyebrow: "防水系統", headline: "極致防水\n為每一項工程而生", sub: "{name} · Engineered to Endure", cta: "查看 {code} 技術資料" },
+      hk: { eyebrow: "WATERPROOF · 防水", headline: "Seal it once.\n滴水不漏。", sub: "{name} · 長效防水保護", cta: "WhatsApp 報價 · {code}" },
+      my: { eyebrow: "WATERPROOF SYSTEM", headline: "Seal once.\nBuilt to last.", sub: "{name} · complete waterproofing systems", cta: "Request {code} datasheet" },
+      ms: { eyebrow: "SISTEM KALIS AIR", headline: "Kalis air yang kukuh.\nKeyakinan berpanjangan.", sub: "{name} · sistem kalis air profesional", cta: "Dapatkan TDS {code}" },
+      vn: { eyebrow: "HỆ THỐNG CHỐNG THẤM", headline: "Chống thấm bền vững.\nTự tin lâu dài.", sub: "{name} · giải pháp chống thấm chuyên nghiệp", cta: "Xem TDS {code}" },
+      jp: { eyebrow: "防水システム", headline: "確かな防水を、\n長く。", sub: "{name} · 建物を守る防水システム", cta: "{code} の技術資料を見る" },
     },
     FLOORING: {
-      tw: { eyebrow: "工業地坪",            headline: "耐用地坪\n為產線而生",                sub: "Epoxy · 耐磨耗 · 耐化學",                   cta: "查詢地坪系統" },
-      hk: { eyebrow: "INDUSTRIAL FLOORING", headline: "Floors that\noutlast the shift.",     sub: "Epoxy · 耐磨 · 抗化學",                     cta: "查詢" },
-      my: { eyebrow: "INDUSTRIAL FLOORING", headline: "Floors built\nfor the shift.",        sub: "Epoxy · chemical-resistant · low-shrink",   cta: "Request spec" },
-      vn: { eyebrow: "SÀN CÔNG NGHIỆP",     headline: "Sàn bền\ncho ca làm việc.",           sub: "Epoxy · chịu hóa chất · chống mài mòn",     cta: "Tài liệu" },
-      jp: { eyebrow: "産業用フロア",         headline: "現場を支える、\n長寿命フロア。",      sub: "エポキシ · 耐摩耗 · 耐薬品",                cta: "仕様を見る" },
+      tw: { eyebrow: "工業地坪", headline: "耐用地坪\n為產線而生", sub: "{name} · 環氧樹脂地坪系統", cta: "查看 {code} 技術資料" },
+      hk: { eyebrow: "INDUSTRIAL FLOORING", headline: "Floors that\noutlast the shift.", sub: "{name} · Epoxy 環氧地坪", cta: "WhatsApp 查詢 {code}" },
+      my: { eyebrow: "INDUSTRIAL FLOORING", headline: "Floors built\nfor the shift.", sub: "{name} · epoxy flooring systems", cta: "Request {code} datasheet" },
+      ms: { eyebrow: "LANTAI INDUSTRI", headline: "Lantai tahan lasak\nuntuk setiap syif.", sub: "{name} · sistem lantai epoksi profesional", cta: "Dapatkan TDS {code}" },
+      vn: { eyebrow: "SÀN CÔNG NGHIỆP", headline: "Sàn bền\ncho mọi ca làm việc.", sub: "{name} · hệ thống sàn epoxy", cta: "Xem TDS {code}" },
+      jp: { eyebrow: "産業用フロア", headline: "現場を支える、\n長寿命フロア。", sub: "{name} · エポキシ樹脂系システム", cta: "{code} の仕様を見る" },
+    },
+    SPORT: {
+      tw: { eyebrow: "運動場地系統", headline: "專業場地\n為每一場賽事而生", sub: "{name} · 專業運動場地解決方案", cta: "查看 {code} 技術資料" },
+      hk: { eyebrow: "SPORT SURFACING · 運動場", headline: "Built for play.\n場場出色。", sub: "{name} · 專業運動場地面", cta: "WhatsApp 查詢 {code}" },
+      my: { eyebrow: "SPORT SURFACING", headline: "Courts built\nfor every game.", sub: "{name} · sport-court systems", cta: "Request {code} datasheet" },
+      ms: { eyebrow: "PERMUKAAN SUKAN", headline: "Gelanggang berkualiti\nuntuk setiap permainan.", sub: "{name} · sistem permukaan gelanggang sukan", cta: "Dapatkan TDS {code}" },
+      vn: { eyebrow: "SÂN THỂ THAO", headline: "Mặt sân chuẩn\ncho mọi trận đấu.", sub: "{name} · hệ thống sơn sân thể thao", cta: "Xem TDS {code}" },
+      jp: { eyebrow: "スポーツサーフェス", headline: "競技を支える、\n確かなコート。", sub: "{name} · スポーツコート舗装システム", cta: "{code} の技術資料を見る" },
+    },
+    OTHER: {
+      tw: { eyebrow: "特殊表面保護", headline: "專業防護\n守護每一處細節", sub: "{name} · 表面保護解決方案", cta: "查看 {code} 技術資料" },
+      hk: { eyebrow: "SPECIALTY · 表面保護", headline: "Protect the details.\n細節見真章。", sub: "{name} · 特殊表面保護", cta: "WhatsApp 查詢 {code}" },
+      my: { eyebrow: "SPECIALTY PROTECTION", headline: "Protect every\nsurface.", sub: "{name} · specialty surface protection", cta: "Request {code} datasheet" },
+      ms: { eyebrow: "PERLINDUNGAN KHAS", headline: "Lindungi setiap\npermukaan.", sub: "{name} · perlindungan permukaan khas", cta: "Dapatkan TDS {code}" },
+      vn: { eyebrow: "BẢO VỆ BỀ MẶT", headline: "Bảo vệ\ntừng bề mặt.", sub: "{name} · giải pháp bảo vệ chuyên dụng", cta: "Xem TDS {code}" },
+      jp: { eyebrow: "表面保護", headline: "細部まで、\n美しく守る。", sub: "{name} · 特殊表面保護材", cta: "{code} の技術資料を見る" },
     },
     DEFAULT: {
-      tw: { eyebrow: "TOUCHSTONE",          headline: "全球視野\n在地實踐",                  sub: "專業建材製造商 · 台灣總部",                cta: "瞭解更多" },
-      hk: { eyebrow: "TOUCHSTONE",          headline: "Global vision\n在地實踐.",            sub: "Professional building materials",            cta: "查詢報價" },
-      my: { eyebrow: "TOUCHSTONE",          headline: "Global vision,\nlocal presence.",     sub: "Professional building materials",            cta: "Learn more" },
-      vn: { eyebrow: "TOUCHSTONE",          headline: "Tầm nhìn toàn cầu —\nhiện diện địa phương.", sub: "Nhà sản xuất vật liệu xây dựng",      cta: "Tìm hiểu thêm" },
-      jp: { eyebrow: "TOUCHSTONE",          headline: "グローバル視点、\n現地に根ざす。",    sub: "プロフェッショナル建材メーカー",            cta: "詳細" },
+      tw: { eyebrow: "TOUCHSTONE", headline: "全球視野\n在地深耕", sub: "專業建材製造商 · 台灣總部", cta: "瞭解更多" },
+      hk: { eyebrow: "TOUCHSTONE", headline: "Global vision.\n在地深耕。", sub: "Professional building materials · 專業建材", cta: "WhatsApp 查詢" },
+      my: { eyebrow: "TOUCHSTONE", headline: "Global vision,\nlocal presence.", sub: "Professional building materials", cta: "Learn more" },
+      ms: { eyebrow: "TOUCHSTONE", headline: "Visi global,\nkehadiran tempatan.", sub: "Pengilang bahan binaan profesional", cta: "Ketahui lebih lanjut" },
+      vn: { eyebrow: "TOUCHSTONE", headline: "Tầm nhìn toàn cầu —\nhiện diện địa phương.", sub: "Nhà sản xuất vật liệu xây dựng chuyên nghiệp", cta: "Tìm hiểu thêm" },
+      jp: { eyebrow: "TOUCHSTONE", headline: "グローバル視点、\n現地に根ざす。", sub: "プロフェッショナル建材メーカー", cta: "詳しく見る" },
     },
   };
 
@@ -299,6 +325,13 @@
   // ── Brand lockup ─────────────────────────────────────────────────────
   // Mark + "TOUCHSTONE" wordmark (and optional descriptor). Size variants
   // s / m / l / xl scale via cqw so the lockup reads at every aspect.
+  // Brand descriptor under the logo, in the artwork's (market's) language.
+  const BRAND_DESC = { en: "Professional building materials", zh: "專業建材製造商", ja: "プロフェッショナル建材メーカー", vi: "Nhà sản xuất vật liệu xây dựng chuyên nghiệp", ms: "Pengeluar bahan binaan profesional" };
+  const MARKET_TEXT_LANG_ALL = { tw: "zh", hk: "zh", my: "en", ms: "ms", vn: "vi", jp: "ja" };
+  const brandDesc = (market) => BRAND_DESC[MARKET_TEXT_LANG_ALL[market && market.id] || "en"] || BRAND_DESC.en;
+  // Localised UI labels (app/i18n-ui.js → TS_I18N[lang].ui, English fallback).
+  const uiOf = (l) => ((window.TS_I18N && (window.TS_I18N[(l || "en").toLowerCase()] || window.TS_I18N.en)) || {}).ui || {};
+  const uiPick = (U, group, id, fallback) => (U[group] && U[group][id]) || fallback;
   function BrandLockup({ size = "lg", tone = "dark", showDesc = true, market }) {
     return (
       <div className={`ss-brand ss-brand--${size} ss-brand--${tone}`}>
@@ -307,7 +340,7 @@
           <div className="ss-brand__name">TOUCHSTONE</div>
           {showDesc && (
             <div className="ss-brand__desc">
-              Professional building materials{market ? ` · ${market.native}` : ""}
+              {brandDesc(market)}
             </div>
           )}
         </div>
@@ -548,12 +581,19 @@
     }, [localProductId]);
     const family = picked.family || inputFamily || "DEFAULT";
     const productCode = picked.isBrand ? "TOUCHSTONE" : (picked.id || "");
+    // Copy row: injection resins have their own; brand promotion uses DEFAULT.
+    const copyKey = picked.isBrand ? "DEFAULT" : (picked.category === "Injection" ? "INJECTION" : (COPY[family] ? family : "DEFAULT"));
+    // The artwork speaks the market's language, so the product name does too.
+    const marketTextLang = MARKET_TEXT_LANG[marketId] || "en";
+    const localName = picked.isBrand ? "" : ((window.TsProductText && window.TsProductText.get(picked.id, marketTextLang) || picked).name || picked.name || "");
+    const shownCode = (productCodeOverrides[localProductId] != null) ? productCodeOverrides[localProductId] : (picked.isBrand ? "" : (picked.id || ""));
 
-    // Auto-tune copy when platform / market / family change (if user hasn't typed).
+    // Auto-tune copy when product / market change (if user hasn't typed).
     const autoCopy = useMemo(() => {
-      const fam = COPY[family] || COPY.DEFAULT;
-      return fam[marketId] || COPY.DEFAULT[marketId] || COPY.DEFAULT.my;
-    }, [family, marketId]);
+      const row = (COPY[copyKey] || COPY.DEFAULT)[marketId] || COPY.DEFAULT[marketId] || COPY.DEFAULT.my;
+      const fill = (x) => String(x || "").replace(/\{code\}/g, shownCode || productCode).replace(/\{name\}/g, localName);
+      return { eyebrow: fill(row.eyebrow), headline: fill(row.headline), sub: fill(row.sub), cta: fill(row.cta) };
+    }, [copyKey, marketId, shownCode, localName, productCode]);
 
     useEffect(() => {
       if (touched) return;
@@ -637,7 +677,7 @@
                       <span className={`ss-pcard__glyph ss-pcard__glyph--${p.id}`}>{p.glyph}</span>
                       <span className="ss-pcard__label">
                         <span>{p.label}</span>
-                        <span className="ss-pcard__sub">{p.sub}</span>
+                        <span className="ss-pcard__sub">{uiPick(uiOf(lang), "platform_sub", p.id, p.sub)}</span>
                       </span>
                       <span className="ss-pcard__ratio">{p.ratio}</span>
                     </button>
@@ -667,10 +707,10 @@
               >
                 <span className="ss-mcard__code">{m.code}</span>
                 <span className="ss-mcard__name">
-                  <span>{m.name}</span>
+                  <span>{uiPick(uiOf(lang), "market_name", m.id, m.name)}</span>
                   <span className="ss-mcard__native">{m.native}</span>
                 </span>
-                <span className="ss-mcard__voice">{m.voice}</span>
+                <span className="ss-mcard__voice">{uiPick(uiOf(lang), "market_voice_social", m.id, m.voice)}</span>
               </button>
             ))}
           </div>
@@ -698,7 +738,7 @@
                 code: (productCodeOverrides[localProductId] != null)
                   ? productCodeOverrides[localProductId]
                   : (picked.isBrand ? "" : (picked.id || "")),
-                name: (productNameOverrides[localProductId] != null) ? productNameOverrides[localProductId] : (picked.name || ""),
+                name: (productNameOverrides[localProductId] != null) ? productNameOverrides[localProductId] : (localName || picked.name || ""),
                 isBrand: !!picked.isBrand,
               }} />
               {/* Hover-reveal image controls — sits ABOVE the asset; not captured because
@@ -736,10 +776,10 @@
               <div><dt>{T.product_name}</dt><dd>
                 <input
                   className="ss-tune__input"
-                  value={productNameOverrides[localProductId] != null ? productNameOverrides[localProductId] : (picked.name || "")}
+                  value={productNameOverrides[localProductId] != null ? productNameOverrides[localProductId] : (localName || picked.name || "")}
                   onChange={(e) => setProductNameOverrides((cur) => ({ ...cur, [localProductId]: e.target.value }))}
                   spellCheck={false}
-                  placeholder={picked.name || ""}
+                  placeholder={localName || picked.name || ""}
                 />
                 {productNameOverrides[localProductId] != null && (
                   <button type="button" className="ss-tune__reset" onClick={() => setProductNameOverrides((cur) => { const n = { ...cur }; delete n[localProductId]; return n; })} title={T.btn_reset}>↻</button>
@@ -760,13 +800,13 @@
               <div><dt>{T.resolution}</dt><dd>{platform.w} × {platform.h} <span className="ss-tune__hint">{T.native_export}</span></dd></div>
               <div><dt>{T.aspect}</dt><dd>{platform.ratio}</dd></div>
               <div><dt>{T.layout}</dt><dd>{platform.layout.replace("-", " · ")}</dd></div>
-              <div><dt>{T.audience}</dt><dd>{platform.audience}</dd></div>
+              <div><dt>{T.audience}</dt><dd>{uiPick(uiOf(lang), "platform_audience", platform.id, platform.audience)}</dd></div>
               <div><dt>{T.hook}</dt><dd>{platform.hookNote}</dd></div>
               <div><dt>{T.cta}</dt><dd>{platform.cta}</dd></div>
               <div className="ss-tune__divider"><span /></div>
               <div><dt>{T.market}</dt><dd>{market.name} <span className="ss-tune__hint">{market.lang}</span></dd></div>
-              <div><dt>{T.voice}</dt><dd>{market.voice}</dd></div>
-              <div><dt>{T.culture}</dt><dd>{market.culture}</dd></div>
+              <div><dt>{T.voice}</dt><dd>{uiPick(uiOf(lang), "market_voice_social", market.id, market.voice)}</dd></div>
+              <div><dt>{T.culture}</dt><dd>{uiPick(uiOf(lang), "market_culture_social", market.id, market.culture)}</dd></div>
               <div><dt>{T.regulator}</dt><dd>
                 <input
                   className="ss-tune__input"

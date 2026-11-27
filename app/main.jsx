@@ -3,8 +3,26 @@ const { useState: ms_uS, useEffect: ms_uE } = React;
 
 function App() {
   // Language
-  const [lang, setLang] = ms_uS(() => localStorage.getItem("ts.lang") || "en");
-  ms_uE(() => { localStorage.setItem("ts.lang", lang); document.documentElement.lang = lang; }, [lang]);
+  // First visit follows the device language; afterwards the user's choice
+  // is remembered. Storage may be unavailable (private mode, previews).
+  const [lang, setLang] = ms_uS(() => {
+    const ok = (l) => l && window.TS_I18N[l] ? l : null;
+    let saved = null;
+    try { saved = localStorage.getItem("ts.lang"); } catch (e) {}
+    if (ok(saved)) return saved;
+    const prefs = (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || "en"]).map((x) => String(x).toLowerCase());
+    for (const p of prefs) {
+      const base = p.slice(0, 2);
+      if (ok(base)) return base;
+    }
+    return "en";
+  });
+  ms_uE(() => {
+    try { localStorage.setItem("ts.lang", lang); } catch (e) {}
+    const BCP = { en: "en", zh: "zh-Hant-TW", ja: "ja", vi: "vi", ms: "ms" };
+    document.documentElement.lang = BCP[lang] || "en";
+    document.documentElement.setAttribute("data-ui-lang", lang);
+  }, [lang]);
   const t = window.TS_I18N[lang] || window.TS_I18N.en;
 
   // Route
@@ -69,7 +87,7 @@ function App() {
           <img src="assets/logo-mark-transparent.png" alt="Touchstone" />
           <div className="topbar__wm">
             <span className="topbar__wm-name">TOUCHSTONE</span>
-            <span className="topbar__wm-sub">Design Guide</span>
+            <span className="topbar__wm-sub">{(t.ui && t.ui.wm_sub) || "Design Guide"}</span>
           </div>
         </button>
 
@@ -110,19 +128,19 @@ function App() {
           </div>
           <div className="ts-foot__cols">
             <div>
-              <div className="ts-eyebrow">SECTIONS</div>
+              <div className="ts-eyebrow">{(t.ui && t.ui.foot_sections) || "SECTIONS"}</div>
               <ul>{navItems.slice(1, 6).map(([k, l]) => <li key={k}><a href={`#${k}`}>{l}</a></li>)}</ul>
             </div>
             <div>
-              <div className="ts-eyebrow">RESOURCES</div>
+              <div className="ts-eyebrow">{(t.ui && t.ui.foot_resources) || "RESOURCES"}</div>
               <ul>{navItems.slice(6).map(([k, l]) => <li key={k}><a href={`#${k}`}>{l}</a></li>)}</ul>
             </div>
             <div>
-              <div className="ts-eyebrow">CONTACT</div>
+              <div className="ts-eyebrow">{(t.ui && t.ui.foot_contact) || "CONTACT"}</div>
               <ul>
-                <li>brand@touchstone.tw</li>
-                <li>Taoyuan · Taiwan</li>
-                <li>HK · MY · VN</li>
+                <li>touchstone@touchstone-paint.com</li>
+                <li>{(t.ui && t.ui.foot_hq) || "Taoyuan · Taiwan (HQ)"}</li>
+                <li>{(t.ui && t.ui.foot_branches) || "Hong Kong · Malaysia · Vietnam"}</li>
               </ul>
             </div>
           </div>
@@ -138,7 +156,7 @@ function App() {
 
 function LangSwitcher({ lang, setLang }) {
   const [open, setOpen] = ms_uS(false);
-  const cur = window.TS_I18N[lang];
+  const cur = window.TS_I18N[lang] || window.TS_I18N.en;
   return (
     <div className="lang">
       <button className="lang__btn" onClick={() => setOpen((o) => !o)}>

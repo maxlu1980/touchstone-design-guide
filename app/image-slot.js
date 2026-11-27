@@ -234,13 +234,18 @@
       const root = this.attachShadow({ mode: 'open' });
       // .spill and .ctl sit OUTSIDE .frame so overflow:hidden + border-radius
       // on the frame (circle, pill, rounded) can't clip them.
+      // Labels follow the interface language (TS_I18N[lang].ui, English fallback).
+      const uiLang = (document.documentElement.getAttribute('data-ui-lang') || 'en');
+      const U = ((window.TS_I18N && (window.TS_I18N[uiLang] || window.TS_I18N.en)) || {}).ui || {};
+      const esc = (x) => String(x).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+      const tReplace = esc(U.slot_replace || 'Replace'), tRemove = esc(U.slot_remove || 'Remove');
       root.innerHTML =
         '<style>' + stylesheet + '</style>' +
         '<div class="frame" part="frame">' +
         '  <img part="image" alt="" draggable="false" style="display:none">' +
         '  <div class="empty" part="empty">' + icon +
         '    <div class="cap"></div>' +
-        '    <div class="sub">or <u>browse files</u></div></div>' +
+        '    <div class="sub"></div></div>' +
         '  <div class="ring" part="ring"></div>' +
         '</div>' +
         '<div class="spill">' +
@@ -248,8 +253,8 @@
         '  <div class="handle" data-c="nw"></div><div class="handle" data-c="ne"></div>' +
         '  <div class="handle" data-c="sw"></div><div class="handle" data-c="se"></div>' +
         '</div>' +
-        '<div class="ctl" part="ctl"><button data-act="replace" title="Replace image">Replace</button>' +
-        '  <button data-act="clear" title="Remove image">Remove</button></div>' +
+        '<div class="ctl" part="ctl"><button type="button" data-act="replace" title="' + tReplace + '">' + tReplace + '</button>' +
+        '  <button type="button" data-act="clear" title="' + tRemove + '">' + tRemove + '</button></div>' +
         '<input type="file" accept="' + ACCEPT.join(',') + '" hidden>';
       this._frame = root.querySelector('.frame');
       this._ring = root.querySelector('.ring');
@@ -614,7 +619,9 @@
           y: stored && Number.isFinite(stored.y) ? stored.y : 0,
         };
       }
-      this._cap.textContent = this.getAttribute('placeholder') || 'Drop an image';
+      { const uiLang = (document.documentElement.getAttribute('data-ui-lang') || 'en');
+        const U = ((window.TS_I18N && (window.TS_I18N[uiLang] || window.TS_I18N.en)) || {}).ui || {};
+        this._cap.textContent = this.getAttribute('placeholder') || U.slot_drop || 'Drop an image or tap to choose'; }
       // Toggle via style.display — the [hidden] attribute alone loses to
       // the display:flex / display:block rules in the stylesheet above.
       if (url) {
