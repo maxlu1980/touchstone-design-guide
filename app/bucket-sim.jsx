@@ -47,57 +47,57 @@
   //   cx     : centre line · R : half projected body width at label height.
   const BUCKETS = {
     plastic20: {
-      id: "plastic20", type: "cylinder", src: "assets/packaging-bucket-20L.png", SW: 1920, SH: 1920,
+      id: "plastic20", type: "cylinder", src: "assets/packaging-bucket-20L.webp", SW: 1920, SH: 1920,
       RIM_Y: 382, BASE_Y: 1845, BODY_MM: 403, cx: 953, R: 557, curl: 58, capKey: "cap1",
     },
     metal18: {
-      id: "metal18", type: "cylinder", src: "assets/packaging-bucket-18L-metal.png", SW: 1086, SH: 1448,
+      id: "metal18", type: "cylinder", src: "assets/packaging-bucket-18L-metal.webp", SW: 1086, SH: 1448,
       // Body 845 px wide at label height over 1000 px = 340 mm → Ø ≈ 287 mm (spec 284 / 273).
       RIM_Y: 300, BASE_Y: 1300, BODY_MM: 340, cx: 543, R: 425, curl: 72, capKey: "cap1m",
     },
     roundGold: {
-      id: "roundGold", type: "cylinder", src: "assets/packaging-can-round-gold.png", SW: 1254, SH: 1254,
+      id: "roundGold", type: "cylinder", src: "assets/packaging-can-round-gold.webp", SW: 1254, SH: 1254,
       RIM_Y: 415, BASE_Y: 1035, BODY_MM: 175, cx: 627, R: 296, curl: 34, capKey: "cap1g",
     },
     pail35: {
-      id: "pail35", type: "cylinder", src: "assets/packaging-pail-3.5L.png", SW: 1920, SH: 1920,
+      id: "pail35", type: "cylinder", src: "assets/packaging-pail-3.5L.webp", SW: 1920, SH: 1920,
       RIM_Y: 600, BASE_Y: 1740, BODY_MM: 170, cx: 966, R: 690, curl: 72, capKey: "cap1p",
     },
     drum200: {
-      id: "drum200", type: "cylinder", src: "assets/packaging-drum-200L.png", SW: 1254, SH: 1254,
+      id: "drum200", type: "cylinder", src: "assets/packaging-drum-200L.webp", SW: 1254, SH: 1254,
       // Body 650 px wide over 970 px = 880 mm → Ø ≈ 590 mm (spec 57–59 cm).
       // Drum label keeps its original display size (2×).
       RIM_Y: 180, BASE_Y: 1150, BODY_MM: 880, cx: 628, R: 325, curl: 70, labelScale: 2, centreFrac: 0.60, capKey: "cap1d",
     },
     drum200red: {
-      id: "drum200red", type: "cylinder", src: "assets/packaging-drum-200L-red.png", SW: 1254, SH: 1254,
+      id: "drum200red", type: "cylinder", src: "assets/packaging-drum-200L-red.webp", SW: 1254, SH: 1254,
       RIM_Y: 180, BASE_Y: 1150, BODY_MM: 880, cx: 628, R: 325, curl: 70, labelScale: 2, centreFrac: 0.60, capKey: "cap1d",
     },
     // Rectangular tin can shown at 3/4 — the label sits on the FRONT face,
     // mapped by projective (perspective) warp onto the measured corner quad
     // (source px, order TL, TR, BR, BL). PART B → purple can; PART A → white.
     rectcan: {
-      id: "rectcan", type: "panel", src: "assets/packaging-can-rect.png", SW: 1254, SH: 1254,
+      id: "rectcan", type: "panel", src: "assets/packaging-can-rect.webp", SW: 1254, SH: 1254,
       quad: [[100, 405], [950, 505], [950, 965], [100, 860]],
       uExtent: 0.64, capKey: "cap1r",
     },
     rectcanA: {
-      id: "rectcanA", type: "panel", src: "assets/packaging-can-rect-white.png", SW: 1254, SH: 1254,
+      id: "rectcanA", type: "panel", src: "assets/packaging-can-rect-white.webp", SW: 1254, SH: 1254,
       quad: [[140, 200], [915, 235], [915, 1150], [140, 1120]],
       uExtent: 0.60, capKey: "cap1r",
     },
     rectcanGold: {
-      id: "rectcanGold", type: "panel", src: "assets/packaging-can-rect-gold.png", SW: 1254, SH: 1254,
+      id: "rectcanGold", type: "panel", src: "assets/packaging-can-rect-gold.webp", SW: 1254, SH: 1254,
       quad: [[142, 210], [882, 250], [882, 1188], [142, 1130]],
       uExtent: 0.60, capKey: "cap1r",
     },
     rectcanSilver: {
-      id: "rectcanSilver", type: "panel", src: "assets/packaging-can-rect-silver.png", SW: 1254, SH: 1254,
+      id: "rectcanSilver", type: "panel", src: "assets/packaging-can-rect-silver.webp", SW: 1254, SH: 1254,
       quad: [[140, 208], [892, 248], [892, 1182], [140, 1128]],
       uExtent: 0.60, capKey: "cap1r",
     },
     rectcanGoldTall: {
-      id: "rectcanGoldTall", type: "panel", src: "assets/packaging-can-tall-gold.png", SW: 1254, SH: 1254,
+      id: "rectcanGoldTall", type: "panel", src: "assets/packaging-can-tall-gold.webp", SW: 1254, SH: 1254,
       quad: [[178, 150], [838, 120], [838, 1205], [178, 1178]],
       uExtent: 0.62, capKey: "cap1r",
     },

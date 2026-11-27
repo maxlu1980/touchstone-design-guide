@@ -37,6 +37,16 @@
   }
   window.TsConfirmButton = ConfirmButton;
 
+  /* Editor chrome (edit bar, upload legend, page notes) is rendered above the
+     preview, outside the scaled page area, so it stays full size on phones. */
+  function ToolbarSlot({ children }) {
+    const [el, setEl] = useState(undefined);
+    useLayoutEffect(() => { setEl(document.getElementById("tmpl-toolbar") || null); }, []);
+    if (el === undefined) return null;
+    return el ? ReactDOM.createPortal(children, el) : children;
+  }
+  window.TsToolbarSlot = ToolbarSlot;
+
   /* ── Per-field editable text ────────────────────────────────────────── */
   function Ed({
     path, value, edit, save, tag = "span",
@@ -329,6 +339,7 @@
 
     return (
       <div className="tds-doc br-doc" ref={docRef}>
+        <ToolbarSlot>
         <EditBar
           edit={edit}
           setEdit={setEdit}
@@ -355,6 +366,7 @@
             <li><b>04</b> {E("upload.legend.global", D.legend_global)}</li>
           </ol>
         </aside>
+        </ToolbarSlot>
 
         {/* ===== Page 1 — Cover ===== */}
         <div className="tp tp--a4 tds-page br-page br-page--cover">

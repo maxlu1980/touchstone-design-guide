@@ -85,7 +85,8 @@
       "INJECTION": "Injection",
       "FLOORING": "Flooring",
       "SPORT": "Sport surfacing",
-      "TEMPLATES": "Templates"
+      "TEMPLATES": "Templates",
+      "PACKAGING": "Packaging"
     },
     "foot_sections": "SECTIONS",
     "foot_resources": "RESOURCES",
@@ -233,7 +234,15 @@
       "label_sheet": "Vietnam distribution label sheet (17 labels) ↗",
       "pick_date": "Pick a date (the weekday is added automatically)",
       "doc_lang": "Document language",
-      "doc_lang_auto": "Same as interface ({lang})"
+      "doc_lang_auto": "Same as interface ({lang})",
+      "dl_open_tmpl": "Open in Templates",
+      "dl_open_page": "Open page",
+      "dl_live": "Generated live",
+      "dl_derived": "Made in your browser from the master PNG",
+      "dl_palette": "4 brand colours + gold, olive and neutral scales",
+      "dl_vector": "Vector masters (AI / EPS / SVG / PDF) are not part of this web library. Request them from the brand team: touchstone@touchstone-paint.com.",
+      "dl_count": "{n} items",
+      "dl_none": "Nothing matches these filters."
     },
     "platform_hook": {
       "ig_post": "Aesthetic stop-scroll",
@@ -347,7 +356,8 @@
       "INJECTION": "灌注",
       "FLOORING": "地坪",
       "SPORT": "運動地坪",
-      "TEMPLATES": "範本"
+      "TEMPLATES": "範本",
+      "PACKAGING": "包裝"
     },
     "foot_sections": "章節",
     "foot_resources": "資源",
@@ -495,7 +505,15 @@
       "label_sheet": "越南經銷標籤總表（17 張）↗",
       "pick_date": "選擇日期（自動加上星期）",
       "doc_lang": "文件語言",
-      "doc_lang_auto": "與介面相同（{lang}）"
+      "doc_lang_auto": "與介面相同（{lang}）",
+      "dl_open_tmpl": "在範本中心開啟",
+      "dl_open_page": "開啟頁面",
+      "dl_live": "即時產生",
+      "dl_derived": "由原始 PNG 於瀏覽器中產生",
+      "dl_palette": "4 個品牌色＋金色、橄欖色與中性灰色階",
+      "dl_vector": "向量原始檔（AI／EPS／SVG／PDF）不在此網頁素材庫中，請向品牌團隊索取：touchstone@touchstone-paint.com。",
+      "dl_count": "共 {n} 項",
+      "dl_none": "沒有符合篩選條件的項目。"
     },
     "platform_hook": {
       "ig_post": "美感吸睛、讓人停止滑動",
@@ -609,7 +627,8 @@
       "INJECTION": "注入",
       "FLOORING": "塗り床",
       "SPORT": "スポーツ舗装",
-      "TEMPLATES": "テンプレート"
+      "TEMPLATES": "テンプレート",
+      "PACKAGING": "パッケージ"
     },
     "foot_sections": "セクション",
     "foot_resources": "リソース",
@@ -757,7 +776,15 @@
       "label_sheet": "ベトナム販売用ラベル一覧（17 枚）↗",
       "pick_date": "日付を選択（曜日は自動で入ります）",
       "doc_lang": "文書の言語",
-      "doc_lang_auto": "画面と同じ（{lang}）"
+      "doc_lang_auto": "画面と同じ（{lang}）",
+      "dl_open_tmpl": "テンプレートで開く",
+      "dl_open_page": "ページを開く",
+      "dl_live": "その場で生成",
+      "dl_derived": "元の PNG からブラウザで生成",
+      "dl_palette": "ブランド 4 色＋ゴールド・オリーブ・ニュートラルの階調",
+      "dl_vector": "ベクター原稿（AI／EPS／SVG／PDF）はこのライブラリには含まれていません。ブランドチームにご請求ください：touchstone@touchstone-paint.com。",
+      "dl_count": "{n} 件",
+      "dl_none": "条件に一致する項目はありません。"
     },
     "platform_hook": {
       "ig_post": "美しさでスクロールを止める",
@@ -871,7 +898,8 @@
       "INJECTION": "Vật liệu bơm",
       "FLOORING": "Sàn",
       "SPORT": "Sân thể thao",
-      "TEMPLATES": "Mẫu"
+      "TEMPLATES": "Mẫu",
+      "PACKAGING": "Bao bì"
     },
     "foot_sections": "MỤC",
     "foot_resources": "TÀI NGUYÊN",
@@ -1019,7 +1047,15 @@
       "label_sheet": "Bảng nhãn phân phối tại Việt Nam (17 nhãn) ↗",
       "pick_date": "Chọn ngày (tự động thêm thứ)",
       "doc_lang": "Ngôn ngữ tài liệu",
-      "doc_lang_auto": "Giống giao diện ({lang})"
+      "doc_lang_auto": "Giống giao diện ({lang})",
+      "dl_open_tmpl": "Mở trong Mẫu",
+      "dl_open_page": "Mở trang",
+      "dl_live": "Tạo trực tiếp",
+      "dl_derived": "Tạo trong trình duyệt từ PNG gốc",
+      "dl_palette": "4 màu thương hiệu + thang vàng, ô liu và trung tính",
+      "dl_vector": "Tệp vector gốc (AI / EPS / SVG / PDF) không có trong thư viện web này. Vui lòng liên hệ nhóm thương hiệu: touchstone@touchstone-paint.com.",
+      "dl_count": "{n} mục",
+      "dl_none": "Không có mục nào phù hợp với bộ lọc."
     },
     "platform_hook": {
       "ig_post": "Thẩm mỹ, khiến người xem dừng lướt",
@@ -1133,7 +1169,8 @@
       "INJECTION": "Suntikan",
       "FLOORING": "Lantai",
       "SPORT": "Permukaan sukan",
-      "TEMPLATES": "Templat"
+      "TEMPLATES": "Templat",
+      "PACKAGING": "Pembungkusan"
     },
     "foot_sections": "BAHAGIAN",
     "foot_resources": "SUMBER",
@@ -1281,7 +1318,15 @@
       "label_sheet": "Helaian label pengedaran Vietnam (17 label) ↗",
       "pick_date": "Pilih tarikh (hari ditambah secara automatik)",
       "doc_lang": "Bahasa dokumen",
-      "doc_lang_auto": "Sama seperti antara muka ({lang})"
+      "doc_lang_auto": "Sama seperti antara muka ({lang})",
+      "dl_open_tmpl": "Buka dalam Templat",
+      "dl_open_page": "Buka halaman",
+      "dl_live": "Dijana secara langsung",
+      "dl_derived": "Dijana dalam pelayar daripada PNG induk",
+      "dl_palette": "4 warna jenama + skala emas, zaitun dan neutral",
+      "dl_vector": "Fail vektor induk (AI / EPS / SVG / PDF) tiada dalam pustaka web ini. Sila minta daripada pasukan jenama: touchstone@touchstone-paint.com.",
+      "dl_count": "{n} item",
+      "dl_none": "Tiada item yang sepadan dengan penapis ini."
     },
     "platform_hook": {
       "ig_post": "Estetik yang menghentikan tatalan",

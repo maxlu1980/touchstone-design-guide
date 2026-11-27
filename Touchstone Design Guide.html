@@ -4,43 +4,47 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>Touchstone · Design Guide</title>
+  <meta name="description" content="Touchstone brand and design guide: logo, colour, type, imagery, product documents (brochure, TDS, labels, letterhead, business card) and social / invitation studios in five languages." />
+  <meta name="theme-color" content="#000000" />
   <link rel="icon" href="assets/logo-mark-transparent.png" />
+  <link rel="apple-touch-icon" href="assets/logo-mark.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400;0,700;1,400&family=Gelasio:ital,wght@0,400;0,700;1,400&family=Noto+Sans+JP:wght@400;700&family=Noto+Sans+TC:wght@400;700&family=Noto+Serif+JP:wght@700&family=Noto+Serif+TC:wght@700&display=swap" />
-  <link rel="stylesheet" href="assets/touchstone-tokens.css" />
-  <link rel="stylesheet" href="app/styles.css" />
+  <link rel="stylesheet" href="assets/touchstone-tokens.css?v=7d2fa49f8b" />
+  <link rel="stylesheet" href="app/styles.css?v=33303625b3" />
 
-  <!-- React -->
-  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
-  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
-  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+  <!-- React 18.3.1 production build (self-hosted) -->
+  <script defer src="app/vendor/react-18.3.1.production.min.js?v=aa77ae4c49"></script>
+  <script defer src="app/vendor/react-dom-18.3.1.production.min.js?v=feb8ddc9d0"></script>
 
   <!-- App scripts -->
-  <script src="app/i18n.js"></script>
-  <script src="app/i18n-ui.js"></script>
-  <script src="app/products.js"></script>
-  <script src="app/products.zh.js"></script>
-  <script src="app/products.ja.js"></script>
-  <script src="app/products.vi.js"></script>
-  <script src="app/products.ms.js"></script>
-  <script src="app/product-text.js"></script>
-  <script src="app/brochure.data.js"></script>
-  <script src="app/brochure-edit.js"></script>
-  <script src="app/image-slot.js"></script>
-  <script src="app/vendor/qrcode-generator-1.4.4.min.js"></script>
-  <script src="app/export-core.js"></script>
-  <script src="app/docx-build.js"></script>
-  <script src="app/asset-gen.js"></script>
+  <script defer src="app/i18n.js?v=e6e32ceb66"></script>
+  <script defer src="app/i18n-ui.js?v=1eac2403d6"></script>
+  <script defer src="app/products.js?v=7c719ba07e"></script>
+  <script defer src="app/products.zh.js?v=4e7ac9d7c7"></script>
+  <script defer src="app/products.ja.js?v=5eae8f6427"></script>
+  <script defer src="app/products.vi.js?v=b01490bfd8"></script>
+  <script defer src="app/products.ms.js?v=811a8515f6"></script>
+  <script defer src="app/product-text.js?v=aec0c8144e"></script>
+  <script defer src="app/brochure.data.js?v=a74a906ce0"></script>
+  <script defer src="app/brochure-edit.js?v=4517cfdd8c"></script>
+  <script defer src="app/image-slot.js?v=862e467fe8"></script>
+  <script defer src="app/vendor/qrcode-generator-1.4.4.min.js?v=62ba550c26"></script>
+  <script defer src="app/export-core.js?v=afbef9eeb5"></script>
+  <script defer src="app/docx-build.js?v=163300e7d5"></script>
+  <script defer src="app/asset-library.js?v=4c11322d98"></script>
+  <script defer src="app/asset-download.js?v=a36fee61e7"></script>
 </head>
 <body>
   <div id="root"></div>
-  <script type="text/babel" src="app/bucket-sim.jsx"></script>
-  <script type="text/babel" src="app/tds-classic.jsx"></script>
-  <script type="text/babel" src="app/brochure-editable.jsx"></script>
-  <script type="text/babel" src="app/social-studio.jsx"></script>
-  <script type="text/babel" src="app/invitation-studio.jsx"></script>
-  <script type="text/babel" src="app/sections.jsx"></script>
-  <script type="text/babel" src="app/main.jsx"></script>
+  <noscript><p style="padding:24px;font:16px/1.5 sans-serif">Touchstone Design Guide needs JavaScript. Please enable it and reload.</p></noscript>
+  <script defer src="app/dist/bucket-sim.js?v=ec372324d6"></script>
+  <script defer src="app/dist/tds-classic.js?v=0a959133de"></script>
+  <script defer src="app/dist/brochure-editable.js?v=f43eb448d2"></script>
+  <script defer src="app/dist/social-studio.js?v=665b64cafd"></script>
+  <script defer src="app/dist/invitation-studio.js?v=110ed06770"></script>
+  <script defer src="app/dist/sections.js?v=422ad86231"></script>
+  <script defer src="app/dist/main.js?v=1973b5c5a2"></script>
 </body>
 </html>

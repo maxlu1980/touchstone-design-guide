@@ -43,8 +43,20 @@ CDN and JSX is transpiled in the browser, so the site runs by simply opening
 - **`app/docx-build.js`** — structured Word files (styles, headings, bullet
   lists, specification table, header with logo, footer with page numbers,
   East-Asian fonts and language tags).
-- **`app/vendor/`** — pinned copies of html2canvas-pro 2.6.3, jsPDF 4.2.1,
-  JSZip 3.10.2 and qrcode-generator 1.4.4 (real business-card QR codes).
+- **`app/vendor/`** — pinned copies of React 18.3.1 (production build),
+  html2canvas-pro 2.6.3, jsPDF 4.2.1, JSZip 3.10.2 and qrcode-generator 1.4.4
+  (real business-card QR codes). No third-party CDN is needed to run the site.
+- **`app/*.jsx` → `app/dist/*.js`** — JSX sources are precompiled by
+  `tools/build.mjs` (no in-browser Babel); the HTML loads `app/dist`.
+- **`app/asset-library.js` + `app/asset-download.js`** — the Downloads library:
+  real files only (logos, palette as Adobe ASE / GIMP GPL, design tokens,
+  packaging renders, GHS pictograms as ZIP) plus links to the live document
+  generators. Sizes are measured from the files by `tools/build-lib.py`.
+- **Images** — WebP copies are shown on the page (≈ 96 % smaller); the PNG
+  originals stay in `assets/` as lossless download masters.
+- **Accessibility** — WCAG 2.2 AA contrast for interface text, 12 px minimum
+  label size, 44 px touch targets on touch screens, visible focus, menus that
+  close on outside tap / Esc, reduced-motion support.
 - **`assets/`** — design tokens (`touchstone-tokens.css`), logos, packaging
   renders, GHS pictograms, and imagery referenced by the app.
 - **`CLAUDE.md`** — project file-naming conventions for template exports.
@@ -55,6 +67,18 @@ Colours derive from the five brand Pantone values (gold `#ECB000` primary,
 warm olive-black `#3E2D01`), with interpolated gold/olive scales. Typography
 pairs a Georgia-family display serif with a Helvetica Neue UI sans. All tokens
 live in [`assets/touchstone-tokens.css`](assets/touchstone-tokens.css).
+
+## Build (after editing code)
+
+Run once after changing any `app/*.jsx`, `app/*.js` or CSS file:
+
+```bash
+node tools/build.mjs          # compiles app/*.jsx → app/dist, versions URLs
+python3 tools/build-lib.py .  # only when files in assets/ change
+```
+
+The *Build check* GitHub workflow fails if the committed `app/dist` or the
+versioned URLs in the HTML are out of date.
 
 ## Run locally
 

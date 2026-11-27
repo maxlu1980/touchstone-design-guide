@@ -104,27 +104,27 @@
       fail: "Export failed: {msg}. Please try again.", popup: "Your browser blocked the new tab. Allow pop-ups for this site and try again.",
       inapp: "This in-app browser may not save files. Open the page in Chrome or Safari (menu → Open in browser) and try again.",
       printTab: "Print version opened in a new tab. Choose “Save as PDF” there.", printHint: "Tap Print, then choose “Save as PDF”.",
-      printBtn: "Print / Save as PDF", close: "Close", busy: "Working…", dismiss: "Dismiss" },
+      printBtn: "Print / Save as PDF", close: "Close", busy: "Working…", dismiss: "Dismiss", copied: "Copied: {text}", copyManual: "Copy blocked by the browser — the text is selected, press Ctrl+C / ⌘C (or long-press → Copy)." },
     zh: { working: "正在產生 {fmt}…", page: "正在處理第 {i}／{n} 頁…", done: "已下載 {file}", open: "開啟檔案",
       fail: "匯出失敗：{msg}。請再試一次。", popup: "瀏覽器封鎖了新分頁，請允許此網站的彈出式視窗後再試一次。",
       inapp: "此 App 內建瀏覽器可能無法儲存檔案。請點選單「以瀏覽器開啟」，改用 Chrome 或 Safari 再試一次。",
       printTab: "已在新分頁開啟列印版本，請在該分頁選擇「另存為 PDF」。", printHint: "請點「列印」，再選擇「另存為 PDF」。",
-      printBtn: "列印／另存為 PDF", close: "關閉", busy: "處理中…", dismiss: "關閉通知" },
+      printBtn: "列印／另存為 PDF", close: "關閉", busy: "處理中…", dismiss: "關閉通知", copied: "已複製：{text}", copyManual: "瀏覽器封鎖了複製功能，文字已選取，請按 Ctrl+C／⌘C（或長按 →「拷貝」）。" },
     ja: { working: "{fmt} を作成しています…", page: "{i}／{n} ページを処理中…", done: "{file} をダウンロードしました", open: "ファイルを開く",
       fail: "書き出しに失敗しました：{msg}。もう一度お試しください。", popup: "新しいタブがブロックされました。このサイトのポップアップを許可して再度お試しください。",
       inapp: "このアプリ内ブラウザではファイルを保存できない場合があります。メニューから Chrome または Safari で開いてお試しください。",
       printTab: "印刷用ページを新しいタブで開きました。「PDF として保存」を選んでください。", printHint: "「印刷」をタップし、「PDF として保存」を選んでください。",
-      printBtn: "印刷／PDF 保存", close: "閉じる", busy: "処理中…", dismiss: "閉じる" },
+      printBtn: "印刷／PDF 保存", close: "閉じる", busy: "処理中…", dismiss: "閉じる", copied: "コピーしました：{text}", copyManual: "ブラウザがコピーをブロックしました。テキストを選択済みです。Ctrl+C／⌘C（または長押し →「コピー」）を押してください。" },
     vi: { working: "Đang tạo {fmt}…", page: "Đang xử lý trang {i}/{n}…", done: "Đã tải xuống {file}", open: "Mở tệp",
       fail: "Xuất tệp thất bại: {msg}. Vui lòng thử lại.", popup: "Trình duyệt đã chặn tab mới. Hãy cho phép cửa sổ bật lên cho trang này rồi thử lại.",
       inapp: "Trình duyệt trong ứng dụng có thể không lưu được tệp. Hãy mở trang bằng Chrome hoặc Safari (menu → Mở bằng trình duyệt) rồi thử lại.",
       printTab: "Đã mở bản in trong tab mới. Hãy chọn “Lưu dưới dạng PDF” ở đó.", printHint: "Nhấn In, sau đó chọn “Lưu dưới dạng PDF”.",
-      printBtn: "In / Lưu PDF", close: "Đóng", busy: "Đang xử lý…", dismiss: "Đóng" },
+      printBtn: "In / Lưu PDF", close: "Đóng", busy: "Đang xử lý…", dismiss: "Đóng", copied: "Đã sao chép: {text}", copyManual: "Trình duyệt chặn sao chép — văn bản đã được chọn, hãy nhấn Ctrl+C / ⌘C (hoặc nhấn giữ → Sao chép)." },
     ms: { working: "Menyediakan {fmt}…", page: "Memproses halaman {i} daripada {n}…", done: "{file} telah dimuat turun", open: "Buka fail",
       fail: "Eksport gagal: {msg}. Sila cuba lagi.", popup: "Pelayar menyekat tab baharu. Benarkan tetingkap timbul untuk laman ini dan cuba lagi.",
       inapp: "Pelayar dalam aplikasi ini mungkin tidak dapat menyimpan fail. Buka laman ini dalam Chrome atau Safari (menu → Buka dalam pelayar) dan cuba lagi.",
       printTab: "Versi cetakan dibuka dalam tab baharu. Pilih “Simpan sebagai PDF” di sana.", printHint: "Ketik Cetak, kemudian pilih “Simpan sebagai PDF”.",
-      printBtn: "Cetak / Simpan PDF", close: "Tutup", busy: "Sedang diproses…", dismiss: "Tutup" },
+      printBtn: "Cetak / Simpan PDF", close: "Tutup", busy: "Sedang diproses…", dismiss: "Tutup", copied: "Disalin: {text}", copyManual: "Pelayar menyekat salinan — teks telah dipilih, tekan Ctrl+C / ⌘C (atau tekan lama → Salin)." },
   };
   function S(key, vars) {
     const t = (UI[uiLang()] || UI.en)[key] || UI.en[key] || key;
@@ -731,8 +731,36 @@ ${FIT_SCRIPT}
     await save(new Blob([doc], { type: "text/html;charset=utf-8" }), filename);
   }
 
+  /* ── Copy to clipboard with fallbacks ────────────────────────────────
+     1) Clipboard API  2) legacy execCommand  3) a toast with the text
+     selected so it can be copied by hand. Resolves true when copied.   */
+  function legacyCopy(text) {
+    const ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;opacity:0";
+    document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    ta.remove();
+    return ok;
+  }
+  async function copy(text, opts) {
+    text = String(text == null ? "" : text);
+    let ok = false;
+    try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); ok = true; } } catch (e) { ok = false; }
+    if (!ok) ok = legacyCopy(text);
+    if (ok) { if (!(opts && opts.silent)) toast(S("copied", { text: text.length > 60 ? text.slice(0, 57) + "…" : text }), { ms: 2500 }); return true; }
+    const tt = toast(S("copyManual"), { kind: "info", ms: 15000 });
+    const inp = document.createElement("input");
+    inp.className = "tsx-toast__copy"; inp.value = text; inp.readOnly = true;
+    inp.addEventListener("focus", () => inp.select());
+    tt.el.insertBefore(inp, tt.el.lastChild);
+    setTimeout(() => { try { inp.focus(); inp.select(); } catch (e) {} }, 30);
+    return false;
+  }
+
   window.TsExport = {
-    lib, run, toast, save, stem, ymd, specFor, capture, pdf, png, printVector, html,
+    lib, run, toast, save, stem, ymd, specFor, capture, pdf, png, printVector, html, copy,
     LANG, MARKET_LANG, langCode, langBcp, uiLang, isTouch, S,
   };
 })();

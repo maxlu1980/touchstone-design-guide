@@ -14,7 +14,7 @@
 (() => {
   const { useState, useRef, useEffect, useMemo, useCallback } = React;
 
-  const DEFAULT_IMAGE = "assets/hero-cinematic.png";
+  const DEFAULT_IMAGE = "assets/hero-cinematic.webp";
 
   // ── FORMATS ──────────────────────────────────────────────────────────
   // Native pixel resolutions for export. The preview is visually scaled

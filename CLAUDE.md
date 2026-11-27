@@ -53,3 +53,10 @@ SM-2420_Inkjet_EN_Packaging_Internal_BucketRender_20260526.png
 Existing files in the project predate this rule and are kept as-is:
 - `Touchstone Design Guide.html`
 - `Touchstone 20L Bucket Labels.html`
+
+## Build
+`app/*.jsx` are the sources; the site loads the compiled `app/dist/*.js`.
+After any code or CSS change run `node tools/build.mjs` (compiles JSX and
+stamps `?v=<hash>` on local script/style URLs). After adding or changing files
+in `assets/`, also run `python3 tools/build-lib.py .` to refresh the Downloads
+library. Never re-introduce in-browser Babel or CDN React.

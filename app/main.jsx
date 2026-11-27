@@ -1,5 +1,18 @@
 /* Touchstone Design Guide — main shell, navigation, language switcher */
-const { useState: ms_uS, useEffect: ms_uE } = React;
+const { useState: ms_uS, useEffect: ms_uE, useRef: ms_uR } = React;
+
+// Close a popup on a tap/click outside it or on Escape.
+function useDismiss(open, close, ref) {
+  ms_uE(() => {
+    if (!open) return undefined;
+    const onDown = (e) => { if (ref.current && !ref.current.contains(e.target)) close(); };
+    const onKey = (e) => { if (e.key === "Escape") close(); };
+    document.addEventListener("pointerdown", onDown, true);
+    document.addEventListener("keydown", onKey);
+    return () => { document.removeEventListener("pointerdown", onDown, true); document.removeEventListener("keydown", onKey); };
+  }, [open]);
+}
+const reducedMotion = () => { try { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return false; } };
 
 function App() {
   // Language
@@ -33,7 +46,7 @@ function App() {
     const onHash = () => setRoute(normRoute(location.hash));
     window.addEventListener("hashchange", onHash); return () => window.removeEventListener("hashchange", onHash);
   }, []);
-  const go = (k) => { location.hash = k; setRoute(k); window.scrollTo({ top: 0, behavior: "smooth" }); };
+  const go = (k) => { location.hash = k; setRoute(k); window.scrollTo({ top: 0, behavior: reducedMotion() ? "auto" : "smooth" }); };
 
   // Document title — follows the project naming convention (see CLAUDE.md):
   //   <product_article_code>_<print_type>_<lang>_<media>_<audience>_<YYYYMMDD>_<name>
@@ -48,7 +61,6 @@ function App() {
       color:      "DesignGuide-Color",
       type:       "DesignGuide-Type",
       imagery:    "DesignGuide-Imagery",
-      packaging:  "DesignGuide-Packaging",
       templates:  "DesignGuide-Templates",
       downloads:  "DesignGuide-AssetLibrary",
       guidelines: "DesignGuide-Guidelines",
@@ -63,6 +75,8 @@ function App() {
 
   // Mobile nav
   const [navOpen, setNavOpen] = ms_uS(false);
+  const headerRef = ms_uR(null);
+  useDismiss(navOpen, () => setNavOpen(false), headerRef);
 
   const navItems = [
     ["home", t.nav.home], ["logo", t.nav.logo], ["color", t.nav.color], ["type", t.nav.type],
@@ -82,7 +96,7 @@ function App() {
       </div>
 
       {/* ─── HEADER ───────────────────────────────────────────── */}
-      <header className="topbar">
+      <header className="topbar" ref={headerRef}>
         <button className="topbar__brand" onClick={() => go("home")}>
           <img src="assets/logo-mark-transparent.png" alt="Touchstone" />
           <div className="topbar__wm">
@@ -91,9 +105,9 @@ function App() {
           </div>
         </button>
 
-        <nav className="topbar__nav" data-open={navOpen}>
+        <nav className="topbar__nav" id="ts-nav" data-open={navOpen} aria-label={t.common.menu}>
           {navItems.map(([k, label]) => (
-            <button key={k} className={"topbar__navlink" + (route === k ? " is-on" : "")} onClick={() => { go(k); setNavOpen(false); }}>
+            <button key={k} className={"topbar__navlink" + (route === k ? " is-on" : "")} aria-current={route === k ? "page" : undefined} onClick={() => { go(k); setNavOpen(false); }}>
               {label}
             </button>
           ))}
@@ -101,7 +115,7 @@ function App() {
 
         <div className="topbar__tools">
           <LangSwitcher lang={lang} setLang={setLang} />
-          <button className="topbar__menu" onClick={() => setNavOpen((o) => !o)} aria-label={t.common.menu}>
+          <button className="topbar__menu" onClick={() => setNavOpen((o) => !o)} aria-label={t.common.menu} aria-expanded={navOpen} aria-controls="ts-nav">
             <svg width="22" height="14" viewBox="0 0 22 14"><path d="M0 1 H22 M0 7 H22 M0 13 H22" stroke="currentColor" strokeWidth="1.5" /></svg>
           </button>
         </div>
@@ -156,18 +170,20 @@ function App() {
 
 function LangSwitcher({ lang, setLang }) {
   const [open, setOpen] = ms_uS(false);
+  const ref = ms_uR(null);
+  useDismiss(open, () => setOpen(false), ref);
   const cur = window.TS_I18N[lang] || window.TS_I18N.en;
   return (
-    <div className="lang">
-      <button className="lang__btn" onClick={() => setOpen((o) => !o)}>
+    <div className="lang" ref={ref}>
+      <button className="lang__btn" onClick={() => setOpen((o) => !o)} aria-haspopup="true" aria-expanded={open} aria-label={cur.label}>
         <span className="lang__code">{cur.code}</span>
         <span className="lang__label">{cur.label}</span>
         <svg width="10" height="6" viewBox="0 0 10 6"><path d="M1 1 L5 5 L9 1" fill="none" stroke="currentColor" strokeWidth="1.4" /></svg>
       </button>
       {open && (
-        <div className="lang__menu" onMouseLeave={() => setOpen(false)}>
+        <div className="lang__menu">
           {Object.keys(window.TS_I18N).map((k) => (
-            <button key={k} className={"lang__opt" + (lang === k ? " is-on" : "")} onClick={() => { setLang(k); setOpen(false); }}>
+            <button key={k} lang={{ en: "en", zh: "zh-Hant-TW", ja: "ja", vi: "vi", ms: "ms" }[k]} className={"lang__opt" + (lang === k ? " is-on" : "")} aria-pressed={lang === k} onClick={() => { setLang(k); setOpen(false); }}>
               <span className="lang__code">{window.TS_I18N[k].code}</span>
               <span className="lang__label">{window.TS_I18N[k].label}</span>
             </button>

@@ -1,0 +1,23 @@
+name: Build check
+
+# The site is served as-is by GitHub Pages. JSX sources in app/*.jsx are
+# compiled to app/dist/*.js and asset URLs are versioned by tools/build.mjs;
+# this check fails if a change was committed without running the build.
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node tools/build.mjs
+      - name: Compiled scripts and versioned URLs are up to date
+        run: git diff --exit-code -- app/dist index.html "Touchstone Design Guide.html" "Touchstone 20L Bucket Labels.html"

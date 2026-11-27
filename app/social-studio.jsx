@@ -17,7 +17,7 @@
   const { useState, useRef, useEffect, useMemo, useCallback } = React;
 
   // ── DEFAULT ASSET ────────────────────────────────────────────────────
-  const DEFAULT_IMAGE = "assets/hero-cinematic.png";
+  const DEFAULT_IMAGE = "assets/hero-cinematic.webp";
 
   // ── PLATFORMS ────────────────────────────────────────────────────────
   // Native pixel resolutions are the export-target; preview is scaled
