@@ -66,12 +66,12 @@
     drum200: {
       id: "drum200", type: "cylinder", src: "assets/packaging-drum-200L.png", SW: 1254, SH: 1254,
       // Body 650 px wide over 970 px = 880 mm → Ø ≈ 590 mm (spec 57–59 cm).
-      // The 16 × 10 cm label is shown at true scale.
-      RIM_Y: 180, BASE_Y: 1150, BODY_MM: 880, cx: 628, R: 325, curl: 70, centreFrac: 0.60, capKey: "cap1d",
+      // Drum label keeps its original display size (2×).
+      RIM_Y: 180, BASE_Y: 1150, BODY_MM: 880, cx: 628, R: 325, curl: 70, labelScale: 2, centreFrac: 0.60, capKey: "cap1d",
     },
     drum200red: {
       id: "drum200red", type: "cylinder", src: "assets/packaging-drum-200L-red.png", SW: 1254, SH: 1254,
-      RIM_Y: 180, BASE_Y: 1150, BODY_MM: 880, cx: 628, R: 325, curl: 70, centreFrac: 0.60, capKey: "cap1d",
+      RIM_Y: 180, BASE_Y: 1150, BODY_MM: 880, cx: 628, R: 325, curl: 70, labelScale: 2, centreFrac: 0.60, capKey: "cap1d",
     },
     // Rectangular tin can shown at 3/4 — the label sits on the FRONT face,
     // mapped by projective (perspective) warp onto the measured corner quad
