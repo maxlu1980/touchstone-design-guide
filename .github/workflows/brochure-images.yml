@@ -5,9 +5,9 @@ name: Brochure images
 #    CHATGPT-PROMPTS.md) and uploaded to tools/brochure-images/incoming/ are
 #    imported on upload — no key needed.
 #  • Run workflow (Actions → "Brochure images") generates them automatically:
-#    with a repository secret OPENAI_API_KEY (GPT Image) or GEMINI_API_KEY
-#    (Nano Banana) if present, otherwise free: GitHub Models (workflow token)
-#    or Pollinations' keyless FLUX.1 [schnell]. The site only serves images.
+#    with a repository secret OPENAI_API_KEY (GPT Image), GEMINI_API_KEY
+#    (Nano Banana) or POLLINATIONS_TOKEN (free account, FLUX), or GitHub
+#    Models when it offers an image model. The site only serves images.
 on:
   # New entries in the prompt list are generated automatically on push.
   push:
@@ -60,6 +60,7 @@ jobs:
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          POLLINATIONS_TOKEN: ${{ secrets.POLLINATIONS_TOKEN }}
           GITHUB_TOKEN: ${{ github.token }}
           ONLY: ${{ inputs.only }}
           FORCE: ${{ inputs.force }}

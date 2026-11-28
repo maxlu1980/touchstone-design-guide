@@ -17,8 +17,10 @@ never sent to the browser):
     GITHUB_TOKEN              GitHub Models, free in GitHub Actions
                               (permission models: read), if it lists an
                               image-generation model
-    (no key)                  Pollinations, free keyless FLUX.1 [schnell]
-                              (Apache-2.0); one request at a time, ~1/min
+    POLLINATIONS_TOKEN        Pollinations FLUX (free account token). The
+                              keyless tier is never used: it stamps a
+                              pollinations.ai logo and caps the size at
+                              ~0.6 MP, which is not fit for print.
 In a Claude cloud session the key may be injected by the network proxy
 instead; pass --provider explicitly and the script sends a placeholder key.
 Existing images are kept unless --force is given. Only the Python standard
@@ -143,8 +145,9 @@ class Pollinations:
     SIZES = {"cover": (1088, 1536), "p2": (1600, 800), "p3": (1920, 640), "p4": (1920, 640)}
     GAP = 50  # seconds between requests (keyless tier: one at a time)
 
-    def __init__(self):
+    def __init__(self, token):
         self.last = 0.0
+        self.token = token
         self.seed = int(os.environ.get("IMAGE_SEED") or 2026)
 
     def generate(self, prompt, aspect, slot_name=None):
@@ -155,7 +158,8 @@ class Pollinations:
         q = urllib.parse.urlencode({"width": w, "height": h, "model": "flux", "seed": self.seed,
                                     "nologo": "true", "private": "true", "enhance": "false", "safe": "true"})
         url = "https://image.pollinations.ai/prompt/" + urllib.parse.quote(prompt, safe="") + "?" + q
-        req = urllib.request.Request(url, headers={"User-Agent": "touchstone-design-guide/1.0 (brochure image build)"})
+        req = urllib.request.Request(url, headers={"User-Agent": "touchstone-design-guide/1.0 (brochure image build)",
+                                                   "Authorization": "Bearer " + self.token})
         try:
             with urllib.request.urlopen(req, timeout=300) as r:
                 data = r.read()
@@ -166,6 +170,9 @@ class Pollinations:
             self.last = time.time()
         if not ctype.startswith("image/"):
             raise RuntimeError("Pollinations returned %s: %s" % (ctype, data[:200]))
+        im = Image.open(io.BytesIO(data))
+        if im.width * im.height < 0.9 * w * h:
+            raise RuntimeError("Pollinations returned %dx%d instead of %dx%d (free tier limits); not used" % (im.width, im.height, w, h))
         return data
 
 
@@ -218,18 +225,23 @@ def main():
         if ok_key[0]: p = "openai"
         elif ok_key[1]: p = "gemini"
         else:
-            p = "github" if os.environ.get("GITHUB_TOKEN") else "pollinations"
-            if p == "github":
+            p = None
+            if os.environ.get("GITHUB_TOKEN"):
                 try:
-                    gen = GitHubModels(os.environ["GITHUB_TOKEN"])
+                    gen = GitHubModels(os.environ["GITHUB_TOKEN"]); p = "github"
                 except Exception as e:
-                    print("  GitHub Models unavailable for images (%s); using Pollinations" % str(e)[:160])
-                    p = "pollinations"
+                    print("  GitHub Models has no usable image model (%s)" % str(e)[:160])
+            if not p and os.environ.get("POLLINATIONS_TOKEN"):
+                p = "pollinations"
+            if not p:
+                print("::warning::No image generator available: add the OPENAI_API_KEY, GEMINI_API_KEY or POLLINATIONS_TOKEN "
+                      "repository secret, or upload photos to tools/brochure-images/incoming/.")
+                write_manifest(prov); return
     if gen is None:
         if p == "openai": gen = OpenAI(ok_key[0] or PLACEHOLDER_KEY)
         elif p == "gemini": gen = Gemini(ok_key[1] or PLACEHOLDER_KEY)
         elif p == "github": gen = GitHubModels(os.environ.get("GITHUB_TOKEN") or sys.exit("GITHUB_TOKEN is not set"))
-        else: gen = Pollinations()
+        else: gen = Pollinations(os.environ.get("POLLINATIONS_TOKEN") or sys.exit("POLLINATIONS_TOKEN is not set"))
     print("provider %s · model %s · %d image(s)" % (p, gen.model, len(todo)))
     os.makedirs(OUT_DIR, exist_ok=True)
     fails = 0
