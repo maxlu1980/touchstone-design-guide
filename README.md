@@ -99,8 +99,10 @@ OPENAI_API_KEY=… python3 tools/gen-brochure-images.py      # GPT Image
 GEMINI_API_KEY=… python3 tools/gen-brochure-images.py      # Nano Banana
 ```
 
-Or run the **Brochure images** workflow in GitHub Actions after adding the
-`OPENAI_API_KEY` or `GEMINI_API_KEY` repository secret.
+Or run the **Brochure images** workflow in GitHub Actions: it uses the
+`OPENAI_API_KEY` or `GEMINI_API_KEY` repository secret when present, otherwise
+it generates for free (GitHub Models with the workflow token, or Pollinations'
+keyless FLUX.1 [schnell], Apache-2.0).
 
 **With ChatGPT (no API key):** copy the prompts from
 [`tools/brochure-images/CHATGPT-PROMPTS.md`](tools/brochure-images/CHATGPT-PROMPTS.md)

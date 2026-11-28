@@ -10,15 +10,21 @@ saves assets/brochure/<id>.webp and rewrites app/brochure-images.js (the map
 the brochure reads) plus tools/brochure-images/provenance.json (prompt, model
 and date of every image, because these are AI-generated illustrations).
 
-Keys (never committed, never sent to the browser):
+Providers, in this order with --provider auto (keys are never committed and
+never sent to the browser):
     OPENAI_API_KEY            OpenAI GPT Image (the model behind ChatGPT images)
     GEMINI_API_KEY / GOOGLE_API_KEY   Google Gemini image models (Nano Banana)
+    GITHUB_TOKEN              GitHub Models, free in GitHub Actions
+                              (permission models: read), if it lists an
+                              image-generation model
+    (no key)                  Pollinations, free keyless FLUX.1 [schnell]
+                              (Apache-2.0); one request at a time, ~1/min
 In a Claude cloud session the key may be injected by the network proxy
 instead; pass --provider explicitly and the script sends a placeholder key.
 Existing images are kept unless --force is given. Only the Python standard
 library and Pillow are needed.
 """
-import argparse, base64, datetime, io, json, os, re, sys, time, urllib.error, urllib.request
+import argparse, base64, datetime, io, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 from PIL import Image
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
@@ -106,6 +112,63 @@ class Gemini:
         raise last
 
 
+# ── GitHub Models (free with the Actions token) ─────────────────────────
+class GitHubModels:
+    base = "https://models.github.ai"
+
+    def __init__(self, token):
+        self.h = {"Authorization": "Bearer " + token, "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}
+        cat = http("GET", self.base + "/catalog/models", self.h)
+        img = [m for m in cat if "image" in (m.get("supported_output_modalities") or [])]
+        print("  GitHub Models catalog: %d models, image output: %s" % (len(cat), [m.get("id") for m in img] or "none"))
+        if not img:
+            raise RuntimeError("no image-generation model in the GitHub Models catalog")
+        self.model = os.environ.get("IMAGE_MODEL") or img[0]["id"]
+
+    def generate(self, prompt, aspect):
+        size = {"portrait": "1024x1536", "landscape": "1536x1024"}[aspect]
+        r = http("POST", self.base + "/inference/images/generations", self.h,
+                 {"model": self.model, "prompt": prompt, "size": size, "n": 1})
+        d = r["data"][0]
+        if d.get("b64_json"):
+            return base64.b64decode(d["b64_json"])
+        with urllib.request.urlopen(d["url"], timeout=120) as f:
+            return f.read()
+
+
+# ── Pollinations (free, keyless FLUX.1 [schnell]) ───────────────────────
+class Pollinations:
+    model = "flux (FLUX.1 [schnell] via Pollinations)"
+    # Generate at the slot's own proportions (multiples of 16, ≤ ~1.8 MP).
+    SIZES = {"cover": (1088, 1536), "p2": (1600, 800), "p3": (1920, 640), "p4": (1920, 640)}
+    GAP = 50  # seconds between requests (keyless tier: one at a time)
+
+    def __init__(self):
+        self.last = 0.0
+        self.seed = int(os.environ.get("IMAGE_SEED") or 2026)
+
+    def generate(self, prompt, aspect, slot_name=None):
+        w, h = self.SIZES.get(slot_name) or ((1088, 1536) if aspect == "portrait" else (1600, 800))
+        wait = self.GAP - (time.time() - self.last)
+        if wait > 0:
+            time.sleep(wait)
+        q = urllib.parse.urlencode({"width": w, "height": h, "model": "flux", "seed": self.seed,
+                                    "nologo": "true", "private": "true", "enhance": "false", "safe": "true"})
+        url = "https://image.pollinations.ai/prompt/" + urllib.parse.quote(prompt, safe="") + "?" + q
+        req = urllib.request.Request(url, headers={"User-Agent": "touchstone-design-guide/1.0 (brochure image build)"})
+        try:
+            with urllib.request.urlopen(req, timeout=300) as r:
+                data = r.read()
+                ctype = r.headers.get("Content-Type", "")
+        except urllib.error.HTTPError as e:
+            raise RuntimeError("HTTP %s from Pollinations: %s" % (e.code, e.read().decode(errors="replace")[:300]))
+        finally:
+            self.last = time.time()
+        if not ctype.startswith("image/"):
+            raise RuntimeError("Pollinations returned %s: %s" % (ctype, data[:200]))
+        return data
+
+
 def finish(raw, slot):
     """Centre-crop to the slot's proportions, cap the width, return WebP bytes."""
     im = Image.open(io.BytesIO(raw)).convert("RGB")
@@ -136,7 +199,7 @@ def write_manifest(prov):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--provider", default="auto", choices=["auto", "openai", "gemini"])
+    ap.add_argument("--provider", default="auto", choices=["auto", "openai", "gemini", "github", "pollinations"])
     ap.add_argument("--only", default="")
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--dry-run", action="store_true")
@@ -150,12 +213,23 @@ def main():
         print("nothing to generate (use --force to regenerate)"); write_manifest(prov); return
     p = a.provider
     ok_key = os.environ.get("OPENAI_API_KEY"), os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
+    gen = None
     if p == "auto":
-        p = "openai" if ok_key[0] else "gemini" if ok_key[1] else None
-        if not p:
-            sys.exit("No key: set OPENAI_API_KEY or GEMINI_API_KEY (or pass --provider when a proxy injects the key).")
-    key = (ok_key[0] if p == "openai" else ok_key[1]) or PLACEHOLDER_KEY
-    gen = OpenAI(key) if p == "openai" else Gemini(key)
+        if ok_key[0]: p = "openai"
+        elif ok_key[1]: p = "gemini"
+        else:
+            p = "github" if os.environ.get("GITHUB_TOKEN") else "pollinations"
+            if p == "github":
+                try:
+                    gen = GitHubModels(os.environ["GITHUB_TOKEN"])
+                except Exception as e:
+                    print("  GitHub Models unavailable for images (%s); using Pollinations" % str(e)[:160])
+                    p = "pollinations"
+    if gen is None:
+        if p == "openai": gen = OpenAI(ok_key[0] or PLACEHOLDER_KEY)
+        elif p == "gemini": gen = Gemini(ok_key[1] or PLACEHOLDER_KEY)
+        elif p == "github": gen = GitHubModels(os.environ.get("GITHUB_TOKEN") or sys.exit("GITHUB_TOKEN is not set"))
+        else: gen = Pollinations()
     print("provider %s · model %s · %d image(s)" % (p, gen.model, len(todo)))
     os.makedirs(OUT_DIR, exist_ok=True)
     fails = 0
@@ -167,7 +241,8 @@ def main():
         for attempt in range(3):
             try:
                 t0 = time.time()
-                webp, size = finish(gen.generate(prompt, slot["aspect"]), slot)
+                raw = gen.generate(prompt, slot["aspect"], it["slot"]) if isinstance(gen, Pollinations) else gen.generate(prompt, slot["aspect"])
+                webp, size = finish(raw, slot)
                 open(os.path.join(OUT_DIR, it["id"] + ".webp"), "wb").write(webp)
                 prov["images"][it["id"]] = {"id": it["id"], "family": it["family"], "slot": it["slot"], "provider": p,
                                             "model": gen.model, "date": datetime.date.today().isoformat(),

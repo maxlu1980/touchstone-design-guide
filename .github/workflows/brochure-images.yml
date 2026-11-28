@@ -4,9 +4,10 @@ name: Brochure images
 #  • Photos made by hand (e.g. in ChatGPT, see tools/brochure-images/
 #    CHATGPT-PROMPTS.md) and uploaded to tools/brochure-images/incoming/ are
 #    imported on upload — no key needed.
-#  • With a repository secret OPENAI_API_KEY (GPT Image) or GEMINI_API_KEY
-#    (Google Nano Banana) it can also generate them: Actions → "Brochure
-#    images" → Run workflow. Keys stay in GitHub; the site only serves images.
+#  • Run workflow (Actions → "Brochure images") generates them automatically:
+#    with a repository secret OPENAI_API_KEY (GPT Image) or GEMINI_API_KEY
+#    (Nano Banana) if present, otherwise free: GitHub Models (workflow token)
+#    or Pollinations' keyless FLUX.1 [schnell]. The site only serves images.
 on:
   # New entries in the prompt list are generated automatically on push.
   push:
@@ -24,14 +25,25 @@ on:
         description: "Regenerate images that already exist"
         type: boolean
         default: false
+      provider:
+        description: "auto | openai | gemini | github | pollinations"
+        required: false
+        default: "auto"
+      seed:
+        description: "Seed for the free FLUX generator (change to get new variants)"
+        required: false
+        default: "2026"
 
 permissions:
   contents: write
   pages: write
+  models: read
 
 jobs:
   generate:
     runs-on: ubuntu-latest
+    timeout-minutes: 60
+    concurrency: brochure-images
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -48,14 +60,12 @@ jobs:
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GITHUB_TOKEN: ${{ github.token }}
           ONLY: ${{ inputs.only }}
           FORCE: ${{ inputs.force }}
-        run: |
-          if [ -z "$OPENAI_API_KEY$GEMINI_API_KEY" ]; then
-            echo "::warning::Add the OPENAI_API_KEY or GEMINI_API_KEY repository secret to generate brochure images."
-            exit 0
-          fi
-          python3 tools/gen-brochure-images.py --only "$ONLY" $([ "$FORCE" = "true" ] && echo --force)
+          PROVIDER: ${{ inputs.provider || 'auto' }}
+          IMAGE_SEED: ${{ inputs.seed || '2026' }}
+        run: python3 tools/gen-brochure-images.py --provider "$PROVIDER" --only "$ONLY" $([ "$FORCE" = "true" ] && echo --force)
       - run: node tools/build.mjs
       - name: Commit and push
         run: |
