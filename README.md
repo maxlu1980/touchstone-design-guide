@@ -100,7 +100,13 @@ GEMINI_API_KEY=… python3 tools/gen-brochure-images.py      # Nano Banana
 ```
 
 Or run the **Brochure images** workflow in GitHub Actions after adding the
-`OPENAI_API_KEY` or `GEMINI_API_KEY` repository secret. Prompts are in
+`OPENAI_API_KEY` or `GEMINI_API_KEY` repository secret.
+
+**With ChatGPT (no API key):** copy the prompts from
+[`tools/brochure-images/CHATGPT-PROMPTS.md`](tools/brochure-images/CHATGPT-PROMPTS.md)
+into ChatGPT, save each image under its id (e.g. `injection-cover.png`) and
+upload it to `tools/brochure-images/incoming/` on GitHub. The workflow imports
+it (`tools/import-brochure-images.py`), attaches it and republishes the site. Prompts are in
 `tools/brochure-images/prompts.json`; every image's prompt, model and date is
 recorded in `tools/brochure-images/provenance.json`.
 
