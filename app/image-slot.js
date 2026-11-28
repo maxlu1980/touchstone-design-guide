@@ -264,6 +264,10 @@
     '  white-space:nowrap}' +
     ':host([data-filled][data-editable]:hover) .ctl,:host([data-reframe]) .ctl' +
     '  {opacity:1;pointer-events:auto}' +
+    '@media (hover:none){:host([data-filled][data-editable]) .ctl{opacity:1;pointer-events:auto}}' +
+    '.restore{display:none;margin-top:10px;appearance:none;border:0;border-radius:999px;padding:10px 16px;min-height:40px;' +
+    '  cursor:pointer;background:rgba(20,12,0,0.92);color:#fff;font:600 12px/1 system-ui,-apple-system,sans-serif}' +
+    ':host([data-auto-off]) .restore{display:inline-flex;align-items:center}' +
     '.ctl button{appearance:none;border:0;border-radius:999px;padding:8px 16px;cursor:pointer;' +
     '  background:rgba(20,12,0,0.92);color:#fff;font:600 12px/1 system-ui,-apple-system,sans-serif;' +
     '  letter-spacing:0.04em;box-shadow:0 2px 8px rgba(0,0,0,0.35),0 0 0 1px rgba(255,255,255,0.15) inset;' +
@@ -300,7 +304,7 @@
         '  <img part="image" alt="" draggable="false" style="display:none">' +
         '  <div class="empty" part="empty">' + icon +
         '    <div class="cap"></div>' +
-        '    <div class="sub"></div></div>' +
+        '    <div class="sub"></div><button type="button" class="restore" data-act="restore"></button></div>' +
         '  <div class="ring" part="ring"></div>' +
         '</div>' +
         '<div class="spill">' +
@@ -327,13 +331,21 @@
       this._subFn = () => this._render();
       // Shadow-DOM listeners live with the shadow DOM — bound once here so
       // disconnect/reconnect (e.g. React remount) doesn't stack handlers.
-      this._empty.addEventListener('click', () => this._input.click());
+      this._empty.addEventListener('click', (e) => { if (!(e.target && e.target.getAttribute && e.target.getAttribute('data-act'))) this._input.click(); });
       root.addEventListener('click', (e) => {
         const act = e.target && e.target.getAttribute && e.target.getAttribute('data-act');
         if (act === 'replace') { this._exitReframe(true); this._input.click(); }
         if (act === 'clear') {
           this._exitReframe(false);
           this._gen++;
+          // Removing an upload reverts to the automatic image (if any);
+          // removing the automatic image leaves the slot empty on purpose.
+          const next = this._userUrl ? null : (this.getAttribute('src') ? { none: true } : null);
+          this._local = next;
+          if (this.id) setSlot(this.id, next); else this._render();
+        }
+        if (act === 'restore') {
+          e.stopPropagation();
           this._local = null;
           if (this.id) setSlot(this.id, null); else this._render();
         }
@@ -653,7 +665,7 @@
       this._ring.style.display = mask ? 'none' : '';
 
       // Controls and reframe entry gate on this so share links stay read-only.
-      const editable = !!(window.omelette && window.omelette.writeFile);
+      const editable = !this.hasAttribute('readonly');
       this.toggleAttribute('data-editable', editable);
       this._sub.style.display = editable ? '' : 'none';
 
@@ -664,8 +676,11 @@
       let stored = this.id ? getSlot(this.id) : this._local;
       if (stored && stored.u && !/^data:image\//i.test(stored.u)) stored = null;
       const srcAttr = this.getAttribute('src') || '';
+      const autoOff = !!(stored && stored.none);
       this._userUrl = (stored && stored.u) || null;
-      const url = this._userUrl || srcAttr;
+      const url = this._userUrl || (autoOff ? '' : srcAttr);
+      this.toggleAttribute('data-auto-off', autoOff && !!srcAttr);
+      this.toggleAttribute('data-auto', !this._userUrl && !autoOff && !!srcAttr);
       // Don't clobber an in-flight reframe with a store-triggered re-render.
       if (!this.hasAttribute('data-reframe')) {
         this._view = {
@@ -676,7 +691,8 @@
       }
       { const uiLang = (document.documentElement.getAttribute('data-ui-lang') || 'en');
         const U = ((window.TS_I18N && (window.TS_I18N[uiLang] || window.TS_I18N.en)) || {}).ui || {};
-        this._cap.textContent = this.getAttribute('placeholder') || U.slot_drop || 'Drop an image or tap to choose'; }
+        this._cap.textContent = this.getAttribute('placeholder') || U.slot_drop || 'Drop an image or tap to choose';
+        this.shadowRoot.querySelector('.restore').textContent = U.slot_restore || 'Restore automatic image'; }
       // Toggle via style.display — the [hidden] attribute alone loses to
       // the display:flex / display:block rules in the stylesheet above.
       if (url) {

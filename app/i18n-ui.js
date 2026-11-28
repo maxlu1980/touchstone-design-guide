@@ -273,7 +273,9 @@
       "line": "Add the Official Account",
       "zalo": "Follow · Message",
       "x": "Reply · Repost"
-    }
+    },
+    "slot_restore": "Restore automatic image",
+    "slot_auto": "Automatic image · tap Replace to use your own photo"
   },
   "zh": {
     "map": {
@@ -544,7 +546,9 @@
       "line": "加入官方帳號",
       "zalo": "關注 · 私訊",
       "x": "回覆 · 轉發"
-    }
+    },
+    "slot_restore": "恢復自動圖片",
+    "slot_auto": "自動圖片 · 點「更換」可改用您的照片"
   },
   "ja": {
     "map": {
@@ -815,7 +819,9 @@
       "line": "公式アカウントを友だち追加",
       "zalo": "フォロー · メッセージ",
       "x": "返信 · リポスト"
-    }
+    },
+    "slot_restore": "自動画像に戻す",
+    "slot_auto": "自動画像 · 「差し替え」で自社の写真に変更できます"
   },
   "vi": {
     "map": {
@@ -1086,7 +1092,9 @@
       "line": "Thêm tài khoản chính thức",
       "zalo": "Quan tâm · Nhắn tin",
       "x": "Trả lời · Đăng lại"
-    }
+    },
+    "slot_restore": "Khôi phục ảnh tự động",
+    "slot_auto": "Ảnh tự động · nhấn Thay để dùng ảnh của bạn"
   },
   "ms": {
     "map": {
@@ -1357,7 +1365,9 @@
       "line": "Tambah akaun rasmi",
       "zalo": "Ikuti · Mesej",
       "x": "Balas · Siar semula"
-    }
+    },
+    "slot_restore": "Pulihkan imej automatik",
+    "slot_auto": "Imej automatik · ketik Ganti untuk guna foto anda"
   }
 };
   const merge = (base, over) => {

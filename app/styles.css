@@ -3136,3 +3136,7 @@ html { scroll-padding-top: 96px; }
 .is-pcard__glyph { color: var(--ts-gold-800) !important; }
 .scale-cell__k { opacity: 1; }
 .dl-thumb { font-size: 12px; }
+
+/* Brochure image slots: Replace / Remove sit inside every slot (also strips),
+   so they never cover the text below; automatic images get a quiet badge. */
+.br-slot::part(ctl), .br-cover__slot::part(ctl) { top: auto; bottom: 10px; padding-top: 0; }

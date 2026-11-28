@@ -80,6 +80,30 @@ python3 tools/build-lib.py .  # only when files in assets/ change
 The *Build check* GitHub workflow fails if the committed `app/dist` or the
 versioned URLs in the HTML are out of date.
 
+Interface labels live in `tools/ui/<lang>.json`; after editing them run
+`python3 tools/build-ui.py tools .` (writes `app/i18n-ui.js` and patches
+`app/i18n.js`), then `node tools/build.mjs`.
+
+## Brochure photography (AI-generated)
+
+The 4-page product brochure fills its photo areas automatically with images
+for the product's family (injection, waterproofing, flooring, sport,
+specialty) and a company image for page 4. A photo dropped on a slot always
+replaces the automatic one; *Remove* hides it, *Restore automatic image*
+brings it back. The images are AI-generated illustrations, made once from the
+brand imagery rules and served as static files, so no API key ever reaches
+the browser:
+
+```bash
+OPENAI_API_KEY=… python3 tools/gen-brochure-images.py      # GPT Image
+GEMINI_API_KEY=… python3 tools/gen-brochure-images.py      # Nano Banana
+```
+
+Or run the **Brochure images** workflow in GitHub Actions after adding the
+`OPENAI_API_KEY` or `GEMINI_API_KEY` repository secret. Prompts are in
+`tools/brochure-images/prompts.json`; every image's prompt, model and date is
+recorded in `tools/brochure-images/provenance.json`.
+
 ## Run locally
 
 Any static file server works, e.g.:
