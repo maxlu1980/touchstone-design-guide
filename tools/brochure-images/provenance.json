@@ -1,0 +1,17 @@
+{
+ "images": {
+  "injection-cover": {
+   "id": "injection-cover",
+   "family": "INJECTION",
+   "slot": "cover",
+   "provider": "pollinations",
+   "model": "flux (FLUX.1 [schnell] via Pollinations)",
+   "date": "2026-11-28",
+   "px": [
+    645,
+    912
+   ],
+   "prompt": "Inside an underground concrete tunnel. A single hairline crack runs diagonally across a damp concrete wall and a thin line of water seeps from it, catching a warm golden rim light from one side. Deep brown shadows, the lower third of the frame dark and calm for text, shallow depth of field. No people."
+  }
+ }
+}
