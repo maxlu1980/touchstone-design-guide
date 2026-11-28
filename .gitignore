@@ -1,9 +1,2 @@
-# OS / sync junk
-.DS_Store
-Thumbs.db
-desktop.ini
-*~
-
-# Editor
-.vscode/
-.idea/
+__pycache__/
+*.pyc
