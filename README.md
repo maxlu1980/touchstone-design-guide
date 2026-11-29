@@ -92,19 +92,22 @@ specialty) and a company image for page 4. A photo dropped on a slot always
 replaces the automatic one; *Remove* hides it, *Restore automatic image*
 brings it back. The images are AI-generated illustrations, made once from the
 brand imagery rules and served as static files, so no API key ever reaches
-the browser:
+the browser.
 
-```bash
-OPENAI_API_KEY=… python3 tools/gen-brochure-images.py      # GPT Image
-GEMINI_API_KEY=… python3 tools/gen-brochure-images.py      # Nano Banana
-```
+**Free sources only.** The owner's rule (2026-11-29) is that the automatic
+images come from free sources. The **Brochure images** workflow in GitHub
+Actions (*Run workflow* with provider `auto`) therefore uses only:
 
-Or run the **Brochure images** workflow in GitHub Actions: it uses the
-`OPENAI_API_KEY`, `GEMINI_API_KEY` or `POLLINATIONS_TOKEN` (free account)
-repository secret, or GitHub Models when it offers an image model. Pollinations'
-keyless tier is not used: it adds a logo watermark and caps the resolution.
+1. GitHub Models, free in Actions, when it offers an image model;
+2. Pollinations FLUX with the `POLLINATIONS_TOKEN` repository secret — a free
+   account made at [auth.pollinations.ai](https://auth.pollinations.ai). The
+   keyless tier is never used: it adds a logo watermark and caps the
+   resolution. FLUX.1 [schnell] is Apache-2.0 licensed (commercial use allowed).
 
-**With ChatGPT (no API key):** copy the prompts from
+Paid generators (`OPENAI_API_KEY` → GPT Image, `GEMINI_API_KEY` → Nano Banana)
+run only when chosen explicitly as the workflow's provider.
+
+**With ChatGPT (free account, no API key):** copy the prompts from
 [`tools/brochure-images/CHATGPT-PROMPTS.md`](tools/brochure-images/CHATGPT-PROMPTS.md)
 into ChatGPT, save each image under its id (e.g. `injection-cover.png`) and
 upload it to `tools/brochure-images/incoming/` on GitHub. The workflow imports

@@ -10,10 +10,8 @@ saves assets/brochure/<id>.webp and rewrites app/brochure-images.js (the map
 the brochure reads) plus tools/brochure-images/provenance.json (prompt, model
 and date of every image, because these are AI-generated illustrations).
 
-Providers, in this order with --provider auto (keys are never committed and
-never sent to the browser):
-    OPENAI_API_KEY            OpenAI GPT Image (the model behind ChatGPT images)
-    GEMINI_API_KEY / GOOGLE_API_KEY   Google Gemini image models (Nano Banana)
+Free providers only with --provider auto (owner's decision, 2026-11-29), in
+this order (keys are never committed and never sent to the browser):
     GITHUB_TOKEN              GitHub Models, free in GitHub Actions
                               (permission models: read), if it lists an
                               image-generation model
@@ -21,6 +19,9 @@ never sent to the browser):
                               keyless tier is never used: it stamps a
                               pollinations.ai logo and caps the size at
                               ~0.6 MP, which is not fit for print.
+Paid providers run only when chosen explicitly with --provider:
+    OPENAI_API_KEY            OpenAI GPT Image (the model behind ChatGPT images)
+    GEMINI_API_KEY / GOOGLE_API_KEY   Google Gemini image models (Nano Banana)
 In a Claude cloud session the key may be injected by the network proxy
 instead; pass --provider explicitly and the script sends a placeholder key.
 Existing images are kept unless --force is given. Only the Python standard
@@ -222,21 +223,22 @@ def main():
     ok_key = os.environ.get("OPENAI_API_KEY"), os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
     gen = None
     if p == "auto":
-        if ok_key[0]: p = "openai"
-        elif ok_key[1]: p = "gemini"
-        else:
-            p = None
-            if os.environ.get("GITHUB_TOKEN"):
-                try:
-                    gen = GitHubModels(os.environ["GITHUB_TOKEN"]); p = "github"
-                except Exception as e:
-                    print("  GitHub Models has no usable image model (%s)" % str(e)[:160])
-            if not p and os.environ.get("POLLINATIONS_TOKEN"):
-                p = "pollinations"
-            if not p:
-                print("::warning::No image generator available: add the OPENAI_API_KEY, GEMINI_API_KEY or POLLINATIONS_TOKEN "
-                      "repository secret, or upload photos to tools/brochure-images/incoming/.")
-                write_manifest(prov); return
+        # Owner's decision (2026-11-29): free sources only. "auto" never uses a
+        # paid API, even when a paid key exists; OpenAI or Gemini run only when
+        # chosen explicitly with --provider (workflow input "provider").
+        p = None
+        if os.environ.get("GITHUB_TOKEN"):
+            try:
+                gen = GitHubModels(os.environ["GITHUB_TOKEN"]); p = "github"
+            except Exception as e:
+                print("  GitHub Models has no usable image model (%s)" % str(e)[:160])
+        if not p and os.environ.get("POLLINATIONS_TOKEN"):
+            p = "pollinations"
+        if not p:
+            print("::warning::No free image generator available: add the POLLINATIONS_TOKEN repository secret "
+                  "(free account at auth.pollinations.ai), or upload photos made with ChatGPT to "
+                  "tools/brochure-images/incoming/ (see tools/brochure-images/CHATGPT-PROMPTS.md).")
+            write_manifest(prov); return
     if gen is None:
         if p == "openai": gen = OpenAI(ok_key[0] or PLACEHOLDER_KEY)
         elif p == "gemini": gen = Gemini(ok_key[1] or PLACEHOLDER_KEY)

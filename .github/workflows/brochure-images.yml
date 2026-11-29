@@ -4,10 +4,11 @@ name: Brochure images
 #  • Photos made by hand (e.g. in ChatGPT, see tools/brochure-images/
 #    CHATGPT-PROMPTS.md) and uploaded to tools/brochure-images/incoming/ are
 #    imported on upload — no key needed.
-#  • Run workflow (Actions → "Brochure images") generates them automatically:
-#    with a repository secret OPENAI_API_KEY (GPT Image), GEMINI_API_KEY
-#    (Nano Banana) or POLLINATIONS_TOKEN (free account, FLUX), or GitHub
-#    Models when it offers an image model. The site only serves images.
+#  • Run workflow (Actions → "Brochure images") generates them automatically
+#    from FREE sources only (owner's rule): GitHub Models when it offers an
+#    image model, else Pollinations FLUX with the POLLINATIONS_TOKEN secret
+#    (free account). Paid OPENAI_API_KEY / GEMINI_API_KEY run only when chosen
+#    explicitly as the provider input. The site only serves images.
 on:
   # New entries in the prompt list are generated automatically on push.
   push:
