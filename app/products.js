@@ -669,9 +669,9 @@ window.TS_PRODUCTS = [
     id: "UT-1022M", family: "WATERPROOF", category: "Injection",
     name: "PU Swelling Resin (Hydrophobic)", headline: "Hydrophobic injection foam", subheadline: "Active leak-stop · 20–26× swell",
     color: "#5A3210", textOnColor: "#ECB000", volume: "18 KG/PAIL",
-    description: "TOUCHSTONE PU UT-1022M is a single-component, phthalate-free, low-viscosity, hydrophobic MDI-based polyurethane injection resin. Engineered to stop water ingress and fill voids, joints and cracks in concrete — including high-pressure waterflow conditions. Foams 20–26× volume on contact with water.",
+    description: "TOUCHSTONE PU UT-1022M is a single-component, phthalate-free, low-viscosity, hydrophobic MDI-based polyurethane injection resin. Engineered to stop water ingress and fill voids, joints and cracks in concrete — including high-pressure water flow conditions. Foams 20–26× volume on contact with water.",
     features: ["Negative-side application capable", "Low viscosity — penetrates fine cracks", "100% solids, solvent-free — no shrinkage", "Reacts with water — foams to fill voids", "Excellent adhesion on damp surfaces", "Approved for underwater pumping"],
-    applications: ["Filling moving joints / cracks in concrete", "Filling voids — rock fissures, fault zones, gravel layers", "Backfill grouting under retaining walls", "Replace or repair damaged existing linings", "High-pressure waterflow applications"],
+    applications: ["Filling moving joints / cracks in concrete", "Filling voids — rock fissures, fault zones, gravel layers", "Backfill grouting under retaining walls", "Replace or repair damaged existing linings", "High-pressure water flow applications"],
     specs: [
       { label: "Form", value: "Light-yellow liquid" },
       { label: "Viscosity", value: "≈ 300 cP" },
@@ -696,7 +696,7 @@ window.TS_PRODUCTS = [
     color: "#5A3210", textOnColor: "#ECB000", volume: "18 KG/PAIL",
     description: "TOUCHSTONE PU UT-1022T is a single-component, hydrophilic, solvent-based PU swelling resin. Low viscosity with high penetration; cures fast to a tough, flexible polyurethane rubber. Used to seal and fill dry, damp or water-bearing cracks.",
     features: ["Negative-side application capable", "Low viscosity — penetrates fine cracks", "Reacts with water — foams to fill voids", "Excellent adhesion on damp surfaces", "Approved for underwater pumping", "Good adhesion", "Does not generate new cracks"],
-    applications: ["Filling moving joints / cracks in concrete", "Filling voids — rock fissures, fault zones, gravel layers", "High-pressure waterflow applications", "Backfill grouting under retaining walls", "Replace or repair damaged existing linings"],
+    applications: ["Filling moving joints / cracks in concrete", "Filling voids — rock fissures, fault zones, gravel layers", "High-pressure water flow applications", "Backfill grouting under retaining walls", "Replace or repair damaged existing linings"],
     specs: [
       { label: "Form", value: "Light-yellow liquid" },
       { label: "Solid content", value: "≥ 70%" },
