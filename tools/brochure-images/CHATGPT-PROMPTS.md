@@ -6,6 +6,24 @@ Generate each image in ChatGPT, then upload it to `tools/brochure-images/incomin
 
 **Tip / 提示：** paste one prompt per message; if ChatGPT adds any text, letters or logo to an image, ask it to regenerate without text. 每則訊息貼一段提示；若圖中出現文字、字母或標誌，請要求 ChatGPT 重新產生且不含文字。
 
+## Standard since 2026-11-30: real jobsite close-ups · 標準：真實工地施工近景
+
+**Benchmark first / 先查標竿：** before any brochure photo is written or generated, look up how the segment's leading manufacturers document the real application — their method statements, application guides and jobsite photos (injection: Sika, Master Builders Solutions, GCP/De Neef, WEBAC, KÖSTER, DESOI; primers and coatings: the membrane makers' own system guides). The prompt then describes the scene from those sources: substrate, tools, parts, sequence and the visible result at real scale, and the sources are recorded in the item's `references` in `prompts.json`. No cutaways, glowing effects or imagined objects. 每次撰寫提示或產圖前，先查該領域領導廠商的施工說明書、施工指南與工地照片，依其描述真實的基材、工具、零件、施工順序與實際可見結果，並把來源記在 `prompts.json` 各項目的 `references`。不可使用剖面、發光效果或想像物件。
+
+**Look / 畫面語彙：** the premium consumer-tech design vocabulary (Apple, Nothing) applies only to composition and light — one clear subject, a clean uncluttered frame, raking work light with a warm-gold rim (#ECB000), deep controlled shadows, a restrained palette. The scene itself is always real. 高階科技產品的設計語彙只用於構圖與光線，畫面內容一律是真實工地。
+
+**Depiction rule / 施工方式必須正確：** show each product exactly as it is applied, checked against its category in `app/products.js`. Injection resins (e.g. UT-230, a non-expanding 2-component PU injection resin) go through mechanical packers drilled at 45° on alternating sides of the crack, set back by half the wall thickness; resin shows only where it reaches the crack line or the next packer, never painted, poured, dripped or as foam. Primers and coatings (e.g. DT-004) are a surface film applied by roller or spray. 灌注樹脂（如 UT-230 非發泡雙液型 PU 灌注樹脂）經由以 45° 交錯鑽設於裂縫兩側、退縮約半個牆厚的機械式止水針頭注入；樹脂只會在抵達裂縫線或下一支針頭時出現，不可呈現塗佈、澆淋、滴落或發泡。底漆與塗料（如 DT-004）則以滾筒或噴塗形成表面塗膜。
+
+Photos are made a few at a time in the Codex / ChatGPT app on the owner's account and imported with `python3 tools/import-brochure-images.py --source codex` (crops to the slot, enlarges small crops with Real-ESRGAN, saves WebP). A photo the user drops on a brochure slot always wins. 在業主帳號的 Codex / ChatGPT 應用程式中分批少量產生，再以 `--source codex` 匯入；使用者自行放入的照片永遠優先。
+
+Prompt shape / 提示結構（完整提示見 `prompts.json` 的 `styles.jobsite` 與各項目）：
+
+```text
+Use your image generation tool to create ONE photorealistic image. Reply with nothing but the image. IMAGE: <portrait 2:3 (1024x1536) | landscape 3:2 (1536x1024), cropped to a 2:1 / 3:1 strip through the middle>, for <page> of an A4 product brochure for <product, from app/products.js>. REFERENCE: show the real jobsite exactly as the leading manufacturers' method statements document it (<benchmarks>); no cutaways, glowing effects or imagined objects. SUBJECT: <substrate, parts, tools, step and visible result, from the references>. <Cover only: LAYOUT RULE: the bottom 35% must fall into deep, almost black shadow; keep the subject in the upper two-thirds.> LOOK: precise and calm like premium consumer-tech product photography: one clear subject, clean uncluttered frame, raking work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette with amber/gold as the only accent; full-frame camera, short-telephoto macro lens, shallow depth of field, real textures. STRICTLY: no text, letters, numbers, labels, logos or brand marks anywhere (none on tools or parts either), no people, no hands, no faces, no watermark.
+```
+
+Product sets / 產品照片：`ut230-cover`, `ut230-p2`, `ut230-p3` (UT-230). The family prompts below are the earlier documentary style; each family is rewritten to this standard, benchmark first, before it is next generated. 以下各系列提示為舊版紀實風格，下次產生前會先查標竿並改寫為本標準。
+
 ## 1. `injection-cover` — 灌注止漏 · 封面（整頁）
 
 Save as / 存檔名稱：`injection-cover.png`

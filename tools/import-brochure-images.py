@@ -3,6 +3,8 @@
 
     python3 tools/import-brochure-images.py
 
+    python3 tools/import-brochure-images.py --source codex   # records the source
+
 Put each image in tools/brochure-images/incoming/ named after its id from
 tools/brochure-images/prompts.json (e.g. injection-cover.png, sport-p3.jpg;
 anything after the id is ignored, so injection-cover (2).png also works).
@@ -20,6 +22,13 @@ gen = importlib.util.module_from_spec(spec); spec.loader.exec_module(gen)
 
 
 def main():
+    # Where the photos were made: --source codex|chatgpt|gemini (default chatgpt).
+    source = "chatgpt"
+    if "--source" in sys.argv:
+        source = sys.argv[sys.argv.index("--source") + 1]
+    model = {"codex": "OpenAI Codex app image generation (made on the owner's account, imported by hand)",
+             "chatgpt": "ChatGPT image generation (uploaded by hand)",
+             "gemini": "Gemini app image generation (uploaded by hand)"}.get(source, source)
     cfg = json.load(open(gen.PROMPTS, encoding="utf8"))
     items = {it["id"]: it for it in cfg["items"]}
     prov = json.load(open(gen.PROVENANCE, encoding="utf8")) if os.path.exists(gen.PROVENANCE) else {"images": {}}
@@ -35,10 +44,10 @@ def main():
             unmatched.append(f); continue
         it = items[match]
         raw = open(os.path.join(INCOMING, f), "rb").read()
-        webp, size = gen.finish(raw, cfg["slots"][it["slot"]])
+        webp, size = gen.finish(raw, cfg["slots"][it["slot"]], it.get("crop_focus"))
         open(os.path.join(gen.OUT_DIR, match + ".webp"), "wb").write(webp)
-        prov["images"][match] = {"id": match, "family": it["family"], "slot": it["slot"], "provider": "chatgpt",
-                                 "model": "ChatGPT image generation (uploaded by hand)", "date": datetime.date.today().isoformat(),
+        prov["images"][match] = {"id": match, "family": it["family"], "product": it.get("product"), "slot": it["slot"],
+                                 "provider": source, "model": model, "date": datetime.date.today().isoformat(),
                                  "px": list(size), "prompt": it["prompt"], "source_file": f}
         os.remove(os.path.join(INCOMING, f))
         print("  ✓ %-18s ← %s  %dx%d  %d KB" % (match, f, size[0], size[1], len(webp) // 1024))

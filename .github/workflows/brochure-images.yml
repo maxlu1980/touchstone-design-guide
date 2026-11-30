@@ -54,6 +54,8 @@ jobs:
         with:
           node-version: 20
       - run: pip install pillow
+      - name: Upscaler runtime (Real-ESRGAN x4plus on the CPU; skipped with a notice if unavailable)
+        run: pip install numpy ncnn || echo "::notice::ncnn not installed; small photos are imported without upscaling"
       - name: Import uploaded photos
         run: python3 tools/import-brochure-images.py
       - name: Generate

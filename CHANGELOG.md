@@ -1,0 +1,37 @@
+# 變更紀錄 · Changelog
+
+## 2026-11-30 — 型錄照片：UT-230 與 DT-004 真實工地施工近景
+
+**業主決定（2026-11-30）**
+- 型錄照片一律為「真實工地施工近景」。每次撰寫提示或產圖前，先查該領域領導廠商的施工說明書、施工指南與工地照片，依其描述基材、工具、零件、施工順序與實際可見結果，並把來源記在 `tools/brochure-images/prompts.json` 各項目的 `references`（`benchmark_rule`）。
+- 高階科技產品（Apple、Nothing）的設計語彙只用於構圖與光線；不使用剖面、發光效果或想像物件。
+- 產品必須依其類別呈現正確施工方式（`depiction_rule`）。UT-230 是非發泡雙液型 PU **灌注**樹脂，不是塗料：以 45° 交錯鑽孔、退縮約半個牆厚的機械式止水針頭灌注，樹脂只在抵達裂縫線或下一支針頭時出現。DT-004 底漆則以中毛滾筒薄塗，滲入混凝土後呈略深的緞面薄膜，不可積料。
+
+**新增**
+- 產品專屬照片組（`prompts.json` 的 `"product"`），優先於系列照片：
+  - UT-230：封面、第 2 頁、第 3 頁。
+  - DT-004：封面、第 2 頁。DT-004 第 3 頁待 Codex 用量重置後補上，期間該欄維持原本的空白版位。
+- 照片在業主帳號的 Codex 應用程式中分批少量產生，以 `python3 tools/import-brochure-images.py --source codex` 匯入，來源記錄於 `provenance.json`。
+- `tools/upscale.py`：寬度不足版面列印需求時，以 Real-ESRGAN x4plus（BSD-3，可商用）在 CPU 上放大至 2480 px 寬（A4 300 ppi）。「Brochure images」工作流程會安裝其執行環境，無法安裝時略過並提示。
+
+**變更**
+- 產生器會保留舊風格（documentary）的系列組，待改寫為標準風格後才產生。由業主手動產生的照片（codex／chatgpt／gemini）除非以 `--only` 指名，否則永不覆寫。
+- 新增 `CHATGPT-PROMPTS.md` 標準章節與 README 說明。
+
+**過程中捨棄的版本**
+- 「studio」極簡靜物版與剖面發光版已作廢，未曾上線，理由是不符合真實工地與灌注施工方式。
+- UT-230 封面第一版的針頭距裂縫僅約 2–3 cm，且向上傾斜，不符施工說明書「退縮半個牆厚、45° 側向」的規定，已依說明書尺寸重做。
+
+**參考來源**
+- 灌注：
+  - Sika Method Statement — Crack Injection with Sika Injection-201 CE（2019）
+  - GCP / De Neef TB-0055
+  - DESOI 鑽孔止水針頭施工資料
+  - WEBAC、KÖSTER 止水針頭資料
+- 底漆：
+  - Sika Concrete Primer、Sikalastic Primer／DTE Primer 產品資料表
+  - Master Builders Solutions MasterSeal P 640／P 692
+  - GCP SILCOR Primer BS
+
+**未測試**
+- 系統列印對話框（無法在無頭瀏覽器執行）。

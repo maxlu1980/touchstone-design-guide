@@ -107,6 +107,25 @@ Actions (*Run workflow* with provider `auto`) therefore uses only:
 Paid generators (`OPENAI_API_KEY` → GPT Image, `GEMINI_API_KEY` → Nano Banana)
 run only when chosen explicitly as the workflow's provider.
 
+**Standard (owner's decisions, 2026-11-30): real jobsite close-ups.** Before
+any brochure photo is written or generated, the segment's leading
+manufacturers' method statements, application guides and jobsite photos are
+checked, and the scene is described from them — substrate, tools, parts,
+sequence and the visible result at real scale — with the sources kept in the
+item's `references` in `prompts.json` (`benchmark_rule`). Each product is shown
+exactly as it is applied (`depiction_rule`): an injection resin such as UT-230
+through 45° mechanical packers, never as a coating; a primer such as DT-004 as
+a rolled or sprayed film. The premium consumer-tech look applies to
+composition and light only. A product can have its own photo set
+(`"product": "UT-230"`), which wins over its family's. Photos are made a few
+at a time in the Codex / ChatGPT app on the owner's account, so the plan's
+image allowance is never used up, and imported with
+`python3 tools/import-brochure-images.py --source codex`, which crops each one
+to its slot and enlarges small crops with Real-ESRGAN x4plus
+(`tools/upscale.py`, BSD-3, CPU only) up to 2480 px wide. Family sets in the
+older style are held back by the generator until rewritten. A photo the user
+drops on a slot is never overwritten.
+
 **With ChatGPT (free account, no API key):** copy the prompts from
 [`tools/brochure-images/CHATGPT-PROMPTS.md`](tools/brochure-images/CHATGPT-PROMPTS.md)
 into ChatGPT, save each image under its id (e.g. `injection-cover.png`) and

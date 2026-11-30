@@ -1,0 +1,79 @@
+{
+ "images": {
+  "dt004-cover": {
+   "id": "dt004-cover",
+   "family": "WATERPROOF",
+   "product": "DT-004",
+   "slot": "cover",
+   "provider": "codex",
+   "model": "OpenAI Codex app image generation (made on the owner's account, imported by hand)",
+   "date": "2026-11-30",
+   "px": [
+    2480,
+    3508
+   ],
+   "prompt": "Portrait 2:3. Cover of the brochure of a single-component, low-viscosity, transparent polyurethane waterproofing primer, rolled onto concrete before a polyurethane waterproofing membrane. It is a primer, applied thin: the correct amount saturates the concrete pores and leaves only a slight film, so primed concrete looks a little darker with a soft satin sheen; no puddles, no ponding, no drips, no thick glossy layer. LAYOUT RULE: title text will be overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: low-angle close-up across a concrete roof slab prepared by grinding to an open, fine texture, clean and dry: the freshly primed area meets the raw, lighter ground concrete along a crisp line running diagonally away from the camera, and a medium-nap roller with a plain black frame on an extension pole rests on the primed side at the boundary.",
+   "source_file": "dt004-cover.png"
+  },
+  "dt004-p2": {
+   "id": "dt004-p2",
+   "family": "WATERPROOF",
+   "product": "DT-004",
+   "slot": "p2",
+   "provider": "codex",
+   "model": "OpenAI Codex app image generation (made on the owner's account, imported by hand)",
+   "date": "2026-11-30",
+   "px": [
+    2480,
+    1240
+   ],
+   "prompt": "Landscape 3:2, cropped to 2:1 through the middle. It is a primer, applied thin: the correct amount saturates the concrete pores and leaves only a slight film, so primed concrete looks a little darker with a soft satin sheen; no puddles, no ponding, no drips, no thick glossy layer. SUBJECT: macro close-up at floor level of a medium-nap roller sleeve on a plain black frame, wet with the clear primer, rolling across ground concrete: behind the roller the freshly primed band is evenly darker with a soft satin sheen as the primer soaks into the open pores; ahead of it the raw, lighter ground concrete. The frame and pole lead out of the frame.",
+   "source_file": "dt004-p2.png"
+  },
+  "ut230-p3": {
+   "id": "ut230-p3",
+   "family": "INJECTION",
+   "product": "UT-230",
+   "slot": "p3",
+   "provider": "codex",
+   "model": "OpenAI Codex app image generation (made on the owner's account, imported by hand)",
+   "date": "2026-11-30",
+   "px": [
+    2480,
+    827
+   ],
+   "prompt": "Landscape 3:2, cropped to a 3:1 strip through the middle (top and bottom fifths empty). It is an injection resin, not a coating: it is pumped through mechanical packers into the crack and cures inside it to a dense, elastic, non-foaming solid; nothing is painted, poured or dripped on the wall, no foam, no puddles. SUBJECT: a real basement / underground car-park concrete wall with a long horizontal construction joint; mechanical injection packers (about 13 mm steel bodies with a black rubber sleeve seated just below the concrete surface, a hex nut and a small steel grease-nipple head) installed in holes drilled at 45 degrees, alternating above and below the joint, so they stick out of the wall at 45 degrees and their drill holes slant toward the joint and meet it at mid-depth; each packer set back from the joint by about the packer spacing (half the wall thickness); on the floor at the left a compact single-component electric piston injection pump with its hopper holding mixed pale-amber resin, its black high-pressure hose running to the packer being injected; the injected section to the right looks dry, with the resin seen only as a thin cured line in the joint. Clean jobsite, no clutter.",
+   "source_file": "ut230-p3.png"
+  },
+  "ut230-cover": {
+   "id": "ut230-cover",
+   "family": "INJECTION",
+   "product": "UT-230",
+   "slot": "cover",
+   "provider": "codex",
+   "model": "OpenAI Codex app image generation (made on the owner's account, imported by hand)",
+   "date": "2026-11-30",
+   "px": [
+    2480,
+    3508
+   ],
+   "prompt": "Portrait 2:3. Cover of the brochure of a two-component, non-expanding, flexible, hydrophobic polyurethane crack-injection resin (1:1 mix). It is an injection resin, not a coating: it is pumped through mechanical packers into the crack and cures inside it to a dense, elastic, non-foaming solid; nothing is painted, poured or dripped on the wall, no foam, no puddles. LAYOUT RULE: title text will be overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: close-up of a real cast-in-place concrete basement wall, slightly damp; one fine vertical crack runs down the wall with a row of four mechanical injection packers (about 13 mm steel bodies with a black rubber sleeve seated just below the concrete surface, a hex nut and a small steel grease-nipple head) installed in holes drilled at 45 degrees, alternating left and right of the crack, so they stick out of the wall at 45 degrees and their drill holes slant toward the crack and meet it at mid-depth; each packer set back from the crack by about the packer spacing (half the wall thickness). Translucent pale-amber resin has just appeared along a short length of the crack line beside the second packer, showing the resin travelling inside the crack from packer to packer; the rest of the wall is clean concrete.",
+   "source_file": "ut230-cover.png"
+  },
+  "ut230-p2": {
+   "id": "ut230-p2",
+   "family": "INJECTION",
+   "product": "UT-230",
+   "slot": "p2",
+   "provider": "codex",
+   "model": "OpenAI Codex app image generation (made on the owner's account, imported by hand)",
+   "date": "2026-11-30",
+   "px": [
+    2480,
+    1240
+   ],
+   "prompt": "Landscape 3:2, cropped to 2:1 through the middle. It is an injection resin, not a coating: it is pumped through mechanical packers into the crack and cures inside it to a dense, elastic, non-foaming solid; nothing is painted, poured or dripped on the wall, no foam, no puddles. SUBJECT: macro close-up during injection on a real concrete wall: the steel lever coupler at the end of a black high-pressure injection hose is locked onto the grease nipple of one of the mechanical injection packers (about 13 mm steel bodies with a black rubber sleeve seated just below the concrete surface, a hex nut and a small steel grease-nipple head) installed in holes drilled at 45 degrees, alternating left and right of the crack, so they stick out of the wall at 45 degrees and their drill holes slant toward the crack and meet it at mid-depth; each packer set back from the crack by about the packer spacing (half the wall thickness); at the next packer, on the other side of the crack, a little translucent pale-amber resin is appearing at the crack line - the moment the resin has travelled through the crack from packer to packer, the sign the method statements tell the applicator to watch for. Damp concrete, otherwise clean.",
+   "source_file": "ut230-p2.png"
+  }
+ }
+}
