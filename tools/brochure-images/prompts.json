@@ -11,7 +11,7 @@
     "cover": { "aspect": "portrait", "crop": [794, 1123], "maxW": 2480 },
     "p2":    { "aspect": "landscape", "crop": [2, 1], "maxW": 2480 },
     "p3":    { "aspect": "landscape", "crop": [3, 1], "maxW": 2480 },
-    "p4":    { "aspect": "landscape", "crop": [3, 1], "maxW": 2480 }
+    "p4":    { "aspect": "landscape", "crop": [18, 5], "maxW": 2480 }
   },
   "items": [
     { "id": "ut230-cover", "product": "UT-230", "family": "INJECTION", "slot": "cover", "style": "jobsite",
@@ -62,7 +62,8 @@
       "prompt": "Close-up of a gloved hand brushing a protective coating onto a concrete surface, warm directional light, gold highlights on the wet coating, deep brown shadows." },
     { "id": "other-p3", "family": "OTHER", "slot": "p3", "style": "documentary",
       "prompt": "Wide view of a modern concrete building podium and facade nearing completion at golden hour, minimal scaffolding, warm light, deep shadows, no signage." },
-    { "id": "company-p4", "family": "COMPANY", "slot": "p4", "style": "documentary",
-      "prompt": "Wide cinematic panorama of a modern Asian waterfront city skyline at dusk seen across calm water, warm golden light on concrete and glass towers, deep brown shadows, premium and calm, no recognisable landmark, no signage." }
+    { "id": "company-p4", "family": "COMPANY", "slot": "p4", "style": "rendered",
+      "references": ["Sika: \"We are Sika\" company brochure and sika.com regions page (company page built on the worldwide-presence map)", "GLOBE 1-km land mask (NOAA NGDC, public domain) via the global-land-mask package (MIT)", "Office addresses: app/i18n.js brochure.office_*_addr"],
+      "prompt": "One image shared by every brochure (page 4, \"Global vision, local presence\"), rendered by tools/brochure-images/company-map.py, not generated: Touchstone's four offices on an exact dot-matrix map of Asia-Pacific in Mercator projection - Taoyuan headquarters (gold ring), Hong Kong, Petaling Jaya and Ho Chi Minh City, joined to headquarters by fine gold arcs; land as olive-to-ochre dots warming around each office, black ground; no text." }
   ]
 }

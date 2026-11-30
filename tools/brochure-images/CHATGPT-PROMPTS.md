@@ -22,6 +22,8 @@ Prompt shape / 提示結構（完整提示見 `prompts.json` 的 `styles.jobsite
 Use your image generation tool to create ONE photorealistic image. Reply with nothing but the image. IMAGE: <portrait 2:3 (1024x1536) | landscape 3:2 (1536x1024), cropped to a 2:1 / 3:1 strip through the middle>, for <page> of an A4 product brochure for <product, from app/products.js>. REFERENCE: show the real jobsite exactly as the leading manufacturers' method statements document it (<benchmarks>); no cutaways, glowing effects or imagined objects. SUBJECT: <substrate, parts, tools, step and visible result, from the references>. <Cover only: LAYOUT RULE: the bottom 35% must fall into deep, almost black shadow; keep the subject in the upper two-thirds.> LOOK: precise and calm like premium consumer-tech product photography: one clear subject, clean uncluttered frame, raking work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette with amber/gold as the only accent; full-frame camera, short-telephoto macro lens, shallow depth of field, real textures. STRICTLY: no text, letters, numbers, labels, logos or brand marks anywhere (none on tools or parts either), no people, no hands, no faces, no watermark.
 ```
 
+Page 4 / 第 4 頁：one image for every brochure, the offices on an exact dot-matrix map rendered by `tools/brochure-images/company-map.py` (not generated). 第 4 頁為所有型錄共用的一張圖：以實際地理資料繪製的據點點陣地圖，非 AI 產生。
+
 Product sets / 產品照片：`ut230-cover`, `ut230-p2`, `ut230-p3` (UT-230). The family prompts below are the earlier documentary style; each family is rewritten to this standard, benchmark first, before it is next generated. 以下各系列提示為舊版紀實風格，下次產生前會先查標竿並改寫為本標準。
 
 ## 1. `injection-cover` — 灌注止漏 · 封面（整頁）

@@ -240,7 +240,7 @@ def main():
     prov = json.load(open(PROVENANCE, encoding="utf8")) if os.path.exists(PROVENANCE) else {"images": {}}
     only = set(x for x in a.only.split(",") if x)
     std = cfg.get("standard_style")
-    handmade = {k for k, v in prov["images"].items() if v.get("provider") in ("codex", "chatgpt", "gemini")}
+    handmade = {k for k, v in prov["images"].items() if v.get("provider") in ("codex", "chatgpt", "gemini", "rendered")}
     todo, held = [], []
     for it in cfg["items"]:
         if only and it["id"] not in only:

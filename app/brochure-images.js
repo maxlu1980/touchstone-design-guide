@@ -3,6 +3,9 @@
    Keys: product code (e.g. UT-230) or product family → { cover, p2, p3 },
    COMPANY → { p4 }. A product's own photos win over its family's. */
 window.TS_BROCHURE_IMAGES = {
+ "COMPANY": {
+  "p4": "assets/brochure/company-p4.webp"
+ },
  "DT-004": {
   "cover": "assets/brochure/dt004-cover.webp",
   "p2": "assets/brochure/dt004-p2.webp"

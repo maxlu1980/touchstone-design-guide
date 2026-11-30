@@ -126,6 +126,14 @@ to its slot and enlarges small crops with Real-ESRGAN x4plus
 older style are held back by the generator until rewritten. A photo the user
 drops on a slot is never overwritten.
 
+**Page 4 (company page) — one image for every brochure.** Page 4 is the same
+company page in every brochure ("Global vision, local presence" and the four
+offices), so it uses one exact image: the offices on a dot-matrix map of
+Asia-Pacific, rendered by `python3 tools/brochure-images/company-map.py` from
+the GLOBE 1-km land mask (NOAA, public domain) via `global-land-mask` (MIT),
+with no text so it suits all five languages. Re-run it if an office moves
+(coordinates and addresses are at the top of the script).
+
 **With ChatGPT (free account, no API key):** copy the prompts from
 [`tools/brochure-images/CHATGPT-PROMPTS.md`](tools/brochure-images/CHATGPT-PROMPTS.md)
 into ChatGPT, save each image under its id (e.g. `injection-cover.png`) and
