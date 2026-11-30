@@ -19,7 +19,7 @@
 **新增**
 - 產品專屬照片組（`prompts.json` 的 `"product"`），優先於系列照片：
   - UT-230：封面、第 2 頁、第 3 頁。
-  - DT-004：封面、第 2 頁。DT-004 第 3 頁待 Codex 用量重置後補上，期間該欄維持原本的空白版位。
+  - DT-004：封面、第 2 頁、第 3 頁（第 3 頁於 Codex 用量重置後 15:43 補上：原始研磨混凝土 → 底漆區 → 第一道灰色 PU 防水膜的實際施工順序）。
 - 照片在業主帳號的 Codex 應用程式中分批少量產生，以 `python3 tools/import-brochure-images.py --source codex` 匯入，來源記錄於 `provenance.json`。
 - `tools/upscale.py`：寬度不足版面列印需求時，以 Real-ESRGAN x4plus（BSD-3，可商用）在 CPU 上放大至 2480 px 寬（A4 300 ppi）。「Brochure images」工作流程會安裝其執行環境，無法安裝時略過並提示。
 

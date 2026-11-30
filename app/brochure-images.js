@@ -8,7 +8,8 @@ window.TS_BROCHURE_IMAGES = {
  },
  "DT-004": {
   "cover": "assets/brochure/dt004-cover.webp",
-  "p2": "assets/brochure/dt004-p2.webp"
+  "p2": "assets/brochure/dt004-p2.webp",
+  "p3": "assets/brochure/dt004-p3.webp"
  },
  "UT-230": {
   "cover": "assets/brochure/ut230-cover.webp",

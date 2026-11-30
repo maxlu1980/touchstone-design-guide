@@ -24,7 +24,7 @@ Use your image generation tool to create ONE photorealistic image. Reply with no
 
 Page 4 / 第 4 頁：one image for every brochure, the offices on an exact dot-matrix map rendered by `tools/brochure-images/company-map.py` (not generated). 第 4 頁為所有型錄共用的一張圖：以實際地理資料繪製的據點點陣地圖，非 AI 產生。
 
-Product sets / 產品照片：`ut230-cover`, `ut230-p2`, `ut230-p3` (UT-230). The family prompts below are the earlier documentary style; each family is rewritten to this standard, benchmark first, before it is next generated. 以下各系列提示為舊版紀實風格，下次產生前會先查標竿並改寫為本標準。
+Product sets / 產品照片：`ut230-cover`, `ut230-p2`, `ut230-p3` (UT-230); `dt004-cover`, `dt004-p2`, `dt004-p3` (DT-004). The family prompts below are the earlier documentary style; each family is rewritten to this standard, benchmark first, before it is next generated. 以下各系列提示為舊版紀實風格，下次產生前會先查標竿並改寫為本標準。
 
 ## 1. `injection-cover` — 灌注止漏 · 封面（整頁）
 
