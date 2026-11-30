@@ -130,6 +130,51 @@
    ],
    "prompt": "Landscape 3:2, cropped to a 3:1 strip through the middle (top and bottom fifths empty). It is a primer, applied thin: the correct amount saturates the concrete pores and leaves only a slight film, so primed concrete looks a little darker with a soft satin sheen; no puddles, no ponding, no drips, no thick glossy layer. SUBJECT: low wide view across a flat concrete roof slab with its upstand, showing the real sequence of work from left to right: raw concrete ground to an open texture; the primed area, evenly darker with a soft satin sheen, upstand primed by brush; then the first coat of grey liquid-applied polyurethane membrane laid onto the primed concrete after the primer is tack-free. A plain unlabelled metal pail and a roller tray with a medium-nap roller stand at the primed area. Clean roof, no clutter.",
    "source_file": "dt004-p3.png"
+  },
+  "waterproof-cover": {
+   "id": "waterproof-cover",
+   "family": "WATERPROOF",
+   "product": null,
+   "slot": "cover",
+   "provider": "codex",
+   "model": "OpenAI Codex app image generation (made on the owner's account, imported by hand)",
+   "date": "2026-11-30",
+   "px": [
+    2480,
+    3508
+   ],
+   "prompt": "Portrait 2:3. Cover of the brochure of a liquid-applied roof waterproofing coating. It is a liquid-applied waterproofing coating: it is rolled or brushed on in coats and cures to one seamless, elastic membrane; edges, corners and drains are reinforced with a polyester fleece embedded in the wet coat. No puddles, no drips, no runs. LAYOUT RULE: title text will be overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: close-up of a roof drain outlet at the foot of a concrete upstand on a flat concrete roof: the smooth mid-grey membrane runs seamlessly over the slab, up the upstand and down into the drain; a collar of polyester reinforcement fleece, fully saturated and embedded in the coat, shows its fine fibre texture under the membrane around the outlet; the membrane surface has a soft satin sheen.",
+   "source_file": "waterproof-cover.png"
+  },
+  "waterproof-p2": {
+   "id": "waterproof-p2",
+   "family": "WATERPROOF",
+   "product": null,
+   "slot": "p2",
+   "provider": "codex",
+   "model": "OpenAI Codex app image generation (made on the owner's account, imported by hand)",
+   "date": "2026-11-30",
+   "px": [
+    2480,
+    1240
+   ],
+   "prompt": "Landscape 3:2, cropped to 2:1 through the middle. It is a liquid-applied waterproofing coating: it is rolled or brushed on in coats and cures to one seamless, elastic membrane; edges, corners and drains are reinforced with a polyester fleece embedded in the wet coat. No puddles, no drips, no runs. SUBJECT: detail work at the internal corner between a concrete roof slab and its upstand: a strip of polyester reinforcement fleece laid along the corner and fully saturated with the wet grey coating, its fibre texture just visible; the field to the left already coated, primed concrete to the right; a brush with a plain wooden handle rests on the rim of an unlabelled pail.",
+   "source_file": "waterproof-p2.png"
+  },
+  "waterproof-p3": {
+   "id": "waterproof-p3",
+   "family": "WATERPROOF",
+   "product": null,
+   "slot": "p3",
+   "provider": "codex",
+   "model": "OpenAI Codex app image generation (made on the owner's account, imported by hand)",
+   "date": "2026-11-30",
+   "px": [
+    2480,
+    827
+   ],
+   "prompt": "Landscape 3:2, cropped to a wide strip through the middle (top and bottom fifths empty). It is a liquid-applied waterproofing coating: it is rolled or brushed on in coats and cures to one seamless, elastic membrane; edges, corners and drains are reinforced with a polyester fleece embedded in the wet coat. No puddles, no drips, no runs. SUBJECT: low wide view across a flat concrete roof during the second coat: the cured first coat in mid-grey, the fresh second coat in a lighter grey advancing across it with a clean wet edge, upstands and a drain already coated; a medium-nap roller on an extension pole rests at the wet edge. Clean roof, no clutter.",
+   "source_file": "waterproof-p3.png"
   }
  }
 }

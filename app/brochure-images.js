@@ -15,5 +15,10 @@ window.TS_BROCHURE_IMAGES = {
   "cover": "assets/brochure/ut230-cover.webp",
   "p2": "assets/brochure/ut230-p2.webp",
   "p3": "assets/brochure/ut230-p3.webp"
+ },
+ "WATERPROOF": {
+  "cover": "assets/brochure/waterproof-cover.webp",
+  "p2": "assets/brochure/waterproof-p2.webp",
+  "p3": "assets/brochure/waterproof-p3.webp"
  }
 };
