@@ -84,7 +84,7 @@
       btn_remove:    "Remove",           btn_reset:      "Reset to default",
       btn_restore:   "Restore auto-suggested copy",
       drag_hint:     "DROP AN IMAGE ANYWHERE OVER THE CANVAS · OR USE THE IMAGE PANEL →",
-      image_hint:    "JPG / PNG · drop anywhere over the canvas or click Upload. Default: the event’s own photo, or the Touchstone hero. “Reset to default” brings it back.",
+      image_hint:    "JPG / PNG · drop anywhere over the canvas or click Upload. By default each event shows its own photo; “Reset to default” brings it back.",
       drop_release:  "RELEASE TO REPLACE IMAGE",
     },
     zh: {
@@ -113,7 +113,7 @@
       btn_remove:    "移除",            btn_reset:      "還原預設",
       btn_restore:   "還原自動建議文案",
       drag_hint:     "可將圖片拖曳至畫布,或於右側面板上傳 →",
-      image_hint:    "JPG / PNG · 直接拖曳至畫布或點擊上傳。預設為該活動的照片，沒有時使用 Touchstone 主視覺；按「還原預設」即可恢復。",
+      image_hint:    "JPG / PNG · 直接拖曳至畫布或點擊上傳。預設依活動類型顯示對應照片，按「還原預設」即可恢復。",
       drop_release:  "放開以更換圖片",
     },
     ja: {
@@ -142,7 +142,7 @@
       btn_remove:    "削除",          btn_reset:      "既定値に戻す",
       btn_restore:   "自動提案コピーに戻す",
       drag_hint:     "画像をキャンバスにドロップ、または右側パネルから操作してください →",
-      image_hint:    "JPG / PNG · キャンバスにドロップ、または「アップロード」をクリック。既定はイベントごとの写真（ない場合は Touchstone ヒーロー）で、「既定値に戻す」で元に戻せます。",
+      image_hint:    "JPG / PNG · キャンバスにドロップ、または「アップロード」をクリック。既定ではイベントごとの写真を表示し、「既定値に戻す」で元に戻せます。",
       drop_release:  "離して画像を差し替え",
     },
     vi: {
@@ -171,7 +171,7 @@
       btn_remove:    "Xóa",            btn_reset:      "Khôi phục mặc định",
       btn_restore:   "Khôi phục nội dung tự động",
       drag_hint:     "Kéo thả hình bất cứ đâu trên khung, hoặc dùng bảng HÌNH bên phải →",
-      image_hint:    "JPG / PNG · kéo thả lên khung hoặc bấm Tải lên. Mặc định là ảnh của sự kiện, nếu chưa có thì dùng hình hero Touchstone; bấm “Khôi phục mặc định” để quay lại.",
+      image_hint:    "JPG / PNG · kéo thả lên khung hoặc bấm Tải lên. Mặc định mỗi sự kiện có ảnh riêng; bấm “Khôi phục mặc định” để quay lại.",
       drop_release:  "Thả để thay hình",
     },
     ms: {
@@ -200,7 +200,7 @@
       btn_remove:    "Buang",          btn_reset:      "Tetapkan semula",
       btn_restore:   "Pulihkan teks auto",
       drag_hint:     "Seret imej ke kanvas, atau gunakan panel IMEJ di sebelah kanan →",
-      image_hint:    "JPG / PNG · seret ke kanvas atau klik Muat naik. Lalai ialah foto acara itu, atau hero Touchstone jika tiada; “Tetapkan semula” memulihkannya.",
+      image_hint:    "JPG / PNG · seret ke kanvas atau klik Muat naik. Secara lalai setiap acara memaparkan fotonya sendiri; “Tetapkan semula” memulihkannya.",
       drop_release:  "LEPAS UNTUK GANTI IMEJ",
     },
   };

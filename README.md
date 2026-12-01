@@ -204,9 +204,9 @@ Interface labels live in `tools/ui/<lang>.json`; after editing them run
 
 ## Brochure photography (AI-generated)
 
-The 4-page product brochure fills its photo areas automatically with images
-for the product's family (injection, waterproofing, flooring, sport,
-specialty) and a company image for page 4. A photo dropped on a slot always
+The 4-page product brochure fills its photo areas automatically with the
+product's own photos (see the standard below) and a company image for
+page 4. A photo dropped on a slot always
 replaces the automatic one; *Remove* hides it, *Restore automatic image*
 brings it back. The images are AI-generated illustrations, made once from the
 brand imagery rules and served as static files, so no API key ever reaches
@@ -214,7 +214,9 @@ the browser.
 
 **Free sources only.** The owner's rule (2026-11-29) is that the automatic
 images come from free sources. The **Brochure images** workflow in GitHub
-Actions (*Run workflow* with provider `auto`) therefore uses only:
+Actions imports photos uploaded to `tools/brochure-images/incoming/`; product
+sets are made by hand (below), so it generates an image only when an item is
+named with *Only*, and then (provider `auto`) uses only:
 
 1. GitHub Models, free in Actions, when it offers an image model;
 2. Pollinations FLUX with the `POLLINATIONS_TOKEN` repository secret — a free
@@ -225,29 +227,41 @@ Actions (*Run workflow* with provider `auto`) therefore uses only:
 Paid generators (`OPENAI_API_KEY` → GPT Image, `GEMINI_API_KEY` → Nano Banana)
 run only when chosen explicitly as the workflow's provider.
 
-**Standard (owner's decisions, 2026-11-30): real jobsite close-ups.** Before
-any brochure photo is written or generated, the segment's leading
-manufacturers' method statements, application guides and jobsite photos are
-checked, and the scene is described from them — substrate, tools, parts,
-sequence and the visible result at real scale — with the sources kept in the
-item's `references` in `prompts.json` (`benchmark_rule`). Each product is shown
-exactly as it is applied (`depiction_rule`): an injection resin such as UT-230
-through 45° mechanical packers, never as a coating; a primer such as DT-004 as
-a rolled or sprayed film. The premium consumer-tech look applies to
-composition and light only. A product can have its own photo set
-(`"product": "UT-230"`). A shared set is shown only by the products named in
-its `applies_to` (`shared_set_rule`): products that are themselves applied
-the way the photos show, checked one by one against `app/products.js`. A
-family name is not enough — a primer, clear sealer, additive, sealant or
-lining in the same family keeps the blank photo slot until it has a correct
-set of its own. Photos are made a few
-at a time in the Codex / ChatGPT app on the owner's account, so the plan's
-image allowance is never used up, and imported with
-`python3 tools/import-brochure-images.py --source codex`, which crops each one
-to its slot and enlarges small crops with Real-ESRGAN x4plus
-(`tools/upscale.py`, BSD-3, CPU only) up to 2480 px wide. Family sets in the
-older style are held back by the generator until rewritten. A photo the user
-drops on a slot is never overwritten.
+**Standard (owner's decisions, 2026-11-30 and 2026-12-01): one product, one
+set, with the applicator at work.**
+
+- **Own set per product** (`product_set_rule`): each product has its own three
+  photos, written from its data sheet in `app/products.js` (description,
+  applications, preparation and application steps, PPE notes). No photo is
+  shown by two products, not even in the same family; the earlier family sets
+  (`waterproof-*`, `flooring-*`) are retired. `tools/gen-brochure-images.py`
+  refuses to write a manifest in which one image serves two products. A
+  product without its own set keeps the blank photo slots until it has one.
+- **Applicator at work** (`applicator_rule`, style `applicator`): every photo
+  shows a trained applicator doing one real step of the method with the tools
+  the data sheet names, in the PPE it asks for (a respirator for solvent or
+  isocyanate products), anonymous (face out of frame, turned away or covered
+  by PPE), at the kind of jobsite listed under the product's applications.
+- **Three steps per set** (`scene_rule`): cover = the product going on;
+  page 2 = preparation or mixing (e.g. mixing Parts A and B and loading the
+  pump, stirring a primer); page 3 = a further step or detail (installing
+  packers, brushing an upstand, a second coat).
+- **Data sheet and benchmark first** (`benchmark_rule`): the scene is checked
+  against the segment leaders' method statements and application guides; the
+  sources are kept in each item's `references`, the data-sheet steps shown in
+  `tds`. Products are shown exactly as they are applied (`depiction_rule`):
+  an injection resin such as UT-230 through mechanical packers, never as a
+  coating; a primer such as DT-004 as a thin rolled film, the applicator
+  working backwards so he never steps on wet primer.
+- **Made a few at a time** in the Codex / ChatGPT app on the owner's account,
+  so the plan's image allowance is never used up, and imported with
+  `python3 tools/import-brochure-images.py --source codex`, which crops each
+  one to its slot, enlarges it with Real-ESRGAN x4plus (`tools/upscale.py`,
+  BSD-3, CPU only) up to 2480 px wide, and records the exact prompt,
+  references and data-sheet steps in `provenance.json`.
+  [`tools/brochure-images/CHATGPT-PROMPTS.md`](tools/brochure-images/CHATGPT-PROMPTS.md)
+  is written from `prompts.json` and lists every prompt and which products
+  have their set. A photo the user drops on a slot is never overwritten.
 
 **Page 4 (company page) — one image for every brochure.** Page 4 is the same
 company page in every brochure ("Global vision, local presence" and the four
@@ -256,14 +270,6 @@ Asia-Pacific, rendered by `python3 tools/brochure-images/company-map.py` from
 the GLOBE 1-km land mask (NOAA, public domain) via `global-land-mask` (MIT),
 with no text so it suits all five languages. Re-run it if an office moves
 (coordinates and addresses are at the top of the script).
-
-**With ChatGPT (free account, no API key):** copy the prompts from
-[`tools/brochure-images/CHATGPT-PROMPTS.md`](tools/brochure-images/CHATGPT-PROMPTS.md)
-into ChatGPT, save each image under its id (e.g. `injection-cover.png`) and
-upload it to `tools/brochure-images/incoming/` on GitHub. The workflow imports
-it (`tools/import-brochure-images.py`), attaches it and republishes the site. Prompts are in
-`tools/brochure-images/prompts.json`; every image's prompt, model and date is
-recorded in `tools/brochure-images/provenance.json`.
 
 ## Invitation photography (AI-generated)
 

@@ -7,13 +7,23 @@
    "slot": "cover",
    "provider": "codex",
    "model": "OpenAI Codex app image generation (made on the owner's account, imported by hand)",
-   "date": "2026-11-30",
+   "date": "2026-12-01",
    "px": [
     2480,
     3508
    ],
-   "prompt": "Portrait 2:3. Cover of the brochure of a single-component, low-viscosity, transparent polyurethane waterproofing primer, rolled onto concrete before a polyurethane waterproofing membrane. It is a primer, applied thin: the correct amount saturates the concrete pores and leaves only a slight film, so primed concrete looks a little darker with a soft satin sheen; no puddles, no ponding, no drips, no thick glossy layer. LAYOUT RULE: title text will be overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: low-angle close-up across a concrete roof slab prepared by grinding to an open, fine texture, clean and dry: the freshly primed area meets the raw, lighter ground concrete along a crisp line running diagonally away from the camera, and a medium-nap roller with a plain black frame on an extension pole rests on the primed side at the boundary.",
-   "source_file": "dt004-cover.png"
+   "prompt": "Create a photograph. Portrait 2:3 (1024x1536). Cover of the brochure of DT-004, a single-component, low-viscosity, transparent polyurethane primer that seals and binds porous concrete before a polyurethane waterproofing membrane. It is a primer, applied thin: the correct amount saturates the concrete pores and leaves only a slight satin film, so primed concrete looks evenly a little darker; no puddles, no ponding, no drips, no thick glossy layer. It contains solvent, so the applicator wears a half-mask organic-vapour respirator. LAYOUT RULE: the brochure title is overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: on a flat concrete roof slab ground to an open texture, an applicator in long-sleeved dark work clothing, nitrile gloves, safety goggles and a half-mask respirator rolls the primer with a medium-nap roller on an extension pole, seen from behind so the face is not visible. Correct practice: he stands on the still-pale, unprimed concrete and works backwards towards the roof access, rolling the primer onto the area in front of him, so the freshly primed area lies ahead of him, evenly darker with a soft satin sheen, and he never steps on wet primer. A plain unlabelled metal pail and a roller tray stand on the unprimed concrete beside him. A plain concrete parapet closes the roof; beyond it only an indistinct, softly blurred low-rise city with no landmark tower or recognisable skyline. Low raking late-afternoon light across the roof. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Sika: Sika Concrete Primer product data sheet (brush or phenolic-core roller; the correct amount saturates the substrate and leaves a slight film)",
+    "Sika: Sikalastic Primer / Sikalastic DTE Primer data sheets (open-textured substrate by blast cleaning or grinding; back-roll, no pooling; tack-free before the membrane)",
+    "Master Builders Solutions: MasterSeal P 640 / P 692 single-component PU primers for PU membranes",
+    "GCP Applied Technologies: SILCOR Primer BS (one coat by brush, roller or spray; tack-free before the membrane)"
+   ],
+   "tds": [
+    "steps_apply: apply by brush, roller or spray; thin coat",
+    "steps_prep: concrete clean, dry, sound"
+   ],
+   "source_file": "dt004-cover-a2.png"
   },
   "dt004-p2": {
    "id": "dt004-p2",
@@ -22,13 +32,22 @@
    "slot": "p2",
    "provider": "codex",
    "model": "OpenAI Codex app image generation (made on the owner's account, imported by hand)",
-   "date": "2026-11-30",
+   "date": "2026-12-01",
    "px": [
     2480,
     1240
    ],
-   "prompt": "Landscape 3:2, cropped to 2:1 through the middle. It is a primer, applied thin: the correct amount saturates the concrete pores and leaves only a slight film, so primed concrete looks a little darker with a soft satin sheen; no puddles, no ponding, no drips, no thick glossy layer. SUBJECT: macro close-up at floor level of a medium-nap roller sleeve on a plain black frame, wet with the clear primer, rolling across ground concrete: behind the roller the freshly primed band is evenly darker with a soft satin sheen as the primer soaks into the open pores; ahead of it the raw, lighter ground concrete. The frame and pole lead out of the frame.",
-   "source_file": "dt004-p2.png"
+   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of DT-004, a single-component, low-viscosity, transparent polyurethane primer that seals and binds porous concrete before a polyurethane waterproofing membrane. It is a primer, applied thin: the correct amount saturates the concrete pores and leaves only a slight satin film, so primed concrete looks evenly a little darker; no puddles, no ponding, no drips, no thick glossy layer. It contains solvent, so the applicator wears a half-mask organic-vapour respirator. SUBJECT: stirring the primer before use, as its data sheet asks: an applicator's gloved hands (face out of frame, long dark sleeves) stir the transparent, pale honey-coloured primer in its plain unlabelled metal pail with a paddle on a low-speed drill, on a ground concrete roof slab; a roller tray, a medium-nap roller and a flat brush wait beside the pail; part of the slab in the background is already primed, evenly darker with a satin sheen. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Sika: Sika Concrete Primer product data sheet (brush or phenolic-core roller; the correct amount saturates the substrate and leaves a slight film)",
+    "Sika: Sikalastic Primer / Sikalastic DTE Primer data sheets (open-textured substrate by blast cleaning or grinding; back-roll, no pooling; tack-free before the membrane)",
+    "Master Builders Solutions: MasterSeal P 640 / P 692 single-component PU primers for PU membranes",
+    "GCP Applied Technologies: SILCOR Primer BS (one coat by brush, roller or spray; tack-free before the membrane)"
+   ],
+   "tds": [
+    "steps_apply: stir with a low-speed mechanical mixer or drill; no thinning required"
+   ],
+   "source_file": "dt004-p2-a1.png"
   },
   "ut230-p3": {
    "id": "ut230-p3",
@@ -37,13 +56,23 @@
    "slot": "p3",
    "provider": "codex",
    "model": "OpenAI Codex app image generation (made on the owner's account, imported by hand)",
-   "date": "2026-11-30",
+   "date": "2026-12-01",
    "px": [
     2480,
     827
    ],
-   "prompt": "Landscape 3:2, cropped to a 3:1 strip through the middle (top and bottom fifths empty). It is an injection resin, not a coating: it is pumped through mechanical packers into the crack and cures inside it to a dense, elastic, non-foaming solid; nothing is painted, poured or dripped on the wall, no foam, no puddles. SUBJECT: a real basement / underground car-park concrete wall with a long horizontal construction joint; mechanical injection packers (about 13 mm steel bodies with a black rubber sleeve seated just below the concrete surface, a hex nut and a small steel grease-nipple head) installed in holes drilled at 45 degrees, alternating above and below the joint, so they stick out of the wall at 45 degrees and their drill holes slant toward the joint and meet it at mid-depth; each packer set back from the joint by about the packer spacing (half the wall thickness); on the floor at the left a compact single-component electric piston injection pump with its hopper holding mixed pale-amber resin, its black high-pressure hose running to the packer being injected; the injected section to the right looks dry, with the resin seen only as a thin cured line in the joint. Clean jobsite, no clutter.",
-   "source_file": "ut230-p3.png"
+   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 3:1 strip through the middle, so keep everything important in the middle half of the height. Brochure page 3 of UT-230, a two-component (1:1 by volume), non-expanding, flexible, hydrophobic polyurethane crack-injection resin for dry to moist cracks in concrete and masonry. It is an injection resin, not a coating: it is pumped through mechanical packers into the crack and cures inside it to a dense, elastic solid; nothing is painted, poured or dripped on the wall, and it never foams. SUBJECT: installing the packers before injection, as the method statements show: a technician's gloved hands (face out of frame) tighten a mechanical injection packer with an open-ended spanner in a hole drilled at 45 degrees beside a fine vertical crack in a concrete wall; a rotary hammer drill with a 14 mm bit rests against the wall below and three more packers lie ready on a plain cloth; the drilled holes alternate left and right of the crack. Dust blown out of the holes; no resin yet. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Sika Method Statement: Crack Injection with Sika Injection-201 CE (Sika Vietnam, 2019-07-19, v01)",
+    "GCP Applied Technologies / De Neef TB-0055: Standard application procedures for sealing leaking cracks or joints with grouts",
+    "DESOI: Crack injection and subsequent sealing of construction joints - polymeric filling material (bore packers)",
+    "WEBAC injection packers (mechanical packer type S/R); KOSTER packer 13 x 100 mm and injection-resin specification"
+   ],
+   "tds": [
+    "steps_prep: substrate sound and free of bond-inhibiting contamination",
+    "method statements: drill at 45 degrees and set mechanical packers before injection"
+   ],
+   "source_file": "ut230-p3-a1.png"
   },
   "ut230-cover": {
    "id": "ut230-cover",
@@ -52,13 +81,23 @@
    "slot": "cover",
    "provider": "codex",
    "model": "OpenAI Codex app image generation (made on the owner's account, imported by hand)",
-   "date": "2026-11-30",
+   "date": "2026-12-01",
    "px": [
     2480,
     3508
    ],
-   "prompt": "Portrait 2:3. Cover of the brochure of a two-component, non-expanding, flexible, hydrophobic polyurethane crack-injection resin (1:1 mix). It is an injection resin, not a coating: it is pumped through mechanical packers into the crack and cures inside it to a dense, elastic, non-foaming solid; nothing is painted, poured or dripped on the wall, no foam, no puddles. LAYOUT RULE: title text will be overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: close-up of a real cast-in-place concrete basement wall, slightly damp; one fine vertical crack runs down the wall with a row of four mechanical injection packers (about 13 mm steel bodies with a black rubber sleeve seated just below the concrete surface, a hex nut and a small steel grease-nipple head) installed in holes drilled at 45 degrees, alternating left and right of the crack, so they stick out of the wall at 45 degrees and their drill holes slant toward the crack and meet it at mid-depth; each packer set back from the crack by about the packer spacing (half the wall thickness). Translucent pale-amber resin has just appeared along a short length of the crack line beside the second packer, showing the resin travelling inside the crack from packer to packer; the rest of the wall is clean concrete.",
-   "source_file": "ut230-cover.png"
+   "prompt": "Create a photograph. Portrait 2:3 (1024x1536). Cover of the brochure of UT-230, a two-component (1:1 by volume), non-expanding, flexible, hydrophobic polyurethane crack-injection resin for dry to moist cracks in concrete and masonry. It is an injection resin, not a coating: it is pumped through mechanical packers into the crack and cures inside it to a dense, elastic solid; nothing is painted, poured or dripped on the wall, and it never foams. LAYOUT RULE: the brochure title is overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: an injection technician at work on a damp cast-in-place concrete basement wall, seen from behind and to the side, cropped at the shoulder so no face is visible: one gloved hand presses the steel lever coupler at the end of a black high-pressure injection hose onto the grease-nipple head of one of the mechanical injection packers (13 mm steel body with a black rubber sleeve seated just below the concrete surface, a hex nut and a small steel grease-nipple head) set in holes drilled at 45 degrees, alternating left and right of the crack and set back from it by about half the wall thickness; a row of identical packers continues down the fine vertical crack; at the next packer, translucent pale-amber resin has just appeared at the crack line - the sign the method statements tell the applicator to move to the next packer. The hose leads down out of frame to the pump. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Sika Method Statement: Crack Injection with Sika Injection-201 CE (Sika Vietnam, 2019-07-19, v01)",
+    "GCP Applied Technologies / De Neef TB-0055: Standard application procedures for sealing leaking cracks or joints with grouts",
+    "DESOI: Crack injection and subsequent sealing of construction joints - polymeric filling material (bore packers)",
+    "WEBAC injection packers (mechanical packer type S/R); KOSTER packer 13 x 100 mm and injection-resin specification"
+   ],
+   "tds": [
+    "applications: sealing moving or non-moving, dry to moist cracks in concrete",
+    "steps_apply: inject the mixed resin with the pump"
+   ],
+   "source_file": "ut230-cover-a1.png"
   },
   "ut230-p2": {
    "id": "ut230-p2",
@@ -67,13 +106,23 @@
    "slot": "p2",
    "provider": "codex",
    "model": "OpenAI Codex app image generation (made on the owner's account, imported by hand)",
-   "date": "2026-11-30",
+   "date": "2026-12-01",
    "px": [
     2480,
     1240
    ],
-   "prompt": "Landscape 3:2, cropped to 2:1 through the middle. It is an injection resin, not a coating: it is pumped through mechanical packers into the crack and cures inside it to a dense, elastic, non-foaming solid; nothing is painted, poured or dripped on the wall, no foam, no puddles. SUBJECT: macro close-up during injection on a real concrete wall: the steel lever coupler at the end of a black high-pressure injection hose is locked onto the grease nipple of one of the mechanical injection packers (about 13 mm steel bodies with a black rubber sleeve seated just below the concrete surface, a hex nut and a small steel grease-nipple head) installed in holes drilled at 45 degrees, alternating left and right of the crack, so they stick out of the wall at 45 degrees and their drill holes slant toward the crack and meet it at mid-depth; each packer set back from the crack by about the packer spacing (half the wall thickness); at the next packer, on the other side of the crack, a little translucent pale-amber resin is appearing at the crack line - the moment the resin has travelled through the crack from packer to packer, the sign the method statements tell the applicator to watch for. Damp concrete, otherwise clean.",
-   "source_file": "ut230-p2.png"
+   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of UT-230, a two-component (1:1 by volume), non-expanding, flexible, hydrophobic polyurethane crack-injection resin for dry to moist cracks in concrete and masonry. It is an injection resin, not a coating: it is pumped through mechanical packers into the crack and cures inside it to a dense, elastic solid; nothing is painted, poured or dripped on the wall, and it never foams. SUBJECT: preparing the resin at the jobsite exactly as its data sheet describes: in a dim concrete basement, a technician in nitrile gloves and long sleeves (face out of frame) mixes equal volumes of Part A (pale, translucent) and Part B (amber) in a clean plain unlabelled pail with a paddle mixer on a cordless drill at moderate speed until the colour is uniform; beside the pail stands a compact single-component electric injection pump with an open plain hopper and a black high-pressure hose; two plain unlabelled containers of Part A and Part B stand next to the pail; a concrete wall with a few installed injection packers is softly out of focus behind. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Sika Method Statement: Crack Injection with Sika Injection-201 CE (Sika Vietnam, 2019-07-19, v01)",
+    "GCP Applied Technologies / De Neef TB-0055: Standard application procedures for sealing leaking cracks or joints with grouts",
+    "DESOI: Crack injection and subsequent sealing of construction joints - polymeric filling material (bore packers)",
+    "WEBAC injection packers (mechanical packer type S/R); KOSTER packer 13 x 100 mm and injection-resin specification"
+   ],
+   "tds": [
+    "steps_apply: mix Parts A and B with a mechanical mixer at moderate speed (~500 rpm) until homogeneous",
+    "steps_apply: transfer the mixed material to the pump hopper"
+   ],
+   "source_file": "ut230-p2-a1.png"
   },
   "company-p4": {
    "id": "company-p4",
@@ -123,14 +172,26 @@
    "slot": "p3",
    "provider": "codex",
    "model": "OpenAI Codex app image generation (made on the owner's account, imported by hand)",
-   "date": "2026-11-30",
+   "date": "2026-12-01",
    "px": [
     2480,
     827
    ],
-   "prompt": "Landscape 3:2, cropped to a 3:1 strip through the middle (top and bottom fifths empty). It is a primer, applied thin: the correct amount saturates the concrete pores and leaves only a slight film, so primed concrete looks a little darker with a soft satin sheen; no puddles, no ponding, no drips, no thick glossy layer. SUBJECT: low wide view across a flat concrete roof slab with its upstand, showing the real sequence of work from left to right: raw concrete ground to an open texture; the primed area, evenly darker with a soft satin sheen, upstand primed by brush; then the first coat of grey liquid-applied polyurethane membrane laid onto the primed concrete after the primer is tack-free. A plain unlabelled metal pail and a roller tray with a medium-nap roller stand at the primed area. Clean roof, no clutter.",
-   "source_file": "dt004-p3.png"
-  },
+   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 3:1 strip through the middle, so keep everything important in the middle half of the height. Brochure page 3 of DT-004, a single-component, low-viscosity, transparent polyurethane primer that seals and binds porous concrete before a polyurethane waterproofing membrane. It is a primer, applied thin: the correct amount saturates the concrete pores and leaves only a slight satin film, so primed concrete looks evenly a little darker; no puddles, no ponding, no drips, no thick glossy layer. It contains solvent, so the applicator wears a half-mask organic-vapour respirator. SUBJECT: detailing the upstand: an applicator's gloved hand (face out of frame) brushes the primer with a flat brush into the inside corner where a flat concrete roof slab meets its concrete upstand, before the membrane; the rolled field of the slab is already evenly darker with a soft satin sheen and the brushed strip of the upstand is darkening the same way; no runs, no pooled primer. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Sika: Sika Concrete Primer product data sheet (brush or phenolic-core roller; the correct amount saturates the substrate and leaves a slight film)",
+    "Sika: Sikalastic Primer / Sikalastic DTE Primer data sheets (open-textured substrate by blast cleaning or grinding; back-roll, no pooling; tack-free before the membrane)",
+    "Master Builders Solutions: MasterSeal P 640 / P 692 single-component PU primers for PU membranes",
+    "GCP Applied Technologies: SILCOR Primer BS (one coat by brush, roller or spray; tack-free before the membrane)"
+   ],
+   "tds": [
+    "steps_apply: apply by brush; thin coat, wipe up any pooled primer",
+    "steps_prep: repair and detail before the membrane"
+   ],
+   "source_file": "dt004-p3-a1.png"
+  }
+ },
+ "retired": {
   "waterproof-cover": {
    "id": "waterproof-cover",
    "family": "WATERPROOF",
@@ -144,7 +205,9 @@
     3508
    ],
    "prompt": "Portrait 2:3. Cover of the brochure of a liquid-applied roof waterproofing coating. It is a liquid-applied waterproofing coating: it is rolled or brushed on in coats and cures to one seamless, elastic membrane; edges, corners and drains are reinforced with a polyester fleece embedded in the wet coat. No puddles, no drips, no runs. LAYOUT RULE: title text will be overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: close-up of a roof drain outlet at the foot of a concrete upstand on a flat concrete roof: the smooth mid-grey membrane runs seamlessly over the slab, up the upstand and down into the drain; a collar of polyester reinforcement fleece, fully saturated and embedded in the coat, shows its fine fibre texture under the membrane around the outlet; the membrane surface has a soft satin sheen.",
-   "source_file": "waterproof-cover.png"
+   "source_file": "waterproof-cover.png",
+   "retired": "2026-12-01",
+   "retired_reason": "Owner's decision 2026-12-01: one product, one set; a family set shown by several products is retired (the file stays in git history)."
   },
   "waterproof-p2": {
    "id": "waterproof-p2",
@@ -159,7 +222,9 @@
     1240
    ],
    "prompt": "Landscape 3:2, cropped to 2:1 through the middle. It is a liquid-applied waterproofing coating: it is rolled or brushed on in coats and cures to one seamless, elastic membrane; edges, corners and drains are reinforced with a polyester fleece embedded in the wet coat. No puddles, no drips, no runs. SUBJECT: detail work at the internal corner between a concrete roof slab and its upstand: a strip of polyester reinforcement fleece laid along the corner and fully saturated with the wet grey coating, its fibre texture just visible; the field to the left already coated, primed concrete to the right; a brush with a plain wooden handle rests on the rim of an unlabelled pail.",
-   "source_file": "waterproof-p2.png"
+   "source_file": "waterproof-p2.png",
+   "retired": "2026-12-01",
+   "retired_reason": "Owner's decision 2026-12-01: one product, one set; a family set shown by several products is retired (the file stays in git history)."
   },
   "waterproof-p3": {
    "id": "waterproof-p3",
@@ -174,7 +239,9 @@
     827
    ],
    "prompt": "Landscape 3:2, cropped to a wide strip through the middle (top and bottom fifths empty). It is a liquid-applied waterproofing coating: it is rolled or brushed on in coats and cures to one seamless, elastic membrane; edges, corners and drains are reinforced with a polyester fleece embedded in the wet coat. No puddles, no drips, no runs. SUBJECT: low wide view across a flat concrete roof during the second coat: the cured first coat in mid-grey, the fresh second coat in a lighter grey advancing across it with a clean wet edge, upstands and a drain already coated; a medium-nap roller on an extension pole rests at the wet edge. Clean roof, no clutter.",
-   "source_file": "waterproof-p3.png"
+   "source_file": "waterproof-p3.png",
+   "retired": "2026-12-01",
+   "retired_reason": "Owner's decision 2026-12-01: one product, one set; a family set shown by several products is retired (the file stays in git history)."
   },
   "flooring-cover": {
    "id": "flooring-cover",
@@ -189,7 +256,9 @@
     3508
    ],
    "prompt": "Portrait 2:3. Cover of the brochure of an epoxy floor system. It is a seamless epoxy floor system on concrete: the slab is ground to an open profile and primed, then the epoxy is poured and spread with a notched trowel and spike-rolled to release air, or rolled on as a thin coat; the cured floor is seamless and glossy. No puddles on the primer, no drips, no runs. LAYOUT RULE: title text will be overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: low-angle close-up inside a clean industrial hall: a spiked roller on an extension pole rests on freshly poured, self-levelling light-grey epoxy, its spike tracks still visible in the wet gloss and fading as the surface levels; the glossy floor reflects the hall's work lights; beyond the wet edge, the primed concrete is slightly darker.",
-   "source_file": "flooring-cover.png"
+   "source_file": "flooring-cover.png",
+   "retired": "2026-12-01",
+   "retired_reason": "Owner's decision 2026-12-01: one product, one set; a family set shown by several products is retired (the file stays in git history)."
   },
   "flooring-p2": {
    "id": "flooring-p2",
@@ -204,7 +273,9 @@
     1240
    ],
    "prompt": "Landscape 3:2, cropped to 2:1 through the middle. It is a seamless epoxy floor system on concrete: the slab is ground to an open profile and primed, then the epoxy is poured and spread with a notched trowel and spike-rolled to release air, or rolled on as a thin coat; the cured floor is seamless and glossy. No puddles on the primer, no drips, no runs. SUBJECT: close-up at floor level of freshly poured light-grey self-levelling epoxy being spread on primed concrete: the regular ridges left by a steel notched trowel are flowing together into a smooth glossy surface; the notched trowel lies on the primed concrete at the edge of the fresh epoxy and a plain unlabelled pail stands beside it.",
-   "source_file": "flooring-p2.png"
+   "source_file": "flooring-p2.png",
+   "retired": "2026-12-01",
+   "retired_reason": "Owner's decision 2026-12-01: one product, one set; a family set shown by several products is retired (the file stays in git history)."
   },
   "flooring-p3": {
    "id": "flooring-p3",
@@ -219,7 +290,9 @@
     827
    ],
    "prompt": "Landscape 3:2, cropped to a wide strip through the middle (top and bottom fifths empty). It is a seamless epoxy floor system on concrete: the slab is ground to an open profile and primed, then the epoxy is poured and spread with a notched trowel and spike-rolled to release air, or rolled on as a thin coat; the cured floor is seamless and glossy. No puddles on the primer, no drips, no runs. SUBJECT: low wide view across a factory floor bay between concrete columns, showing the real sequence from left to right: concrete ground to an open texture; the primed area, slightly darker with a soft satin sheen; then the finished self-levelled light-grey epoxy, seamless and glossy, reflecting the hall's lights, with a clean taped edge. A spiked roller on its pole and a notched trowel rest at the boundary. Clean hall, no clutter.",
-   "source_file": "flooring-p3.png"
+   "source_file": "flooring-p3.png",
+   "retired": "2026-12-01",
+   "retired_reason": "Owner's decision 2026-12-01: one product, one set; a family set shown by several products is retired (the file stays in git history)."
   }
  }
 }

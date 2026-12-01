@@ -1,76 +1,273 @@
 {
-  "about": "Prompts for the 4-page product-brochure photography. A product can have its own set (key \"product\", e.g. UT-230). A shared set (no \"product\") is shown only by the products named in its \"applies_to\" - see shared_set_rule; every other product keeps the blank photo slot until it has a correct set. A product's own photo always wins. Slots: cover / p2 product context / p3 application strip; page 4 uses the company image. Standard since 2026-11-30 (owner's decision): \"jobsite\" - true-to-life jobsite close-ups of the product being applied, checked against the segment leaders' own method statements and application photos before every prompt is written (benchmark_rule), composed with the restraint of premium consumer-tech product photography. Made a few at a time on the owner's Codex/ChatGPT account and imported with tools/import-brochure-images.py --source codex. Sets in an older style are held back until rewritten. A photo the user drops on a slot always wins. Cover rule: the bottom 35% stays dark for the overlaid code and tagline. Edit a prompt, then run: python3 tools/gen-brochure-images.py --only <id> --force",
-  "standard_style": "jobsite",
-  "benchmark_rule": "Before a prompt is written or an image generated, look up how the segment's leading manufacturers document the real application (method statements, application guides, jobsite photos: e.g. Sika, Master Builders Solutions, GCP/De Neef, WEBAC, KOSTER, DESOI for injection; the membrane makers' own system guides for primers and coatings) and describe the scene from those sources: substrate, tools, parts, sequence and the visible result at real scale. Record the sources in the item's \"references\". No cutaways, glowing effects or imagined objects.",
-  "depiction_rule": "Show every product exactly as it is applied, checked against its category in app/products.js: injection resins (category Injection, e.g. UT-230) are pumped through steel packers into the crack and cure inside it, so show packers and resin filling the crack depth, never resin painted, poured, dripped or beaded on the surface; non-expanding resins never foam; primers and coatings (e.g. DT-004) are a film on the surface, applied by roller or spray. Write this into the prompt in plain words.",
-  "shared_set_rule": "A shared set may be shown only by products that are themselves applied the way the photos show: same kind of material, same tools, same visible result, checked product by product against steps_apply and applications in app/products.js. List those product codes in the item's \"applies_to\". A family name is not enough: primers, clear sealers, additives, sprayed or trowelled products, sealants and linings in the same family need their own set. A shared item without \"applies_to\" is held back and shown by no product.",
-  "styles": {
-    "jobsite": "Real jobsite close-up photograph, exactly as the leading manufacturers' method statements and application guides document this work: true-to-life substrate, tools, parts and application details at real scale, nothing imagined or stylised. Composed with the restraint of premium consumer-tech product photography: one clear subject, clean uncluttered frame, generous negative space, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel) with gold/amber as the only accent. Photorealistic, full-frame camera, short-telephoto or macro lens, shallow depth of field, real textures. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere, also none on tools, packers or pumps; no people, faces or hands.",
-    "documentary": "Photorealistic professional architectural and industrial photography, shot on a full-frame camera. Cinematic, low-key, single directional light source. Warm colour grade: gold specular highlights and deep warm-brown shadows. Real materials (concrete, tile, steel, water). Plenty of negative space, one subject leads. Avoid saturated blue or purple tints, avoid bright flat stock-photo lighting, no illustration, no 3D-render look, no filters or texture overlays. Absolutely no text, letters, numbers, signage, logos, brand names or watermarks anywhere in the image. Any person shown wears a hard hat, safety glasses and gloves, is seen from the side or behind, and has no recognisable face."
+ "about": "Prompts for the 4-page product-brochure photography. Owner's decision (2026-12-01): every product has its own set of three photos (cover, p2, p3), written from that product's data sheet in app/products.js and never shown by another product; page 4 uses the one company image for every brochure. Each photo shows the applicator applying the product at the jobsite with the tools and steps the data sheet names, so the brochure explains the method of application (standard style \"applicator\"). A product without its own set keeps the blank photo slots. Made a few at a time on the owner's Codex/ChatGPT account and imported with python3 tools/import-brochure-images.py --source codex. A photo the user drops on a slot always wins. Cover rule: the bottom 35% stays dark for the overlaid code and tagline.",
+ "standard_style": "applicator",
+ "benchmark_rule": "Before a prompt is written or an image generated, read the product's data sheet in app/products.js (description, applications, steps_prep, steps_apply, coverage, notes) and look up how the segment's leading manufacturers document the same application (method statements, application guides, jobsite photos: e.g. Sika, Master Builders Solutions, GCP/De Neef, WEBAC, KOSTER, DESOI for injection; the membrane and flooring makers' own system guides for primers, coatings and floors). Describe the scene from those sources: substrate, tools, equipment, PPE, the step, and the visible result at real scale. Record the sources in the item's \"references\" and the data-sheet steps shown in \"tds\". No cutaways, glowing effects or imagined objects.",
+ "depiction_rule": "Show every product exactly as it is applied, checked against its category in app/products.js: injection resins (category Injection, e.g. UT-230) are pumped through steel packers into the crack and cure inside it, so show packers and resin filling the crack depth, never resin painted, poured, dripped or beaded on the surface; non-expanding resins never foam; primers and coatings (e.g. DT-004) are a film on the surface, applied by roller or spray. Write this into the prompt in plain words.",
+ "styles": {
+  "applicator": "Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled."
+ },
+ "slots": {
+  "cover": {
+   "aspect": "portrait",
+   "crop": [
+    794,
+    1123
+   ],
+   "maxW": 2480
   },
-  "slots": {
-    "cover": { "aspect": "portrait", "crop": [794, 1123], "maxW": 2480 },
-    "p2":    { "aspect": "landscape", "crop": [2, 1], "maxW": 2480 },
-    "p3":    { "aspect": "landscape", "crop": [3, 1], "maxW": 2480 },
-    "p4":    { "aspect": "landscape", "crop": [18, 5], "maxW": 2480 }
+  "p2": {
+   "aspect": "landscape",
+   "crop": [
+    2,
+    1
+   ],
+   "maxW": 2480
   },
-  "items": [
-    { "id": "ut230-cover", "product": "UT-230", "family": "INJECTION", "slot": "cover", "style": "jobsite",
-      "references": ["Sika Method Statement: Crack Injection with Sika Injection-201 CE (Sika Vietnam, 2019-07-19, v01)", "GCP Applied Technologies / De Neef TB-0055: Standard application procedures for sealing leaking cracks or joints with grouts", "DESOI: Crack injection and subsequent sealing of construction joints - polymeric filling material (bore packers)", "WEBAC injection packers (mechanical packer type S/R); KOSTER packer 13 x 100 mm and injection-resin specification"],
-      "prompt": "Portrait 2:3. Cover of the brochure of a two-component, non-expanding, flexible, hydrophobic polyurethane crack-injection resin (1:1 mix). It is an injection resin, not a coating: it is pumped through mechanical packers into the crack and cures inside it to a dense, elastic, non-foaming solid; nothing is painted, poured or dripped on the wall, no foam, no puddles. LAYOUT RULE: title text will be overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: close-up of a real cast-in-place concrete basement wall, slightly damp; one fine vertical crack runs down the wall with a row of four mechanical injection packers (about 13 mm steel bodies with a black rubber sleeve seated just below the concrete surface, a hex nut and a small steel grease-nipple head) installed in holes drilled at 45 degrees, alternating left and right of the crack, so they stick out of the wall at 45 degrees and their drill holes slant toward the crack and meet it at mid-depth; each packer set back from the crack by about the packer spacing (half the wall thickness). Translucent pale-amber resin has just appeared along a short length of the crack line beside the second packer, showing the resin travelling inside the crack from packer to packer; the rest of the wall is clean concrete." },
-    { "id": "ut230-p2", "product": "UT-230", "family": "INJECTION", "slot": "p2", "style": "jobsite",
-      "references": ["Sika Method Statement: Crack Injection with Sika Injection-201 CE (Sika Vietnam, 2019-07-19, v01)", "GCP Applied Technologies / De Neef TB-0055: Standard application procedures for sealing leaking cracks or joints with grouts", "DESOI: Crack injection and subsequent sealing of construction joints - polymeric filling material (bore packers)", "WEBAC injection packers (mechanical packer type S/R); KOSTER packer 13 x 100 mm and injection-resin specification"],
-      "prompt": "Landscape 3:2, cropped to 2:1 through the middle. It is an injection resin, not a coating: it is pumped through mechanical packers into the crack and cures inside it to a dense, elastic, non-foaming solid; nothing is painted, poured or dripped on the wall, no foam, no puddles. SUBJECT: macro close-up during injection on a real concrete wall: the steel lever coupler at the end of a black high-pressure injection hose is locked onto the grease nipple of one of the mechanical injection packers (about 13 mm steel bodies with a black rubber sleeve seated just below the concrete surface, a hex nut and a small steel grease-nipple head) installed in holes drilled at 45 degrees, alternating left and right of the crack, so they stick out of the wall at 45 degrees and their drill holes slant toward the crack and meet it at mid-depth; each packer set back from the crack by about the packer spacing (half the wall thickness); at the next packer, on the other side of the crack, a little translucent pale-amber resin is appearing at the crack line - the moment the resin has travelled through the crack from packer to packer, the sign the method statements tell the applicator to watch for. Damp concrete, otherwise clean." },
-    { "id": "ut230-p3", "product": "UT-230", "family": "INJECTION", "slot": "p3", "style": "jobsite",
-      "references": ["Sika Method Statement: Crack Injection with Sika Injection-201 CE (Sika Vietnam, 2019-07-19, v01)", "GCP Applied Technologies / De Neef TB-0055: Standard application procedures for sealing leaking cracks or joints with grouts", "DESOI: Crack injection and subsequent sealing of construction joints - polymeric filling material (bore packers)", "WEBAC injection packers (mechanical packer type S/R); KOSTER packer 13 x 100 mm and injection-resin specification"],
-      "prompt": "Landscape 3:2, cropped to a 3:1 strip through the middle (top and bottom fifths empty). It is an injection resin, not a coating: it is pumped through mechanical packers into the crack and cures inside it to a dense, elastic, non-foaming solid; nothing is painted, poured or dripped on the wall, no foam, no puddles. SUBJECT: a real basement / underground car-park concrete wall with a long horizontal construction joint; mechanical injection packers (about 13 mm steel bodies with a black rubber sleeve seated just below the concrete surface, a hex nut and a small steel grease-nipple head) installed in holes drilled at 45 degrees, alternating above and below the joint, so they stick out of the wall at 45 degrees and their drill holes slant toward the joint and meet it at mid-depth; each packer set back from the joint by about the packer spacing (half the wall thickness); on the floor at the left a compact single-component electric piston injection pump with its hopper holding mixed pale-amber resin, its black high-pressure hose running to the packer being injected; the injected section to the right looks dry, with the resin seen only as a thin cured line in the joint. Clean jobsite, no clutter." },
-    { "id": "dt004-cover", "product": "DT-004", "family": "WATERPROOF", "slot": "cover", "style": "jobsite",
-      "references": ["Sika: Sika Concrete Primer product data sheet (brush or phenolic-core roller; the correct amount saturates the substrate and leaves a slight film)", "Sika: Sikalastic Primer / Sikalastic DTE Primer data sheets (open-textured substrate by blast cleaning or grinding; back-roll, no pooling; tack-free before the membrane)", "Master Builders Solutions: MasterSeal P 640 / P 692 single-component PU primers for PU membranes", "GCP Applied Technologies: SILCOR Primer BS (one coat by brush, roller or spray; tack-free before the membrane)"],
-      "prompt": "Portrait 2:3. Cover of the brochure of a single-component, low-viscosity, transparent polyurethane waterproofing primer, rolled onto concrete before a polyurethane waterproofing membrane. It is a primer, applied thin: the correct amount saturates the concrete pores and leaves only a slight film, so primed concrete looks a little darker with a soft satin sheen; no puddles, no ponding, no drips, no thick glossy layer. LAYOUT RULE: title text will be overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: low-angle close-up across a concrete roof slab prepared by grinding to an open, fine texture, clean and dry: the freshly primed area meets the raw, lighter ground concrete along a crisp line running diagonally away from the camera, and a medium-nap roller with a plain black frame on an extension pole rests on the primed side at the boundary." },
-    { "id": "dt004-p2", "product": "DT-004", "family": "WATERPROOF", "slot": "p2", "style": "jobsite",
-      "references": ["Sika: Sika Concrete Primer product data sheet (brush or phenolic-core roller; the correct amount saturates the substrate and leaves a slight film)", "Sika: Sikalastic Primer / Sikalastic DTE Primer data sheets (open-textured substrate by blast cleaning or grinding; back-roll, no pooling; tack-free before the membrane)", "Master Builders Solutions: MasterSeal P 640 / P 692 single-component PU primers for PU membranes", "GCP Applied Technologies: SILCOR Primer BS (one coat by brush, roller or spray; tack-free before the membrane)"],
-      "prompt": "Landscape 3:2, cropped to 2:1 through the middle. It is a primer, applied thin: the correct amount saturates the concrete pores and leaves only a slight film, so primed concrete looks a little darker with a soft satin sheen; no puddles, no ponding, no drips, no thick glossy layer. SUBJECT: macro close-up at floor level of a medium-nap roller sleeve on a plain black frame, wet with the clear primer, rolling across ground concrete: behind the roller the freshly primed band is evenly darker with a soft satin sheen as the primer soaks into the open pores; ahead of it the raw, lighter ground concrete. The frame and pole lead out of the frame." },
-    { "id": "dt004-p3", "product": "DT-004", "family": "WATERPROOF", "slot": "p3", "style": "jobsite",
-      "references": ["Sika: Sika Concrete Primer product data sheet (brush or phenolic-core roller; the correct amount saturates the substrate and leaves a slight film)", "Sika: Sikalastic Primer / Sikalastic DTE Primer data sheets (open-textured substrate by blast cleaning or grinding; back-roll, no pooling; tack-free before the membrane)", "Master Builders Solutions: MasterSeal P 640 / P 692 single-component PU primers for PU membranes", "GCP Applied Technologies: SILCOR Primer BS (one coat by brush, roller or spray; tack-free before the membrane)"],
-      "prompt": "Landscape 3:2, cropped to a 3:1 strip through the middle (top and bottom fifths empty). It is a primer, applied thin: the correct amount saturates the concrete pores and leaves only a slight film, so primed concrete looks a little darker with a soft satin sheen; no puddles, no ponding, no drips, no thick glossy layer. SUBJECT: low wide view across a flat concrete roof slab with its upstand, showing the real sequence of work from left to right: raw concrete ground to an open texture; the primed area, evenly darker with a soft satin sheen, upstand primed by brush; then the first coat of grey liquid-applied polyurethane membrane laid onto the primed concrete after the primer is tack-free. A plain unlabelled metal pail and a roller tray with a medium-nap roller stand at the primed area. Clean roof, no clutter." },
-    { "id": "injection-cover", "family": "INJECTION", "slot": "cover", "style": "documentary",
-      "prompt": "Inside an underground concrete tunnel. A single hairline crack runs diagonally across a damp concrete wall and a thin line of water seeps from it, catching a warm golden rim light from one side. Deep brown shadows, the lower third of the frame dark and calm for text, shallow depth of field. No people." },
-    { "id": "injection-p2", "family": "INJECTION", "slot": "p2", "style": "documentary",
-      "prompt": "Close-up of a row of steel injection packers set into a cracked concrete basement wall, amber polyurethane resin expanding out of the crack and sealing it, wet concrete glistening under a warm directional work light, macro detail, deep brown shadows." },
-    { "id": "injection-p3", "family": "INJECTION", "slot": "p3", "style": "documentary",
-      "prompt": "Wide documentary view of a construction technician in a hard hat, safety glasses and nitrile gloves injecting resin into a crack in a concrete tunnel lining with a hand-held injection pump, seen from the side at a distance, small in the frame, warm single-source work light, long shadows." },
-    { "id": "waterproof-cover", "family": "WATERPROOF", "slot": "cover", "style": "jobsite", "applies_to": ["UT-100", "UT-100F", "UT-501", "UT-501G", "UT-501U", "UT-1006", "UT-1006I"],
-      "references": ["Sika: Sikalastic-612 / -590 / -621 TC system guides (primer, base coat, fleece or glass-mat reinforcement at details, top coat)", "Master Builders Solutions: MasterSeal Traffic 1500 guide (25 wet mils by notched squeegee, back-rolled; reinforcing fabric embedded into the wet detail coat)", "Kemper System: Kemperol 2K-PUR roof system (polyester fleece embedded in the liquid resin, minimum 2 mm DFT)", "Sika deck-membrane troubleshooting guide (check wet film thickness during application)", "Touchstone app/products.js: UT-100 / UT-1006 (latex primer UT-202, 2 coats by roller or brush), UT-501 (primer DT-004; roller, brush or trowel; topcoat DT-003A)"],
-      "prompt": "Portrait 2:3. Cover of the brochure of a liquid-applied roof waterproofing coating. It is a liquid-applied waterproofing coating: it is rolled or brushed on in coats and cures to one seamless, elastic membrane; edges, corners and drains are reinforced with a polyester fleece embedded in the wet coat. No puddles, no drips, no runs. LAYOUT RULE: title text will be overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: close-up of a roof drain outlet at the foot of a concrete upstand on a flat concrete roof: the smooth mid-grey membrane runs seamlessly over the slab, up the upstand and down into the drain; a collar of polyester reinforcement fleece, fully saturated and embedded in the coat, shows its fine fibre texture under the membrane around the outlet; the membrane surface has a soft satin sheen." },
-    { "id": "waterproof-p2", "family": "WATERPROOF", "slot": "p2", "style": "jobsite", "applies_to": ["UT-100", "UT-100F", "UT-501", "UT-501G", "UT-501U", "UT-1006", "UT-1006I"],
-      "references": ["Sika: Sikalastic-612 / -590 / -621 TC system guides (primer, base coat, fleece or glass-mat reinforcement at details, top coat)", "Master Builders Solutions: MasterSeal Traffic 1500 guide (25 wet mils by notched squeegee, back-rolled; reinforcing fabric embedded into the wet detail coat)", "Kemper System: Kemperol 2K-PUR roof system (polyester fleece embedded in the liquid resin, minimum 2 mm DFT)", "Sika deck-membrane troubleshooting guide (check wet film thickness during application)", "Touchstone app/products.js: UT-100 / UT-1006 (latex primer UT-202, 2 coats by roller or brush), UT-501 (primer DT-004; roller, brush or trowel; topcoat DT-003A)"],
-      "prompt": "Landscape 3:2, cropped to 2:1 through the middle. It is a liquid-applied waterproofing coating: it is rolled or brushed on in coats and cures to one seamless, elastic membrane; edges, corners and drains are reinforced with a polyester fleece embedded in the wet coat. No puddles, no drips, no runs. SUBJECT: detail work at the internal corner between a concrete roof slab and its upstand: a strip of polyester reinforcement fleece laid along the corner and fully saturated with the wet grey coating, its fibre texture just visible; the field to the left already coated, primed concrete to the right; a brush with a plain wooden handle rests on the rim of an unlabelled pail." },
-    { "id": "waterproof-p3", "family": "WATERPROOF", "slot": "p3", "style": "jobsite", "applies_to": ["UT-100", "UT-100F", "UT-501", "UT-501G", "UT-501U", "UT-1006", "UT-1006I"],
-      "references": ["Sika: Sikalastic-612 / -590 / -621 TC system guides (primer, base coat, fleece or glass-mat reinforcement at details, top coat)", "Master Builders Solutions: MasterSeal Traffic 1500 guide (25 wet mils by notched squeegee, back-rolled; reinforcing fabric embedded into the wet detail coat)", "Kemper System: Kemperol 2K-PUR roof system (polyester fleece embedded in the liquid resin, minimum 2 mm DFT)", "Sika deck-membrane troubleshooting guide (check wet film thickness during application)", "Touchstone app/products.js: UT-100 / UT-1006 (latex primer UT-202, 2 coats by roller or brush), UT-501 (primer DT-004; roller, brush or trowel; topcoat DT-003A)"],
-      "prompt": "Landscape 3:2, cropped to a wide strip through the middle (top and bottom fifths empty). It is a liquid-applied waterproofing coating: it is rolled or brushed on in coats and cures to one seamless, elastic membrane; edges, corners and drains are reinforced with a polyester fleece embedded in the wet coat. No puddles, no drips, no runs. SUBJECT: low wide view across a flat concrete roof during the second coat: the cured first coat in mid-grey, the fresh second coat in a lighter grey advancing across it with a clean wet edge, upstands and a drain already coated; a medium-nap roller on an extension pole rests at the wet edge. Clean roof, no clutter." },
-    { "id": "flooring-cover", "family": "FLOORING", "slot": "cover", "style": "jobsite", "applies_to": ["EP-3041", "EP-3046"],
-      "references": ["Sika: Sikafloor Epoxy Coating Application Guide (mechanical preparation by shot-blaster or grinder to ICRI CSP 3)", "Sika: Sikafloor-263 SL / -264 method statements and data sheets (self-smoothing: pour, spread with a serrated trowel, spiked roller in two directions; roller coat with a short-pile roller crosswise)", "Master Builders Solutions: MasterTop 1200 primer/sealer and MasterTop 1205 roller coat method statement", "Touchstone app/products.js: EP-700 primer (roller, brush or spray); EP-3041 / EP-3046 (pour, notched trowel, spike-roll); EP-6100 (roller, brush or spray)"],
-      "prompt": "Portrait 2:3. Cover of the brochure of an epoxy floor system. It is a seamless epoxy floor system on concrete: the slab is ground to an open profile and primed, then the epoxy is poured and spread with a notched trowel and spike-rolled to release air, or rolled on as a thin coat; the cured floor is seamless and glossy. No puddles on the primer, no drips, no runs. LAYOUT RULE: title text will be overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: low-angle close-up inside a clean industrial hall: a spiked roller on an extension pole rests on freshly poured, self-levelling light-grey epoxy, its spike tracks still visible in the wet gloss and fading as the surface levels; the glossy floor reflects the hall's work lights; beyond the wet edge, the primed concrete is slightly darker." },
-    { "id": "flooring-p2", "family": "FLOORING", "slot": "p2", "style": "jobsite", "applies_to": ["EP-3041", "EP-3046"],
-      "references": ["Sika: Sikafloor Epoxy Coating Application Guide (mechanical preparation by shot-blaster or grinder to ICRI CSP 3)", "Sika: Sikafloor-263 SL / -264 method statements and data sheets (self-smoothing: pour, spread with a serrated trowel, spiked roller in two directions; roller coat with a short-pile roller crosswise)", "Master Builders Solutions: MasterTop 1200 primer/sealer and MasterTop 1205 roller coat method statement", "Touchstone app/products.js: EP-700 primer (roller, brush or spray); EP-3041 / EP-3046 (pour, notched trowel, spike-roll); EP-6100 (roller, brush or spray)"],
-      "prompt": "Landscape 3:2, cropped to 2:1 through the middle. It is a seamless epoxy floor system on concrete: the slab is ground to an open profile and primed, then the epoxy is poured and spread with a notched trowel and spike-rolled to release air, or rolled on as a thin coat; the cured floor is seamless and glossy. No puddles on the primer, no drips, no runs. SUBJECT: close-up at floor level of freshly poured light-grey self-levelling epoxy being spread on primed concrete: the regular ridges left by a steel notched trowel are flowing together into a smooth glossy surface; the notched trowel lies on the primed concrete at the edge of the fresh epoxy and a plain unlabelled pail stands beside it." },
-    { "id": "flooring-p3", "family": "FLOORING", "slot": "p3", "style": "jobsite", "applies_to": ["EP-3041", "EP-3046"],
-      "references": ["Sika: Sikafloor Epoxy Coating Application Guide (mechanical preparation by shot-blaster or grinder to ICRI CSP 3)", "Sika: Sikafloor-263 SL / -264 method statements and data sheets (self-smoothing: pour, spread with a serrated trowel, spiked roller in two directions; roller coat with a short-pile roller crosswise)", "Master Builders Solutions: MasterTop 1200 primer/sealer and MasterTop 1205 roller coat method statement", "Touchstone app/products.js: EP-700 primer (roller, brush or spray); EP-3041 / EP-3046 (pour, notched trowel, spike-roll); EP-6100 (roller, brush or spray)"],
-      "prompt": "Landscape 3:2, cropped to a wide strip through the middle (top and bottom fifths empty). It is a seamless epoxy floor system on concrete: the slab is ground to an open profile and primed, then the epoxy is poured and spread with a notched trowel and spike-rolled to release air, or rolled on as a thin coat; the cured floor is seamless and glossy. No puddles on the primer, no drips, no runs. SUBJECT: low wide view across a factory floor bay between concrete columns, showing the real sequence from left to right: concrete ground to an open texture; the primed area, slightly darker with a soft satin sheen; then the finished self-levelled light-grey epoxy, seamless and glossy, reflecting the hall's lights, with a clean taped edge. A spiked roller on its pole and a notched trowel rest at the boundary. Clean hall, no clutter." },
-    { "id": "sport-cover", "family": "SPORT", "slot": "cover", "style": "documentary",
-      "prompt": "An empty outdoor acrylic hard tennis court at dusk, the textured coating in deep green and terracotta with crisp white lines, a low golden sun raking across the surface and casting the long shadow of the net, the lower third calm for text. No people." },
-    { "id": "sport-p2", "family": "SPORT", "slot": "p2", "style": "documentary",
-      "prompt": "Close-up of a textured acrylic sports-court coating with a sharp white boundary line, fine sand texture visible, warm low-angle light, shallow depth of field." },
-    { "id": "sport-p3", "family": "SPORT", "slot": "p3", "style": "documentary",
-      "prompt": "Wide aerial view of several outdoor multi-purpose sports courts with fresh acrylic coating in green and terracotta, golden-hour light, long shadows, two tiny distant players." },
-    { "id": "other-cover", "family": "OTHER", "slot": "cover", "style": "documentary",
-      "prompt": "A raw architectural concrete structure, a column-and-slab junction with fine formwork texture and a subtle satin protective coating, warm golden directional light from one side, deep brown shadows, the lower third calm for text. No people." },
-    { "id": "other-p2", "family": "OTHER", "slot": "p2", "style": "documentary",
-      "prompt": "Close-up of a gloved hand brushing a protective coating onto a concrete surface, warm directional light, gold highlights on the wet coating, deep brown shadows." },
-    { "id": "other-p3", "family": "OTHER", "slot": "p3", "style": "documentary",
-      "prompt": "Wide view of a modern concrete building podium and facade nearing completion at golden hour, minimal scaffolding, warm light, deep shadows, no signage." },
-    { "id": "company-p4", "family": "COMPANY", "slot": "p4", "style": "rendered",
-      "references": ["Sika: \"We are Sika\" company brochure and sika.com regions page (company page built on the worldwide-presence map)", "GLOBE 1-km land mask (NOAA NGDC, public domain) via the global-land-mask package (MIT)", "Office addresses: app/i18n.js brochure.office_*_addr"],
-      "prompt": "One image shared by every brochure (page 4, \"Global vision, local presence\"), rendered by tools/brochure-images/company-map.py, not generated: Touchstone's four offices on an exact dot-matrix map of Asia-Pacific in Mercator projection - Taoyuan headquarters (gold ring), Hong Kong, Petaling Jaya and Ho Chi Minh City, joined to headquarters by fine gold arcs; land as olive-to-ochre dots warming around each office, black ground; no text." }
-  ]
+  "p3": {
+   "aspect": "landscape",
+   "crop": [
+    3,
+    1
+   ],
+   "maxW": 2480
+  },
+  "p4": {
+   "aspect": "landscape",
+   "crop": [
+    18,
+    5
+   ],
+   "maxW": 2480
+  }
+ },
+ "items": [
+  {
+   "id": "ut230-cover",
+   "product": "UT-230",
+   "family": "INJECTION",
+   "slot": "cover",
+   "style": "applicator",
+   "references": [
+    "Sika Method Statement: Crack Injection with Sika Injection-201 CE (Sika Vietnam, 2019-07-19, v01)",
+    "GCP Applied Technologies / De Neef TB-0055: Standard application procedures for sealing leaking cracks or joints with grouts",
+    "DESOI: Crack injection and subsequent sealing of construction joints - polymeric filling material (bore packers)",
+    "WEBAC injection packers (mechanical packer type S/R); KOSTER packer 13 x 100 mm and injection-resin specification"
+   ],
+   "tds": [
+    "applications: sealing moving or non-moving, dry to moist cracks in concrete",
+    "steps_apply: inject the mixed resin with the pump"
+   ],
+   "prompt": "Portrait 2:3 (1024x1536). Cover of the brochure of UT-230, a two-component (1:1 by volume), non-expanding, flexible, hydrophobic polyurethane crack-injection resin for dry to moist cracks in concrete and masonry. It is an injection resin, not a coating: it is pumped through mechanical packers into the crack and cures inside it to a dense, elastic solid; nothing is painted, poured or dripped on the wall, and it never foams. LAYOUT RULE: the brochure title is overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: an injection technician at work on a damp cast-in-place concrete basement wall, seen from behind and to the side, cropped at the shoulder so no face is visible: one gloved hand presses the steel lever coupler at the end of a black high-pressure injection hose onto the grease-nipple head of one of the mechanical injection packers (13 mm steel body with a black rubber sleeve seated just below the concrete surface, a hex nut and a small steel grease-nipple head) set in holes drilled at 45 degrees, alternating left and right of the crack and set back from it by about half the wall thickness; a row of identical packers continues down the fine vertical crack; at the next packer, translucent pale-amber resin has just appeared at the crack line - the sign the method statements tell the applicator to move to the next packer. The hose leads down out of frame to the pump."
+  },
+  {
+   "id": "ut230-p2",
+   "product": "UT-230",
+   "family": "INJECTION",
+   "slot": "p2",
+   "style": "applicator",
+   "references": [
+    "Sika Method Statement: Crack Injection with Sika Injection-201 CE (Sika Vietnam, 2019-07-19, v01)",
+    "GCP Applied Technologies / De Neef TB-0055: Standard application procedures for sealing leaking cracks or joints with grouts",
+    "DESOI: Crack injection and subsequent sealing of construction joints - polymeric filling material (bore packers)",
+    "WEBAC injection packers (mechanical packer type S/R); KOSTER packer 13 x 100 mm and injection-resin specification"
+   ],
+   "tds": [
+    "steps_apply: mix Parts A and B with a mechanical mixer at moderate speed (~500 rpm) until homogeneous",
+    "steps_apply: transfer the mixed material to the pump hopper"
+   ],
+   "prompt": "Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of UT-230, a two-component (1:1 by volume), non-expanding, flexible, hydrophobic polyurethane crack-injection resin for dry to moist cracks in concrete and masonry. It is an injection resin, not a coating: it is pumped through mechanical packers into the crack and cures inside it to a dense, elastic solid; nothing is painted, poured or dripped on the wall, and it never foams. SUBJECT: preparing the resin at the jobsite exactly as its data sheet describes: in a dim concrete basement, a technician in nitrile gloves and long sleeves (face out of frame) mixes equal volumes of Part A (pale, translucent) and Part B (amber) in a clean plain unlabelled pail with a paddle mixer on a cordless drill at moderate speed until the colour is uniform; beside the pail stands a compact single-component electric injection pump with an open plain hopper and a black high-pressure hose; two plain unlabelled containers of Part A and Part B stand next to the pail; a concrete wall with a few installed injection packers is softly out of focus behind."
+  },
+  {
+   "id": "ut230-p3",
+   "product": "UT-230",
+   "family": "INJECTION",
+   "slot": "p3",
+   "style": "applicator",
+   "references": [
+    "Sika Method Statement: Crack Injection with Sika Injection-201 CE (Sika Vietnam, 2019-07-19, v01)",
+    "GCP Applied Technologies / De Neef TB-0055: Standard application procedures for sealing leaking cracks or joints with grouts",
+    "DESOI: Crack injection and subsequent sealing of construction joints - polymeric filling material (bore packers)",
+    "WEBAC injection packers (mechanical packer type S/R); KOSTER packer 13 x 100 mm and injection-resin specification"
+   ],
+   "tds": [
+    "steps_prep: substrate sound and free of bond-inhibiting contamination",
+    "method statements: drill at 45 degrees and set mechanical packers before injection"
+   ],
+   "prompt": "Landscape 3:2 (1536x1024); the page uses a 3:1 strip through the middle, so keep everything important in the middle half of the height. Brochure page 3 of UT-230, a two-component (1:1 by volume), non-expanding, flexible, hydrophobic polyurethane crack-injection resin for dry to moist cracks in concrete and masonry. It is an injection resin, not a coating: it is pumped through mechanical packers into the crack and cures inside it to a dense, elastic solid; nothing is painted, poured or dripped on the wall, and it never foams. SUBJECT: installing the packers before injection, as the method statements show: a technician's gloved hands (face out of frame) tighten a mechanical injection packer with an open-ended spanner in a hole drilled at 45 degrees beside a fine vertical crack in a concrete wall; a rotary hammer drill with a 14 mm bit rests against the wall below and three more packers lie ready on a plain cloth; the drilled holes alternate left and right of the crack. Dust blown out of the holes; no resin yet."
+  },
+  {
+   "id": "dt004-cover",
+   "product": "DT-004",
+   "family": "WATERPROOF",
+   "slot": "cover",
+   "style": "applicator",
+   "references": [
+    "Sika: Sika Concrete Primer product data sheet (brush or phenolic-core roller; the correct amount saturates the substrate and leaves a slight film)",
+    "Sika: Sikalastic Primer / Sikalastic DTE Primer data sheets (open-textured substrate by blast cleaning or grinding; back-roll, no pooling; tack-free before the membrane)",
+    "Master Builders Solutions: MasterSeal P 640 / P 692 single-component PU primers for PU membranes",
+    "GCP Applied Technologies: SILCOR Primer BS (one coat by brush, roller or spray; tack-free before the membrane)"
+   ],
+   "tds": [
+    "steps_apply: apply by brush, roller or spray; thin coat",
+    "steps_prep: concrete clean, dry, sound"
+   ],
+   "prompt": "Portrait 2:3 (1024x1536). Cover of the brochure of DT-004, a single-component, low-viscosity, transparent polyurethane primer that seals and binds porous concrete before a polyurethane waterproofing membrane. It is a primer, applied thin: the correct amount saturates the concrete pores and leaves only a slight satin film, so primed concrete looks evenly a little darker; no puddles, no ponding, no drips, no thick glossy layer. It contains solvent, so the applicator wears a half-mask organic-vapour respirator. LAYOUT RULE: the brochure title is overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: on a flat concrete roof slab ground to an open texture, an applicator in long-sleeved dark work clothing, nitrile gloves, safety goggles and a half-mask respirator rolls the primer with a medium-nap roller on an extension pole, seen from behind so the face is not visible. Correct practice: he stands on the still-pale, unprimed concrete and works backwards towards the roof access, rolling the primer onto the area in front of him, so the freshly primed area lies ahead of him, evenly darker with a soft satin sheen, and he never steps on wet primer. A plain unlabelled metal pail and a roller tray stand on the unprimed concrete beside him. A plain concrete parapet closes the roof; beyond it only an indistinct, softly blurred low-rise city with no landmark tower or recognisable skyline. Low raking late-afternoon light across the roof."
+  },
+  {
+   "id": "dt004-p2",
+   "product": "DT-004",
+   "family": "WATERPROOF",
+   "slot": "p2",
+   "style": "applicator",
+   "references": [
+    "Sika: Sika Concrete Primer product data sheet (brush or phenolic-core roller; the correct amount saturates the substrate and leaves a slight film)",
+    "Sika: Sikalastic Primer / Sikalastic DTE Primer data sheets (open-textured substrate by blast cleaning or grinding; back-roll, no pooling; tack-free before the membrane)",
+    "Master Builders Solutions: MasterSeal P 640 / P 692 single-component PU primers for PU membranes",
+    "GCP Applied Technologies: SILCOR Primer BS (one coat by brush, roller or spray; tack-free before the membrane)"
+   ],
+   "tds": [
+    "steps_apply: stir with a low-speed mechanical mixer or drill; no thinning required"
+   ],
+   "prompt": "Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of DT-004, a single-component, low-viscosity, transparent polyurethane primer that seals and binds porous concrete before a polyurethane waterproofing membrane. It is a primer, applied thin: the correct amount saturates the concrete pores and leaves only a slight satin film, so primed concrete looks evenly a little darker; no puddles, no ponding, no drips, no thick glossy layer. It contains solvent, so the applicator wears a half-mask organic-vapour respirator. SUBJECT: stirring the primer before use, as its data sheet asks: an applicator's gloved hands (face out of frame, long dark sleeves) stir the transparent, pale honey-coloured primer in its plain unlabelled metal pail with a paddle on a low-speed drill, on a ground concrete roof slab; a roller tray, a medium-nap roller and a flat brush wait beside the pail; part of the slab in the background is already primed, evenly darker with a satin sheen."
+  },
+  {
+   "id": "dt004-p3",
+   "product": "DT-004",
+   "family": "WATERPROOF",
+   "slot": "p3",
+   "style": "applicator",
+   "references": [
+    "Sika: Sika Concrete Primer product data sheet (brush or phenolic-core roller; the correct amount saturates the substrate and leaves a slight film)",
+    "Sika: Sikalastic Primer / Sikalastic DTE Primer data sheets (open-textured substrate by blast cleaning or grinding; back-roll, no pooling; tack-free before the membrane)",
+    "Master Builders Solutions: MasterSeal P 640 / P 692 single-component PU primers for PU membranes",
+    "GCP Applied Technologies: SILCOR Primer BS (one coat by brush, roller or spray; tack-free before the membrane)"
+   ],
+   "tds": [
+    "steps_apply: apply by brush; thin coat, wipe up any pooled primer",
+    "steps_prep: repair and detail before the membrane"
+   ],
+   "prompt": "Landscape 3:2 (1536x1024); the page uses a 3:1 strip through the middle, so keep everything important in the middle half of the height. Brochure page 3 of DT-004, a single-component, low-viscosity, transparent polyurethane primer that seals and binds porous concrete before a polyurethane waterproofing membrane. It is a primer, applied thin: the correct amount saturates the concrete pores and leaves only a slight satin film, so primed concrete looks evenly a little darker; no puddles, no ponding, no drips, no thick glossy layer. It contains solvent, so the applicator wears a half-mask organic-vapour respirator. SUBJECT: detailing the upstand: an applicator's gloved hand (face out of frame) brushes the primer with a flat brush into the inside corner where a flat concrete roof slab meets its concrete upstand, before the membrane; the rolled field of the slab is already evenly darker with a soft satin sheen and the brushed strip of the upstand is darkening the same way; no runs, no pooled primer."
+  },
+  {
+   "id": "ut501-cover",
+   "product": "UT-501",
+   "family": "WATERPROOF",
+   "slot": "cover",
+   "style": "applicator",
+   "references": [
+    "Kemper System: Kemperol 2K-PUR Roof Waterproofing System, BBA Agrément Product Sheet 1 (two-component, solvent-free, cold liquid-applied polyurethane roof membrane)",
+    "Sika: SikaRoof PUR roof waterproofing systems method statement, referenced by the Sikalastic-702 data sheet (primed concrete, details first, then the field)",
+    "Ultraflex catalogue 2021 (mix thoroughly; apply with a solvent-resistant roller; check for pinholes before the next layer)",
+    "Mariseal System method statement 400: roof and terrace liquid-applied polyurethane waterproofing"
+   ],
+   "tds": [
+    "applications: reinforced concrete roofs",
+    "steps_apply: apply UT-501 by roller, brush or trowel over the DT-004 primer"
+   ],
+   "prompt": "Portrait 2:3 (1024x1536). Cover of the brochure of UT-501, a two-component (2:1), solvent-free, modified-polyurethane elastic seamless waterproofing membrane for reinforced concrete roofs, balconies and wet areas. It is applied over the DT-004 primer by roller, brush or trowel and cures to one continuous, rubbery, matte grey membrane about 1.5-2 mm thick, with no seams or joints. LAYOUT RULE: the brochure title is overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: on a reinforced concrete roof slab that has been primed (evenly darker with a satin sheen), an applicator in long-sleeved dark work clothing, nitrile gloves and safety glasses, seen from behind and to the side so the face is not visible, spreads the freshly mixed grey membrane with a flat steel trowel from a ribbon poured onto the primer; behind the trowel the membrane is smooth, continuous and wet-looking matte grey, ahead of it the primed concrete is still bare; a plain unlabelled pail stands on the primed concrete. Low raking warm light across the roof; a plain concrete parapet, no landmark or recognisable skyline."
+  },
+  {
+   "id": "ut501-p2",
+   "product": "UT-501",
+   "family": "WATERPROOF",
+   "slot": "p2",
+   "style": "applicator",
+   "references": [
+    "Kemper System: Kemperol 2K-PUR Roof Waterproofing System, BBA Agrément Product Sheet 1 (two-component, solvent-free, cold liquid-applied polyurethane roof membrane)",
+    "Sika: SikaRoof PUR roof waterproofing systems method statement, referenced by the Sikalastic-702 data sheet (primed concrete, details first, then the field)",
+    "Ultraflex catalogue 2021 (mix thoroughly; apply with a solvent-resistant roller; check for pinholes before the next layer)",
+    "Mariseal System method statement 400: roof and terrace liquid-applied polyurethane waterproofing"
+   ],
+   "tds": [
+    "steps_apply: mix Parts A and B with a hand mixer until homogeneous"
+   ],
+   "prompt": "Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of UT-501, a two-component (2:1), solvent-free, modified-polyurethane elastic seamless waterproofing membrane for reinforced concrete roofs, balconies and wet areas. It is applied over the DT-004 primer by roller, brush or trowel and cures to one continuous, rubbery, matte grey membrane about 1.5-2 mm thick, with no seams or joints. SUBJECT: mixing at the roof, as the data sheet asks: an applicator's gloved hands (face out of frame, long dark sleeves) mix the thick grey Part A and the poured-in Part B in a plain unlabelled pail with a spiral paddle on a hand-held drill mixer until the colour is uniform and free of streaks; the emptied plain Part B can stands beside the pail with a flat steel trowel and a short-nap roller; the primed concrete roof slab behind is evenly darker with a satin sheen."
+  },
+  {
+   "id": "ut501-p3",
+   "product": "UT-501",
+   "family": "WATERPROOF",
+   "slot": "p3",
+   "style": "applicator",
+   "references": [
+    "Kemper System: Kemperol 2K-PUR Roof Waterproofing System, BBA Agrément Product Sheet 1 (two-component, solvent-free, cold liquid-applied polyurethane roof membrane)",
+    "Sika: SikaRoof PUR roof waterproofing systems method statement, referenced by the Sikalastic-702 data sheet (primed concrete, details first, then the field)",
+    "Ultraflex catalogue 2021 (mix thoroughly; apply with a solvent-resistant roller; check for pinholes before the next layer)",
+    "Mariseal System method statement 400: roof and terrace liquid-applied polyurethane waterproofing"
+   ],
+   "tds": [
+    "steps_apply: apply by brush at details",
+    "steps_prep: repair cracks and seepage; eliminate ponding water"
+   ],
+   "prompt": "Landscape 3:2 (1536x1024); the page uses a 3:1 strip through the middle, so keep everything important in the middle half of the height. Brochure page 3 of UT-501, a two-component (2:1), solvent-free, modified-polyurethane elastic seamless waterproofing membrane for reinforced concrete roofs, balconies and wet areas. It is applied over the DT-004 primer by roller, brush or trowel and cures to one continuous, rubbery, matte grey membrane about 1.5-2 mm thick, with no seams or joints. SUBJECT: detailing before the field coat, as the method statements show: an applicator's gloved hand (face out of frame) brushes the grey membrane into the inside corner where the primed roof slab meets its concrete upstand and about 15 cm up the upstand, forming a continuous seamless cove; the flat field of the slab beside it is still primed concrete waiting for the trowelled coat."
+  },
+  {
+   "id": "ep3041-cover",
+   "product": "EP-3041",
+   "family": "FLOORING",
+   "slot": "cover",
+   "style": "applicator",
+   "references": [
+    "Sika: Sikafloor-264 / 263 SL method statement (spread with a notched trowel, e.g. 5/7 mm; spike-roll immediately to release entrapped air)",
+    "Sika: Sikafloor-329 data sheet (application equipment: pin leveller, serrated trowels, spiked roller)",
+    "Watco: Resiflow self-levelling epoxy application guide (work in sections of about 5 m2; pour in ribbons, spread with a notched trowel, spiked roller; spiked shoes on the wet floor)",
+    "Duraamen: installing self-levelling epoxy (back-roll with a spiked roller while wet; walk on the wet surface only in spiked shoes)"
+   ],
+   "tds": [
+    "applications: light industrial floors, factories, food-processing areas",
+    "steps_apply: pour and spread with a notched trowel"
+   ],
+   "prompt": "Portrait 2:3 (1024x1536). Cover of the brochure of EP-3041, a two-component (4:1), solvent-based, self-levelling epoxy floor coating applied about 1 mm thick (1.2 kg/m2) over the EP-700 primer; it flows out into a seamless, hard-wearing, chemical-resistant, glossy grey floor for factories, food-processing areas and kitchens. It contains solvent, so the applicator wears a half-mask organic-vapour respirator, and anyone on the wet floor wears spiked shoes. LAYOUT RULE: the brochure title is overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: in an empty, clean light-industrial hall, an applicator in long-sleeved dark work clothing, nitrile gloves, safety glasses, a half-mask respirator and spiked shoes, seen from behind and to the side so the face is not visible, spreads a freshly poured ribbon of glossy grey epoxy with a hand-held notched steel trowel over the primed concrete floor; behind him the spread epoxy is flowing out into a mirror-smooth glossy surface reflecting the hall lights, ahead the primed concrete is still matte; a plain unlabelled pail stands on the primed floor."
+  },
+  {
+   "id": "ep3041-p2",
+   "product": "EP-3041",
+   "family": "FLOORING",
+   "slot": "p2",
+   "style": "applicator",
+   "references": [
+    "Sika: Sikafloor-264 / 263 SL method statement (spread with a notched trowel, e.g. 5/7 mm; spike-roll immediately to release entrapped air)",
+    "Sika: Sikafloor-329 data sheet (application equipment: pin leveller, serrated trowels, spiked roller)",
+    "Watco: Resiflow self-levelling epoxy application guide (work in sections of about 5 m2; pour in ribbons, spread with a notched trowel, spiked roller; spiked shoes on the wet floor)",
+    "Duraamen: installing self-levelling epoxy (back-roll with a spiked roller while wet; walk on the wet surface only in spiked shoes)"
+   ],
+   "tds": [
+    "steps_apply: mix Part A and Part B (4:1)",
+    "steps_apply: apply EP-700 primer first"
+   ],
+   "prompt": "Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of EP-3041, a two-component (4:1), solvent-based, self-levelling epoxy floor coating applied about 1 mm thick (1.2 kg/m2) over the EP-700 primer; it flows out into a seamless, hard-wearing, chemical-resistant, glossy grey floor for factories, food-processing areas and kitchens. It contains solvent, so the applicator wears a half-mask organic-vapour respirator, and anyone on the wet floor wears spiked shoes. SUBJECT: mixing the epoxy at the floor, as the data sheet asks: an applicator's gloved hands (face out of frame, respirator strap visible at the edge of the frame, long dark sleeves) mix the grey Part A and Part B in a plain unlabelled pail with a paddle on a low-speed drill mixer; a second plain pail, a notched steel trowel and a spiked roller wait beside it on the primed concrete floor, which is evenly darker with a satin sheen; a clean, empty light-industrial hall softly out of focus behind."
+  },
+  {
+   "id": "ep3041-p3",
+   "product": "EP-3041",
+   "family": "FLOORING",
+   "slot": "p3",
+   "style": "applicator",
+   "references": [
+    "Sika: Sikafloor-264 / 263 SL method statement (spread with a notched trowel, e.g. 5/7 mm; spike-roll immediately to release entrapped air)",
+    "Sika: Sikafloor-329 data sheet (application equipment: pin leveller, serrated trowels, spiked roller)",
+    "Watco: Resiflow self-levelling epoxy application guide (work in sections of about 5 m2; pour in ribbons, spread with a notched trowel, spiked roller; spiked shoes on the wet floor)",
+    "Duraamen: installing self-levelling epoxy (back-roll with a spiked roller while wet; walk on the wet surface only in spiked shoes)"
+   ],
+   "tds": [
+    "steps_apply: back-roll with a spiked roller for the finish"
+   ],
+   "prompt": "Landscape 3:2 (1536x1024); the page uses a 3:1 strip through the middle, so keep everything important in the middle half of the height. Brochure page 3 of EP-3041, a two-component (4:1), solvent-based, self-levelling epoxy floor coating applied about 1 mm thick (1.2 kg/m2) over the EP-700 primer; it flows out into a seamless, hard-wearing, chemical-resistant, glossy grey floor for factories, food-processing areas and kitchens. It contains solvent, so the applicator wears a half-mask organic-vapour respirator, and anyone on the wet floor wears spiked shoes. SUBJECT: back-rolling while the epoxy is still wet, as the method statements show: low view along the glossy grey floor, an applicator's spiked shoes stand on the wet epoxy and a spiked roller on an extension pole rolls across the freshly spread surface to release entrapped air; small air bubbles burst behind the roller and the surface closes to a seamless mirror-gloss; the edge of the poured area meets the matte primed concrete."
+  },
+  {
+   "id": "company-p4",
+   "family": "COMPANY",
+   "slot": "p4",
+   "style": "rendered",
+   "references": [
+    "Sika: \"We are Sika\" company brochure and sika.com regions page (company page built on the worldwide-presence map)",
+    "GLOBE 1-km land mask (NOAA NGDC, public domain) via the global-land-mask package (MIT)",
+    "Office addresses: app/i18n.js brochure.office_*_addr"
+   ],
+   "prompt": "One image shared by every brochure (page 4, \"Global vision, local presence\"), rendered by tools/brochure-images/company-map.py, not generated: Touchstone's four offices on an exact dot-matrix map of Asia-Pacific in Mercator projection - Taoyuan headquarters (gold ring), Hong Kong, Petaling Jaya and Ho Chi Minh City, joined to headquarters by fine gold arcs; land as olive-to-ochre dots warming around each office, black ground; no text."
+  }
+ ],
+ "product_set_rule": "One product, one set: every photo belongs to exactly one product (key \"product\") and no photo is shown by two products, even in the same family or when they are applied the same way; products that look alike are told apart by their own data sheet: substrate, application area, tools, colour and finish. Family or shared sets are retired. tools/gen-brochure-images.py refuses to write a manifest in which one image serves two products.",
+ "applicator_rule": "Each photo shows a trained applicator doing one real step of the product's method from its data sheet, with the tools and equipment it names, at the kind of jobsite listed under its applications, so a reader understands how the product is applied. The applicator wears the PPE the data sheet asks for (long sleeves, chemical-resistant gloves, safety glasses or goggles; a respirator for solvent- or isocyanate-containing products) and is anonymous: face out of frame, turned away or covered by PPE. Hands, tool and material are sharp.",
+ "scene_rule": "The three photos of a set show three different steps, so together they read as the method: cover = the main application step (the product going on); p2 = the preparation or mixing step (substrate preparation, primer, stirring or mixing the components, loading the pump); p3 = a further step or detail (second coat, detailing corners and upstands, back-rolling, finishing, the result as the applicator completes it)."
 }

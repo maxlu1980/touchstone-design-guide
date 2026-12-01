@@ -48,7 +48,8 @@ def main():
         open(os.path.join(gen.OUT_DIR, match + ".webp"), "wb").write(webp)
         prov["images"][match] = {"id": match, "family": it["family"], "product": it.get("product"), "slot": it["slot"],
                                  "provider": source, "model": model, "date": datetime.date.today().isoformat(),
-                                 "px": list(size), "prompt": it["prompt"], "source_file": f}
+                                 "px": list(size), "prompt": gen.full_prompt(cfg, it), "references": it.get("references", []),
+                                 "tds": it.get("tds", []), "source_file": f}
         os.remove(os.path.join(INCOMING, f))
         print("  ✓ %-18s ← %s  %dx%d  %d KB" % (match, f, size[0], size[1], len(webp) // 1024))
         done += 1

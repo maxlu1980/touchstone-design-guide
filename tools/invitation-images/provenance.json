@@ -76,6 +76,85 @@
     "Taiwan opening ribbon custom — ribbon with silk flower balls (剪綵彩球) used for store openings, exhibitions and launches: https://tw.bid.yahoo.com/item/100089121905/index.md"
    ],
    "source_file": "invite-opening.png"
+  },
+  "invite-anniversary": {
+   "id": "invite-anniversary",
+   "event": "anniversary",
+   "slot": "hero",
+   "style": "event",
+   "provider": "codex",
+   "model": "OpenAI Codex app image generation (made on the owner's account, imported by hand)",
+   "date": "2026-12-01",
+   "px": [
+    1800,
+    2700
+   ],
+   "prompt": "Create a photograph. A company anniversary gala before the guests arrive, in a hotel ballroom. In the middle third, one round table in sharp focus: black linen, white porcelain, crystal glasses, a low centrepiece of white flowers with thin gold accents and warm candle light; more tables fading into the dark room behind; a soft warm glow from the stage far behind, no screen content. Upper third: dark ballroom with small warm lights; lower third: dark table edge and folded napkin. No numbers, no balloons. Real event photograph, as the leading construction-chemicals companies' own event coverage in Asia shows such occasions (Sika, Mapei news and event pages listed in references): true-to-life venue, set-up, objects and scale, nothing imagined or stylised. Cinematic low-key editorial photography in the Touchstone imagery style: one clear focal subject in the middle third of the frame, the upper and lower thirds calm and darker so invitation text can sit over them, warm tungsten light with crisp gold accents (#ECB000), deep controlled shadows, restrained palette (black, graphite, warm wood, brushed metal, white linen) with gold as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. People appear only as anonymous participants: seen from behind, cropped at the chest or shown as hands, or softly out of focus — no recognisable faces, no posing, no stock-photo smiles. Absolutely no text, letters, numbers, logos, brand marks, signage, banners with words or screens with content anywhere; every product container plain and unlabeled. Setting: Taiwan or Southeast Asia. Portrait 2:3 (1024x1536).",
+   "references": [
+    "Sika Philippines — 20th anniversary evening with Building Trust Awards: https://business.inquirer.net/?p=178617",
+    "SIKA — 125-year anniversary gala evening: https://www.sika.net/details/125-years-of-sika-gala-evening-brings-together-people-and-region/",
+    "Sika Philippines — 30th anniversary and Taguig plant ribbon cutting, 2024: https://propertyreport.ph/?p=35118"
+   ],
+   "source_file": "invite-anniversary.png"
+  },
+  "invite-dinner": {
+   "id": "invite-dinner",
+   "event": "dinner",
+   "slot": "hero",
+   "style": "event",
+   "provider": "codex",
+   "model": "OpenAI Codex app image generation (made on the owner's account, imported by hand)",
+   "date": "2026-12-01",
+   "px": [
+    1800,
+    2700
+   ],
+   "prompt": "Create a photograph. A partner appreciation dinner at a Chinese banquet restaurant (year-end dinner). In the middle third, a round banquet table with a glass lazy Susan, shared dishes in white porcelain, tea cups, chopsticks on rests; several hands raising glasses for a toast at the table centre, the guests out of frame or softly out of focus, no faces. Warm pendant lights, dark wood panelling. Upper third: dark ceiling with warm pendant lamps; lower third: dark tablecloth edge. Real event photograph, as the leading construction-chemicals companies' own event coverage in Asia shows such occasions (Sika, Mapei news and event pages listed in references): true-to-life venue, set-up, objects and scale, nothing imagined or stylised. Cinematic low-key editorial photography in the Touchstone imagery style: one clear focal subject in the middle third of the frame, the upper and lower thirds calm and darker so invitation text can sit over them, warm tungsten light with crisp gold accents (#ECB000), deep controlled shadows, restrained palette (black, graphite, warm wood, brushed metal, white linen) with gold as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. People appear only as anonymous participants: seen from behind, cropped at the chest or shown as hands, or softly out of focus — no recognisable faces, no posing, no stock-photo smiles. Absolutely no text, letters, numbers, logos, brand marks, signage, banners with words or screens with content anywhere; every product container plain and unlabeled. Setting: Taiwan or Southeast Asia. Portrait 2:3 (1024x1536).",
+   "references": [
+    "Mapei Far East — company dinner at a seafood restaurant, 2024: https://www.mapei.com/sg/en/news-and-events/event-detail/2024/02/27/mfe-company-dinner-2024",
+    "Mapei — Building Line Customer Appreciation Night, 2024: https://mapei.com/sg/en/news-and-events/event-detail/2024/12/13/a-night-to-celebrate-partnerships--mapei-building-line-customer-appreciation-night",
+    "Mapei Vietnam — Year End Party 2019: https://www.mapei.com/vn/vi/tin-tuc-va-su-kien?page=3"
+   ],
+   "source_file": "invite-dinner.png"
+  },
+  "invite-summit": {
+   "id": "invite-summit",
+   "event": "summit",
+   "slot": "hero",
+   "style": "event",
+   "provider": "codex",
+   "model": "OpenAI Codex app image generation (made on the owner's account, imported by hand)",
+   "date": "2026-12-01",
+   "px": [
+    1800,
+    2700
+   ],
+   "prompt": "Create a photograph. Annual distributor meeting in a hotel ballroom, seen from the back of the room. In the middle third, a low stage with a lectern and a warm wash of stage light on an empty, unlit screen; round tables with white linen in between, each with water glasses and closed plain black folders; partners seated, seen from behind as soft silhouettes. Upper third: dark ballroom ceiling with small warm downlights; lower third: the nearest table edge and folders in soft focus. Real event photograph, as the leading construction-chemicals companies' own event coverage in Asia shows such occasions (Sika, Mapei news and event pages listed in references): true-to-life venue, set-up, objects and scale, nothing imagined or stylised. Cinematic low-key editorial photography in the Touchstone imagery style: one clear focal subject in the middle third of the frame, the upper and lower thirds calm and darker so invitation text can sit over them, warm tungsten light with crisp gold accents (#ECB000), deep controlled shadows, restrained palette (black, graphite, warm wood, brushed metal, white linen) with gold as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. People appear only as anonymous participants: seen from behind, cropped at the chest or shown as hands, or softly out of focus — no recognisable faces, no posing, no stock-photo smiles. Absolutely no text, letters, numbers, logos, brand marks, signage, banners with words or screens with content anywhere; every product container plain and unlabeled. Setting: Taiwan or Southeast Asia. Portrait 2:3 (1024x1536).",
+   "references": [
+    "Mapei Vietnam — workshop with its distributor and retailer for architects, contractors and retail partners, 2024: https://mapei.com/vn/en-vn/news-and-events/event-detail/2024/05/14/workshop---mapei's-tiling-and-waterproofing-solutions--perfect-for-every-project",
+    "Sika Singapore — Customer Appreciation Celebration (dinner, stage, performances), 2026: https://sgp.sika.com/en/about-us/news/2026/sika-singapore-customer-appreciation-celebration.html",
+    "Sika Hong Kong — Customer Day with real material exhibits and side-by-side system comparisons: https://hkg.sika.com/en/about-us/sikahknews/sika-hong-kong-customer-day--unlocking-the-future-of-highperform.html"
+   ],
+   "source_file": "invite-summit.png"
+  },
+  "invite-training": {
+   "id": "invite-training",
+   "event": "training",
+   "slot": "hero",
+   "style": "event",
+   "provider": "codex",
+   "model": "OpenAI Codex app image generation (made on the owner's account, imported by hand)",
+   "date": "2026-12-01",
+   "px": [
+    1800,
+    2700
+   ],
+   "prompt": "Create a photograph. Hands-on applicator training in a training bay. In the middle third, a real mock-up of a concrete floor-to-wall corner about one metre wide on a low platform; a trainee's nitrile-gloved hand rolls a grey liquid-applied waterproofing membrane onto the primed concrete with a short-nap roller, the corner already reinforced with fleece; an instructor's gloved hand points at the wet edge. Beside the mock-up: an open plain unlabeled pail, a paddle mixer and a wet-film thickness gauge. Raking warm work light, other mock-ups softly out of focus. Upper third: dark workshop wall; lower third: concrete floor. Real event photograph, as the leading construction-chemicals companies' own event coverage in Asia shows such occasions (Sika, Mapei news and event pages listed in references): true-to-life venue, set-up, objects and scale, nothing imagined or stylised. Cinematic low-key editorial photography in the Touchstone imagery style: one clear focal subject in the middle third of the frame, the upper and lower thirds calm and darker so invitation text can sit over them, warm tungsten light with crisp gold accents (#ECB000), deep controlled shadows, restrained palette (black, graphite, warm wood, brushed metal, white linen) with gold as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. People appear only as anonymous participants: seen from behind, cropped at the chest or shown as hands, or softly out of focus — no recognisable faces, no posing, no stock-photo smiles. Absolutely no text, letters, numbers, logos, brand marks, signage, banners with words or screens with content anywhere; every product container plain and unlabeled. Setting: Taiwan or Southeast Asia. Portrait 2:3 (1024x1536).",
+   "references": [
+    "Mapei Far East — applicator training: theory and hands-on application of liquid-applied membranes, 2024: https://mapei.com/sg/en/news-and-events/event-detail/2024/03/22/waterproofing-training",
+    "Mapei Singapore — live demonstration and hands-on trial of waterproofing products for applicators, 2022: https://www.mapei.com/sg/en/news-and-events/event-detail/2022/07/22/mapei---waterproofing-training"
+   ],
+   "source_file": "invite-training.png"
   }
  }
 }
