@@ -313,6 +313,12 @@
     "file_search": "Search files",
     "sec_title": "Section {n} title",
     "sec_text": "Section {n} text",
+    "display_lang": "Display & language",
+    "appearance": "Appearance",
+    "theme_auto": "Auto",
+    "theme_light": "Light",
+    "theme_dark": "Dark",
+    "theme_hay": "dark mode light mode night theme display",
     "tn": {
       "t_brochure": "Brochure",
       "t_specsheet": "TDS",

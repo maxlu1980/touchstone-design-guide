@@ -313,6 +313,12 @@
     "file_search": "Tìm tệp",
     "sec_title": "Tiêu đề phần {n}",
     "sec_text": "Nội dung phần {n}",
+    "display_lang": "Hiển thị và ngôn ngữ",
+    "appearance": "Giao diện",
+    "theme_auto": "Tự động",
+    "theme_light": "Sáng",
+    "theme_dark": "Tối",
+    "theme_hay": "chế độ tối chế độ sáng chủ đề hiển thị",
     "tn": {
       "t_brochure": "Brochure",
       "t_specsheet": "TDS",

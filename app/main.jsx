@@ -38,6 +38,32 @@ function App() {
   }, [lang]);
   const t = window.TS_I18N[lang] || window.TS_I18N.en;
 
+  // Appearance: Auto (follows the device), Light or Dark — remembered.
+  // The <head> script applies it before the first paint; this keeps it
+  // current when the choice or the device setting changes.
+  const [theme, setTheme] = ms_uS(() => {
+    let v = null;
+    try { v = localStorage.getItem("ts.theme"); } catch (e) {}
+    return v === "light" || v === "dark" ? v : "auto";
+  });
+  ms_uE(() => {
+    let mq = null;
+    try { mq = window.matchMedia("(prefers-color-scheme: dark)"); } catch (e) {}
+    const apply = () => {
+      const dark = theme === "dark" || (theme === "auto" && !!(mq && mq.matches));
+      const root = document.documentElement;
+      root.setAttribute("data-theme", dark ? "dark" : "light");
+      root.setAttribute("data-theme-pref", theme);
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute("content", dark ? "#13110C" : "#FAF8F2");
+    };
+    apply();
+    try { if (theme === "auto") localStorage.removeItem("ts.theme"); else localStorage.setItem("ts.theme", theme); } catch (e) {}
+    if (theme !== "auto" || !mq) return undefined;
+    if (mq.addEventListener) mq.addEventListener("change", apply); else mq.addListener(apply);
+    return () => { if (mq.removeEventListener) mq.removeEventListener("change", apply); else mq.removeListener(apply); };
+  }, [theme]);
+
   // Route — the first hash segment. "#templates/<template>/<product>" is a
   // deep link (e.g. #templates/tds/UT-230) that the Templates section applies.
   const VALID_ROUTES = ["home", "logo", "color", "type", "imagery", "templates", "downloads", "guidelines"];
@@ -182,7 +208,7 @@ function App() {
             <span className="topbar__search-l">{U.search || "Search"}</span>
             <kbd className="topbar__kbd" aria-hidden="true">/</kbd>
           </button>
-          <LangSwitcher lang={lang} setLang={setLang} />
+          <LangSwitcher lang={lang} setLang={setLang} theme={theme} setTheme={setTheme} />
         </div>
       </header>
 
@@ -254,32 +280,46 @@ function App() {
         ))}
       </nav>
 
-      <UX.Search open={searchOpen} onClose={() => setSearchOpen(false)} t={t} lang={lang} setLang={setLang} go={go} />
+      <UX.Search open={searchOpen} onClose={() => setSearchOpen(false)} t={t} lang={lang} setLang={setLang} go={go} setTheme={setTheme} />
     </div>
   );
 }
 
-function LangSwitcher({ lang, setLang }) {
+// Display and language: appearance (Auto / Light / Dark) and interface
+// language in one place, as Apple, Samsung and Tesla group them in Settings.
+function LangSwitcher({ lang, setLang, theme, setTheme }) {
   const [open, setOpen] = ms_uS(false);
   const ref = ms_uR(null);
   useDismiss(open, () => setOpen(false), ref);
   const cur = window.TS_I18N[lang] || window.TS_I18N.en;
+  const U = (cur.ui && cur.ui.ux) || {};
+  const UX = window.TsUX;
+  const BCP = { en: "en", zh: "zh-Hant-TW", ja: "ja", vi: "vi", ms: "ms" };
+  const looks = [["auto", "auto"], ["light", "sun"], ["dark", "moon"]].map(([v, icon]) => ({ value: v, icon, label: U["theme_" + v] || v }));
   return (
     <div className="lang" ref={ref}>
       <button type="button" className="lang__btn" onClick={() => setOpen((o) => !o)} aria-haspopup="true" aria-expanded={open}>
-        <span className="sr-only">{(cur.ui && cur.ui.ux && cur.ui.ux.language) || "Language"}: </span>
+        <span className="sr-only">{U.display_lang || "Display & language"}: </span>
+        <UX.Icon name={theme === "dark" ? "moon" : theme === "light" ? "sun" : "auto"} size={16} />
         <span className="lang__code">{cur.code}</span>{" "}
         <span className="lang__label">{cur.label}</span>
         <svg width="10" height="6" viewBox="0 0 10 6" aria-hidden="true" focusable="false"><path d="M1 1 L5 5 L9 1" fill="none" stroke="currentColor" strokeWidth="1.4" /></svg>
       </button>
       {open && (
         <div className="lang__menu">
-          {Object.keys(window.TS_I18N).map((k) => (
-            <button key={k} lang={{ en: "en", zh: "zh-Hant-TW", ja: "ja", vi: "vi", ms: "ms" }[k]} className={"lang__opt" + (lang === k ? " is-on" : "")} aria-pressed={lang === k} onClick={() => { setLang(k); setOpen(false); }}>
-              <span className="lang__code">{window.TS_I18N[k].code}</span>{" "}
-              <span className="lang__label">{window.TS_I18N[k].label}</span>
-            </button>
-          ))}
+          <div className="lang__sec">
+            <span className="ts-eyebrow lang__h" aria-hidden="true">{U.appearance || "Appearance"}</span>
+            <UX.Segmented kind="radio" className="lang__looks" label={U.appearance || "Appearance"} value={theme} onChange={setTheme} options={looks} />
+          </div>
+          <div className="lang__sec" role="group" aria-label={U.language || "Language"}>
+            <span className="ts-eyebrow lang__h" aria-hidden="true">{U.language || "Language"}</span>
+            {Object.keys(window.TS_I18N).map((k) => (
+              <button type="button" key={k} lang={BCP[k]} className={"lang__opt" + (lang === k ? " is-on" : "")} aria-pressed={lang === k} onClick={() => { setLang(k); setOpen(false); }}>
+                <span className="lang__code">{window.TS_I18N[k].code}</span>{" "}
+                <span className="lang__label">{window.TS_I18N[k].label}</span>
+              </button>
+            ))}
+          </div>
         </div>
       )}
     </div>

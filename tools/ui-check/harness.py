@@ -48,9 +48,14 @@ def session(site=SITE):
         class S:
             base = "http://127.0.0.1:%d/" % port
 
-            def page(self, vp="desktop", lang="en"):
-                ctx = browser.new_context(**VIEWPORTS[vp])
+            def page(self, vp="desktop", lang="en", theme=None):
+                """theme: None = device light, "dark-os" = device dark with Auto, "dark" / "light" = chosen in the guide."""
+                opts = dict(VIEWPORTS[vp])
+                if theme == "dark-os": opts["color_scheme"] = "dark"
+                ctx = browser.new_context(**opts)
                 ctx.add_init_script("try{localStorage.setItem('ts.lang','%s')}catch(e){}" % lang)
+                if theme in ("dark", "light"):
+                    ctx.add_init_script("try{localStorage.setItem('ts.theme','%s')}catch(e){}" % theme)
                 pg = ctx.new_page(); pg.errors = []
                 pg.on("pageerror", lambda e: pg.errors.append(str(e)[:300]))
                 # .image-slots.state.json exists only in the Template artifact: its 404 is expected here.

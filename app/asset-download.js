@@ -21,14 +21,21 @@
     ["Dark Ochre (PANTONE 1395 C)", "#B47C01"],
     ["Touchstone Olive (PANTONE Black 4 C)", "#3E2D01"],
   ];
+  // Read inside a light island (.ts-light): the palette files always carry
+  // the brand values, also when the guide is shown in the dark appearance.
   function scales() {
-    const cs = getComputedStyle(document.documentElement);
+    const el = document.createElement("div");
+    el.className = "ts-light"; el.hidden = true;
+    document.body.appendChild(el);
+    const cs = getComputedStyle(el);
     const pick = (prefix, keys) => keys.map((k) => [prefix + " " + k, cs.getPropertyValue("--ts-" + prefix.toLowerCase() + "-" + k).trim()]).filter((x) => /^#[0-9a-f]{6}$/i.test(x[1]));
-    return [
+    const out = [
       ["Gold scale", pick("Gold", ["100", "200", "300", "400", "500", "600", "700", "800"])],
       ["Olive scale", pick("Olive", ["100", "200", "300", "400", "500", "600", "700", "800", "900"])],
       ["Neutral scale", pick("Gray", ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900"])],
     ];
+    el.remove();
+    return out;
   }
   const rgb = (hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16));
 

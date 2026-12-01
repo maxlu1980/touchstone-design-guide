@@ -3480,3 +3480,39 @@ html[data-ui-lang="zh"] .hero__title span { word-break: keep-all; overflow-wrap:
   .ux-seg__b, .tmpl-pick { min-height: 48px; }
 }
 @media print { .tabbar, .subnav, .tmpl-fab, .ts-skip, .pager, .ux-scrim { display: none !important; } }
+
+/* ════════════════════════════════════════════════════════════════════
+   M6 · Dark appearance — component adjustments.
+   The colour tokens for dark mode are generated into app/theme.css by
+   tools/build-theme.py; artwork and specimens stay light there. These rules
+   cover the few places where a fill and its text must not both flip.
+   ════════════════════════════════════════════════════════════════════ */
+/* Selected states: the brand gold, with dark text. */
+html[data-theme="dark"] :is(.chip.is-on, .tmpl-pick.is-on, .tmpl-pick.is-on:hover, .ux-seg__b.is-on) {
+  background: var(--ts-gold-500); border-color: var(--ts-gold-500); color: #13110C;
+}
+/* Text on gold fills stays dark. */
+html[data-theme="dark"] :is(.ts-btn--gold, .ts-btn--gold:hover, .ts-btn--gold-sm, .dlc__btn:hover, .bl-ctl__preset.is-on,
+  .ss-step__num, .ss-pcard.is-on .ss-pcard__glyph, .ss-mcard.is-on .ss-mcard__code, .ss-imghover__btn--gold) { color: #13110C; }
+/* The monogram on a dark header: the brand's white version for dark backgrounds. */
+html[data-theme="dark"] .topbar__brand img { filter: brightness(0) invert(1); }
+/* Raised surfaces read as raised: sheets and menus are lighter than the page. */
+html[data-theme="dark"] .ux-scrim { background: rgba(0, 0, 0, 0.62); }
+html[data-theme="dark"] .ux-sheet { background: var(--ts-white); }
+html[data-theme="dark"] .lang__menu { background: var(--ts-white); border-color: var(--ts-gray-300); }
+html[data-theme="dark"] .tsx-toast { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14), 0 8px 28px rgba(0, 0, 0, 0.6); }
+html[data-theme="dark"] .tabbar { box-shadow: none; }
+html[data-theme="dark"] .br-edbar__fit li.is-over { color: #FF8F80; }
+html[data-theme="dark"] .br-edbar__fit li.is-over::before { color: #FF8F80; }
+
+/* Display & language menu */
+.lang__btn .ux-icon { color: var(--ts-gold-800); }
+.lang__menu { min-width: 248px; padding: 6px 0; }
+.lang__sec { padding: 8px 0; }
+.lang__sec + .lang__sec { border-top: 1px solid var(--ts-gray-200); }
+.lang__h { display: block; padding: 4px 14px 8px; }
+.lang__looks { margin: 0 12px 4px; }
+.lang__looks .ux-seg__b { display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 10px; }
+/* In the menu the language names are always shown (the button keeps the short code on phones). */
+.lang__menu .lang__opt .lang__label { display: inline; }
+.lang__menu .lang__opt .lang__code { min-width: 34px; }

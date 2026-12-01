@@ -89,7 +89,9 @@ tokens (square corners, the five Pantone colours, Georgia + Helvetica Neue):
 | [Samsung — One UI design principles](https://developer.samsung.com/one-ui/overview.html) and [basic layout](https://developer.samsung.com/one-ui/layout/basic.html) | Focus on the task at hand; short journeys | Home "Start here" tasks; search results that open the document itself; deep links |
 | | Interact naturally: viewing area above, interaction area below, controls within reach | Tab bar and the Export button at the bottom on phones and tablets; sheets rise from the bottom on phones |
 | | Make things responsive | Preview \| Edit on small screens, preview and editor side by side from 1280 px |
-| [Tesla — Owner's Manual, Touchscreen](https://www.tesla.com/ownersmanual/model3/en_sg/GUID-518C51C1-E9AC-4A68-AE12-07F4FF8C881E.html) | Search for any setting and act directly from the result; persistent bottom bar for the most-used destinations | Universal search finds products, templates, sections, files and languages, and runs the result (opens the TDS for a product, downloads a file, switches language) |
+| | Be visibly comfortable (dark mode to reduce eye fatigue and glare) | Dark appearance for the whole interface; documents stay as printed |
+| [Tesla — Owner's Manual, Touchscreen](https://www.tesla.com/ownersmanual/model3/en_sg/GUID-518C51C1-E9AC-4A68-AE12-07F4FF8C881E.html) | Search for any setting and act directly from the result; persistent bottom bar for the most-used destinations | Universal search finds products, templates, sections, files, languages and the appearance, and runs the result (opens the TDS for a product, downloads a file, switches language or appearance) |
+| | Display › Appearance: Dark, Light or Auto | The same three choices, grouped with the language in one "Display & language" menu |
 
 **Navigation.** Below 1200 px a five-tab bar (Home · Brand · Templates · Assets ·
 Rules) replaces the top navigation. The four brand chapters share the Brand
@@ -110,6 +112,33 @@ directly, e.g. `#templates/tds/UT-230`, `#templates/brochure/EP-3041`,
 `social`, `invitation`). Search matching ignores case, accents and hyphens
 (`ut230` finds UT-230); a query may name a document and a product together
 (`label ut501`).
+
+**Appearance (dark mode).** The header's display button (moon / sun / half
+circle and the language code) opens "Display & language": Appearance Auto ·
+Light · Dark, then the interface language. Auto follows the device and is the
+default; a choice is remembered (`ts.theme`). Search finds it too ("dark",
+「深色」). A script in `<head>` applies it before the first paint, so there is
+no flash of the wrong appearance.
+
+- `tools/build-theme.py` generates `app/theme.css` from
+  `assets/touchstone-tokens.css` (the brand tokens themselves never change):
+  on `<html data-theme="dark">` the neutral and olive scales are mirrored, the
+  gold tints become dark gold washes and the small gold accent text becomes a
+  light gold; Gold 300–600 keep their Pantone values. It prints the contrast of
+  the main text pairs (all ≥ 5.9:1) and refuses a palette below 4.5:1.
+- **Light islands** keep every token at its light value: template pages
+  (`.tp`), the export stage, logo and colour specimens, the hero photograph,
+  the footer and a few brand surfaces. Documents, exports, palette files and
+  the Color page's values are therefore identical in both appearances;
+  `tools/ui-check` proves it by exporting in Light and in Dark and comparing
+  the pixels (PNG, rendered PDF pages) and the bytes (HTML, ASE, GPL).
+- A new artwork container must be added to `ISLANDS` in
+  `tools/build-theme.py`; a fill whose text must not flip (gold buttons,
+  selected states) gets a rule in the "M6 · Dark appearance" block of
+  `app/styles.css`. Then run `python3 tools/build-theme.py .`.
+- On a dark header the monogram is shown in the brand's white version for dark
+  backgrounds (Logo & Marks, 03). Exported and printed files are new documents
+  without `data-theme`, so they are always light.
 
 **Rules for future changes**
 
@@ -137,11 +166,16 @@ python3 tools/ui-check/check.py --exports  # also every template × every format
 - **Layout** — every section and template at eleven screen sizes (320 px to
   1920 px, portrait and landscape) in five languages: no horizontal overflow,
   navigation on one line, no clipped tab label.
+- **Appearance** — Auto follows the device (before the app starts, and when
+  the device changes), Light / Dark apply at once and survive a reload, search
+  changes it, the Color page shows brand values; with `--exports`, every kind
+  of export and both palette files are identical in Light and Dark.
 - **Flows** — search, product picker, Preview / Edit, export from the Edit
   view, tab memory, keyboard-only operation, deep links, on phone, tablet and
   desktop.
-- **Accessibility** — axe-core, WCAG 2.2 A/AA and best practice, including the
-  open sheets (artwork is excluded: it keeps print values).
+- **Accessibility** — axe-core, WCAG 2.2 A/AA and best practice, in Light and
+  in Dark, including the open sheets (artwork is excluded: it keeps print
+  values).
 - **Exports** — each file arrives, is named to `CLAUDE.md`, and PDFs have the
   expected page count.
 
@@ -150,12 +184,13 @@ python3 tools/ui-check/check.py --exports  # also every template × every format
 Run once after changing any `app/*.jsx`, `app/*.js` or CSS file:
 
 ```bash
-node tools/build.mjs          # compiles app/*.jsx → app/dist, versions URLs
-python3 tools/build-lib.py .  # only when files in assets/ change
+node tools/build.mjs            # compiles app/*.jsx → app/dist, versions URLs
+python3 tools/build-lib.py .    # only when files in assets/ change
+python3 tools/build-theme.py .  # only when the tokens or the dark palette change
 ```
 
-The *Build check* GitHub workflow fails if the committed `app/dist` or the
-versioned URLs in the HTML are out of date.
+The *Build check* GitHub workflow fails if the committed `app/dist`, the
+versioned URLs in the HTML or `app/theme.css` are out of date.
 
 Interface labels live in `tools/ui/<lang>.json`; after editing them run
 `python3 tools/build-ui.py tools .` (writes `app/i18n-ui.js` and patches

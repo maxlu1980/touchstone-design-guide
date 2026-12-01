@@ -8,9 +8,20 @@ const TS = {
   paper: "#FAF8F2", white: "#FFFFFF"
 };
 
-const GOLD_SCALE = ["100", "200", "300", "400", "500", "600", "700", "800"].map((k) => ({ k, v: getComputedStyle(document.documentElement).getPropertyValue(`--ts-gold-${k}`).trim() }));
-const BROWN_SCALE = ["100", "200", "300", "400", "500", "600", "700", "800", "900"].map((k) => ({ k, v: getComputedStyle(document.documentElement).getPropertyValue(`--ts-olive-${k}`).trim() }));
-const GRAY_SCALE = ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900"].map((k) => ({ k, v: getComputedStyle(document.documentElement).getPropertyValue(`--ts-gray-${k}`).trim() }));
+// Brand values are read inside a light island (.ts-light), so the Color page
+// shows the true brand values in the dark appearance too.
+const brandScale = (prefix, keys) => {
+  const el = document.createElement("div");
+  el.className = "ts-light"; el.hidden = true;
+  (document.body || document.documentElement).appendChild(el);
+  const cs = getComputedStyle(el);
+  const out = keys.map((k) => ({ k, v: cs.getPropertyValue(`--ts-${prefix}-${k}`).trim() }));
+  el.remove();
+  return out;
+};
+const GOLD_SCALE = brandScale("gold", ["100", "200", "300", "400", "500", "600", "700", "800"]);
+const BROWN_SCALE = brandScale("olive", ["100", "200", "300", "400", "500", "600", "700", "800", "900"]);
+const GRAY_SCALE = brandScale("gray", ["50", "100", "200", "300", "400", "500", "600", "700", "800", "900"]);
 
 // Per-template editor schemas — only show fields that actually appear on the artwork.
 const FIELD_SCHEMAS = {
@@ -470,8 +481,9 @@ function exportStem(active, f, lang, el) {
       const fmt = (window.IS_FORMATS || []).find((x) => x.id === ds.format);
       const ev = (window.IS_EVENTS || []).find((x) => x.id === ds.event);
       name = `Invitation-${ev ? safe(ev.label) : "Event"}-${fmt ? safe(fmt.label) : "Format"}-${mcode}`;
-      if (fmt && fmt.group === "PRINT") { media = "Card"; }
-      else if (fmt && fmt.id === "banner") { media = "Email"; }
+      // Printed and social invitations: media "Invitation" (CLAUDE.md); the
+      // e-mail banner is an e-mail deliverable: media "Email".
+      if (fmt && fmt.id === "banner") { media = "Email"; }
     }
     return E.stem({ code, printType, lang: L, media, audience: meta.audience, name });
   }

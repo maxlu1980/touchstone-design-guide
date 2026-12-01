@@ -313,6 +313,12 @@
     "file_search": "Cari fail",
     "sec_title": "Tajuk bahagian {n}",
     "sec_text": "Teks bahagian {n}",
+    "display_lang": "Paparan dan bahasa",
+    "appearance": "Penampilan",
+    "theme_auto": "Automatik",
+    "theme_light": "Cerah",
+    "theme_dark": "Gelap",
+    "theme_hay": "mod gelap mod cerah tema paparan",
     "tn": {
       "t_brochure": "Brosur",
       "t_specsheet": "TDS",

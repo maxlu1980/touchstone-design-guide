@@ -8,10 +8,10 @@ FORMATS = {"t_brochure": ["PDF", "HTML"], "t_specsheet": ["PDF", "DOCX", "HTML"]
 h = lambda pg: pg.evaluate("location.hash")
 
 
-def touch(S, R, vp="phone", lang="en"):
+def touch(S, R, vp="phone", lang="en", theme=None):
     """Phone or tablet (below 1200 px): tab bar, sheets, Preview / Edit, Export button."""
-    T = "%s %s: " % (vp, lang)
-    pg = S.page(vp, lang); S.open(pg, "home")
+    T = "%s %s%s: " % (vp, lang, " " + theme if theme else "")
+    pg = S.page(vp, lang, theme); S.open(pg, "home")
     pg.click(".topbar__search"); pg.wait_for_selector(".ux-sheet--search"); pg.wait_for_timeout(300)
     R.check(T + "search field is focused", pg.evaluate("document.activeElement.classList.contains('ux-search__in')"))
     pg.fill(".ux-search__in", "ut230"); pg.wait_for_timeout(250)
@@ -79,10 +79,10 @@ def touch(S, R, vp="phone", lang="en"):
     pg.context.close()
 
 
-def desktop(S, R):
+def desktop(S, R, theme=None):
     """Computer (1200 px and wider): keyboard, top navigation, side-by-side editing."""
-    T = "desktop: "
-    pg = S.page("desktop", "en"); S.open(pg, "home")
+    T = "desktop%s: " % (" " + theme if theme else "")
+    pg = S.page("desktop", "en", theme); S.open(pg, "home")
     pg.keyboard.press("Tab")
     R.check(T + "first Tab stop is the skip link", pg.evaluate("document.activeElement.className") == "ts-skip")
     pg.keyboard.press("Enter"); pg.wait_for_timeout(200)

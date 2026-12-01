@@ -19,16 +19,16 @@ def find_axe():
     return None
 
 
-def run(S, R, viewports=("phone", "tablet", "desktop")):
+def run(S, R, viewports=("phone", "tablet", "desktop"), theme=None):
     path = find_axe()
     if not path:
         print("a11y: axe-core not installed — skipped (npm install --no-save axe-core)"); return False
     axe = open(path, encoding="utf8").read()
     def scan(pg, label):
         pg.evaluate(axe); v = pg.evaluate(RUN, EXCLUDE)
-        R.check("a11y " + label, not v, v)
+        R.check("a11y " + (theme + " " if theme else "") + label, not v, v)
     for vp in viewports:
-        pg = S.page(vp, "en")
+        pg = S.page(vp, "en", theme)
         for r in PAGES:
             S.open(pg, r, 900); scan(pg, vp + " " + r)
         S.open(pg, "home", 600)

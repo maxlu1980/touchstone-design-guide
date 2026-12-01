@@ -83,11 +83,17 @@
     chevron: "M6.5 9.5 12 15l5.5-5.5",
     check: "M5 12.5 10 17.5 19 7.5",
     tag: "M4.5 4.5h7.2l8 8-7.2 7.2-8-8zM8.6 8.6h.01",
+    sun: "M12 8.2a3.8 3.8 0 1 0 0 7.6 3.8 3.8 0 0 0 0-7.6zM12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6",
+    moon: "M19.5 14.6A7.6 7.6 0 0 1 9.4 4.5a7.6 7.6 0 1 0 10.1 10.1z",
+    auto: ["M12 4.5a7.5 7.5 0 1 0 0 15 7.5 7.5 0 0 0 0-15z", { d: "M12 4.5a7.5 7.5 0 0 1 0 15z", fill: true }],
   };
-  const Icon = ({ name, size = 22 }) => (
-    <svg className="ux-icon" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
-      <path d={PATHS[name] || ""} />
-    </svg>);
+  const Icon = ({ name, size = 22 }) => {
+    const P = PATHS[name] || "";
+    return (
+      <svg className="ux-icon" width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
+        {(Array.isArray(P) ? P : [P]).map((p, i) => typeof p === "string" ? <path key={i} d={p} /> : <path key={i} d={p.d} fill="currentColor" stroke="none" />)}
+      </svg>);
+  };
 
   /* ── Sheet ───────────────────────────────────────────────────────────── */
   const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -149,7 +155,9 @@
   }
 
   /* ── Segmented control ───────────────────────────────────────────────── */
-  function Segmented({ value, onChange, options, label, nav, className }) {
+  // kind: "tabs" (switches a view), "radio" (a setting), or nav (links).
+  function Segmented({ value, onChange, options, label, nav, kind, className }) {
+    const mode = nav ? "nav" : kind === "radio" ? "radio" : "tabs";
     const ref = useRef(null);
     const onKey = (e) => {
       if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
@@ -161,13 +169,16 @@
     };
     const Tag = nav ? "nav" : "div";
     return (
-      <Tag ref={ref} className={"ux-seg" + (className ? " " + className : "")} role={nav ? undefined : "tablist"} aria-label={label} onKeyDown={nav ? undefined : onKey}>
+      <Tag ref={ref} className={"ux-seg" + (className ? " " + className : "")} role={mode === "nav" ? undefined : mode === "radio" ? "radiogroup" : "tablist"} aria-label={label} onKeyDown={nav ? undefined : onKey}>
         {options.map((o) => {
           const on = o.value === value;
           return (
             <button key={o.value} type="button" data-v={o.value} className={"ux-seg__b" + (on ? " is-on" : "")}
-              role={nav ? undefined : "tab"} aria-selected={nav ? undefined : on} aria-current={nav && on ? "page" : undefined}
-              tabIndex={nav || on ? 0 : -1} onClick={() => onChange(o.value)}>{o.label}</button>);
+              role={mode === "nav" ? undefined : mode === "radio" ? "radio" : "tab"}
+              aria-selected={mode === "tabs" ? on : undefined} aria-checked={mode === "radio" ? on : undefined} aria-current={mode === "nav" && on ? "page" : undefined}
+              tabIndex={nav || on ? 0 : -1} onClick={() => onChange(o.value)}>
+              {o.icon && <Icon name={o.icon} size={16} />}{o.label}
+            </button>);
         })}
       </Tag>);
   }
@@ -232,6 +243,7 @@
   };
   const TEMPLATE_IDS = ["t_brochure", "t_specsheet", "t_letterhead", "t_businesscard", "t_label20", "t_studio", "t_invitation"];
   const PRODUCT_TEMPLATES = ["t_specsheet", "t_brochure", "t_label20"];
+  const THEMES = ["auto", "light", "dark"];
   const SECTION_IDS = ["home", "logo", "color", "type", "imagery", "templates", "downloads", "guidelines"];
   const hasLabel = (id) => { try { return typeof LABEL20_CODES !== "undefined" && LABEL20_CODES.indexOf(id) >= 0; } catch (e) { return false; } };
   const productText = (id, lang) => (window.TsProductText && window.TsProductText.get(id, lang)) || (window.TS_PRODUCT_BY_ID || {})[id] || {};
@@ -241,7 +253,7 @@
   const pushRecent = (id) => { try { const a = [id].concat(loadRecent().filter((x) => x !== id)).slice(0, 6); localStorage.setItem(RECENT_KEY, JSON.stringify(a)); } catch (e) {} };
 
   /* ── Universal search ────────────────────────────────────────────────── */
-  function buildIndex(t, lang, go, setLang) {
+  function buildIndex(t, lang, go, setLang, setTheme) {
     const en = (window.TS_I18N && window.TS_I18N.en) || t;
     const sections = SECTION_IDS.map((k) => ({ id: "s:" + k, title: t.nav[k], hay: en.nav[k], run: () => go(k) }));
     const tn = (t.ui && t.ui.ux && t.ui.ux.tn) || {}, tnEn = (en.ui && en.ui.ux && en.ui.ux.tn) || {};
@@ -258,16 +270,20 @@
       run: () => { if (window.TsAssets) window.TsAssets.download(a, null); },
     }));
     const langs = Object.keys(window.TS_I18N || {}).map((k) => ({ id: "l:" + k, title: window.TS_I18N[k].label, meta: window.TS_I18N[k].code, hay: k + " language", run: () => setLang(k) }));
-    return { sections, templates, products, files, langs };
+    // Appearance is a setting that search changes directly.
+    const U = ux(t), Ue = ux(en);
+    const looks = setTheme ? THEMES.map((v) => ({ id: "a:" + v, title: (U.appearance || "Appearance") + " · " + (U["theme_" + v] || v),
+      hay: [U.theme_hay, Ue.theme_hay, Ue["theme_" + v], v, "theme appearance mode"].filter(Boolean).join(" "), run: () => setTheme(v) })) : [];
+    return { sections, templates, products, files, langs, looks };
   }
-  function Search({ open, onClose, t, lang, setLang, go }) {
+  function Search({ open, onClose, t, lang, setLang, go, setTheme }) {
     const U = ux(t);
     const [q, setQ] = useState("");
     useEffect(() => { if (open) setQ(""); }, [open]);
-    const index = useMemo(() => buildIndex(t, lang, go, setLang), [t, lang]);
+    const index = useMemo(() => buildIndex(t, lang, go, setLang, setTheme), [t, lang]);
     const groups = useMemo(() => {
       if (!squash(q)) {
-        const all = [].concat(index.sections, index.templates, index.products, index.files, index.langs);
+        const all = [].concat(index.sections, index.templates, index.products, index.files, index.langs, index.looks);
         const rec = loadRecent().map((id) => all.find((x) => x.id === id)).filter(Boolean);
         return [
           { key: "recent", label: U.recent || "Recent", items: rec },
@@ -295,8 +311,9 @@
         mk("templates", U.grp_templates || "Templates", rank(index.templates, q, 7)),
         mk("sections", U.grp_sections || "Sections", rank(index.sections, q, 8)),
         mk("products", U.grp_products || "Products", prods),
-        mk("files", U.grp_files || "Files", rank(index.files, q, 8)),
+        mk("looks", U.appearance || "Appearance", rank(index.looks, q, 3)),
         mk("langs", U.grp_lang || "Interface language", rank(index.langs, q, 5)),
+        mk("files", U.grp_files || "Files", rank(index.files, q, 8)),
       ].map((g, n) => [g, n]).sort((a, b) => a[0].best - b[0].best || a[1] - b[1]).map((x) => x[0]);
       return [{ key: "create", label: U.grp_create || "Create", items: create.slice(0, 6) }].concat(rest);
     }, [index, q, open]);
@@ -359,6 +376,6 @@
       </React.Fragment>);
   }
 
-  window.TsUX = { useMedia, useCssHeight, ux, Icon, Sheet, Segmented, Search, Picker, fold, squash, score, productText, familyText, TEMPLATE_IDS };
+  window.TsUX = { useMedia, useCssHeight, ux, THEMES, Icon, Sheet, Segmented, Search, Picker, fold, squash, score, productText, familyText, TEMPLATE_IDS };
   window.TsNav = TsNav;
 })();

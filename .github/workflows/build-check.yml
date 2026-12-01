@@ -18,6 +18,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - name: Dark appearance stylesheet is up to date
+        run: python3 tools/build-theme.py . --check
       - run: node tools/build.mjs
       - name: Compiled scripts and versioned URLs are up to date
         run: git diff --exit-code -- app/dist index.html "Touchstone Design Guide.html" "Touchstone 20L Bucket Labels.html"

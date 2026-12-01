@@ -313,6 +313,12 @@
     "file_search": "搜尋檔案",
     "sec_title": "第 {n} 章節標題",
     "sec_text": "第 {n} 章節內文",
+    "display_lang": "顯示與語言",
+    "appearance": "外觀",
+    "theme_auto": "自動",
+    "theme_light": "淺色",
+    "theme_dark": "深色",
+    "theme_hay": "深色模式 淺色模式 夜間模式 主題 顯示",
     "tn": {
       "t_brochure": "型錄",
       "t_specsheet": "TDS",
