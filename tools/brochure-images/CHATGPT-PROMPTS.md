@@ -24,7 +24,7 @@ Use your image generation tool to create ONE photorealistic image. Reply with no
 
 Page 4 / 第 4 頁：one image for every brochure, the offices on an exact dot-matrix map rendered by `tools/brochure-images/company-map.py` (not generated). 第 4 頁為所有型錄共用的一張圖：以實際地理資料繪製的據點點陣地圖，非 AI 產生。
 
-Product sets / 產品照片：`ut230-cover`, `ut230-p2`, `ut230-p3` (UT-230); `dt004-cover`, `dt004-p2`, `dt004-p3` (DT-004). Family sets rewritten to this standard: `waterproof-cover`, `waterproof-p2`, `waterproof-p3`, `flooring-cover`, `flooring-p2`, `flooring-p3` (prompts in `prompts.json`). The other family prompts below are the earlier documentary style; each family is rewritten to this standard, benchmark first, before it is next generated. 以下各系列提示為舊版紀實風格，下次產生前會先查標竿並改寫為本標準。
+Product sets / 產品照片：`ut230-cover`, `ut230-p2`, `ut230-p3` (UT-230); `dt004-cover`, `dt004-p2`, `dt004-p3` (DT-004). Shared sets / 共用照片組：`waterproof-*` is shown only by UT-100, UT-100F, UT-501, UT-501G, UT-501U, UT-1006, UT-1006I; `flooring-*` only by EP-3041, EP-3046 (`applies_to` in `prompts.json`). **A shared set may be shown only by products that are themselves applied the way the photos show** — a primer, clear sealer, additive, sealant or lining in the same family needs its own set and keeps the blank slot until then. 共用照片組只套用在施工方式與照片相符的產品（`applies_to`）；同系列的底漆、透明滲透劑、添加劑、填縫材、內襯等須另拍專屬照片，在那之前維持空白版位。 The other family prompts below are the earlier documentary style; each family is rewritten to this standard, benchmark first, before it is next generated. 以下各系列提示為舊版紀實風格，下次產生前會先查標竿並改寫為本標準。
 
 ## 1. `injection-cover` — 灌注止漏 · 封面（整頁）
 

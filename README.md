@@ -117,7 +117,12 @@ exactly as it is applied (`depiction_rule`): an injection resin such as UT-230
 through 45° mechanical packers, never as a coating; a primer such as DT-004 as
 a rolled or sprayed film. The premium consumer-tech look applies to
 composition and light only. A product can have its own photo set
-(`"product": "UT-230"`), which wins over its family's. Photos are made a few
+(`"product": "UT-230"`). A shared set is shown only by the products named in
+its `applies_to` (`shared_set_rule`): products that are themselves applied
+the way the photos show, checked one by one against `app/products.js`. A
+family name is not enough — a primer, clear sealer, additive, sealant or
+lining in the same family keeps the blank photo slot until it has a correct
+set of its own. Photos are made a few
 at a time in the Codex / ChatGPT app on the owner's account, so the plan's
 image allowance is never used up, and imported with
 `python3 tools/import-brochure-images.py --source codex`, which crops each one
