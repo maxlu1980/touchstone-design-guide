@@ -158,7 +158,7 @@ no flash of the wrong appearance.
 pip install playwright && playwright install chromium   # once
 npm install --no-save axe-core                          # once, for accessibility
 node tools/build.mjs
-python3 tools/ui-check/check.py            # layout matrix, flows, accessibility
+python3 tools/ui-check/check.py            # layout, flows, appearance, legibility, accessibility
 python3 tools/ui-check/check.py --quick    # three sizes, two languages
 python3 tools/ui-check/check.py --exports  # also every template × every format
 ```
@@ -176,6 +176,12 @@ python3 tools/ui-check/check.py --exports  # also every template × every format
 - **Accessibility** — axe-core, WCAG 2.2 A/AA and best practice, in Light and
   in Dark, including the open sheets (artwork is excluded: it keeps print
   values).
+- **Invitation legibility** — axe cannot see text over a photo, so every
+  line of an invitation is compared with the photo behind it (its bright
+  parts: the 90th percentile of the luminance in the line's box), for every
+  distinct default photo, every format and one market per palette: 4.5:1,
+  3:1 for the headline (WCAG 2.2 1.4.3). New event photos are included
+  automatically.
 - **Exports** — each file arrives, is named to `CLAUDE.md`, and PDFs have the
   expected page count.
 
@@ -297,6 +303,12 @@ The photos follow the same rules as the brochure photos (owner's decision,
 - **Retouch, only to remove lettering**: an item's `retouch.blur` boxes soften
   out-of-focus background signs on which the image model left illegible
   pseudo-lettering; the reason is recorded with the image.
+- **Legibility**: the studio lays a scrim over the photo where the text sits
+  (densest behind the headline and details, lighter above the footer) and a
+  soft glow behind each line; detail labels use the lightest gold on dark
+  palettes and the darkest gold (`gold-800`) on the Japanese paper palette.
+  `tools/ui-check/legibility.py` checks every photo against WCAG 4.5:1 / 3:1,
+  so a new photo that is too bright behind the text fails the release check.
 
 ## Run locally
 

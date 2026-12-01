@@ -271,11 +271,14 @@
 
   // ── PALETTE PER MARKET ───────────────────────────────────────────────
   const PALETTES = {
-    olive:  { bg: "var(--ts-olive-700)", ink: "var(--ts-white)",     hi: "var(--ts-gold-300)", rule: "var(--ts-gold-500)", chip: "var(--ts-gold-500)" },
-    black:  { bg: "var(--ts-olive-900)", ink: "var(--ts-white)",     hi: "var(--ts-gold-300)", rule: "var(--ts-gold-500)", chip: "var(--ts-gold-300)" },
-    warm:   { bg: "var(--ts-olive-700)", ink: "var(--ts-white)",     hi: "var(--ts-gold-500)", rule: "var(--ts-gold-500)", chip: "var(--ts-gold-500)" },
-    brown:  { bg: "var(--ts-olive-700)", ink: "var(--ts-white)",     hi: "var(--ts-gold-300)", rule: "var(--ts-gold-700)", chip: "var(--ts-gold-700)" },
-    paper:  { bg: "var(--ts-paper)",     ink: "var(--ts-olive-900)", hi: "var(--ts-gold-700)", rule: "var(--ts-gold-500)", chip: "var(--ts-gold-700)" },
+    // hi = eyebrow and headline; label = the small detail labels (DATE, TIME …),
+    // which must reach 4.5:1 over the photo, so they use the lightest gold on
+    // dark palettes and the darkest gold on paper (tools/ui-check/legibility.py).
+    olive:  { bg: "var(--ts-olive-700)", ink: "var(--ts-white)",     hi: "var(--ts-gold-300)", label: "var(--ts-gold-300)", rule: "var(--ts-gold-500)", chip: "var(--ts-gold-500)" },
+    black:  { bg: "var(--ts-olive-900)", ink: "var(--ts-white)",     hi: "var(--ts-gold-300)", label: "var(--ts-gold-300)", rule: "var(--ts-gold-500)", chip: "var(--ts-gold-300)" },
+    warm:   { bg: "var(--ts-olive-700)", ink: "var(--ts-white)",     hi: "var(--ts-gold-500)", label: "var(--ts-gold-300)", rule: "var(--ts-gold-500)", chip: "var(--ts-gold-500)" },
+    brown:  { bg: "var(--ts-olive-700)", ink: "var(--ts-white)",     hi: "var(--ts-gold-300)", label: "var(--ts-gold-300)", rule: "var(--ts-gold-700)", chip: "var(--ts-gold-700)" },
+    paper:  { bg: "var(--ts-paper)",     ink: "var(--ts-olive-900)", hi: "var(--ts-gold-800)", label: "var(--ts-gold-800)", rule: "var(--ts-gold-500)", chip: "var(--ts-gold-700)" },
   };
 
   // ── IMAGE-SLOT HOOK (shared shape with Social Studio) ────────────────
@@ -372,7 +375,7 @@
     if (!value) return null;
     return (
       <div className="iv-det">
-        <span className="iv-det__l" style={{ color: pal.hi }}>{label}</span>
+        <span className="iv-det__l" style={{ color: pal.label || pal.hi }}>{label}</span>
         <span className="iv-det__v" style={{ color: pal.ink }}>{value}</span>
       </div>
     );
@@ -382,7 +385,7 @@
   // Top half: image, gold rule, eyebrow + title. Bottom: details grid.
   function LayoutEditorialPortrait({ copy, pal, market, format, image, T }) {
     return (
-      <div className="iv-l iv-l--port" style={{ background: pal.bg }}>
+      <div className={`iv-l iv-l--port${image ? " iv-l--photo" : ""}`} style={{ background: pal.bg }}>
         {image && (
           <>
             <div className="iv-l__bg" style={{ backgroundImage: `url(${image})` }} />
@@ -417,7 +420,7 @@
   // (2) square-poster — center-aligned, image as a top band, type below.
   function LayoutSquarePoster({ copy, pal, market, format, image, T }) {
     return (
-      <div className="iv-l iv-l--sq" style={{ background: pal.bg }}>
+      <div className={`iv-l iv-l--sq${image ? " iv-l--photo" : ""}`} style={{ background: pal.bg }}>
         {image && (
           <>
             <div className="iv-l__bg" style={{ backgroundImage: `url(${image})` }} />
@@ -484,7 +487,7 @@
   // (4) vertical-hero — 9:16 story.
   function LayoutVerticalHero({ copy, pal, market, format, image, T }) {
     return (
-      <div className="iv-l iv-l--vert" style={{ background: pal.bg }}>
+      <div className={`iv-l iv-l--vert${image ? " iv-l--photo" : ""}`} style={{ background: pal.bg }}>
         {image && (
           <>
             <div className="iv-l__bg" style={{ backgroundImage: `url(${image})` }} />
