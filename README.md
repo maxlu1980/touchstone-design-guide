@@ -1,9 +1,9 @@
 # Touchstone Design Guide
 
-The Touchstone Paint Group brand & design-guide web app — a self-contained,
-**vanilla static site** (no build step). React 18 and Babel are loaded from a
-CDN and JSX is transpiled in the browser, so the site runs by simply opening
-`index.html` or serving the folder over HTTP.
+The Touchstone Paint Group brand & design-guide web app — a self-contained
+**static site**. React 18 and every other library are pinned copies in
+`app/vendor/`, and the JSX sources are precompiled by `tools/build.mjs`, so the
+site runs by serving the folder over HTTP with no CDN and no server code.
 
 ## What's inside
 
@@ -14,6 +14,11 @@ CDN and JSX is transpiled in the browser, so the site runs by simply opening
 - **`app/`** — the application: shell/navigation (`main.jsx`), content sections
   (`sections.jsx`), embedded studios (social, invitation, 20L bucket-label
   simulator, TDS), product data and i18n (EN · ZH-TW · JA · VI · MS).
+- **`app/ux.jsx`** — the interaction layer every section shares (`window.TsUX`,
+  `window.TsNav`): universal search, the sheet (bottom sheet on phones, dialog
+  on larger screens), the searchable product picker, the segmented control,
+  icons, and "intents" that open a template for a product. See
+  [Interface principles](#interface-principles).
 - **`app/export-core.js`** — one export engine for every template, the same on
   desktop, Android and iOS:
   - **PDF** — each page is rendered off-screen at its design size and captured
@@ -55,8 +60,10 @@ CDN and JSX is transpiled in the browser, so the site runs by simply opening
 - **Images** — WebP copies are shown on the page (≈ 96 % smaller); the PNG
   originals stay in `assets/` as lossless download masters.
 - **Accessibility** — WCAG 2.2 AA contrast for interface text, 12 px minimum
-  label size, 44 px touch targets on touch screens, visible focus, menus that
-  close on outside tap / Esc, reduced-motion support.
+  label size, 44 px touch targets on touch screens, visible focus, a skip
+  link, labelled fields and landmarks, sheets that trap focus and close on
+  outside tap / Esc / the Android back gesture, reduced-motion support.
+  `tools/ui-check` runs axe-core on every section, template and sheet.
 - **`assets/`** — design tokens (`touchstone-tokens.css`), logos, packaging
   renders, GHS pictograms, and imagery referenced by the app.
 - **`CLAUDE.md`** — project file-naming conventions for template exports.
@@ -67,6 +74,76 @@ Colours derive from the five brand Pantone values (gold `#ECB000` primary,
 warm olive-black `#3E2D01`), with interpolated gold/olive scales. Typography
 pairs a Georgia-family display serif with a Helvetica Neue UI sans. All tokens
 live in [`assets/touchstone-tokens.css`](assets/touchstone-tokens.css).
+
+## Interface principles
+
+The interface was rebuilt in December 2026 (milestone M5) around the published
+design principles of three companies, applied with Touchstone's own brand
+tokens (square corners, the five Pantone colours, Georgia + Helvetica Neue):
+
+| Source | Principle | How the guide applies it |
+| --- | --- | --- |
+| [Apple — Human Interface Guidelines, Design principles](https://developer.apple.com/design/human-interface-guidelines/design-principles) | Consistency: once an element has a behaviour, use it everywhere | One sheet, one search field, one picker and one segmented control (`app/ux.jsx`) for every choice in the app |
+| | Hierarchy; content before chrome | Compact header, no ribbon on small screens, the working pages start with their controls; one title per page |
+| | Every input method, every platform | Keyboard (`/`, Ctrl/⌘ K, arrows, Esc, skip link), touch (44–48 px targets, 16 px field text so iOS never zooms), pointer; 320 px phones to 1920 px desktops |
+| [Samsung — One UI design principles](https://developer.samsung.com/one-ui/overview.html) and [basic layout](https://developer.samsung.com/one-ui/layout/basic.html) | Focus on the task at hand; short journeys | Home "Start here" tasks; search results that open the document itself; deep links |
+| | Interact naturally: viewing area above, interaction area below, controls within reach | Tab bar and the Export button at the bottom on phones and tablets; sheets rise from the bottom on phones |
+| | Make things responsive | Preview \| Edit on small screens, preview and editor side by side from 1280 px |
+| [Tesla — Owner's Manual, Touchscreen](https://www.tesla.com/ownersmanual/model3/en_sg/GUID-518C51C1-E9AC-4A68-AE12-07F4FF8C881E.html) | Search for any setting and act directly from the result; persistent bottom bar for the most-used destinations | Universal search finds products, templates, sections, files and languages, and runs the result (opens the TDS for a product, downloads a file, switches language) |
+
+**Navigation.** Below 1200 px a five-tab bar (Home · Brand · Templates · Assets ·
+Rules) replaces the top navigation. The four brand chapters share the Brand
+tab, with a segmented control under the header and Back / Next at the end of
+each chapter. A tab returns to where it was left; tapping the active tab
+scrolls to the top.
+
+**Templates** follow one order on every screen: what to make (template chips) →
+for which product, in which language (setup bar) → look and edit → export.
+The setup bar is sticky on wide screens and carries the export buttons; on
+phones and tablets a fixed Export button opens a sheet that explains each
+format. Templates edited in place (brochure, business card) show their tools
+in the Edit view on small screens.
+
+**Search and deep links.** `#templates/<template>/<product>` opens a document
+directly, e.g. `#templates/tds/UT-230`, `#templates/brochure/EP-3041`,
+`#templates/label/UT-501` (`tds`, `brochure`, `letterhead`, `card`, `label`,
+`social`, `invitation`). Search matching ignores case, accents and hyphens
+(`ut230` finds UT-230); a query may name a document and a product together
+(`label ut501`).
+
+**Rules for future changes**
+
+- A new choice, search or confirmation uses the `TsUX` components; do not add
+  another dropdown, modal or menu pattern.
+- Sticky bars read `--ts-top` and `--ts-setup` (measured at run time); do not
+  hard-code header heights.
+- Nothing may widen the page: `tools/ui-check` measures against the device
+  width at 320, 360 and 393 px in all five languages.
+- Interface copy must describe what the guide really offers (formats, files).
+- New interface strings go in `tools/ui/<lang>.json` under `ux`, in all five
+  languages, with the same keys.
+
+## Interface check
+
+```bash
+pip install playwright && playwright install chromium   # once
+npm install --no-save axe-core                          # once, for accessibility
+node tools/build.mjs
+python3 tools/ui-check/check.py            # layout matrix, flows, accessibility
+python3 tools/ui-check/check.py --quick    # three sizes, two languages
+python3 tools/ui-check/check.py --exports  # also every template × every format
+```
+
+- **Layout** — every section and template at eleven screen sizes (320 px to
+  1920 px, portrait and landscape) in five languages: no horizontal overflow,
+  navigation on one line, no clipped tab label.
+- **Flows** — search, product picker, Preview / Edit, export from the Edit
+  view, tab memory, keyboard-only operation, deep links, on phone, tablet and
+  desktop.
+- **Accessibility** — axe-core, WCAG 2.2 A/AA and best practice, including the
+  open sheets (artwork is excluded: it keeps print values).
+- **Exports** — each file arrives, is named to `CLAUDE.md`, and PDFs have the
+  expected page count.
 
 ## Build (after editing code)
 

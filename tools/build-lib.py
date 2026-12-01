@@ -20,7 +20,7 @@ def file(id, fam, rel, fmt, dl, name, thumb=None, bg=None):
 file("wordmark", "BRAND", "assets/logo-full-wordmark.jpg", "JPG", "touchstone-wordmark.jpg",
      N("Wordmark · full logo", "標準字 · 完整標誌", "ワードマーク · フルロゴ", "Logo chữ · logo đầy đủ", "Tanda kata · logo penuh"))
 file("mark", "BRAND", "assets/logo-mark-transparent.png", "PNG", "touchstone-monogram.png",
-     N("Monogram · full colour, transparent", "字母標誌 · 全彩、透明背景", "モノグラム · フルカラー・透過", "Biểu tượng · đủ màu, nền trong suốt", "Monogram · warna penuh, latar telus"))
+     N("Monogram · full color, transparent", "字母標誌 · 全彩、透明背景", "モノグラム · フルカラー・透過", "Biểu tượng · đủ màu, nền trong suốt", "Monogram · warna penuh, latar telus"))
 m = meta("assets/logo-mark-transparent.png")
 lib.append({"id": "mark-white", "fam": "BRAND", "kind": "recolor", "from": "assets/logo-mark-transparent.png", "color": "#FFFFFF", "fmt": "PNG",
             "file": "touchstone-monogram-white.png", "thumb": "assets/logo-mark-transparent.png", "bg": "#000000", "filter": "brightness(0) invert(1)", "px": m.get("px"),
@@ -29,9 +29,9 @@ lib.append({"id": "mark-black", "fam": "BRAND", "kind": "recolor", "from": "asse
             "file": "touchstone-monogram-black.png", "thumb": "assets/logo-mark-transparent.png", "bg": "#ECB000", "filter": "brightness(0)", "px": m.get("px"),
             "name": N("Monogram · black, for light and gold backgrounds", "字母標誌 · 黑色（淺色及金色底用）", "モノグラム · 黒（淡色・ゴールド背景用）", "Biểu tượng · đen (cho nền sáng và nền vàng)", "Monogram · hitam (untuk latar cerah dan emas)")})
 lib.append({"id": "palette-ase", "fam": "BRAND", "kind": "ase", "fmt": "ASE", "file": "touchstone-colours.ase",
-            "name": N("Colour palette · Adobe swatches", "品牌色票 · Adobe 色票檔", "ブランドカラー · Adobe スウォッチ", "Bảng màu · mẫu màu Adobe", "Palet warna · swatch Adobe")})
+            "name": N("Color palette · Adobe swatches", "品牌色票 · Adobe 色票檔", "ブランドカラー · Adobe スウォッチ", "Bảng màu · mẫu màu Adobe", "Palet warna · swatch Adobe")})
 lib.append({"id": "palette-gpl", "fam": "BRAND", "kind": "gpl", "fmt": "GPL", "file": "touchstone-colours.gpl",
-            "name": N("Colour palette · GIMP / Inkscape", "品牌色票 · GIMP／Inkscape", "ブランドカラー · GIMP／Inkscape", "Bảng màu · GIMP / Inkscape", "Palet warna · GIMP / Inkscape")})
+            "name": N("Color palette · GIMP / Inkscape", "品牌色票 · GIMP／Inkscape", "ブランドカラー · GIMP／Inkscape", "Bảng màu · GIMP / Inkscape", "Palet warna · GIMP / Inkscape")})
 file("tokens", "BRAND", "assets/touchstone-tokens.css", "CSS", "touchstone-tokens.css",
      N("Design tokens · CSS variables", "設計變數 · CSS 變數", "デザイントークン · CSS 変数", "Design token · biến CSS", "Token reka bentuk · pemboleh ubah CSS"), thumb="")
 file("hero", "BRAND", "assets/hero-cinematic.png", "PNG", "touchstone-key-visual.png",

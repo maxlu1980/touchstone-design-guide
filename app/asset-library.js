@@ -30,7 +30,7 @@ window.TS_ASSET_LIB = [
   "fmt": "PNG",
   "file": "touchstone-monogram.png",
   "name": {
-   "en": "Monogram · full colour, transparent",
+   "en": "Monogram · full color, transparent",
    "zh": "字母標誌 · 全彩、透明背景",
    "ja": "モノグラム · フルカラー・透過",
    "vi": "Biểu tượng · đủ màu, nền trong suốt",
@@ -96,7 +96,7 @@ window.TS_ASSET_LIB = [
   "fmt": "ASE",
   "file": "touchstone-colours.ase",
   "name": {
-   "en": "Colour palette · Adobe swatches",
+   "en": "Color palette · Adobe swatches",
    "zh": "品牌色票 · Adobe 色票檔",
    "ja": "ブランドカラー · Adobe スウォッチ",
    "vi": "Bảng màu · mẫu màu Adobe",
@@ -110,7 +110,7 @@ window.TS_ASSET_LIB = [
   "fmt": "GPL",
   "file": "touchstone-colours.gpl",
   "name": {
-   "en": "Colour palette · GIMP / Inkscape",
+   "en": "Color palette · GIMP / Inkscape",
    "zh": "品牌色票 · GIMP／Inkscape",
    "ja": "ブランドカラー · GIMP／Inkscape",
    "vi": "Bảng màu · GIMP / Inkscape",

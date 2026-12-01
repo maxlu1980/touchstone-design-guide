@@ -344,9 +344,9 @@
           <article ref={probeRef} className="tdsc tdsc--probe">
             {renderHead()}
             {renderTitle()}
-            <main className="tdsc__body">
+            <div className="tdsc__body">
               {sections.map((s) => renderSection(s, { "data-tdsc-sec": "" }))}
-            </main>
+            </div>
             {renderFoot()}
           </article>
         </div>
@@ -356,9 +356,9 @@
           <article className="tp tp--a4 tdsc" key={idx}>
             {renderHead()}
             {pg.first && renderTitle()}
-            <main className="tdsc__body">
+            <div className="tdsc__body">
               {pg.sections.map((s) => renderSection(s))}
-            </main>
+            </div>
             {renderFoot()}
             <div className="tdsc__copyright">{copyright}</div>
             <div className="tdsc__pn">
@@ -376,6 +376,7 @@
   function TdsSectionsEditor({ sections, setSections, t, lang, onResetFromProduct }) {
     const tt = t?.templates || {};
     const U = (t && t.ui) || {};
+    const UXS = U.ux || {};
     const update = (i, key, val) => {
       const next = sections.slice();
       next[i] = { ...next[i], [key]: val };
@@ -403,10 +404,10 @@
     return (
       <div className="tdsc-edit">
         <div className="tdsc-edit__head">
-          <span className="ts-eyebrow">{labels.sections}</span>
+          <h3 className="ts-eyebrow">{labels.sections}</h3>
           <div className="tdsc-edit__head-actions">
-            <button className="ts-btn ts-btn--ghost-sm" onClick={onResetFromProduct}>{labels.reset}</button>
-            <button className="ts-btn ts-btn--gold-sm"  onClick={add}>{labels.add}</button>
+            <button type="button" className="ts-btn ts-btn--ghost-sm" onClick={onResetFromProduct}>{labels.reset}</button>
+            <button type="button" className="ts-btn ts-btn--gold-sm"  onClick={add}>{labels.add}</button>
           </div>
         </div>
         <div className="tdsc-edit__hint">{labels.hint}</div>
@@ -415,7 +416,7 @@
             <div className="tdsc-edit__sec" key={s.id}>
               <div className="tdsc-edit__sec-h">
                 <span className="tdsc-edit__sec-n">{s.n}</span>
-                <input className="ts-input tdsc-edit__title" value={s.title}
+                <input className="ts-input tdsc-edit__title" value={s.title} aria-label={(UXS.sec_title || "Section {n} title").replace("{n}", s.n)}
                        onChange={(e) => update(i, "title", e.target.value)} />
                 <div className="tdsc-edit__sec-actions">
                   <button type="button" className="tdsc-edit__icon" title={U.tds_up || "Move section up"} aria-label={U.tds_up || "Move section up"} onClick={() => move(i, -1)} disabled={i === 0}>↑</button>
@@ -425,6 +426,7 @@
               </div>
               <textarea
                 className="ts-input tdsc-edit__body"
+                aria-label={(UXS.sec_text || "Section {n} text").replace("{n}", s.n)}
                 rows={Math.max(3, Math.min(12, (s.body || "").split("\n").length))}
                 value={s.body}
                 onChange={(e) => update(i, "body", e.target.value)}

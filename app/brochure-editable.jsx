@@ -117,7 +117,7 @@
         </div>
         <p className="br-edbar__note">{ED.br_brand_note || "Company details apply to every product."} {ED.saved || ""}</p>
         {fit && fit.length > 0 &&
-          <ul className="br-edbar__fit" role="status">
+          <div className="br-edbar__fitwrap" role="status"><ul className="br-edbar__fit">
             {fit.map((x) => (
               <li key={x.n} className={x.mm ? "is-over" : ""}>
                 {x.mm
@@ -125,7 +125,7 @@
                   : (ED.fit || "Page {n}: text set at {pct}% to fit the page.").replace("{n}", x.n).replace("{pct}", x.pct)}
               </li>
             ))}
-          </ul>}
+          </ul></div>}
       </div>
     );
   }

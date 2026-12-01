@@ -50,9 +50,18 @@ function visibleFieldKeys(kind, fields) {
 const NO_PRODUCT_KINDS = new Set(["t_businesscard", "t_letterhead", "t_studio", "t_invitation"]);
 
 // ─────────────────────────────────────────────────────────────── HOME ──
-function HomeSection({ t, go }) {
+function HomeSection({ t, go, openSearch }) {
   const [headline, sub] = t.home.title.split("\n");
   const MI = (t.ui && t.ui.map) || {};
+  const UX = window.TsUX, U = UX.ux(t);
+  const open = (template) => () => window.TsNav.open({ template });
+  // The four jobs people come here for, one tap from the first screen.
+  const quick = [
+    { k: "tds", icon: "templates", t: U.q_tds_t, d: U.q_tds_d, run: open("t_specsheet") },
+    { k: "brochure", icon: "guide", t: U.q_brochure_t, d: U.q_brochure_d, run: open("t_brochure") },
+    { k: "label", icon: "tag", t: U.q_label_t, d: U.q_label_d, run: open("t_label20") },
+    { k: "logo", icon: "assets", t: U.q_logo_t, d: U.q_logo_d, run: () => go("downloads") },
+  ];
   return (
     <div className="page page--home">
       <header className="hero">
@@ -71,7 +80,11 @@ function HomeSection({ t, go }) {
             </h1>
             <p className="hero__lede">{t.home.lede}</p>
             <div className="hero__cta">
-              <button className="ts-btn ts-btn--gold" onClick={() => go("logo")}>{t.home.cta_browse} →</button>
+              <button type="button" className="hero__search" onClick={openSearch} aria-haspopup="dialog">
+                <UX.Icon name="search" size={20} />
+                <span>{U.search_ph || t.common.search}</span>
+              </button>
+              <button type="button" className="ts-btn ts-btn--ghost-light" onClick={() => go("logo")}>{t.home.cta_browse} →</button>
             </div>
           </div>
         </div>
@@ -82,21 +95,38 @@ function HomeSection({ t, go }) {
         </div>
       </header>
 
+      <section className="quick" aria-labelledby="quick-h">
+        <div className="shortcuts__head">
+          <h2 className="ts-eyebrow" id="quick-h">{U.start || "Start here"}</h2>
+          <hr className="ts-rule-gold" />
+        </div>
+        <div className="quick__grid">
+          {quick.map((q) =>
+          <button key={q.k} type="button" className="quick__card" onClick={q.run}>
+              <UX.Icon name={q.icon} size={26} />
+              <span className="quick__t">{q.t}</span>
+              <span className="quick__d">{q.d}</span>
+              <span className="quick__a" aria-hidden="true">→</span>
+            </button>
+          )}
+        </div>
+      </section>
+
       <section className="shortcuts">
         <div className="shortcuts__head">
-          <span className="ts-eyebrow">{t.home.shortcuts}</span>
+          <h2 className="ts-eyebrow">{t.home.shortcuts}</h2>
           <hr className="ts-rule-gold" />
         </div>
         <div className="shortcuts__grid">
-          <Shortcut to="downloads" go={go} t={t.home.sc1_t} d={t.home.sc1_d} icon="vendor" />
-          <Shortcut to="templates" go={go} t={t.home.sc2_t} d={t.home.sc2_d} icon="market" />
-          <Shortcut to="templates" go={go} t={t.home.sc3_t} d={t.home.sc3_d} icon="eng" />
+          <Shortcut run={() => go("downloads")} t={t.home.sc1_t} d={t.home.sc1_d} icon="vendor" />
+          <Shortcut run={open("t_studio")} t={t.home.sc2_t} d={t.home.sc2_d} icon="market" />
+          <Shortcut run={open("t_specsheet")} t={t.home.sc3_t} d={t.home.sc3_d} icon="eng" />
         </div>
       </section>
 
       <section className="map">
         <div className="map__head">
-          <span className="ts-eyebrow">{t.common.system_map || "SYSTEM MAP"}</span><hr className="ts-rule-gold" />
+          <h2 className="ts-eyebrow">{t.common.system_map || "SYSTEM MAP"}</h2><hr className="ts-rule-gold" />
         </div>
         <div className="map__grid">
           {[
@@ -108,11 +138,11 @@ function HomeSection({ t, go }) {
           { k: "downloads", n: "06", title: t.nav.downloads, items: MI.downloads || ["AI · EPS · SVG", "PNG · JPG", "PDF · DOCX · PPTX", "Filter by family"] },
           { k: "guidelines", n: "07", title: t.nav.guidelines, items: MI.guidelines || ["Who can use", "Don'ts", "Approval flow", "Versioning"] }].
           map((s) =>
-          <article key={s.k} className="map__card" onClick={() => go(s.k)}>
+          <article key={s.k} className="map__card">
               <div className="map__num">{s.n}</div>
-              <div className="map__title">{s.title}</div>
+              <h3 className="map__title"><button type="button" className="map__link" onClick={() => go(s.k)}>{s.title}</button></h3>
               <ul className="map__items">{s.items.map((i, n) => <li key={n}>{i}</li>)}</ul>
-              <div className="map__arrow">→</div>
+              <div className="map__arrow" aria-hidden="true">→</div>
             </article>
           )}
         </div>
@@ -121,13 +151,13 @@ function HomeSection({ t, go }) {
 
 }
 function Stat({ n, l }) {return <div className="stat"><div className="stat__n">{n}</div><div className="stat__l">{l}</div></div>;}
-function Shortcut({ to, go, t, d, icon }) {
+function Shortcut({ run, t, d, icon }) {
   return (
-    <button className="shortcut" onClick={() => go(to)}>
+    <button type="button" className="shortcut" onClick={run}>
       <ShortIcon kind={icon} />
-      <div className="shortcut__t">{t}</div>
-      <div className="shortcut__d">{d}</div>
-      <div className="shortcut__a">→</div>
+      <span className="shortcut__t">{t}</span>
+      <span className="shortcut__d">{d}</span>
+      <span className="shortcut__a" aria-hidden="true">→</span>
     </button>);
 
 }
@@ -142,7 +172,7 @@ function ShortIcon({ kind }) {
 // ─────────────────────────────────────────────────────────────── LOGO ──
 function LogoSection({ t }) {
   return (
-    <Page eyebrow={t.descriptor} title={t.logo.title} lede={t.logo.lede} spine={t.nav.logo}>
+    <Page eyebrow={t.descriptor} title={t.logo.title} lede={t.logo.lede} spine={t.nav.logo} no="01">
       <div className="logo-grid">
         <article className="logo-card logo-card--lg">
           <header><span className="ts-eyebrow">01 · {t.logo.primary}</span></header>
@@ -256,7 +286,7 @@ function ColorSection({ t }) {
   };
 
   return (
-    <Page eyebrow={t.descriptor} title={t.color.title} lede={t.color.lede} spine={t.nav.color}>
+    <Page eyebrow={t.descriptor} title={t.color.title} lede={t.color.lede} spine={t.nav.color} no="02">
       <section className="color-primary">
         <div className="color-primary__head"><span className="ts-eyebrow">01 · {t.color.primaries}</span><hr className="ts-rule-gold" /></div>
         <div className="color-primary__grid color-primary__grid--quad">
@@ -330,12 +360,12 @@ function TypeSection({ t }) {
   const U = t.ui || {};
   const roles = U.type_roles || ["Display / cover / product code", "Section heads", "Body", "Secondary / UI", "Spine / micro-caps"];
   return (
-    <Page eyebrow={t.descriptor} title={t.type.title} lede={t.type.lede} spine={t.nav.type}>
+    <Page eyebrow={t.descriptor} title={t.type.title} lede={t.type.lede} spine={t.nav.type} no="03">
       <section className="type-block">
         <div className="type-block__head"><span className="ts-eyebrow">01 · {t.type.display}</span><hr className="ts-rule-gold" /></div>
         <div className="type-specimen">
           <div className="type-specimen__char">Tt</div>
-          <div className="type-specimen__sample" style={{ fontFamily: "var(--ts-font-display)", fontWeight: 700, fontSize: 64, lineHeight: 1.05 }}>
+          <div className="type-specimen__sample type-specimen__sample--display">
             {t.type.sample_display.split("\n").map((l, i) => <div key={i}>{l}</div>)}
           </div>
         </div>
@@ -379,7 +409,7 @@ function ImagerySection({ t }) {
   const DO = U.img_do || ["Real materials — concrete, tile, steel, water.", "Directional, single-source light.", "Negative space; let one subject lead.", "Warm shadows, gold specular highlights."];
   const DONT = U.img_dont || ["Saturated blues or purple-tinted shadows.", "Bright, even, \"stock-photo cheerful\" lighting.", "Hand-drawn illustration or 3D render clip-art.", "Filters, gradients used as decoration, or texture overlays on photography."];
   return (
-    <Page eyebrow={t.descriptor} title={t.imagery.title} lede={t.imagery.lede} spine={t.nav.imagery}>
+    <Page eyebrow={t.descriptor} title={t.imagery.title} lede={t.imagery.lede} spine={t.nav.imagery} no="04">
       <div className="imagery-grid">
         <figure className="imagery-card imagery-card--hero">
           <img src="assets/hero-cinematic.webp" alt="" loading="lazy" />
@@ -550,6 +580,7 @@ const draftScope = (k, id, L, part) =>
   LABEL_KEYS.has(k) ? ["l", id + "::" + (part || "") + "|" + L] :
   ["p", id + "|" + L];
 
+const TMPL_VIEW = { v: "preview" };   // Preview / Edit, kept for the session
 function TemplatesSection({ t, lang: langProp }) {
   const lang = langProp || typeof document !== "undefined" && (document.documentElement.getAttribute("data-ui-lang") || "en") || "en";
   const cats = [
@@ -564,8 +595,31 @@ function TemplatesSection({ t, lang: langProp }) {
 
   // Active template and product selections, restored from the last visit.
   const ALL_KINDS = cats.reduce((a, c) => a.concat(c.items), []);
+  // An intent ("open the TDS for UT-230") comes from search, the Home quick
+  // tasks or a deep link. It is written into the same remembered choices.
+  const takeIntent = () => {
+    const it = window.TsNav && window.TsNav.take();
+    if (!it) return false;
+    const hasProduct = it.product && window.TS_PRODUCT_BY_ID?.[it.product];
+    if (it.template && ALL_KINDS.indexOf(it.template) >= 0) dr.ui.active = it.template;
+    else if (hasProduct && (NO_PRODUCT_KINDS.has(dr.ui.active) || ALL_KINDS.indexOf(dr.ui.active) < 0)) dr.ui.active = "t_specsheet";
+    if (hasProduct) dr.ui.main = it.product;
+    TMPL_VIEW.v = "preview";
+    TsDrafts.save();
+    return true;
+  };
+  uS(() => { takeIntent(); return 0; });
   const [active, setActiveRaw] = uS(() => ALL_KINDS.indexOf(dr.ui.active) >= 0 ? dr.ui.active : "t_specsheet");
   const setActive = (k) => { dr.ui.active = k; TsDrafts.save(); setActiveRaw(k); };
+  // Small screens show the preview or the editor; wide screens show both.
+  const [view, setViewRaw] = uS(() => TMPL_VIEW.v);
+  const setView = (v) => { TMPL_VIEW.v = v; setViewRaw(v); };
+  const [exportOpen, setExportOpen] = uS(false);
+  const fabRef = uR(null), pickRef = uR(null), setupRef = uR(null);
+  const UX = window.TsUX, U = UX.ux(t);
+  const wide = UX.useMedia("(min-width: 1200px)");
+  const split = UX.useMedia("(min-width: 1280px)");
+  UX.useCssHeight(setupRef, "--ts-setup", wide);   // the setup bar is sticky on wide screens
   const mainId = window.TS_PRODUCT_BY_ID?.[dr.ui.main] ? dr.ui.main : window.TS_PRODUCT_BY_ID?.["UT-230"] ? "UT-230" : window.TS_PRODUCTS?.[0]?.id;
   // The pail label has its own product list. It follows the main product when
   // that product has a 20 L label; otherwise it shows its own last choice and
@@ -634,6 +688,29 @@ function TemplatesSection({ t, lang: langProp }) {
     bump();
   };
   const labelFallback = isLabel && LABEL20_CODES.indexOf(mainId) < 0 ? mainId : null;
+  uE(() => {
+    const onIntent = () => { if (takeIntent()) { setActiveRaw(ALL_KINDS.indexOf(dr.ui.active) >= 0 ? dr.ui.active : "t_specsheet"); setView("preview"); setRev((n) => n + 1); } };
+    window.addEventListener("ts:intent", onIntent);
+    return () => window.removeEventListener("ts:intent", onIntent);
+    /* eslint-disable-next-line */}, []);
+  // Keep the chosen template visible in the horizontal picker.
+  uE(() => {
+    const c = pickRef.current, el = c && c.querySelector(".tmpl-pick.is-on");
+    if (!c || !el || c.scrollWidth <= c.clientWidth) return;
+    const left = el.getBoundingClientRect().left - c.getBoundingClientRect().left + c.scrollLeft - (c.clientWidth - el.offsetWidth) / 2;
+    try { c.scrollTo({ left: Math.max(0, left), behavior: "smooth" }); } catch (e) { c.scrollLeft = Math.max(0, left); }
+  }, [active]);
+  // Searchable product lists (names in the interface language).
+  const productOptions = uM(() => (window.TS_PRODUCTS || []).map((p) => {
+    const lp = UX.productText(p.id, UI_L);
+    return { id: p.id, value: p.id, code: p.id, title: lp.name || p.name, sub: lp.category || p.category || "", group: UX.familyText(p.family, UI_L),
+      hay: [p.name, p.family, p.category, p.headline, lp.headline].filter(Boolean).join(" ") };
+  }), [UI_L]);
+  const labelOptions = uM(() => label20Options().map((o) => {
+    const p = window.TS_PRODUCT_BY_ID?.[o.code] || {}, lp = UX.productText(o.code, UI_L);
+    return { id: o.value, value: o.value, code: o.code + (o.part ? " PART " + o.part : ""), title: lp.name || p.name, sub: lp.category || p.category || "", group: UX.familyText(p.family, UI_L),
+      hay: [p.name, p.family, p.category, p.headline, lp.headline].filter(Boolean).join(" ") };
+  }), [UI_L]);
 
   // Print-ready PDF (3 mm bleed + crop marks) for offset / flexo / label work.
   const bleedOn = !!dr.ui.bleed && BLEED_KINDS.has(active);
@@ -694,62 +771,106 @@ function TemplatesSection({ t, lang: langProp }) {
     t_label20: ["pdf"]
   })[k] || ["pdf"];
 
+  const ED = t.ui && t.ui.ed || {};
+  const formats = formatsFor(active);
+  const fmtLabel = (f) => f === "doc" ? "DOCX" : f.toUpperCase();
+  const keys = active !== "t_studio" && active !== "t_invitation" ? visibleFieldKeys(active, fields) : [];
+  const edited = editedKeys(keys);
+  const hasEdit = keys.length > 0 || active === "t_specsheet";
+  // The brochure and the business card are also edited in place, with tools
+  // above the artwork. Where there is no room for everything at once, the
+  // Preview view is the clean artwork and the Edit view carries the fields
+  // and those tools (keeping the artwork in sight for in-place edits).
+  const inline = active === "t_brochure" || active === "t_businesscard";
+  const sideBySide = split && hasEdit;
+  const twoViews = !sideBySide && (hasEdit || inline && !wide);
+  const editing = twoViews && view === "edit";
+  const showPreview = !editing || inline;
+  const showEdit = hasEdit && (sideBySide || editing);
+  const showTools = !inline || !twoViews || editing;
+  const chooseTemplate = (id) => { setActive(id); setView("preview"); };
+  // Exports read the preview from the page, so show it first when the
+  // editor is in front (small screens), then run.
+  const exportNow = (fmt, btn) => {
+    if (showPreview) { runExport(fmt, btn); return; }
+    setView("preview");
+    const wait = (n) => {
+      const el = document.querySelector(".tmpl-canvas");
+      if ((el && el.offsetWidth > 0 && n >= 2) || n > 40) runExport(fmt, btn);
+      else requestAnimationFrame(() => wait(n + 1));
+    };
+    requestAnimationFrame(() => wait(0));
+  };
+  const fromSheet = (fmt) => { setExportOpen(false); setTimeout(() => exportNow(fmt, fabRef.current), 60); };
+  const labelOpt = isLabel ? label20Options().find((o) => o.code === labelSel.code && o.part === labelSel.part) : null;
+  const bleedToggle = BLEED_KINDS.has(active) &&
+  <label className="tmpl-bleed" title={ED.bleed_hint || ""}>
+      <input type="checkbox" checked={bleedOn} onChange={(e) => setBleed(e.target.checked)} />
+      <span>{ED.bleed || "Print-ready: 3 mm bleed + crop marks"}</span>
+    </label>;
+
   return (
-    <Page eyebrow={t.descriptor} title={t.templates.title} lede={t.templates.lede} spine={t.nav.templates}>
-      <div className="tmpl-shell">
-        <aside className="tmpl-sidebar">
-          {cats.map((c) =>
-          <div key={c.key} className="tmpl-cat">
-              <div className="ts-eyebrow tmpl-cat__h">{t.templates[c.key]}</div>
-              <ul>
-                {c.items.map((id) =>
-              <li key={id}>
-                    <button className={"tmpl-pick" + (active === id ? " is-on" : "")} onClick={() => setActive(id)}>
-                      <span>{t.templates[id]}</span>
-                      <span className="tmpl-pick__fmts">{formatsFor(id).join("·")}</span>
-                    </button>
-                  </li>
-              )}
-              </ul>
-            </div>
+    <Page eyebrow={t.descriptor} title={t.templates.title} lede={t.templates.lede} spine={t.nav.templates} no="05" tool>
+      {/* 1 · What to make */}
+      <div className="tmpl-picker" ref={pickRef} role="group" aria-label={U.template || "Template"}>
+        {cats.map((c) =>
+        <div key={c.key} className="tmpl-picker__grp" role="group" aria-label={t.templates[c.key]}>
+            <span className="ts-eyebrow tmpl-picker__h" aria-hidden="true">{t.templates[c.key]}</span>
+            {c.items.map((id) =>
+          <button key={id} type="button" data-tmpl={id} className={"tmpl-pick" + (active === id ? " is-on" : "")} aria-pressed={active === id}
+          title={t.templates[id]} onClick={() => chooseTemplate(id)}>{U.tn && U.tn[id] || t.templates[id]}</button>
           )}
-        </aside>
-
-        <div className="tmpl-main">
-          <div className="tmpl-main__head">
-            <div>
-              <span className="ts-eyebrow">{t.common.preview_eyebrow || "PREVIEW"} · {t.templates[active]}</span>
-              <h2 className="ts-h2" style={{ marginTop: 8 }}>{t.templates[active]}</h2>
-              {DOC_KINDS.has(active) &&
-              <label className="tmpl-doclang">
-                  <span>{t.ui && t.ui.ed && t.ui.ed.doc_lang || "Document language"}</span>
-                  <select className="ts-input" value={docPref} onChange={(e) => setDocLang(e.target.value)}>
-                    <option value="">{(t.ui && t.ui.ed && t.ui.ed.doc_lang_auto || "Same as interface ({lang})").replace("{lang}", window.TS_I18N?.[UI_L]?.label || UI_L)}</option>
-                    {DOC_LANGS.map((k) => <option key={k} value={k}>{window.TS_I18N?.[k]?.label || k}</option>)}
-                  </select>
-                </label>
-              }
-            </div>
-            <div className="tmpl-main__actions">
-              {formatsFor(active).map((f) =>
-              <button key={f} type="button" className="ts-btn ts-btn--gold"
-              title={exportUI(lang)[f] || ""}
-              onClick={(e) => runExport(f, e.currentTarget)}>{f === "doc" ? "DOCX" : f.toUpperCase()}</button>
-              )}
-              <button type="button" className="ts-btn ts-btn--ghost ts-btn--print"
-              title={exportUI(lang).printHint}
-              onClick={(e) => runExport("print", e.currentTarget)}>{exportUI(lang).print}</button>
-              {BLEED_KINDS.has(active) &&
-              <label className="tmpl-bleed" title={t.ui && t.ui.ed && t.ui.ed.bleed_hint || ""}>
-                  <input type="checkbox" checked={bleedOn} onChange={(e) => setBleed(e.target.checked)} />
-                  <span>{t.ui && t.ui.ed && t.ui.ed.bleed || "Print-ready: 3 mm bleed + crop marks"}</span>
-                </label>
-              }
-            </div>
           </div>
+        )}
+      </div>
+      <h2 className="sr-only">{t.templates[active]}</h2>
 
-          <div id="tmpl-toolbar" className="tmpl-toolbar" />
+      {/* 2 · For which product, in which language — and, on wide screens, export */}
+      <div className="tmpl-setup" ref={setupRef}>
+        {!NO_PRODUCT_KINDS.has(active) &&
+        <UX.Picker t={t} className="tmpl-product" label={U.product || "Product"} placeholder={U.choose_product || "Choose a product"}
+        value={isLabel ? labelSel.code + (labelSel.part ? "::" + labelSel.part : "") : mainId}
+        options={isLabel ? labelOptions : productOptions}
+        onChange={(v) => { if (isLabel) { const [code, part] = v.split("::"); chooseLabel(code, part || ""); } else chooseMain(v); }} />
+        }
+        {DOC_KINDS.has(active) &&
+        <label className="tmpl-doclang">
+            <span>{ED.doc_lang || "Document language"}</span>
+            <select className="ts-input" value={docPref} onChange={(e) => setDocLang(e.target.value)}>
+              <option value="">{(ED.doc_lang_auto || "Same as interface ({lang})").replace("{lang}", window.TS_I18N?.[UI_L]?.label || UI_L)}</option>
+              {DOC_LANGS.map((k) => <option key={k} value={k}>{window.TS_I18N?.[k]?.label || k}</option>)}
+            </select>
+          </label>
+        }
+        {wide &&
+        <div className="tmpl-main__actions">
+            {bleedToggle}
+            {formats.map((f) =>
+          <button key={f} type="button" className="ts-btn ts-btn--gold" title={exportUI(lang)[f] || ""}
+          onClick={(e) => exportNow(f, e.currentTarget)}>{fmtLabel(f)}</button>
+          )}
+            <button type="button" className="ts-btn ts-btn--ghost ts-btn--print" title={exportUI(lang).printHint}
+          onClick={(e) => exportNow("print", e.currentTarget)}>{exportUI(lang).print}</button>
+          </div>
+        }
+      </div>
+      {labelFallback &&
+      <p className="tmpl-fields__note tmpl-note" role="status">{(ED.label_fallback || "{code} has no 20 L pail label, so {label} is shown here.").replace("{code}", labelFallback).replace("{label}", labelOpt ? labelOpt.label.split(" — ")[0] : labelSel.code)}</p>
+      }
+      {isLabel &&
+      <p className="tmpl-fields__note tmpl-note"><a className="tmpl-fields__link" href="Touchstone%2020L%20Bucket%20Labels.html" target="_blank" rel="noopener">{ED.label_sheet || "Vietnam distribution label sheet (17 labels) ↗"}</a></p>
+      }
+
+      {/* 3 · Look and edit */}
+      {twoViews &&
+      <UX.Segmented className="tmpl-view" label={U.view || "View"} value={view} onChange={setView}
+      options={[{ value: "preview", label: U.preview || "Preview" }, { value: "edit", label: (U.edit || "Edit") + (edited.length ? " · " + edited.length : "") }]} />
+      }
+      <div className={"tmpl-work" + (sideBySide ? " tmpl-work--split" : "") + (editing ? " is-editing" : "")}>
+        <div className="tmpl-pane tmpl-pane--preview" hidden={!showPreview}>
+          <div id="tmpl-toolbar" className="tmpl-toolbar" hidden={!showTools} />
           <div className={"tmpl-canvas" + (FIT_KINDS.has(active) ? " tmpl-canvas--fit" : "")}
+          role="region" tabIndex={0} aria-label={(U.preview || "Preview") + " — " + t.templates[active]}
           lang={DOC_KINDS.has(active) ? window.TsExport ? window.TsExport.langBcp(L0) : L0 : undefined}>
             <FitBox enabled={FIT_KINDS.has(active)} watch={active}>
               <TemplatePreview
@@ -761,54 +882,14 @@ function TemplatesSection({ t, lang: langProp }) {
                 onField={setField} />
             </FitBox>
           </div>
+        </div>
 
-          {active === "t_specsheet" && window.TdsClassic &&
-          <window.TdsClassic.TdsSectionsEditor
-            sections={tdsSections}
-            setSections={setTdsSections}
-            t={t}
-            lang={lang}
-            onResetFromProduct={resetTds} />
-
-          }
-
-          {active !== "t_studio" && active !== "t_invitation" && (() => {
-            const ED = t.ui && t.ui.ed || {};
-            const keys = visibleFieldKeys(active, fields);
-            const edited = editedKeys(keys);
-            const opts = label20Options();
-            const labelOpt = opts.find((o) => o.code === labelSel.code && o.part === labelSel.part);
-            return (
+        {hasEdit &&
+        <div className="tmpl-pane tmpl-pane--edit" hidden={!showEdit}>
+          {keys.length > 0 &&
           <div className="tmpl-fields" data-comment-anchor="f0cddfcd8c-div-570-11">
-            {!NO_PRODUCT_KINDS.has(active) &&
-            <div className="tmpl-fields__head">
-                <span className="ts-eyebrow tmpl-fields__h">{t.common.product_eyebrow || "PRODUCT"}</span>
-                {isLabel ?
-              <select className="ts-input tmpl-fields__product"
-              value={labelSel.code + (labelSel.part ? "::" + labelSel.part : "")}
-              onChange={(e) => { const [code, part] = e.target.value.split("::"); chooseLabel(code, part || ""); }}>
-                  {opts.map((o) =>
-                <option key={o.value} value={o.value}>{o.label}</option>
-                )}
-                </select> :
-              <select className="ts-input tmpl-fields__product" value={mainId} onChange={(e) => chooseMain(e.target.value)}>
-                  {(window.TS_PRODUCTS || []).map((p) =>
-                <option key={p.id} value={p.id}>{p.id} — {p.name} · {p.family}</option>
-                )}
-                </select>
-              }
-              </div>
-            }
-            {labelFallback &&
-            <p className="tmpl-fields__note" role="status">{(ED.label_fallback || "{code} has no 20 L pail label, so {label} is shown here.").replace("{code}", labelFallback).replace("{label}", labelOpt ? labelOpt.label.split(" — ")[0] : labelSel.code)}</p>
-            }
-            {isLabel &&
-            <p className="tmpl-fields__note"><a className="tmpl-fields__link" href="Touchstone%2020L%20Bucket%20Labels.html" target="_blank" rel="noopener">{ED.label_sheet || "Vietnam distribution label sheet (17 labels) ↗"}</a></p>
-            }
-            {active === "t_brochure" && <p className="tmpl-fields__note">{ED.br_hint}</p>}
             {active === "t_specsheet" && <p className="tmpl-fields__note">{ED.tds_hint}</p>}
-            {keys.length > 0 &&
-            <div className="tmpl-fields__bar" style={{ marginTop: NO_PRODUCT_KINDS.has(active) ? 0 : 16 }}>
+            <div className="tmpl-fields__bar">
               <span className="ts-eyebrow tmpl-fields__h">
                 {active === "t_businesscard" ? t.templates.fields.bcard_eyebrow || "CONTACT" :
                 active === "t_letterhead" ? t.templates.fields.letter_eyebrow || "LETTER CONTENT" :
@@ -824,8 +905,6 @@ function TemplatesSection({ t, lang: langProp }) {
                 </window.TsConfirmButton>
               }
             </div>
-            }
-            {keys.length > 0 &&
             <div className={`tmpl-fields__grid${active === "t_letterhead" ? " tmpl-fields__grid--letter" : ""}`}>
               {keys.map((k) =>
               <label key={k} className={`tweak-field${MULTILINE_KEYS.has(k) ? " tweak-field--wide" : ""}${edited.indexOf(k) >= 0 ? " is-edited" : ""}`}>
@@ -837,11 +916,48 @@ function TemplatesSection({ t, lang: langProp }) {
                 </label>
               )}
             </div>
-            }
-          </div>);
-          })()}
+          </div>
+          }
+          {active === "t_specsheet" && window.TdsClassic &&
+          <window.TdsClassic.TdsSectionsEditor
+            sections={tdsSections}
+            setSections={setTdsSections}
+            t={t}
+            lang={lang}
+            onResetFromProduct={resetTds} />
+          }
         </div>
+        }
       </div>
+
+      {/* 4 · Export — within thumb reach on phones and tablets */}
+      {!wide &&
+      <button ref={fabRef} type="button" className="ts-btn ts-btn--gold tmpl-fab" aria-haspopup="dialog" onClick={() => setExportOpen(true)}>{U.export || "Export"}</button>
+      }
+      <UX.Sheet open={exportOpen && !wide} onClose={() => setExportOpen(false)} closeLabel={t.common.close}
+      title={(U.export_as || "Export · {name}").replace("{name}", U.tn && U.tn[active] || t.templates[active])} className="ux-sheet--export">
+        <div className="ux-sheet__body">
+          <div className="ux-actions">
+            {formats.map((f) =>
+            <button key={f} type="button" className="ux-action" onClick={() => fromSheet(f)}>
+                <span className="ux-action__k">{fmtLabel(f)}</span>
+                <span className="ux-action__d">{exportUI(lang)[f] || ""}</span>
+              </button>
+            )}
+            <button type="button" className="ux-action" onClick={() => fromSheet("print")}>
+              <span className="ux-action__k">{exportUI(lang).print}</span>
+              <span className="ux-action__d">{exportUI(lang).printHint}</span>
+            </button>
+          </div>
+          {BLEED_KINDS.has(active) &&
+          <div className="ux-sheet__opt">
+              {bleedToggle}
+              <p className="ux-sheet__note">{ED.bleed_hint}</p>
+            </div>
+          }
+          <p className="ux-sheet__note">{U.export_note}</p>
+        </div>
+      </UX.Sheet>
     </Page>);
 
 }
@@ -856,6 +972,7 @@ function FitBox({ children, enabled, watch }) {
     const measure = () => {
       if (!enabled) { setSt((c) => (c.s === 1 && c.h == null ? c : { s: 1, h: null })); return; }
       const avail = o.clientWidth;
+      if (!avail) return;                       // hidden (Edit view on a phone): keep the last fit
       const natural = i.scrollWidth;
       const s = natural > avail + 1 ? Math.max(0.2, avail / natural) : 1;
       const h = s < 1 ? Math.ceil(i.offsetHeight * s) : null;
@@ -1734,6 +1851,8 @@ function DownloadsSection({ t }) {
   const all = window.TS_ASSET_LIB || [];
   const [fmt, setFmt] = uS("ALL");
   const [fam, setFam] = uS("ALL");
+  const [q, setQ] = uS("");
+  const UXL = window.TsUX, UXS = UXL.ux(t);
   const U = t.ui || {}, ED = U.ed || {};
   const L = (document.documentElement.getAttribute("data-ui-lang") || "en").toLowerCase();
   const fmtsOf = (a) => String(a.fmt).split(/\s*·\s*/);
@@ -1748,19 +1867,29 @@ function DownloadsSection({ t }) {
     return [px, kb].filter(Boolean).join(" · ") || (a.kind === "ase" || a.kind === "gpl" ? ED.dl_palette : "");
   };
   const noteOf = (a) => a.kind === "recolor" ? ED.dl_derived : a.kind === "ase" || a.kind === "gpl" ? ED.dl_palette : "";
-  const filtered = all.filter((a) => (fmt === "ALL" || fmtsOf(a).indexOf(fmt) >= 0) && (fam === "ALL" || a.fam === fam));
+  const hit = (a) => !UXL.squash(q) || UXL.score({ title: nameOf(a), hay: [a.file, a.fmt, a.name && a.name.en, famLabel(a.fam)].filter(Boolean).join(" ") }, q) >= 0;
+  const filtered = all.filter((a) => (fmt === "ALL" || fmtsOf(a).indexOf(fmt) >= 0) && (fam === "ALL" || a.fam === fam) && hit(a));
   const actionLabel = (a) => a.kind === "template" ? ED.dl_open_tmpl || "Open in Templates" : a.kind === "page" ? ED.dl_open_page || "Open page" : t.downloads.download;
 
   return (
-    <Page eyebrow={t.descriptor} title={t.downloads.title} lede={t.downloads.lede} spine={t.nav.downloads}>
+    <Page eyebrow={t.descriptor} title={t.downloads.title} lede={t.downloads.lede} spine={t.nav.downloads} no="06" tool>
       <div className="dl-filters">
+        <div className="ux-search ux-search--inline">
+          <UXL.Icon name="search" size={20} />
+          <input className="ux-search__in" type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={UXS.file_search || "Search files"} aria-label={UXS.file_search || "Search files"}
+          autoComplete="off" autoCapitalize="none" spellCheck={false} enterKeyHint="search" />
+        </div>
         <div className="dl-filters__row" role="group" aria-label={t.downloads.filter_format}>
           <span className="ts-eyebrow">{t.downloads.filter_format}</span>
-          {formats.map((x) => <button key={x} type="button" aria-pressed={fmt === x} className={"chip" + (fmt === x ? " is-on" : "")} onClick={() => setFmt(x)}>{x === "ALL" ? U.dl_all || "ALL" : x}</button>)}
+          <div className="dl-filters__chips">
+            {formats.map((x) => <button key={x} type="button" aria-pressed={fmt === x} className={"chip" + (fmt === x ? " is-on" : "")} onClick={() => setFmt(x)}>{x === "ALL" ? U.dl_all || "ALL" : x}</button>)}
+          </div>
         </div>
         <div className="dl-filters__row" role="group" aria-label={t.downloads.filter_family}>
           <span className="ts-eyebrow">{t.downloads.filter_family}</span>
-          {fams.map((x) => <button key={x} type="button" aria-pressed={fam === x} className={"chip" + (fam === x ? " is-on" : "")} onClick={() => setFam(x)}>{famLabel(x)}</button>)}
+          <div className="dl-filters__chips">
+            {fams.map((x) => <button key={x} type="button" aria-pressed={fam === x} className={"chip" + (fam === x ? " is-on" : "")} onClick={() => setFam(x)}>{famLabel(x)}</button>)}
+          </div>
         </div>
         <p className="dl-count" role="status">{(ED.dl_count || "{n} items").replace("{n}", filtered.length)}</p>
       </div>
@@ -1785,7 +1914,7 @@ function DownloadsSection({ t }) {
                 </span>
               </td>
               <td className="ts-mono" data-label={t.downloads.type}>{a.fmt}</td>
-              <td data-label={U.dl_family || "FAMILY"}>{famLabel(a.fam)}</td>
+              <td data-label={t.downloads.filter_family}>{famLabel(a.fam)}</td>
               <td className="ts-mono" data-label={t.downloads.size}>{sizeOf(a)}</td>
               <td className="dl-actions">
                 <button type="button" className="ts-btn ts-btn--ghost-sm" onClick={() => window.TsExport ? window.TsExport.copy(window.TsAssets.link(a)) : navigator.clipboard?.writeText(window.TsAssets.link(a))}>{t.downloads.copy_link}</button>
@@ -1803,12 +1932,12 @@ function DownloadsSection({ t }) {
 // ─────────────────────────────────────────────────────────── GUIDELINES ──
 function GuidelinesSection({ t }) {
   return (
-    <Page eyebrow={t.descriptor} title={t.guidelines.title} lede={t.guidelines.lede} spine={t.nav.guidelines}>
+    <Page eyebrow={t.descriptor} title={t.guidelines.title} lede={t.guidelines.lede} spine={t.nav.guidelines} no="07">
       <div className="guide-grid">
         {["g1", "g2", "g3", "g4"].map((k) =>
         <article key={k} className="guide-card">
             <div className="guide-card__num">{k.replace("g", "0")}</div>
-            <h3 className="guide-card__t">{t.guidelines[k + "_t"]}</h3>
+            <h2 className="guide-card__t">{t.guidelines[k + "_t"]}</h2>
             <p className="guide-card__d">{t.guidelines[k + "_d"]}</p>
           </article>
         )}
@@ -1823,12 +1952,14 @@ function GuidelinesSection({ t }) {
 }
 
 // ─── Page chrome ────────────────────────────────────────────────────────
-function Page({ eyebrow, title, lede, spine, children }) {
+// `no` is the chapter number used on the Home system map; `tool` marks the
+// working pages (Templates, Asset Library) whose controls should start high.
+function Page({ eyebrow, title, lede, spine, no, tool, children }) {
   return (
-    <div className="page">
+    <div className={"page" + (tool ? " page--tool" : "")}>
       <div className="page__spine ts-spine"><span>{eyebrow}</span><span>{spine}</span></div>
       <header className="page__head">
-        <span className="ts-eyebrow">{spine}</span>
+        {no && <span className="ts-eyebrow page__no">{no} / 07</span>}
         <h1 className="page__title">{title}</h1>
         <hr className="ts-rule-gold" />
         <p className="page__lede">{lede}</p>

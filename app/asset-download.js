@@ -95,6 +95,7 @@
   }
 
   function openTemplate(id) {
+    if (window.TsNav) { window.TsNav.open({ template: id }); return; }
     try { const d = window.TsDrafts && window.TsDrafts.load(); if (d) { d.ui.active = id; window.TsDrafts.flush(); } } catch (e) {}
     location.hash = "templates";
   }

@@ -60,3 +60,12 @@ After any code or CSS change run `node tools/build.mjs` (compiles JSX and
 stamps `?v=<hash>` on local script/style URLs). After adding or changing files
 in `assets/`, also run `python3 tools/build-lib.py .` to refresh the Downloads
 library. Never re-introduce in-browser Babel or CDN React.
+
+## Interface
+The shared interaction layer is `app/ux.jsx` (`window.TsUX`, `window.TsNav`):
+search, sheets, the product picker, the segmented control and template
+"intents". README → "Interface principles" lists the rules (one pattern per
+job, nothing wider than the screen, copy that matches what the guide offers,
+new strings under `ux` in all five `tools/ui/<lang>.json`). After any interface
+change run `python3 tools/ui-check/check.py` (add `--exports` when the Templates
+workspace or the export engine changed) and release only when it passes.
