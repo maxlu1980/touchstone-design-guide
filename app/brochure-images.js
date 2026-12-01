@@ -11,6 +11,11 @@ window.TS_BROCHURE_IMAGES = {
   "p2": "assets/brochure/dt004-p2.webp",
   "p3": "assets/brochure/dt004-p3.webp"
  },
+ "FLOORING": {
+  "cover": "assets/brochure/flooring-cover.webp",
+  "p2": "assets/brochure/flooring-p2.webp",
+  "p3": "assets/brochure/flooring-p3.webp"
+ },
  "UT-230": {
   "cover": "assets/brochure/ut230-cover.webp",
   "p2": "assets/brochure/ut230-p2.webp",

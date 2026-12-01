@@ -175,6 +175,51 @@
    ],
    "prompt": "Landscape 3:2, cropped to a wide strip through the middle (top and bottom fifths empty). It is a liquid-applied waterproofing coating: it is rolled or brushed on in coats and cures to one seamless, elastic membrane; edges, corners and drains are reinforced with a polyester fleece embedded in the wet coat. No puddles, no drips, no runs. SUBJECT: low wide view across a flat concrete roof during the second coat: the cured first coat in mid-grey, the fresh second coat in a lighter grey advancing across it with a clean wet edge, upstands and a drain already coated; a medium-nap roller on an extension pole rests at the wet edge. Clean roof, no clutter.",
    "source_file": "waterproof-p3.png"
+  },
+  "flooring-cover": {
+   "id": "flooring-cover",
+   "family": "FLOORING",
+   "product": null,
+   "slot": "cover",
+   "provider": "codex",
+   "model": "OpenAI Codex app image generation (made on the owner's account, imported by hand)",
+   "date": "2026-12-01",
+   "px": [
+    2480,
+    3508
+   ],
+   "prompt": "Portrait 2:3. Cover of the brochure of an epoxy floor system. It is a seamless epoxy floor system on concrete: the slab is ground to an open profile and primed, then the epoxy is poured and spread with a notched trowel and spike-rolled to release air, or rolled on as a thin coat; the cured floor is seamless and glossy. No puddles on the primer, no drips, no runs. LAYOUT RULE: title text will be overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: low-angle close-up inside a clean industrial hall: a spiked roller on an extension pole rests on freshly poured, self-levelling light-grey epoxy, its spike tracks still visible in the wet gloss and fading as the surface levels; the glossy floor reflects the hall's work lights; beyond the wet edge, the primed concrete is slightly darker.",
+   "source_file": "flooring-cover.png"
+  },
+  "flooring-p2": {
+   "id": "flooring-p2",
+   "family": "FLOORING",
+   "product": null,
+   "slot": "p2",
+   "provider": "codex",
+   "model": "OpenAI Codex app image generation (made on the owner's account, imported by hand)",
+   "date": "2026-12-01",
+   "px": [
+    2480,
+    1240
+   ],
+   "prompt": "Landscape 3:2, cropped to 2:1 through the middle. It is a seamless epoxy floor system on concrete: the slab is ground to an open profile and primed, then the epoxy is poured and spread with a notched trowel and spike-rolled to release air, or rolled on as a thin coat; the cured floor is seamless and glossy. No puddles on the primer, no drips, no runs. SUBJECT: close-up at floor level of freshly poured light-grey self-levelling epoxy being spread on primed concrete: the regular ridges left by a steel notched trowel are flowing together into a smooth glossy surface; the notched trowel lies on the primed concrete at the edge of the fresh epoxy and a plain unlabelled pail stands beside it.",
+   "source_file": "flooring-p2.png"
+  },
+  "flooring-p3": {
+   "id": "flooring-p3",
+   "family": "FLOORING",
+   "product": null,
+   "slot": "p3",
+   "provider": "codex",
+   "model": "OpenAI Codex app image generation (made on the owner's account, imported by hand)",
+   "date": "2026-12-01",
+   "px": [
+    2480,
+    827
+   ],
+   "prompt": "Landscape 3:2, cropped to a wide strip through the middle (top and bottom fifths empty). It is a seamless epoxy floor system on concrete: the slab is ground to an open profile and primed, then the epoxy is poured and spread with a notched trowel and spike-rolled to release air, or rolled on as a thin coat; the cured floor is seamless and glossy. No puddles on the primer, no drips, no runs. SUBJECT: low wide view across a factory floor bay between concrete columns, showing the real sequence from left to right: concrete ground to an open texture; the primed area, slightly darker with a soft satin sheen; then the finished self-levelled light-grey epoxy, seamless and glossy, reflecting the hall's lights, with a clean taped edge. A spiked roller on its pole and a notched trowel rest at the boundary. Clean hall, no clutter.",
+   "source_file": "flooring-p3.png"
   }
  }
 }
