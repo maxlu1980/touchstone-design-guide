@@ -15,6 +15,9 @@
   const { useState, useRef, useEffect, useMemo, useCallback } = React;
 
   const DEFAULT_IMAGE = "assets/hero-cinematic.webp";
+  // Each event's own photo (app/invitation-images.js, made with the ChatGPT /
+  // Codex workflow in tools/invitation-images); the brand hero otherwise.
+  const eventImage = (id) => ((window.TS_INVITATION_IMAGES || {})[id]) || DEFAULT_IMAGE;
 
   // ── FORMATS ──────────────────────────────────────────────────────────
   // Native pixel resolutions for export. The preview is visually scaled
@@ -81,7 +84,7 @@
       btn_remove:    "Remove",           btn_reset:      "Reset to default",
       btn_restore:   "Restore auto-suggested copy",
       drag_hint:     "DROP AN IMAGE ANYWHERE OVER THE CANVAS · OR USE THE IMAGE PANEL →",
-      image_hint:    "JPG / PNG · drop anywhere over the canvas or click Upload. Default is the Touchstone cinematic hero.",
+      image_hint:    "JPG / PNG · drop anywhere over the canvas or click Upload. Default: the event’s own photo, or the Touchstone hero. “Reset to default” brings it back.",
       drop_release:  "RELEASE TO REPLACE IMAGE",
     },
     zh: {
@@ -110,7 +113,7 @@
       btn_remove:    "移除",            btn_reset:      "還原預設",
       btn_restore:   "還原自動建議文案",
       drag_hint:     "可將圖片拖曳至畫布,或於右側面板上傳 →",
-      image_hint:    "JPG / PNG · 直接拖曳至畫布或點擊上傳。預設為 Touchstone 經典主視覺。",
+      image_hint:    "JPG / PNG · 直接拖曳至畫布或點擊上傳。預設為該活動的照片，沒有時使用 Touchstone 主視覺；按「還原預設」即可恢復。",
       drop_release:  "放開以更換圖片",
     },
     ja: {
@@ -139,7 +142,7 @@
       btn_remove:    "削除",          btn_reset:      "既定値に戻す",
       btn_restore:   "自動提案コピーに戻す",
       drag_hint:     "画像をキャンバスにドロップ、または右側パネルから操作してください →",
-      image_hint:    "JPG / PNG · キャンバスにドロップ、または「アップロード」をクリック。既定は Touchstone シネマティック・ヒーロー。",
+      image_hint:    "JPG / PNG · キャンバスにドロップ、または「アップロード」をクリック。既定はイベントごとの写真（ない場合は Touchstone ヒーロー）で、「既定値に戻す」で元に戻せます。",
       drop_release:  "離して画像を差し替え",
     },
     vi: {
@@ -168,7 +171,7 @@
       btn_remove:    "Xóa",            btn_reset:      "Khôi phục mặc định",
       btn_restore:   "Khôi phục nội dung tự động",
       drag_hint:     "Kéo thả hình bất cứ đâu trên khung, hoặc dùng bảng HÌNH bên phải →",
-      image_hint:    "JPG / PNG · kéo thả lên khung hoặc bấm Tải lên. Mặc định là hình hero Touchstone.",
+      image_hint:    "JPG / PNG · kéo thả lên khung hoặc bấm Tải lên. Mặc định là ảnh của sự kiện, nếu chưa có thì dùng hình hero Touchstone; bấm “Khôi phục mặc định” để quay lại.",
       drop_release:  "Thả để thay hình",
     },
     ms: {
@@ -197,7 +200,7 @@
       btn_remove:    "Buang",          btn_reset:      "Tetapkan semula",
       btn_restore:   "Pulihkan teks auto",
       drag_hint:     "Seret imej ke kanvas, atau gunakan panel IMEJ di sebelah kanan →",
-      image_hint:    "JPG / PNG · seret ke kanvas atau klik Muat naik. Lalai adalah hero Touchstone.",
+      image_hint:    "JPG / PNG · seret ke kanvas atau klik Muat naik. Lalai ialah foto acara itu, atau hero Touchstone jika tiada; “Tetapkan semula” memulihkannya.",
       drop_release:  "LEPAS UNTUK GANTI IMEJ",
     },
   };
@@ -276,14 +279,18 @@
   };
 
   // ── IMAGE-SLOT HOOK (shared shape with Social Studio) ────────────────
+  // The default photo follows the event; a photo the user uploads (or the
+  // choice to show none) stays until "Reset" brings the default back.
   function useImageSlot(defaultSrc) {
-    const [src, setSrc] = useState(defaultSrc);
+    const [own, setOwn] = useState(null);           // null = default · "" = none · data URL = uploaded
+    const src = own === null ? defaultSrc : own;
+    const setSrc = setOwn;
     const [drag, setDrag] = useState(false);
     const inputRef = useRef(null);
     const onFile = useCallback((file) => {
       if (!file || !file.type || !file.type.startsWith("image/")) return;
       const r = new FileReader();
-      r.onload = (e) => setSrc(e.target.result);
+      r.onload = (e) => setOwn(e.target.result);
       r.readAsDataURL(file);
     }, []);
     const handlers = {
@@ -292,9 +299,9 @@
       onDrop: (e) => { e.preventDefault(); setDrag(false); onFile(e.dataTransfer.files && e.dataTransfer.files[0]); },
     };
     const replace = () => inputRef.current && inputRef.current.click();
-    const clear = () => setSrc(defaultSrc);
-    const remove = () => setSrc("");
-    const isCustom = src !== defaultSrc;
+    const clear = () => setOwn(null);
+    const remove = () => setOwn("");
+    const isCustom = own !== null;
     const hasImage = !!src;
     return { src, setSrc, drag, handlers, inputRef, replace, clear, remove, isCustom, hasImage, onFile };
   }
@@ -563,7 +570,7 @@
     const pal = PALETTES[market.palette] || PALETTES.olive;
 
     const Layout = LAYOUT_TABLE[format.layout] || LayoutEditorialPortrait;
-    const img = useImageSlot(DEFAULT_IMAGE);
+    const img = useImageSlot(eventImage(eventId));
 
     const copy = {
       eyebrow: drafts.field(dk, "eyebrow", autoCopy.eyebrow),
@@ -727,7 +734,7 @@
                       <button type="button" className="ss-imghover__btn" onClick={img.remove} disabled={!img.hasImage}>
                         {T.btn_remove}
                       </button>
-                      <button type="button" className="ss-imghover__btn" onClick={img.clear} disabled={img.src === DEFAULT_IMAGE}>
+                      <button type="button" className="ss-imghover__btn" onClick={img.clear} disabled={!img.isCustom}>
                         {T.btn_reset}
                       </button>
                     </div>
@@ -789,7 +796,7 @@
               <div className="ss-control__row">
                 <button className="ts-btn ts-btn--gold ss-btn-sm"  type="button" onClick={img.replace}>{img.isCustom ? T.btn_replace : T.btn_upload}</button>
                 <button className="ts-btn ts-btn--ghost ss-btn-sm" type="button" onClick={img.remove} disabled={!img.hasImage}>{T.btn_remove}</button>
-                <button className="ts-btn ts-btn--ghost ss-btn-sm" type="button" onClick={img.clear} disabled={img.src === DEFAULT_IMAGE}>{T.btn_reset}</button>
+                <button className="ts-btn ts-btn--ghost ss-btn-sm" type="button" onClick={img.clear} disabled={!img.isCustom}>{T.btn_reset}</button>
               </div>
               <div className="ss-control__hint">{T.image_hint}</div>
             </div>

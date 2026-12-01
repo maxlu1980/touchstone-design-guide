@@ -259,6 +259,45 @@ it (`tools/import-brochure-images.py`), attaches it and republishes the site. Pr
 `tools/brochure-images/prompts.json`; every image's prompt, model and date is
 recorded in `tools/brochure-images/provenance.json`.
 
+## Invitation photography (AI-generated)
+
+The Invitation Studio (Templates → Invitation) shows a photo for the chosen
+event by default: opening ceremony, product launch, distributor summit,
+exhibition booth, training workshop, anniversary or partner dinner. An event
+without its own photo yet uses the Touchstone hero. A photo the user uploads
+always wins and stays when the event changes; *Remove* shows none and
+*Reset to default* brings the event's photo back.
+
+The photos follow the same rules as the brochure photos (owner's decision,
+2026-12-01), written in `tools/invitation-images/prompts.json`:
+
+- **Benchmark first** (`benchmark_rule`): before a prompt is written, the
+  leading construction-chemicals companies' own coverage of that kind of
+  event in Asia is checked (plant openings, launches, customer days, trade-fair
+  stands, applicator training, anniversary and appreciation dinners), plus
+  local custom such as the Taiwanese ribbon with silk flower balls. The
+  sources are kept in each item's `references`.
+- **Real, not imagined** (`depiction_rule`): the event as it really takes
+  place in Taiwan and Southeast Asia; products are plain unlabeled containers
+  or real material exhibits such as coated concrete samples; people are
+  anonymous (from behind, hands, or out of focus). No text, logos or signage
+  anywhere.
+- **Made for the layout** (`layout_rule`): portrait 2:3, the subject in the
+  middle third, the upper and lower thirds calm and dark, because the photo
+  sits under the invitation text in every format (A5, square, story) and in
+  the image panel of the A6 card and the e-mail banner.
+- **A few at a time** in the Codex / ChatGPT app on the owner's account, so
+  the plan's image allowance is never used up. Save each image under its id
+  (e.g. `invite-opening.png`) in `tools/invitation-images/incoming/` and run
+  `python3 tools/import-invitation-images.py --source codex`. It crops to 2:3,
+  enlarges with Real-ESRGAN x4plus (`tools/upscale.py`) to 1800 px wide,
+  writes `assets/invitation/<id>.webp`, records prompt, model, date and
+  sources in `tools/invitation-images/provenance.json` and lists the photo in
+  `app/invitation-images.js`. Run `node tools/build.mjs` afterwards.
+- **Retouch, only to remove lettering**: an item's `retouch.blur` boxes soften
+  out-of-focus background signs on which the image model left illegible
+  pseudo-lettering; the reason is recorded with the image.
+
 ## Run locally
 
 Any static file server works, e.g.:

@@ -1,0 +1,81 @@
+{
+ "images": {
+  "invite-exhibition": {
+   "id": "invite-exhibition",
+   "event": "exhibition",
+   "slot": "hero",
+   "style": "event",
+   "provider": "codex",
+   "model": "OpenAI Codex app image generation (made on the owner's account, imported by hand)",
+   "date": "2026-12-01",
+   "px": [
+    1800,
+    2700
+   ],
+   "prompt": "Create a photograph. A construction-chemicals stand at a building-materials trade fair in Asia. In the middle third, the stand's product wall: shelves with rows of plain white and grey unlabeled pails and cans, and three upright sample boards showing waterproofing and floor-coating layers on concrete (primer, membrane, top coat) at real scale; a low counter with sample tiles. Visitors in the aisle softly out of focus, seen from behind. Exhibition-hall lighting with warm stand spotlights. Upper third: dark hall ceiling and truss; lower third: the stand's dark floor edge. Real event photograph, as the leading construction-chemicals companies' own event coverage in Asia shows such occasions (Sika, Mapei news and event pages listed in references): true-to-life venue, set-up, objects and scale, nothing imagined or stylised. Cinematic low-key editorial photography in the Touchstone imagery style: one clear focal subject in the middle third of the frame, the upper and lower thirds calm and darker so invitation text can sit over them, warm tungsten light with crisp gold accents (#ECB000), deep controlled shadows, restrained palette (black, graphite, warm wood, brushed metal, white linen) with gold as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. People appear only as anonymous participants: seen from behind, cropped at the chest or shown as hands, or softly out of focus — no recognisable faces, no posing, no stock-photo smiles. Absolutely no text, letters, numbers, logos, brand marks, signage, banners with words or screens with content anywhere; every product container plain and unlabeled. Setting: Taiwan or Southeast Asia. Portrait 2:3 (1024x1536).",
+   "references": [
+    "Sika Singapore — Specs Lab booth at Archifest 2026 (flooring, basement waterproofing, wet room, green roof systems): https://sgp.sika.com/en/about-us/news/2026/sika-singapore-in-archifest-2026.html",
+    "Mapei Vietnam at Vietbuild 2019: https://mapei.com/vn/en-vn/news-and-events/event-detail/2019/11/14/mapei-at-vietbuild-exhibition-2019",
+    "Mapei at BEX Asia 2019 — booth with product systems and 3D exhibits: https://www.mapei.com/sg/en/news-and-events/event-detail/2019/09/11/mapei-at-bex-asia-2019"
+   ],
+   "source_file": "invite-exhibition.png",
+   "retouch": {
+    "blur": [
+     [
+      0.0547,
+      0.4427,
+      0.1016,
+      0.4896
+     ],
+     [
+      0.96,
+      0.4544,
+      0.9961,
+      0.4753
+     ]
+    ],
+    "reason": "Two out-of-focus neighbouring-stand signs at the left and right edges carried illegible pseudo-lettering; softened so the photo has no text anywhere."
+   }
+  },
+  "invite-launch": {
+   "id": "invite-launch",
+   "event": "launch",
+   "slot": "hero",
+   "style": "event",
+   "provider": "codex",
+   "model": "OpenAI Codex app image generation (made on the owner's account, imported by hand)",
+   "date": "2026-12-01",
+   "px": [
+    1800,
+    2700
+   ],
+   "prompt": "Create a photograph. Launch of a new waterproofing system in a hotel function room. In the middle third, the new product unveiled under a single warm spotlight on a matte black plinth: one plain white unlabeled 20-litre pail with a gold lid beside a real material exhibit — a 30 cm concrete sample block whose top face carries a 2 mm matte mid-grey liquid-applied polyurethane membrane (satin finish with the slight orange-peel texture of a real roller-applied coating, not metallic, not reflective), one cut edge showing the thin membrane layer over the concrete. Rows of guests seen from behind as dark out-of-focus shoulders in the lower third; upper third: dark stage drape. No screen, no projection. Real event photograph, as the leading construction-chemicals companies' own event coverage in Asia shows such occasions (Sika, Mapei news and event pages listed in references): true-to-life venue, set-up, objects and scale, nothing imagined or stylised. Cinematic low-key editorial photography in the Touchstone imagery style: one clear focal subject in the middle third of the frame, the upper and lower thirds calm and darker so invitation text can sit over them, warm tungsten light with crisp gold accents (#ECB000), deep controlled shadows, restrained palette (black, graphite, warm wood, brushed metal, white linen) with gold as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. People appear only as anonymous participants: seen from behind, cropped at the chest or shown as hands, or softly out of focus — no recognisable faces, no posing, no stock-photo smiles. Absolutely no text, letters, numbers, logos, brand marks, signage, banners with words or screens with content anywhere; every product container plain and unlabeled. Setting: Taiwan or Southeast Asia. Portrait 2:3 (1024x1536).",
+   "references": [
+    "Sika Hong Kong — Customer Day with real material exhibits and side-by-side system comparisons: https://hkg.sika.com/en/about-us/sikahknews/sika-hong-kong-customer-day--unlocking-the-future-of-highperform.html",
+    "Bostik Philippines — BLOCK waterproofing range launch, 2023: https://www.bostik.com/philippines/en/media/news/construction/apac/philippines/bostik-ph-news-17042023-waterproofing-launch/",
+    "Mapei Malaysia — waterproofing product launch with factory tour and product presentation: https://www.mapei.com/my/en/news-and-events/2018/06/28/waterproofing-product-launch"
+   ],
+   "source_file": "invite-launch-v2.png"
+  },
+  "invite-opening": {
+   "id": "invite-opening",
+   "event": "opening",
+   "slot": "hero",
+   "style": "event",
+   "provider": "codex",
+   "model": "OpenAI Codex app image generation (made on the owner's account, imported by hand)",
+   "date": "2026-12-01",
+   "px": [
+    1800,
+    2700
+   ],
+   "prompt": "Create a photograph. Ribbon-cutting at the opening of a new building-materials branch and warehouse. In the middle third, a red satin ribbon stretched across the entrance with one large red silk flower ball at its centre; two pairs of white-gloved hands hold polished gold scissors just touching the ribbon, the guests cropped at the chest in dark suits, no faces. Behind them, softly out of focus, the open roller door of a clean new warehouse with plain white unlabeled 20-litre pails stacked on wooden pallets and a polished concrete floor. Morning light from the door, warm rim light on the scissors and gloves. Upper third: dark warehouse ceiling; lower third: dark polished floor. Real event photograph, as the leading construction-chemicals companies' own event coverage in Asia shows such occasions (Sika, Mapei news and event pages listed in references): true-to-life venue, set-up, objects and scale, nothing imagined or stylised. Cinematic low-key editorial photography in the Touchstone imagery style: one clear focal subject in the middle third of the frame, the upper and lower thirds calm and darker so invitation text can sit over them, warm tungsten light with crisp gold accents (#ECB000), deep controlled shadows, restrained palette (black, graphite, warm wood, brushed metal, white linen) with gold as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. People appear only as anonymous participants: seen from behind, cropped at the chest or shown as hands, or softly out of focus — no recognisable faces, no posing, no stock-photo smiles. Absolutely no text, letters, numbers, logos, brand marks, signage, banners with words or screens with content anywhere; every product container plain and unlabeled. Setting: Taiwan or Southeast Asia. Portrait 2:3 (1024x1536).",
+   "references": [
+    "Sika Singapore — plant inauguration ceremony (ribbon cutting, lion dance), 2025: https://sgp.sika.com/en/about-us/news/2025/sika-singapore-plant-inauguration-ceremony.html",
+    "Sika Philippines — 30th anniversary and Taguig plant ribbon cutting, 2024: https://propertyreport.ph/?p=35118",
+    "Taiwan opening ribbon custom — ribbon with silk flower balls (剪綵彩球) used for store openings, exhibitions and launches: https://tw.bid.yahoo.com/item/100089121905/index.md"
+   ],
+   "source_file": "invite-opening.png"
+  }
+ }
+}
