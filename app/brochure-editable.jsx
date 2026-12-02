@@ -173,7 +173,10 @@
 
     const productHeadline    = lpick("headline")    || f.title    || "";
     const productSubheadline = lpick("subheadline") || f.subtitle || "";
-    const productDescription = lpick("description") || f.body     || "";
+    // Page-2 lede: the brochure's own neutral wording where the data-sheet
+    // description reads as promotional (app/brochure-copy.js), else the description.
+    const bdLede = (window.TsBrochure && window.TsBrochure.get) ? (window.TsBrochure.get(f.product_code, L) || {}).lede : "";
+    const productDescription = bdLede || lpick("description") || f.body     || "";
     const applications = (lpick("applications") || []).slice(0, 6);
 
     const bd = (window.TsBrochure && window.TsBrochure.get) ? window.TsBrochure.get(f.product_code, L) : {};

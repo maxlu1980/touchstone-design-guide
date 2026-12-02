@@ -189,3 +189,18 @@ UT230 = dict(
   value="UT-230 được dùng làm lớp trám lâu dài khi sửa chữa bê tông và khối xây, thường sau khi đã chặn được dòng rò rỉ. Tỷ lệ trộn 1 : 1 theo thể tích dùng được với bơm một hoặc hai thành phần, và vận chuyển không thuộc ADR giúp đơn giản hóa vận chuyển và lưu kho.",
   cmp=None,
 )
+
+LEDE = {
+"DT-003A": "DT-003A là lớp phủ polyurethane hai thành phần, đóng rắn bằng isocyanate. Sản phẩm không ố vàng, giữ độ bóng và màu sắc, kháng hóa chất, mài mòn và va đập. Dùng làm lớp bảo vệ trên cùng phủ lên lớp lót và màng được chấp thuận, trên bê tông và kim loại tiếp xúc thời tiết.",
+"DT-004": "DT-004 là lớp lót một thành phần, độ nhớt thấp, dùng ngay, giúp keo trám và lớp phủ polyurethane bám chắc vào nền xốp như bê tông, thép, khối xây và gỗ.",
+"EP-700": "TOUCHSTONE EPO PRIMER EP-700 là lớp lót epoxy gốc dung môi hai thành phần, thấm vào và bịt kín bê tông. Sản phẩm tạo nền chắc cho lớp phủ sàn epoxy và PU, đồng thời là một phần của hệ chống cacbonat hóa và bảo vệ hóa chất.",
+"EP-703": "TOUCHSTONE EPO GROUT EP-703 là vữa epoxy đạt Nhãn xanh, trộn với cát silica để tạo vữa gia cường thạch anh. Sản phẩm cũng dùng làm lớp chống ẩm và chất kết nối giữa bê tông cũ và mới.",
+"EP-706H": "EP-706H là lớp phủ epoxy trong suốt, không dung môi, không chứa kim loại nặng. Sản phẩm dành cho bể nước uống và bồn tiếp xúc thực phẩm, chịu nước, axit và kiềm.",
+"EP-3046": "TOUCHSTONE EPO-COAT EP-3046 là lớp phủ sàn epoxy hai thành phần không dung môi, đạt tiêu chuẩn công trình xanh, tạo sàn phẳng, liền mạch và kháng hóa chất.",
+"KD-803": "TOUCHSTONE MIDDLE KOTE KD-803 là lớp phủ gốc nước một thành phần dùng làm lớp giữa (đệm) của hệ sân thể thao. Sản phẩm chịu thời tiết và bám tốt vào lớp san phẳng.",
+"SP-168": "SP-168 là dung dịch thẩm thấu gốc nước, tạo lớp chống nước vô hình bên trong nền, giảm phong hóa và nấm mốc. Sản phẩm cũng có thể thay chất điều chỉnh pH thông thường trong sơn gốc nước.",
+"UT-100F": "UT-100F là lớp giữa đàn hồi một thành phần, gồm polyme acrylic, bột và phụ gia. Sản phẩm kết hợp độ đàn hồi, độ bám và khả năng chống thấm cho bê tông ở khu ẩm ướt và dưới lớp hoàn thiện.",
+"UT-204": "UT-204 là chất xử lý chống nước và chống dầu cho nền khoáng xốp. Sản phẩm thấm vào mao mạch bề mặt tạo mạng lưới thoáng hơi, giảm hút nước, bám bẩn và sinh vật bám mà không làm thay đổi vẻ ngoài của nền.",
+"UT-511": "Touchstone UT-511 là chất đàn hồi polyurea thơm hai thành phần, 100 % rắn, không VOC. Sản phẩm đóng rắn nhanh, ít bị ảnh hưởng bởi độ ẩm khi đóng rắn, có cường độ cơ học cao, kháng hóa chất, kín nước và ổn định nhiệt.",
+"UT-3051": "Touchstone UT-3051 là lớp phủ chống thấm polyurea trong suốt cho gạch và đá trong bếp và phòng tắm. Sản phẩm chịu thời tiết, chịu mài mòn và bám tốt trên gạch.",
+}

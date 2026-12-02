@@ -189,3 +189,18 @@ UT230 = dict(
   value="UT-230 digunakan sebagai pengedap jangka panjang dalam pembaikan konkrit dan batu-bata, selalunya selepas kebocoran aktif dihentikan. Campuran 1 : 1 mengikut isi padu sesuai dengan pam satu atau dua komponen, dan bahan dihantar bebas ADR, memudahkan pengangkutan dan penyimpanan.",
   cmp=None,
 )
+
+LEDE = {
+"DT-003A": "DT-003A ialah salutan atas poliuretana dua komponen yang dimatangkan isosianat. Ia tidak menguning, mengekalkan kilauan dan warna, serta tahan bahan kimia, lelasan dan hentaman. Ia digunakan sebagai lapisan pelindung teratas di atas primer dan membran yang diluluskan pada konkrit dan logam yang terdedah kepada cuaca.",
+"DT-004": "DT-004 ialah primer satu komponen berkelikatan rendah dan sedia digunakan yang mengikat pengedap dan salutan poliuretana pada substrat berliang seperti konkrit, keluli, batu-bata dan kayu.",
+"EP-700": "TOUCHSTONE EPO PRIMER EP-700 ialah primer epoksi berasaskan pelarut dua komponen yang meresap dan mengedap konkrit. Ia memberi asas kukuh bagi salutan lantai epoksi dan PU serta menjadi sebahagian daripada sistem anti-pengkarbonatan dan perlindungan kimia.",
+"EP-703": "TOUCHSTONE EPO GROUT EP-703 ialah grout epoksi Label Hijau yang dicampur dengan pasir silika untuk menghasilkan mortar bertetulang kuarza. Ia juga digunakan sebagai lapisan kalis lembap dan agen ikatan antara konkrit lama dan baharu.",
+"EP-706H": "EP-706H ialah salutan epoksi lut sinar tanpa pelarut yang tidak mengandungi logam berat. Ia direka untuk takungan air minuman dan tangki yang bersentuhan dengan makanan, serta tahan air, asid dan alkali.",
+"EP-3046": "TOUCHSTONE EPO-COAT EP-3046 ialah salutan lantai epoksi dua komponen tanpa pelarut yang mematuhi piawaian bangunan hijau. Ia membentuk lantai yang licin, tanpa sambungan dan tahan bahan kimia.",
+"KD-803": "TOUCHSTONE MIDDLE KOTE KD-803 ialah salutan berasaskan air satu komponen yang digunakan sebagai lapisan tengah (kusyen) sistem gelanggang sukan. Ia tahan cuaca dan melekat dengan baik pada lapisan perata.",
+"SP-168": "SP-168 ialah larutan meresap berasaskan air yang membentuk lapisan penghalau air yang tidak kelihatan di dalam substrat, mengurangkan luluhawa dan pertumbuhan kulat. Ia juga boleh menggantikan pelaras pH biasa dalam cat berasaskan air.",
+"UT-100F": "UT-100F ialah lapisan tengah anjal satu komponen yang diperbuat daripada polimer akrilik, serbuk dan bahan tambah. Ia menggabungkan keanjalan, lekatan dan kalis air untuk konkrit di kawasan basah dan di bawah kemasan.",
+"UT-204": "UT-204 ialah rawatan penghalau air dan minyak untuk substrat mineral berliang. Ia meresap ke dalam kapilari permukaan untuk membentuk rangkaian telap wap yang mengurangkan serapan air, kekotoran dan pertumbuhan biologi tanpa mengubah rupa substrat.",
+"UT-511": "Touchstone UT-511 ialah elastomer poliurea aromatik dua komponen, 100 % pepejal dan bebas VOC. Ia cepat set, toleran terhadap kelembapan semasa pematangan, dan memberi kekuatan mekanikal tinggi, rintangan kimia, kekedapan air dan kestabilan haba.",
+"UT-3051": "Touchstone UT-3051 ialah salutan atas kalis air poliurea lut sinar untuk jubin dan batu di dapur dan bilik mandi. Ia tahan cuaca dan lelasan serta melekat dengan baik pada jubin.",
+}

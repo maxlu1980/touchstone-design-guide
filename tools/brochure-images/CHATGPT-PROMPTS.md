@@ -31,13 +31,13 @@ Paste one prompt per new chat, save the image under its id (anything after the i
 | EP-706H | - | - |
 | EP-708 | - | - |
 | EP-3041 | cover, p2, p3 | cover, p2, p3 |
-| EP-3046 | - | cover, p2, p3 |
+| EP-3046 | cover, p2, p3 | cover, p2, p3 |
 | EP-6100 | - | - |
 | KD-802 | - | - |
 | KD-803 | - | - |
 | SP-168 | - | - |
-| UT-100 | - | cover, p2, p3 |
-| UT-100F | - | cover, p2, p3 |
+| UT-100 | cover, p2, p3 | cover, p2, p3 |
+| UT-100F | cover, p2, p3 | cover, p2, p3 |
 | UT-202 | - | - |
 | UT-202M | - | - |
 | UT-204 | - | - |
@@ -47,17 +47,17 @@ Paste one prompt per new chat, save the image under its id (anything after the i
 | UT-302 | - | - |
 | UT-501 | cover, p2, p3 | cover, p2, p3 |
 | UT-501-15 | - | - |
-| UT-501G | - | cover, p2, p3 |
+| UT-501G | cover, p2, p3 | cover, p2, p3 |
 | UT-511 | - | - |
-| UT-1006 | - | cover, p2, p3 |
-| UT-1006I | - | cover, p2, p3 |
+| UT-1006 | cover, p2, p3 | cover, p2, p3 |
+| UT-1006I | cover, p2, p3 | cover, p2, p3 |
 | UT-1022M | - | - |
 | UT-1022T | - | - |
 | UT-1124 | - | - |
 | UT-1490 | - | - |
 | UT-3051 | - | - |
 | WP-714 | - | - |
-| UT-501U | - | cover, p2, p3 |
+| UT-501U | cover, p2, p3 | cover, p2, p3 |
 
 Page 4 is the one company image for every brochure, rendered by `tools/brochure-images/company-map.py`. 第 4 頁為所有型錄共用的公司據點地圖，由程式繪製。
 
@@ -340,7 +340,7 @@ Data sheet: applications: coloured metal-sheet roofs; steps_apply: coats 2-3 und
 References: Dr. Fixit Cool Roof Coating: heat-reflective elastomeric waterproof coating for metal roofing sheets of factories and warehouses; Giromax Roofcoat System - Metal (brush-apply to encapsulate sheet fixings, then brush, roller or spray the roof coat); KARNAK 502 metal roof restoration system (base coat, then white reflective finish coat); Cool-roof coating data sheet ts1038a (first coat over seams and joints; two full coats, the second perpendicular to the first)
 
 ```text
-Create a photograph. Portrait 2:3 (1024x1536). Cover of the brochure of UT-1006I, a single-component, water-based acrylic heat-shield waterproofing coating for metal-sheet roofs, concrete roofs and walls; a brilliant high-reflectance white applied in 2 to 3 coats (the first diluted with water), which lowers the roof surface temperature; the applicator wears dark tinted safety glasses against the glare of the white coating. LAYOUT RULE: the brochure title is overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: on the trapezoidal coloured metal-sheet roof of a factory, an applicator wearing a safety harness clipped to a roof lifeline, long-sleeved dark work clothing, gloves and dark tinted safety glasses, seen from behind so the face is not visible, rolls the brilliant white coating along the ribs with a medium-nap roller on an extension pole; the coated part of the roof is bright white and seamless, the uncoated sheets ahead faded blue-grey; a plain unlabelled pail on a rib. Hard bright sun with deep shadows between the ribs. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.
+Create a photograph. Portrait 2:3 (1024x1536). Cover of the brochure of UT-1006I, a single-component, water-based acrylic heat-shield waterproofing coating for metal-sheet roofs, concrete roofs and walls; a brilliant high-reflectance white applied in 2 to 3 coats (the first diluted with water), which lowers the roof surface temperature; the applicator wears dark tinted safety glasses against the glare of the white coating. LAYOUT RULE: the brochure title is overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: on the trapezoidal coloured metal-sheet roof of a factory, an applicator wearing a safety harness clipped to a roof lifeline, long-sleeved dark work clothing, gloves and dark tinted safety glasses, seen from behind so the face is not visible, rolls the brilliant white coating along the ribs with a medium-nap roller on an extension pole; the coated part of the roof is bright white and seamless, the uncoated sheets ahead faded blue-grey; a plain unlabelled pail on a rib. Hard bright sun with deep shadows between the ribs; behind the roof only open sky and the plain roof of a neighbouring warehouse, no city skyline, no tower and no landmark. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.
 ```
 
 ### `ut1006i-p2` — UT-1006I · p2

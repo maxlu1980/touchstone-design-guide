@@ -209,7 +209,9 @@ owners, specifiers and consultants, contractors — and are kept neutral
 (owner's decision, 2026-12-02): describe what the product does, never
 oversell it.
 
-- **Page 2** — three advantages per product, each a short title and one
+- **Page 2** — a neutral description (the brochure's own `lede` where the
+  data-sheet description reads as promotional; the data sheet itself is not
+  changed), then three advantages per product, each a short title and one
   sentence that quotes the product's own data-sheet figure where there is one
   (e.g. elongation ≥ 300 % (ASTM D412)).
 - **Page 3** — *Value for owners and specifiers*: two or three sentences on

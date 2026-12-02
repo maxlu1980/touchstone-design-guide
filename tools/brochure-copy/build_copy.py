@@ -22,6 +22,8 @@ ids = list(mods["en"].COPY)
 for L in LANGS:
     miss = set(ids) ^ set(mods[L].COPY)
     assert not miss, (L, miss)
+    lm = set(getattr(mods["en"], "LEDE", {})) ^ set(getattr(mods[L], "LEDE", {}))
+    assert not lm, (L, "LEDE", lm)
 KEYS = {
  "DT-003A":[2,4,7,8], "DT-004":[1,3,8,9], "EP-700":[2,3], "EP-700NS":[2,3,4,5], "EP-703":[1,4,5,6],
  "EP-703-8":[1,2,3], "EP-706H":[0,1,2], "EP-708":[2,3,4,5], "EP-3041":[2,4,5,6], "EP-3046":[1,3,4],
@@ -38,6 +40,9 @@ for L in LANGS:
     prods = {}
     for pid, c in m.COPY.items():
         prods[pid] = {"pillars": [{"title": t, "desc": d} for t, d in c["pillars"]], "value": c["value"]}
+        lede = getattr(m, "LEDE", {}).get(pid)
+        if lede:
+            prods[pid]["lede"] = lede
     u = m.UT230
     prods["UT-230"] = {"marketing_title": u["marketing_title"], "pillars": [{"title": t, "desc": d} for t, d in u["pillars"]], "value": u["value"]}
     out["products"][L] = prods
@@ -48,7 +53,8 @@ for L in LANGS:
     print(L, "max pillar desc", mx, "max value", mv)
 js = """/* Touchstone — brochure copy for decision makers (owners, specifiers, contractors).
    Neutral, data-sheet-based wording for every product brochure, per language:
-     pillars  page 2: three advantages, each a short title and one sentence
+     lede     page 2: neutral product description where the data sheet's reads as promotional
+   pillars  page 2: three advantages, each a short title and one sentence
      value    page 3: what the product means for the asset and the project
      keys     page 3: rows of the product's own data-sheet specs shown as key data
    Rules (owner's request, 2026-12-02): describe, don't oversell; every figure

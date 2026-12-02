@@ -16,6 +16,31 @@ window.TS_BROCHURE_IMAGES = {
   "p2": "assets/brochure/ep3041-p2.webp",
   "p3": "assets/brochure/ep3041-p3.webp"
  },
+ "EP-3046": {
+  "cover": "assets/brochure/ep3046-cover.webp",
+  "p2": "assets/brochure/ep3046-p2.webp",
+  "p3": "assets/brochure/ep3046-p3.webp"
+ },
+ "UT-100": {
+  "cover": "assets/brochure/ut100-cover.webp",
+  "p2": "assets/brochure/ut100-p2.webp",
+  "p3": "assets/brochure/ut100-p3.webp"
+ },
+ "UT-1006": {
+  "cover": "assets/brochure/ut1006-cover.webp",
+  "p2": "assets/brochure/ut1006-p2.webp",
+  "p3": "assets/brochure/ut1006-p3.webp"
+ },
+ "UT-1006I": {
+  "cover": "assets/brochure/ut1006i-cover.webp",
+  "p2": "assets/brochure/ut1006i-p2.webp",
+  "p3": "assets/brochure/ut1006i-p3.webp"
+ },
+ "UT-100F": {
+  "cover": "assets/brochure/ut100f-cover.webp",
+  "p2": "assets/brochure/ut100f-p2.webp",
+  "p3": "assets/brochure/ut100f-p3.webp"
+ },
  "UT-230": {
   "cover": "assets/brochure/ut230-cover.webp",
   "p2": "assets/brochure/ut230-p2.webp",
@@ -25,5 +50,15 @@ window.TS_BROCHURE_IMAGES = {
   "cover": "assets/brochure/ut501-cover.webp",
   "p2": "assets/brochure/ut501-p2.webp",
   "p3": "assets/brochure/ut501-p3.webp"
+ },
+ "UT-501G": {
+  "cover": "assets/brochure/ut501g-cover.webp",
+  "p2": "assets/brochure/ut501g-p2.webp",
+  "p3": "assets/brochure/ut501g-p3.webp"
+ },
+ "UT-501U": {
+  "cover": "assets/brochure/ut501u-cover.webp",
+  "p2": "assets/brochure/ut501u-p2.webp",
+  "p3": "assets/brochure/ut501u-p3.webp"
  }
 };

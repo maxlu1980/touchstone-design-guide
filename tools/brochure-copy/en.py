@@ -192,3 +192,20 @@ UT230 = dict(
        "User friendliness": ("1 : 1 by volume", "1 or 2 components", "Multi-component mixing"),
        "Chemical resistance": ("High", "Lower", "Lower against alkali")},
 )
+
+# Page-2 lede where the data-sheet description reads as promotional
+# ("outstanding", "extremely", "premium" ...): same facts, neutral wording.
+LEDE = {
+"DT-003A": "DT-003A is a two-component, isocyanate-cured polyurethane topcoat. It is non-yellowing, keeps its gloss and colour, and resists chemicals, abrasion and impact. It is used as the protective top layer over approved primers and membranes on concrete and metal exposed to the weather.",
+"DT-004": "DT-004 is a single-component, low-viscosity, ready-to-use primer that bonds polyurethane sealants and coatings to porous substrates such as concrete, steel, masonry and wood.",
+"EP-700": "TOUCHSTONE EPO PRIMER EP-700 is a two-component, solvent-based epoxy primer that penetrates and seals concrete. It provides a sound base for epoxy and PU floor coatings and forms part of anti-carbonation and chemical-protection systems.",
+"EP-703": "TOUCHSTONE EPO GROUT EP-703 is a Green Label epoxy grout that is mixed with silica sand to make a quartz-reinforced mortar. It is also used as a damp-proof layer and as a bonding agent between old and new concrete.",
+"EP-706H": "EP-706H is a transparent, solvent-free epoxy coating that contains no heavy metals. It is designed for drinking-water reservoirs and food-contact tanks, and resists water, acids and alkalis.",
+"EP-3046": "TOUCHSTONE EPO-COAT EP-3046 is a two-component, solvent-free epoxy floor coating that complies with green-building standards. It forms a smooth, seamless, chemical-resistant floor.",
+"KD-803": "TOUCHSTONE MIDDLE KOTE KD-803 is a single-component, water-based coating used as the intermediate (cushion) layer of sport-court systems. It is weather-resistant and bonds well to the levelling coat.",
+"SP-168": "SP-168 is a water-based penetrating solution that forms an invisible water-repellent layer within the substrate, reducing weathering and mould growth. It can also replace conventional pH adjusters in water-based paints.",
+"UT-100F": "UT-100F is a single-component elastic intermediate coat made from acrylic polymer, powders and additives. It combines elasticity, adhesion and waterproofing for concrete in wet areas and under finishes.",
+"UT-204": "UT-204 is a water- and oil-repellent treatment for porous mineral substrates. It penetrates the surface capillaries to form a vapour-permeable network that reduces water absorption, soiling and biological growth without changing the substrate's appearance.",
+"UT-511": "Touchstone UT-511 is a two-component, 100 % solids, VOC-free aromatic polyurea elastomer. It sets fast, tolerates humidity during cure, and offers high mechanical strength, chemical resistance, watertightness and thermal stability.",
+"UT-3051": "Touchstone UT-3051 is a transparent polyurea waterproof topcoat for tiles and stone in kitchens and bathrooms. It resists weathering and abrasion and bonds well to tiles.",
+}

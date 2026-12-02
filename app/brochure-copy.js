@@ -1,6 +1,7 @@
 /* Touchstone — brochure copy for decision makers (owners, specifiers, contractors).
    Neutral, data-sheet-based wording for every product brochure, per language:
-     pillars  page 2: three advantages, each a short title and one sentence
+     lede     page 2: neutral product description where the data sheet's reads as promotional
+   pillars  page 2: three advantages, each a short title and one sentence
      value    page 3: what the product means for the asset and the project
      keys     page 3: rows of the product's own data-sheet specs shown as key data
    Rules (owner's request, 2026-12-02): describe, don't oversell; every figure
@@ -49,7 +50,8 @@
       "desc": "1 : 1 mix by weight; spray, brush or roller at 0.15–0.25 kg/m² per coat, usually two coats."
      }
     ],
-    "value": "As the final coat, DT-003A takes UV, wear and cleaning loads off the membrane below, which extends the service life of exposed waterproofing and sport-court systems. It is touch-dry in 3–4 h at 25 °C, so recoat sequences stay predictable on site."
+    "value": "As the final coat, DT-003A takes UV, wear and cleaning loads off the membrane below, which extends the service life of exposed waterproofing and sport-court systems. It is touch-dry in 3–4 h at 25 °C, so recoat sequences stay predictable on site.",
+    "lede": "DT-003A is a two-component, isocyanate-cured polyurethane topcoat. It is non-yellowing, keeps its gloss and colour, and resists chemicals, abrasion and impact. It is used as the protective top layer over approved primers and membranes on concrete and metal exposed to the weather."
    },
    "DT-004": {
     "pillars": [
@@ -66,7 +68,8 @@
       "desc": "Single component, no thinning; brush, roller or spray at 0.2–0.4 kg/m² depending on porosity."
      }
     ],
-    "value": "A membrane performs only as well as its bond to the substrate. DT-004 gives PU and polyurea membranes a consistent, well-anchored base (adhesion to concrete above 20 kgf/cm²), which lowers the risk of blistering and delamination over the life of the roof or wet area."
+    "value": "A membrane performs only as well as its bond to the substrate. DT-004 gives PU and polyurea membranes a consistent, well-anchored base (adhesion to concrete above 20 kgf/cm²), which lowers the risk of blistering and delamination over the life of the roof or wet area.",
+    "lede": "DT-004 is a single-component, low-viscosity, ready-to-use primer that bonds polyurethane sealants and coatings to porous substrates such as concrete, steel, masonry and wood."
    },
    "EP-700": {
     "pillars": [
@@ -83,7 +86,8 @@
       "desc": "Roller, brush or air spray at 0.3–0.5 kg/m² for two coats; pot life about 30 min at 28 °C."
      }
     ],
-    "value": "A sealed, well-bonded primer is what keeps a resin floor from peeling or blistering. EP-700 also forms part of anti-carbonation and chemical-protection systems; where substrate moisture exceeds 5 %, the data sheet pairs it with EP-703 as a moisture barrier."
+    "value": "A sealed, well-bonded primer is what keeps a resin floor from peeling or blistering. EP-700 also forms part of anti-carbonation and chemical-protection systems; where substrate moisture exceeds 5 %, the data sheet pairs it with EP-703 as a moisture barrier.",
+    "lede": "TOUCHSTONE EPO PRIMER EP-700 is a two-component, solvent-based epoxy primer that penetrates and seals concrete. It provides a sound base for epoxy and PU floor coatings and forms part of anti-carbonation and chemical-protection systems."
    },
    "EP-700NS": {
     "pillars": [
@@ -117,7 +121,8 @@
       "desc": "Mixed with silica sand from 1 : 4 to 1 : 10 for levelling, anchoring and damp-proof layers."
      }
     ],
-    "value": "One resin covers several repair and preparation tasks — anchoring, levelling, damp-proofing and edge repair — which simplifies procurement and site logistics. Documented strength values (compressive ≥ 700, flexural ≥ 800 kgf/cm²) give engineers a clear basis for design."
+    "value": "One resin covers several repair and preparation tasks — anchoring, levelling, damp-proofing and edge repair — which simplifies procurement and site logistics. Documented strength values (compressive ≥ 700, flexural ≥ 800 kgf/cm²) give engineers a clear basis for design.",
+    "lede": "TOUCHSTONE EPO GROUT EP-703 is a Green Label epoxy grout that is mixed with silica sand to make a quartz-reinforced mortar. It is also used as a damp-proof layer and as a bonding agent between old and new concrete."
    },
    "EP-703-8": {
     "pillars": [
@@ -151,7 +156,8 @@
       "desc": "Laid with fibreglass mat over concrete or steel; 2 : 1 mix, pot life 30 min per 100 g at 25 °C."
      }
     ],
-    "value": "For water utilities, hospitals and food plants, EP-706H provides a lining built for potable-water service and for acid, alkali and abrasion exposure. The data sheet requires full cure before filling; potable-water approval should be confirmed for each project's jurisdiction."
+    "value": "For water utilities, hospitals and food plants, EP-706H provides a lining built for potable-water service and for acid, alkali and abrasion exposure. The data sheet requires full cure before filling; potable-water approval should be confirmed for each project's jurisdiction.",
+    "lede": "EP-706H is a transparent, solvent-free epoxy coating that contains no heavy metals. It is designed for drinking-water reservoirs and food-contact tanks, and resists water, acids and alkalis."
    },
    "EP-708": {
     "pillars": [
@@ -202,7 +208,8 @@
       "desc": "Withstands oil, water and splashes of common chemicals; about 1.2 kg/m² per mm of thickness."
      }
     ],
-    "value": "EP-3046 is specified where floor hygiene and indoor air quality both count, such as clean rooms, kitchens and wards. The 6 : 1 kit and the pour-and-roll method keep installation straightforward for contractors."
+    "value": "EP-3046 is specified where floor hygiene and indoor air quality both count, such as clean rooms, kitchens and wards. The 6 : 1 kit and the pour-and-roll method keep installation straightforward for contractors.",
+    "lede": "TOUCHSTONE EPO-COAT EP-3046 is a two-component, solvent-free epoxy floor coating that complies with green-building standards. It forms a smooth, seamless, chemical-resistant floor."
    },
    "EP-6100": {
     "pillars": [
@@ -253,7 +260,8 @@
       "desc": "About 0.4–0.6 kg/m² per coat; surface-dry in 30 min."
      }
     ],
-    "value": "KD-803 determines how even and comfortable the court feels underfoot. Used within the complete KD system — primer, levelling, middle and top coats — it gives owners a single supplier for the whole build-up."
+    "value": "KD-803 determines how even and comfortable the court feels underfoot. Used within the complete KD system — primer, levelling, middle and top coats — it gives owners a single supplier for the whole build-up.",
+    "lede": "TOUCHSTONE MIDDLE KOTE KD-803 is a single-component, water-based coating used as the intermediate (cushion) layer of sport-court systems. It is weather-resistant and bonds well to the levelling coat."
    },
    "SP-168": {
     "pillars": [
@@ -270,7 +278,8 @@
       "desc": "Diluted with water; one 18 kg pail treats 22–120 m² depending on porosity, or 0.1–0.2 % as a paint additive."
      }
     ],
-    "value": "SP-168 is a low-cost treatment for roof tiles, concrete, gypsum and cementitious surfaces that reduces water uptake, dust pick-up and cleaning frequency. As an additive, it also improves the water resistance of low-VOC interior paints."
+    "value": "SP-168 is a low-cost treatment for roof tiles, concrete, gypsum and cementitious surfaces that reduces water uptake, dust pick-up and cleaning frequency. As an additive, it also improves the water resistance of low-VOC interior paints.",
+    "lede": "SP-168 is a water-based penetrating solution that forms an invisible water-repellent layer within the substrate, reducing weathering and mould growth. It can also replace conventional pH adjusters in water-based paints."
    },
    "UT-100": {
     "pillars": [
@@ -304,7 +313,8 @@
       "desc": "Single component, non-toxic and odourless; applied over one or two coats of water-based primer."
      }
     ],
-    "value": "Wet-area leaks are costly to repair once tiles are laid. UT-100F places a continuous elastic layer under the finish, including at joints and drains, and its water-based formula suits work in occupied apartments."
+    "value": "Wet-area leaks are costly to repair once tiles are laid. UT-100F places a continuous elastic layer under the finish, including at joints and drains, and its water-based formula suits work in occupied apartments.",
+    "lede": "UT-100F is a single-component elastic intermediate coat made from acrylic polymer, powders and additives. It combines elasticity, adhesion and waterproofing for concrete in wet areas and under finishes."
    },
    "UT-202": {
     "pillars": [
@@ -355,7 +365,8 @@
       "desc": "Diluted about 1 : 10–16 with water; full performance after 7 days. ADR-free transport."
      }
     ],
-    "value": "UT-204 helps owners keep façades, stone and brick clean for longer by reducing algae, dark streaking and the ingress of chlorides into concrete. Concentrated supply lowers freight volume, and brush, roller or HVLP spray suit both new work and maintenance."
+    "value": "UT-204 helps owners keep façades, stone and brick clean for longer by reducing algae, dark streaking and the ingress of chlorides into concrete. Concentrated supply lowers freight volume, and brush, roller or HVLP spray suit both new work and maintenance.",
+    "lede": "UT-204 is a water- and oil-repellent treatment for porous mineral substrates. It penetrates the surface capillaries to form a vapour-permeable network that reduces water absorption, soiling and biological growth without changing the substrate's appearance."
    },
    "UT-211SF": {
     "pillars": [
@@ -491,7 +502,8 @@
       "desc": "Spray-applied in 2–3 mm layers and tolerant of humidity during cure."
      }
     ],
-    "value": "UT-511 is used where linings must take abrasion, impact and chemical exposure — tanks, channels, containment areas, decks and heavy-traffic floors. Its fast cure shortens shutdowns; application requires plural-component spray equipment and trained crews."
+    "value": "UT-511 is used where linings must take abrasion, impact and chemical exposure — tanks, channels, containment areas, decks and heavy-traffic floors. Its fast cure shortens shutdowns; application requires plural-component spray equipment and trained crews.",
+    "lede": "Touchstone UT-511 is a two-component, 100 % solids, VOC-free aromatic polyurea elastomer. It sets fast, tolerates humidity during cure, and offers high mechanical strength, chemical resistance, watertightness and thermal stability."
    },
    "UT-1006": {
     "pillars": [
@@ -610,7 +622,8 @@
       "desc": "Touch-dry in minutes, with low odour for occupied kitchens and bathrooms."
      }
     ],
-    "value": "UT-3051 gives property managers a fast, non-destructive way to stop leaks through tiled surfaces, so kitchens and bathrooms stay in use with minimal downtime."
+    "value": "UT-3051 gives property managers a fast, non-destructive way to stop leaks through tiled surfaces, so kitchens and bathrooms stay in use with minimal downtime.",
+    "lede": "Touchstone UT-3051 is a transparent polyurea waterproof topcoat for tiles and stone in kitchens and bathrooms. It resists weathering and abrasion and bonds well to tiles."
    },
    "WP-714": {
     "pillars": [
@@ -664,7 +677,8 @@
       "desc": "重量比 1 : 1 混合；噴塗、刷塗或滾塗，每道 0.15–0.25 kg/m²，一般施作兩道。"
      }
     ],
-    "value": "DT-003A 作為最後一道面層，承擔紫外線、磨耗與清潔帶來的負荷，可延長外露防水系統與運動場地系統的使用壽命。25 °C 下 3–4 小時即可指觸乾燥，現場的覆塗排程容易掌握。"
+    "value": "DT-003A 作為最後一道面層，承擔紫外線、磨耗與清潔帶來的負荷，可延長外露防水系統與運動場地系統的使用壽命。25 °C 下 3–4 小時即可指觸乾燥，現場的覆塗排程容易掌握。",
+    "lede": "DT-003A 為雙液型、異氰酸酯硬化的聚氨酯面漆，不黃變，可維持光澤與色彩，並具耐化學、耐磨與耐衝擊性。用於混凝土與金屬等戶外曝露部位，作為認可底漆與防水膜上的保護面層。"
    },
    "DT-004": {
     "pillars": [
@@ -681,7 +695,8 @@
       "desc": "單液型，無需稀釋；依基材吸水性以刷、滾或噴塗施作 0.2–0.4 kg/m²。"
      }
     ],
-    "value": "防水膜的表現取決於與基材的黏結。DT-004 為 PU 與聚脲防水膜提供一致且牢固的基層（對混凝土附著力大於 20 kgf/cm²），可降低屋頂或濕區在使用年限內起泡、剝離的風險。"
+    "value": "防水膜的表現取決於與基材的黏結。DT-004 為 PU 與聚脲防水膜提供一致且牢固的基層（對混凝土附著力大於 20 kgf/cm²），可降低屋頂或濕區在使用年限內起泡、剝離的風險。",
+    "lede": "DT-004 為單液型、低黏度、開罐即用的底漆，可使聚氨酯密封膠與塗料牢固附著於混凝土、鋼材、砌體與木材等多孔基材。"
    },
    "EP-700": {
     "pillars": [
@@ -698,7 +713,8 @@
       "desc": "滾塗、刷塗或氣噴，兩道 0.3–0.5 kg/m²；28 °C 可使用時間約 30 分鐘。"
      }
     ],
-    "value": "底漆封閉良好、黏結確實，樹脂地坪才不會剝落或起泡。EP-700 也是抗中性化與耐化學防護系統的一部分；基材含水率超過 5 % 時，技術資料表建議先以 EP-703 作為防潮層。"
+    "value": "底漆封閉良好、黏結確實，樹脂地坪才不會剝落或起泡。EP-700 也是抗中性化與耐化學防護系統的一部分；基材含水率超過 5 % 時，技術資料表建議先以 EP-703 作為防潮層。",
+    "lede": "TOUCHSTONE EPO PRIMER EP-700 為雙液型溶劑系環氧底漆，可滲透並封閉混凝土，為環氧與 PU 地坪塗層提供健全基層，也是抗中性化與耐化學防護系統的一部分。"
    },
    "EP-700NS": {
     "pillars": [
@@ -732,7 +748,8 @@
       "desc": "與矽砂以 1 : 4 至 1 : 10 調配，用於整平、錨定與防潮層。"
      }
     ],
-    "value": "同一種樹脂即可完成錨定、整平、防潮與邊角修補等多項工作，簡化採購與現場管理。明確的強度數據（抗壓 ≥ 700、抗彎 ≥ 800 kgf/cm²）可作為工程設計的依據。"
+    "value": "同一種樹脂即可完成錨定、整平、防潮與邊角修補等多項工作，簡化採購與現場管理。明確的強度數據（抗壓 ≥ 700、抗彎 ≥ 800 kgf/cm²）可作為工程設計的依據。",
+    "lede": "TOUCHSTONE EPO GROUT EP-703 為取得綠建材標章的環氧灌漿材，與矽砂調配成石英補強砂漿；亦可作為防潮層，以及新舊混凝土之間的黏結劑。"
    },
    "EP-703-8": {
     "pillars": [
@@ -766,7 +783,8 @@
       "desc": "搭配玻璃纖維蓆施作於混凝土或鋼材；主劑與硬化劑 2 : 1，25 °C 每 100 g 可使用時間 30 分鐘。"
      }
     ],
-    "value": "對自來水事業、醫院與食品廠而言，EP-706H 提供適用於飲用水的槽體襯裡，並具耐酸鹼與耐磨性能。技術資料表要求完全硬化後方可注水；各工程仍應確認當地飲用水相關法規之認可。"
+    "value": "對自來水事業、醫院與食品廠而言，EP-706H 提供適用於飲用水的槽體襯裡，並具耐酸鹼與耐磨性能。技術資料表要求完全硬化後方可注水；各工程仍應確認當地飲用水相關法規之認可。",
+    "lede": "EP-706H 為透明、無溶劑、不含重金屬的環氧塗料，專為飲用水蓄水池與接觸食品的槽體設計，具耐水、耐酸鹼性能。"
    },
    "EP-708": {
     "pillars": [
@@ -817,7 +835,8 @@
       "desc": "可耐油、水及常見化學品潑濺；每 mm 厚度約 1.2 kg/m²。"
      }
     ],
-    "value": "在地面衛生與室內空氣品質同樣重要的場所，如無塵室、廚房與病房，EP-3046 是常見的規格選擇。6 : 1 包裝與澆置後滾壓的工法，讓承包商施工單純。"
+    "value": "在地面衛生與室內空氣品質同樣重要的場所，如無塵室、廚房與病房，EP-3046 是常見的規格選擇。6 : 1 包裝與澆置後滾壓的工法，讓承包商施工單純。",
+    "lede": "TOUCHSTONE EPO-COAT EP-3046 為雙液型無溶劑環氧地坪塗料，符合綠建築標準，可形成平滑、無接縫且耐化學的地面。"
    },
    "EP-6100": {
     "pillars": [
@@ -868,7 +887,8 @@
       "desc": "每道約 0.4–0.6 kg/m²；30 分鐘表乾。"
      }
     ],
-    "value": "KD-803 決定球場腳感的平整與舒適。搭配完整的 KD 系統（底漆、整平層、中塗、面漆），業主可由單一供應商取得整套構造。"
+    "value": "KD-803 決定球場腳感的平整與舒適。搭配完整的 KD 系統（底漆、整平層、中塗、面漆），業主可由單一供應商取得整套構造。",
+    "lede": "TOUCHSTONE MIDDLE KOTE KD-803 為單液型水性塗料，作為運動場地系統的中間（緩衝）層，具耐候性，並與整平層良好附著。"
    },
    "SP-168": {
     "pillars": [
@@ -885,7 +905,8 @@
       "desc": "加水稀釋；每桶 18 kg 依基材吸水性可處理 22–120 m²，作為塗料添加劑則用 0.1–0.2 %。"
      }
     ],
-    "value": "SP-168 是屋瓦、混凝土、石膏與水泥質表面的低成本處理方式，可降低吸水、減少沾塵並降低清潔頻率。作為添加劑時，也能提升低 VOC 內牆塗料的耐水性。"
+    "value": "SP-168 是屋瓦、混凝土、石膏與水泥質表面的低成本處理方式，可降低吸水、減少沾塵並降低清潔頻率。作為添加劑時，也能提升低 VOC 內牆塗料的耐水性。",
+    "lede": "SP-168 為水性滲透型防水劑，可在基材內形成看不見的撥水層，減少風化與發霉；亦可取代傳統 pH 調整劑用於水性塗料。"
    },
    "UT-100": {
     "pillars": [
@@ -919,7 +940,8 @@
       "desc": "單液型、無毒、無氣味；施作於一至兩道水性底漆之上。"
      }
     ],
-    "value": "磁磚鋪設後才發現濕區漏水，修繕成本很高。UT-100F 在面材下形成連續的彈性層，接縫與落水頭處也一併包覆；水性配方適合在有住戶的公寓中施工。"
+    "value": "磁磚鋪設後才發現濕區漏水，修繕成本很高。UT-100F 在面材下形成連續的彈性層，接縫與落水頭處也一併包覆；水性配方適合在有住戶的公寓中施工。",
+    "lede": "UT-100F 為單液型彈性中塗層，由壓克力聚合物、粉料與添加劑組成，兼具彈性、附著力與防水性，適用於濕區混凝土及面材下方。"
    },
    "UT-202": {
     "pillars": [
@@ -970,7 +992,8 @@
       "desc": "約以 1 : 10–16 加水稀釋；7 天後達完整性能。非 ADR 危險品運輸。"
      }
     ],
-    "value": "UT-204 可減少藻類、黑色流痕及氯離子滲入混凝土，幫助業主讓立面、石材與磚牆保持更久的潔淨。濃縮供貨可降低運輸體積；刷、滾或 HVLP 噴塗皆可，新建與維護工程都適用。"
+    "value": "UT-204 可減少藻類、黑色流痕及氯離子滲入混凝土，幫助業主讓立面、石材與磚牆保持更久的潔淨。濃縮供貨可降低運輸體積；刷、滾或 HVLP 噴塗皆可，新建與維護工程都適用。",
+    "lede": "UT-204 為多孔礦物基材用的撥水撥油處理劑，滲入表面毛細孔形成透氣網絡，可降低吸水、污染與生物附著，且不改變基材外觀。"
    },
    "UT-211SF": {
     "pillars": [
@@ -1106,7 +1129,8 @@
       "desc": "以噴塗施作，每層 2–3 mm，硬化過程不受濕度影響。"
      }
     ],
-    "value": "UT-511 用於必須承受磨耗、衝擊與化學品的襯裡，例如水槽、渠道、二次圍阻區、甲板與重載地面。快速硬化可縮短停機時間；施工需雙液噴塗設備與受過訓練的施工人員。"
+    "value": "UT-511 用於必須承受磨耗、衝擊與化學品的襯裡，例如水槽、渠道、二次圍阻區、甲板與重載地面。快速硬化可縮短停機時間；施工需雙液噴塗設備與受過訓練的施工人員。",
+    "lede": "Touchstone UT-511 為雙液型、100 % 固含量、零 VOC 的芳香族聚脲彈性體，硬化快速，硬化時不受濕度影響，具高機械強度、耐化學性、水密性與熱穩定性。"
    },
    "UT-1006": {
     "pillars": [
@@ -1225,7 +1249,8 @@
       "desc": "數分鐘即可指觸乾燥；低氣味，適合使用中的廚房與浴室。"
      }
     ],
-    "value": "UT-3051 為物業管理者提供快速、非破壞性的方式，阻止水分經由磁磚表面滲漏，廚房與浴室可在最短停用時間內恢復使用。"
+    "value": "UT-3051 為物業管理者提供快速、非破壞性的方式，阻止水分經由磁磚表面滲漏，廚房與浴室可在最短停用時間內恢復使用。",
+    "lede": "Touchstone UT-3051 為透明聚脲防水面塗，用於廚房與浴室的磁磚與石材，耐候、耐磨，並與磁磚附著良好。"
    },
    "WP-714": {
     "pillars": [
@@ -1279,7 +1304,8 @@
       "desc": "重量比 1 : 1 で混合。吹付・刷毛・ローラーで 1 回 0.15–0.25 kg/m²、通常 2 回塗り。"
      }
     ],
-    "value": "DT-003A を最終層とすることで、紫外線・摩耗・清掃による負荷を下層の防水膜から引き受け、露出防水やスポーツ床システムの耐用期間を延ばします。25 °C で 3–4 時間で指触乾燥するため、塗り重ね工程を計画しやすくなります。"
+    "value": "DT-003A を最終層とすることで、紫外線・摩耗・清掃による負荷を下層の防水膜から引き受け、露出防水やスポーツ床システムの耐用期間を延ばします。25 °C で 3–4 時間で指触乾燥するため、塗り重ね工程を計画しやすくなります。",
+    "lede": "DT-003A は 2 液型のイソシアネート硬化ポリウレタン上塗りです。黄変しにくく、光沢と色を保ち、耐薬品性・耐摩耗性・耐衝撃性を備えます。屋外にさらされるコンクリートや金属で、所定のプライマーや防水膜の上の保護層として使用します。"
    },
    "DT-004": {
     "pillars": [
@@ -1296,7 +1322,8 @@
       "desc": "1 液型で希釈不要。下地の吸込みに応じ刷毛・ローラー・吹付で 0.2–0.4 kg/m²。"
      }
     ],
-    "value": "防水膜の性能は下地との付着で決まります。DT-004 は PU・ポリウレア防水膜に均一で確かな下地（コンクリート付着強さ 20 kgf/cm² 超）を与え、屋上や水まわりでの膨れ・はく離のリスクを長期にわたり低減します。"
+    "value": "防水膜の性能は下地との付着で決まります。DT-004 は PU・ポリウレア防水膜に均一で確かな下地（コンクリート付着強さ 20 kgf/cm² 超）を与え、屋上や水まわりでの膨れ・はく離のリスクを長期にわたり低減します。",
+    "lede": "DT-004 は 1 液型・低粘度のそのまま使えるプライマーで、ポリウレタンシーリング材や塗料をコンクリート、鋼、組積、木部などの多孔質下地に定着させます。"
    },
    "EP-700": {
     "pillars": [
@@ -1313,7 +1340,8 @@
       "desc": "ローラー・刷毛・エアスプレーで 2 回 0.3–0.5 kg/m²。28 °C で可使時間約 30 分。"
      }
     ],
-    "value": "下地がしっかりシール・接着されていることが、樹脂床のはく離や膨れを防ぎます。EP-700 は中性化防止・耐薬品防護システムの一部でもあり、下地含水率が 5 % を超える場合は、技術資料のとおり EP-703 を防湿層として併用します。"
+    "value": "下地がしっかりシール・接着されていることが、樹脂床のはく離や膨れを防ぎます。EP-700 は中性化防止・耐薬品防護システムの一部でもあり、下地含水率が 5 % を超える場合は、技術資料のとおり EP-703 を防湿層として併用します。",
+    "lede": "TOUCHSTONE EPO PRIMER EP-700 は 2 液型の溶剤系エポキシプライマーで、コンクリートに浸透してシールします。エポキシ・PU 床塗装の健全な下地となり、中性化防止・耐薬品防護システムの一部も担います。"
    },
    "EP-700NS": {
     "pillars": [
@@ -1347,7 +1375,8 @@
       "desc": "けい砂と 1 : 4〜1 : 10 で配合し、不陸調整・アンカー・防湿層に使用します。"
      }
     ],
-    "value": "一つの樹脂でアンカー、不陸調整、防湿、エッジ補修など複数の作業をまかなえるため、調達と現場管理が簡素になります。明示された強度値（圧縮 ≥ 700、曲げ ≥ 800 kgf/cm²）は設計の根拠になります。"
+    "value": "一つの樹脂でアンカー、不陸調整、防湿、エッジ補修など複数の作業をまかなえるため、調達と現場管理が簡素になります。明示された強度値（圧縮 ≥ 700、曲げ ≥ 800 kgf/cm²）は設計の根拠になります。",
+    "lede": "TOUCHSTONE EPO GROUT EP-703 はグリーンラベル認証のエポキシグラウトで、けい砂と混ぜて石英補強モルタルとして使います。防湿層や、新旧コンクリートの接着剤としても使用します。"
    },
    "EP-703-8": {
     "pillars": [
@@ -1381,7 +1410,8 @@
       "desc": "ガラスマットとともにコンクリート・鋼に施工。2 : 1 混合、25 °C で 100 g あたり可使時間 30 分。"
      }
     ],
-    "value": "水道事業者、病院、食品工場向けに、飲料水用途と酸・アルカリ・摩耗に対応したライニングを提供します。技術資料では注水前の完全硬化を求めています。飲料水に関する認可は、各工事の所在地で確認してください。"
+    "value": "水道事業者、病院、食品工場向けに、飲料水用途と酸・アルカリ・摩耗に対応したライニングを提供します。技術資料では注水前の完全硬化を求めています。飲料水に関する認可は、各工事の所在地で確認してください。",
+    "lede": "EP-706H は重金属を含まない透明・無溶剤のエポキシ塗料です。飲料水タンクや食品接触タンク向けに設計され、水・酸・アルカリに耐えます。"
    },
    "EP-708": {
     "pillars": [
@@ -1432,7 +1462,8 @@
       "desc": "油・水・一般的な薬品の飛散に耐えます。厚さ 1 mm あたり約 1.2 kg/m²。"
      }
     ],
-    "value": "クリーンルーム、厨房、病棟など、床の衛生と室内空気質の両方が重要な場所で採用されています。6 : 1 のセットと流し込み・ローラー仕上げの工法で、施工者にとっても扱いやすい製品です。"
+    "value": "クリーンルーム、厨房、病棟など、床の衛生と室内空気質の両方が重要な場所で採用されています。6 : 1 のセットと流し込み・ローラー仕上げの工法で、施工者にとっても扱いやすい製品です。",
+    "lede": "TOUCHSTONE EPO-COAT EP-3046 は、グリーンビルディング基準に適合する 2 液型無溶剤エポキシ床塗料で、平滑で継ぎ目がなく耐薬品性のある床をつくります。"
    },
    "EP-6100": {
     "pillars": [
@@ -1483,7 +1514,8 @@
       "desc": "1 回約 0.4–0.6 kg/m²。表面乾燥 30 分。"
      }
     ],
-    "value": "KD-803 はコートの平坦さと足ざわりを左右します。プライマー、不陸調整、中塗り、上塗りからなる KD システム一式で使用すれば、発注者は構成全体を一社から調達できます。"
+    "value": "KD-803 はコートの平坦さと足ざわりを左右します。プライマー、不陸調整、中塗り、上塗りからなる KD システム一式で使用すれば、発注者は構成全体を一社から調達できます。",
+    "lede": "TOUCHSTONE MIDDLE KOTE KD-803 は、スポーツコートシステムの中間（クッション）層として用いる 1 液型の水性塗料です。耐候性があり、不陸調整層によく密着します。"
    },
    "SP-168": {
     "pillars": [
@@ -1500,7 +1532,8 @@
       "desc": "水で希釈。18 kg 1 缶で下地の吸込みに応じ 22–120 m²、塗料添加剤としては 0.1–0.2 %。"
      }
     ],
-    "value": "SP-168 は瓦、コンクリート、石こう、セメント系表面の吸水、ほこりの付着、清掃頻度を減らす低コストの処理です。添加剤としては低 VOC 内装塗料の耐水性も高めます。"
+    "value": "SP-168 は瓦、コンクリート、石こう、セメント系表面の吸水、ほこりの付着、清掃頻度を減らす低コストの処理です。添加剤としては低 VOC 内装塗料の耐水性も高めます。",
+    "lede": "SP-168 は水性の浸透型防水剤で、下地内部に見えない撥水層をつくり、風化やかびの発生を抑えます。水性塗料では従来の pH 調整剤の代わりにも使えます。"
    },
    "UT-100": {
     "pillars": [
@@ -1534,7 +1567,8 @@
       "desc": "1 液型、無毒・無臭。水性プライマー 1〜2 回の上に施工します。"
      }
     ],
-    "value": "タイル張り後に水まわりの漏水が見つかると、補修費用は大きくなります。UT-100F は仕上げ材の下に、目地や排水口まわりも含めた連続した弾性層をつくり、水性配合のため居住中の集合住宅でも施工できます。"
+    "value": "タイル張り後に水まわりの漏水が見つかると、補修費用は大きくなります。UT-100F は仕上げ材の下に、目地や排水口まわりも含めた連続した弾性層をつくり、水性配合のため居住中の集合住宅でも施工できます。",
+    "lede": "UT-100F は、アクリルポリマー、粉体、添加剤からなる 1 液型の弾性中塗りです。弾性、付着性、防水性を備え、水まわりのコンクリートや仕上げ材の下に用います。"
    },
    "UT-202": {
     "pillars": [
@@ -1585,7 +1619,8 @@
       "desc": "水で約 1 : 10–16 に希釈。7 日後に本来の性能。ADR 対象外で輸送できます。"
      }
     ],
-    "value": "UT-204 は藻、黒い雨だれ、コンクリートへの塩化物の浸入を抑え、外壁・石材・れんがをより長くきれいに保ちます。濃縮品のため輸送量を減らせ、刷毛・ローラー・HVLP 吹付で新築にも改修にも対応します。"
+    "value": "UT-204 は藻、黒い雨だれ、コンクリートへの塩化物の浸入を抑え、外壁・石材・れんがをより長くきれいに保ちます。濃縮品のため輸送量を減らせ、刷毛・ローラー・HVLP 吹付で新築にも改修にも対応します。",
+    "lede": "UT-204 は多孔質の無機下地用の撥水・撥油処理剤です。表面の毛細孔に浸透して透湿性のある網目をつくり、吸水、汚れ、生物付着を抑えながら、下地の外観を変えません。"
    },
    "UT-211SF": {
     "pillars": [
@@ -1721,7 +1756,8 @@
       "desc": "吹付で 1 層 2–3 mm。硬化中の湿気の影響を受けにくい。"
      }
     ],
-    "value": "UT-511 は、タンク、水路、二次封じ込め区画、デッキ、重通行床など、摩耗・衝撃・薬品にさらされるライニングに使用されます。速硬化で停止期間を短縮できます。施工には 2 液吹付機と訓練を受けた施工者が必要です。"
+    "value": "UT-511 は、タンク、水路、二次封じ込め区画、デッキ、重通行床など、摩耗・衝撃・薬品にさらされるライニングに使用されます。速硬化で停止期間を短縮できます。施工には 2 液吹付機と訓練を受けた施工者が必要です。",
+    "lede": "Touchstone UT-511 は 2 液型、固形分 100 %、VOC ゼロの芳香族ポリウレア弾性体です。硬化が速く、硬化中の湿気の影響を受けにくく、高い機械的強度、耐薬品性、水密性、熱安定性を備えます。"
    },
    "UT-1006": {
     "pillars": [
@@ -1840,7 +1876,8 @@
       "desc": "数分で指触乾燥。低臭で、使用中の厨房・浴室に適しています。"
      }
     ],
-    "value": "UT-3051 は、タイル面からの漏水を非破壊で素早く止める方法を施設管理者に提供し、厨房や浴室の使用停止を最小限に抑えます。"
+    "value": "UT-3051 は、タイル面からの漏水を非破壊で素早く止める方法を施設管理者に提供し、厨房や浴室の使用停止を最小限に抑えます。",
+    "lede": "Touchstone UT-3051 は、厨房・浴室のタイルや石材に用いる透明ポリウレアの防水上塗りです。耐候性・耐摩耗性があり、タイルによく付着します。"
    },
    "WP-714": {
     "pillars": [
@@ -1894,7 +1931,8 @@
       "desc": "Trộn 1 : 1 theo khối lượng; phun, quét hoặc lăn 0,15–0,25 kg/m² mỗi lớp, thường hai lớp."
      }
     ],
-    "value": "Là lớp cuối cùng, DT-003A gánh tải trọng tia UV, mài mòn và vệ sinh thay cho lớp màng bên dưới, giúp kéo dài tuổi thọ của hệ chống thấm lộ thiên và hệ sân thể thao. Khô chạm sau 3–4 giờ ở 25 °C, nên tiến độ thi công các lớp dễ kiểm soát."
+    "value": "Là lớp cuối cùng, DT-003A gánh tải trọng tia UV, mài mòn và vệ sinh thay cho lớp màng bên dưới, giúp kéo dài tuổi thọ của hệ chống thấm lộ thiên và hệ sân thể thao. Khô chạm sau 3–4 giờ ở 25 °C, nên tiến độ thi công các lớp dễ kiểm soát.",
+    "lede": "DT-003A là lớp phủ polyurethane hai thành phần, đóng rắn bằng isocyanate. Sản phẩm không ố vàng, giữ độ bóng và màu sắc, kháng hóa chất, mài mòn và va đập. Dùng làm lớp bảo vệ trên cùng phủ lên lớp lót và màng được chấp thuận, trên bê tông và kim loại tiếp xúc thời tiết."
    },
    "DT-004": {
     "pillars": [
@@ -1911,7 +1949,8 @@
       "desc": "Một thành phần, không cần pha loãng; quét, lăn hoặc phun 0,2–0,4 kg/m² tùy độ hút của nền."
      }
     ],
-    "value": "Màng chống thấm chỉ hoạt động tốt khi bám chắc vào nền. DT-004 tạo cho màng PU và polyurea một lớp nền đồng đều, bám chắc (bám dính trên bê tông trên 20 kgf/cm²), giảm nguy cơ phồng rộp và bong tách trong suốt vòng đời của mái hoặc khu vực ẩm ướt."
+    "value": "Màng chống thấm chỉ hoạt động tốt khi bám chắc vào nền. DT-004 tạo cho màng PU và polyurea một lớp nền đồng đều, bám chắc (bám dính trên bê tông trên 20 kgf/cm²), giảm nguy cơ phồng rộp và bong tách trong suốt vòng đời của mái hoặc khu vực ẩm ướt.",
+    "lede": "DT-004 là lớp lót một thành phần, độ nhớt thấp, dùng ngay, giúp keo trám và lớp phủ polyurethane bám chắc vào nền xốp như bê tông, thép, khối xây và gỗ."
    },
    "EP-700": {
     "pillars": [
@@ -1928,7 +1967,8 @@
       "desc": "Lăn, quét hoặc phun khí 0,3–0,5 kg/m² cho hai lớp; thời gian thi công khoảng 30 phút ở 28 °C."
      }
     ],
-    "value": "Lớp lót bịt kín và bám chắc là điều giúp sàn nhựa không bong tróc hay phồng rộp. EP-700 cũng là một phần của hệ chống cacbonat hóa và bảo vệ hóa chất; khi độ ẩm nền vượt 5 %, tài liệu kỹ thuật dùng kèm EP-703 làm lớp chắn ẩm."
+    "value": "Lớp lót bịt kín và bám chắc là điều giúp sàn nhựa không bong tróc hay phồng rộp. EP-700 cũng là một phần của hệ chống cacbonat hóa và bảo vệ hóa chất; khi độ ẩm nền vượt 5 %, tài liệu kỹ thuật dùng kèm EP-703 làm lớp chắn ẩm.",
+    "lede": "TOUCHSTONE EPO PRIMER EP-700 là lớp lót epoxy gốc dung môi hai thành phần, thấm vào và bịt kín bê tông. Sản phẩm tạo nền chắc cho lớp phủ sàn epoxy và PU, đồng thời là một phần của hệ chống cacbonat hóa và bảo vệ hóa chất."
    },
    "EP-700NS": {
     "pillars": [
@@ -1962,7 +2002,8 @@
       "desc": "Trộn với cát silica từ 1 : 4 đến 1 : 10 để san phẳng, neo và làm lớp chống ẩm."
      }
     ],
-    "value": "Một loại nhựa đáp ứng nhiều việc sửa chữa và chuẩn bị — neo, san phẳng, chống ẩm và sửa mép — giúp đơn giản hóa mua sắm và hậu cần công trường. Các giá trị cường độ được công bố (nén ≥ 700, uốn ≥ 800 kgf/cm²) là cơ sở rõ ràng cho thiết kế."
+    "value": "Một loại nhựa đáp ứng nhiều việc sửa chữa và chuẩn bị — neo, san phẳng, chống ẩm và sửa mép — giúp đơn giản hóa mua sắm và hậu cần công trường. Các giá trị cường độ được công bố (nén ≥ 700, uốn ≥ 800 kgf/cm²) là cơ sở rõ ràng cho thiết kế.",
+    "lede": "TOUCHSTONE EPO GROUT EP-703 là vữa epoxy đạt Nhãn xanh, trộn với cát silica để tạo vữa gia cường thạch anh. Sản phẩm cũng dùng làm lớp chống ẩm và chất kết nối giữa bê tông cũ và mới."
    },
    "EP-703-8": {
     "pillars": [
@@ -1996,7 +2037,8 @@
       "desc": "Thi công cùng lưới sợi thủy tinh trên bê tông hoặc thép; trộn 2 : 1, thời gian sử dụng 30 phút cho 100 g ở 25 °C."
      }
     ],
-    "value": "Với các đơn vị cấp nước, bệnh viện và nhà máy thực phẩm, EP-706H cung cấp lớp lót dành cho nước uống và chịu axit, kiềm, mài mòn. Tài liệu kỹ thuật yêu cầu đóng rắn hoàn toàn trước khi cấp nước; cần xác nhận phê duyệt về nước uống theo quy định nơi thực hiện dự án."
+    "value": "Với các đơn vị cấp nước, bệnh viện và nhà máy thực phẩm, EP-706H cung cấp lớp lót dành cho nước uống và chịu axit, kiềm, mài mòn. Tài liệu kỹ thuật yêu cầu đóng rắn hoàn toàn trước khi cấp nước; cần xác nhận phê duyệt về nước uống theo quy định nơi thực hiện dự án.",
+    "lede": "EP-706H là lớp phủ epoxy trong suốt, không dung môi, không chứa kim loại nặng. Sản phẩm dành cho bể nước uống và bồn tiếp xúc thực phẩm, chịu nước, axit và kiềm."
    },
    "EP-708": {
     "pillars": [
@@ -2047,7 +2089,8 @@
       "desc": "Chịu dầu, nước và hóa chất thông thường; khoảng 1,2 kg/m² mỗi mm độ dày."
      }
     ],
-    "value": "EP-3046 được chỉ định ở nơi vệ sinh sàn và chất lượng không khí trong nhà đều quan trọng, như phòng sạch, bếp và khu bệnh. Bộ 6 : 1 và phương pháp đổ rồi lăn giúp nhà thầu thi công đơn giản."
+    "value": "EP-3046 được chỉ định ở nơi vệ sinh sàn và chất lượng không khí trong nhà đều quan trọng, như phòng sạch, bếp và khu bệnh. Bộ 6 : 1 và phương pháp đổ rồi lăn giúp nhà thầu thi công đơn giản.",
+    "lede": "TOUCHSTONE EPO-COAT EP-3046 là lớp phủ sàn epoxy hai thành phần không dung môi, đạt tiêu chuẩn công trình xanh, tạo sàn phẳng, liền mạch và kháng hóa chất."
    },
    "EP-6100": {
     "pillars": [
@@ -2098,7 +2141,8 @@
       "desc": "Khoảng 0,4–0,6 kg/m² mỗi lớp; khô bề mặt sau 30 phút."
      }
     ],
-    "value": "KD-803 quyết định độ phẳng và cảm giác êm chân của sân. Dùng trong hệ KD hoàn chỉnh — lót, san phẳng, lớp giữa và lớp mặt — chủ đầu tư có một nhà cung cấp duy nhất cho toàn bộ cấu tạo."
+    "value": "KD-803 quyết định độ phẳng và cảm giác êm chân của sân. Dùng trong hệ KD hoàn chỉnh — lót, san phẳng, lớp giữa và lớp mặt — chủ đầu tư có một nhà cung cấp duy nhất cho toàn bộ cấu tạo.",
+    "lede": "TOUCHSTONE MIDDLE KOTE KD-803 là lớp phủ gốc nước một thành phần dùng làm lớp giữa (đệm) của hệ sân thể thao. Sản phẩm chịu thời tiết và bám tốt vào lớp san phẳng."
    },
    "SP-168": {
     "pillars": [
@@ -2115,7 +2159,8 @@
       "desc": "Pha với nước; một thùng 18 kg xử lý 22–120 m² tùy độ hút, hoặc 0,1–0,2 % khi làm phụ gia sơn."
      }
     ],
-    "value": "SP-168 là giải pháp chi phí thấp cho ngói, bê tông, thạch cao và bề mặt gốc xi măng, giảm hút nước, bám bụi và tần suất vệ sinh. Khi làm phụ gia, sản phẩm còn tăng khả năng chịu nước của sơn nội thất ít VOC."
+    "value": "SP-168 là giải pháp chi phí thấp cho ngói, bê tông, thạch cao và bề mặt gốc xi măng, giảm hút nước, bám bụi và tần suất vệ sinh. Khi làm phụ gia, sản phẩm còn tăng khả năng chịu nước của sơn nội thất ít VOC.",
+    "lede": "SP-168 là dung dịch thẩm thấu gốc nước, tạo lớp chống nước vô hình bên trong nền, giảm phong hóa và nấm mốc. Sản phẩm cũng có thể thay chất điều chỉnh pH thông thường trong sơn gốc nước."
    },
    "UT-100": {
     "pillars": [
@@ -2149,7 +2194,8 @@
       "desc": "Một thành phần, không độc, không mùi; thi công trên một đến hai lớp lót gốc nước."
      }
     ],
-    "value": "Rò rỉ khu ẩm ướt rất tốn kém để sửa khi đã lát gạch. UT-100F tạo lớp đàn hồi liên tục dưới lớp hoàn thiện, kể cả tại mối nối và phễu thu, và công thức gốc nước phù hợp thi công trong căn hộ đang có người ở."
+    "value": "Rò rỉ khu ẩm ướt rất tốn kém để sửa khi đã lát gạch. UT-100F tạo lớp đàn hồi liên tục dưới lớp hoàn thiện, kể cả tại mối nối và phễu thu, và công thức gốc nước phù hợp thi công trong căn hộ đang có người ở.",
+    "lede": "UT-100F là lớp giữa đàn hồi một thành phần, gồm polyme acrylic, bột và phụ gia. Sản phẩm kết hợp độ đàn hồi, độ bám và khả năng chống thấm cho bê tông ở khu ẩm ướt và dưới lớp hoàn thiện."
    },
    "UT-202": {
     "pillars": [
@@ -2200,7 +2246,8 @@
       "desc": "Pha khoảng 1 : 10–16 với nước; đạt tính năng đầy đủ sau 7 ngày. Vận chuyển không thuộc ADR."
      }
     ],
-    "value": "UT-204 giúp mặt tiền, đá và gạch sạch lâu hơn bằng cách giảm rêu tảo, vệt đen và sự xâm nhập clorua vào bê tông. Dạng đậm đặc giảm khối lượng vận chuyển; quét, lăn hoặc phun HVLP đều phù hợp cho công trình mới lẫn bảo trì."
+    "value": "UT-204 giúp mặt tiền, đá và gạch sạch lâu hơn bằng cách giảm rêu tảo, vệt đen và sự xâm nhập clorua vào bê tông. Dạng đậm đặc giảm khối lượng vận chuyển; quét, lăn hoặc phun HVLP đều phù hợp cho công trình mới lẫn bảo trì.",
+    "lede": "UT-204 là chất xử lý chống nước và chống dầu cho nền khoáng xốp. Sản phẩm thấm vào mao mạch bề mặt tạo mạng lưới thoáng hơi, giảm hút nước, bám bẩn và sinh vật bám mà không làm thay đổi vẻ ngoài của nền."
    },
    "UT-211SF": {
     "pillars": [
@@ -2336,7 +2383,8 @@
       "desc": "Thi công phun, mỗi lớp 2–3 mm, ít bị ảnh hưởng bởi độ ẩm khi đóng rắn."
      }
     ],
-    "value": "UT-511 dùng cho lớp lót phải chịu mài mòn, va đập và hóa chất — bể chứa, kênh dẫn, khu vực ngăn tràn, sàn tàu và sàn tải nặng. Đóng rắn nhanh giúp rút ngắn thời gian dừng hoạt động; việc thi công cần thiết bị phun hai thành phần và đội ngũ được đào tạo."
+    "value": "UT-511 dùng cho lớp lót phải chịu mài mòn, va đập và hóa chất — bể chứa, kênh dẫn, khu vực ngăn tràn, sàn tàu và sàn tải nặng. Đóng rắn nhanh giúp rút ngắn thời gian dừng hoạt động; việc thi công cần thiết bị phun hai thành phần và đội ngũ được đào tạo.",
+    "lede": "Touchstone UT-511 là chất đàn hồi polyurea thơm hai thành phần, 100 % rắn, không VOC. Sản phẩm đóng rắn nhanh, ít bị ảnh hưởng bởi độ ẩm khi đóng rắn, có cường độ cơ học cao, kháng hóa chất, kín nước và ổn định nhiệt."
    },
    "UT-1006": {
     "pillars": [
@@ -2455,7 +2503,8 @@
       "desc": "Khô chạm sau vài phút, ít mùi, phù hợp bếp và phòng tắm đang sử dụng."
      }
     ],
-    "value": "UT-3051 mang đến cho đơn vị quản lý tòa nhà cách nhanh, không phá dỡ để chặn thấm qua bề mặt lát gạch, giúp bếp và phòng tắm tiếp tục sử dụng với thời gian gián đoạn tối thiểu."
+    "value": "UT-3051 mang đến cho đơn vị quản lý tòa nhà cách nhanh, không phá dỡ để chặn thấm qua bề mặt lát gạch, giúp bếp và phòng tắm tiếp tục sử dụng với thời gian gián đoạn tối thiểu.",
+    "lede": "Touchstone UT-3051 là lớp phủ chống thấm polyurea trong suốt cho gạch và đá trong bếp và phòng tắm. Sản phẩm chịu thời tiết, chịu mài mòn và bám tốt trên gạch."
    },
    "WP-714": {
     "pillars": [
@@ -2509,7 +2558,8 @@
       "desc": "Campuran 1 : 1 mengikut berat; semburan, berus atau penggelek 0.15–0.25 kg/m² setiap lapisan, biasanya dua lapisan."
      }
     ],
-    "value": "Sebagai lapisan terakhir, DT-003A menanggung beban UV, haus dan pembersihan bagi pihak membran di bawahnya, lalu memanjangkan hayat sistem kalis air terdedah dan gelanggang sukan. Ia kering sentuh dalam 3–4 jam pada 25 °C, jadi jujukan salutan semula mudah dirancang di tapak."
+    "value": "Sebagai lapisan terakhir, DT-003A menanggung beban UV, haus dan pembersihan bagi pihak membran di bawahnya, lalu memanjangkan hayat sistem kalis air terdedah dan gelanggang sukan. Ia kering sentuh dalam 3–4 jam pada 25 °C, jadi jujukan salutan semula mudah dirancang di tapak.",
+    "lede": "DT-003A ialah salutan atas poliuretana dua komponen yang dimatangkan isosianat. Ia tidak menguning, mengekalkan kilauan dan warna, serta tahan bahan kimia, lelasan dan hentaman. Ia digunakan sebagai lapisan pelindung teratas di atas primer dan membran yang diluluskan pada konkrit dan logam yang terdedah kepada cuaca."
    },
    "DT-004": {
     "pillars": [
@@ -2526,7 +2576,8 @@
       "desc": "Satu komponen, tanpa pencairan; berus, penggelek atau semburan 0.2–0.4 kg/m² bergantung pada keliangan."
      }
     ],
-    "value": "Membran hanya berprestasi sebaik ikatannya pada substrat. DT-004 memberi membran PU dan poliurea asas yang seragam dan kukuh (lekatan pada konkrit melebihi 20 kgf/cm²), lalu mengurangkan risiko lepuh dan tertanggal sepanjang hayat bumbung atau kawasan basah."
+    "value": "Membran hanya berprestasi sebaik ikatannya pada substrat. DT-004 memberi membran PU dan poliurea asas yang seragam dan kukuh (lekatan pada konkrit melebihi 20 kgf/cm²), lalu mengurangkan risiko lepuh dan tertanggal sepanjang hayat bumbung atau kawasan basah.",
+    "lede": "DT-004 ialah primer satu komponen berkelikatan rendah dan sedia digunakan yang mengikat pengedap dan salutan poliuretana pada substrat berliang seperti konkrit, keluli, batu-bata dan kayu."
    },
    "EP-700": {
     "pillars": [
@@ -2543,7 +2594,8 @@
       "desc": "Penggelek, berus atau semburan udara 0.3–0.5 kg/m² untuk dua lapisan; hayat periuk kira-kira 30 minit pada 28 °C."
      }
     ],
-    "value": "Primer yang mengedap dan terikat kukuh menghalang lantai resin daripada mengelupas atau melepuh. EP-700 juga sebahagian daripada sistem anti-pengkarbonatan dan perlindungan kimia; jika kelembapan substrat melebihi 5 %, lembaran data menggandingkannya dengan EP-703 sebagai penghalang lembapan."
+    "value": "Primer yang mengedap dan terikat kukuh menghalang lantai resin daripada mengelupas atau melepuh. EP-700 juga sebahagian daripada sistem anti-pengkarbonatan dan perlindungan kimia; jika kelembapan substrat melebihi 5 %, lembaran data menggandingkannya dengan EP-703 sebagai penghalang lembapan.",
+    "lede": "TOUCHSTONE EPO PRIMER EP-700 ialah primer epoksi berasaskan pelarut dua komponen yang meresap dan mengedap konkrit. Ia memberi asas kukuh bagi salutan lantai epoksi dan PU serta menjadi sebahagian daripada sistem anti-pengkarbonatan dan perlindungan kimia."
    },
    "EP-700NS": {
     "pillars": [
@@ -2577,7 +2629,8 @@
       "desc": "Dicampur dengan pasir silika dari 1 : 4 hingga 1 : 10 untuk meratakan, menambat dan lapisan kalis lembap."
      }
     ],
-    "value": "Satu resin meliputi beberapa kerja pembaikan dan penyediaan — penambatan, perataan, kalis lembap dan pembaikan tepi — yang memudahkan perolehan dan logistik tapak. Nilai kekuatan yang didokumenkan (mampatan ≥ 700, lenturan ≥ 800 kgf/cm²) memberi asas reka bentuk yang jelas kepada jurutera."
+    "value": "Satu resin meliputi beberapa kerja pembaikan dan penyediaan — penambatan, perataan, kalis lembap dan pembaikan tepi — yang memudahkan perolehan dan logistik tapak. Nilai kekuatan yang didokumenkan (mampatan ≥ 700, lenturan ≥ 800 kgf/cm²) memberi asas reka bentuk yang jelas kepada jurutera.",
+    "lede": "TOUCHSTONE EPO GROUT EP-703 ialah grout epoksi Label Hijau yang dicampur dengan pasir silika untuk menghasilkan mortar bertetulang kuarza. Ia juga digunakan sebagai lapisan kalis lembap dan agen ikatan antara konkrit lama dan baharu."
    },
    "EP-703-8": {
     "pillars": [
@@ -2611,7 +2664,8 @@
       "desc": "Dipasang bersama tikar gentian kaca pada konkrit atau keluli; campuran 2 : 1, hayat periuk 30 minit setiap 100 g pada 25 °C."
      }
     ],
-    "value": "Bagi utiliti air, hospital dan kilang makanan, EP-706H menyediakan lapik yang dibina untuk perkhidmatan air minuman serta pendedahan asid, alkali dan lelasan. Lembaran data memerlukan pematangan penuh sebelum pengisian; kelulusan air minuman perlu disahkan mengikut bidang kuasa setiap projek."
+    "value": "Bagi utiliti air, hospital dan kilang makanan, EP-706H menyediakan lapik yang dibina untuk perkhidmatan air minuman serta pendedahan asid, alkali dan lelasan. Lembaran data memerlukan pematangan penuh sebelum pengisian; kelulusan air minuman perlu disahkan mengikut bidang kuasa setiap projek.",
+    "lede": "EP-706H ialah salutan epoksi lut sinar tanpa pelarut yang tidak mengandungi logam berat. Ia direka untuk takungan air minuman dan tangki yang bersentuhan dengan makanan, serta tahan air, asid dan alkali."
    },
    "EP-708": {
     "pillars": [
@@ -2662,7 +2716,8 @@
       "desc": "Tahan minyak, air dan percikan bahan kimia biasa; kira-kira 1.2 kg/m² setiap mm ketebalan."
      }
     ],
-    "value": "EP-3046 ditetapkan di tempat kebersihan lantai dan kualiti udara dalaman sama penting, seperti bilik bersih, dapur dan wad. Set 6 : 1 dan kaedah tuang-dan-gelek memudahkan pemasangan bagi kontraktor."
+    "value": "EP-3046 ditetapkan di tempat kebersihan lantai dan kualiti udara dalaman sama penting, seperti bilik bersih, dapur dan wad. Set 6 : 1 dan kaedah tuang-dan-gelek memudahkan pemasangan bagi kontraktor.",
+    "lede": "TOUCHSTONE EPO-COAT EP-3046 ialah salutan lantai epoksi dua komponen tanpa pelarut yang mematuhi piawaian bangunan hijau. Ia membentuk lantai yang licin, tanpa sambungan dan tahan bahan kimia."
    },
    "EP-6100": {
     "pillars": [
@@ -2713,7 +2768,8 @@
       "desc": "Kira-kira 0.4–0.6 kg/m² setiap lapisan; kering permukaan dalam 30 minit."
      }
     ],
-    "value": "KD-803 menentukan kerataan dan keselesaan gelanggang di bawah kaki. Digunakan dalam sistem KD lengkap — primer, perata, lapisan tengah dan atas — pemilik mendapat satu pembekal untuk keseluruhan binaan."
+    "value": "KD-803 menentukan kerataan dan keselesaan gelanggang di bawah kaki. Digunakan dalam sistem KD lengkap — primer, perata, lapisan tengah dan atas — pemilik mendapat satu pembekal untuk keseluruhan binaan.",
+    "lede": "TOUCHSTONE MIDDLE KOTE KD-803 ialah salutan berasaskan air satu komponen yang digunakan sebagai lapisan tengah (kusyen) sistem gelanggang sukan. Ia tahan cuaca dan melekat dengan baik pada lapisan perata."
    },
    "SP-168": {
     "pillars": [
@@ -2730,7 +2786,8 @@
       "desc": "Dicairkan dengan air; satu baldi 18 kg merawat 22–120 m² bergantung pada keliangan, atau 0.1–0.2 % sebagai bahan tambah cat."
      }
     ],
-    "value": "SP-168 ialah rawatan kos rendah untuk jubin bumbung, konkrit, gipsum dan permukaan bersimen yang mengurangkan serapan air, lekatan habuk dan kekerapan pembersihan. Sebagai bahan tambah, ia juga meningkatkan rintangan air cat dalaman rendah VOC."
+    "value": "SP-168 ialah rawatan kos rendah untuk jubin bumbung, konkrit, gipsum dan permukaan bersimen yang mengurangkan serapan air, lekatan habuk dan kekerapan pembersihan. Sebagai bahan tambah, ia juga meningkatkan rintangan air cat dalaman rendah VOC.",
+    "lede": "SP-168 ialah larutan meresap berasaskan air yang membentuk lapisan penghalau air yang tidak kelihatan di dalam substrat, mengurangkan luluhawa dan pertumbuhan kulat. Ia juga boleh menggantikan pelaras pH biasa dalam cat berasaskan air."
    },
    "UT-100": {
     "pillars": [
@@ -2764,7 +2821,8 @@
       "desc": "Satu komponen, tidak toksik dan tidak berbau; dipasang di atas satu atau dua lapisan primer berasaskan air."
      }
     ],
-    "value": "Kebocoran kawasan basah mahal dibaiki selepas jubin dipasang. UT-100F meletakkan lapisan anjal berterusan di bawah kemasan, termasuk pada sambungan dan saliran, dan formula berasaskan air sesuai untuk kerja di pangsapuri berpenghuni."
+    "value": "Kebocoran kawasan basah mahal dibaiki selepas jubin dipasang. UT-100F meletakkan lapisan anjal berterusan di bawah kemasan, termasuk pada sambungan dan saliran, dan formula berasaskan air sesuai untuk kerja di pangsapuri berpenghuni.",
+    "lede": "UT-100F ialah lapisan tengah anjal satu komponen yang diperbuat daripada polimer akrilik, serbuk dan bahan tambah. Ia menggabungkan keanjalan, lekatan dan kalis air untuk konkrit di kawasan basah dan di bawah kemasan."
    },
    "UT-202": {
     "pillars": [
@@ -2815,7 +2873,8 @@
       "desc": "Dicairkan kira-kira 1 : 10–16 dengan air; prestasi penuh selepas 7 hari. Pengangkutan bebas ADR."
      }
     ],
-    "value": "UT-204 membantu pemilik memastikan fasad, batu dan bata kekal bersih lebih lama dengan mengurangkan alga, coretan gelap dan kemasukan klorida ke dalam konkrit. Bekalan pekat mengurangkan isi padu pengangkutan, dan berus, penggelek atau semburan HVLP sesuai untuk kerja baharu dan penyelenggaraan."
+    "value": "UT-204 membantu pemilik memastikan fasad, batu dan bata kekal bersih lebih lama dengan mengurangkan alga, coretan gelap dan kemasukan klorida ke dalam konkrit. Bekalan pekat mengurangkan isi padu pengangkutan, dan berus, penggelek atau semburan HVLP sesuai untuk kerja baharu dan penyelenggaraan.",
+    "lede": "UT-204 ialah rawatan penghalau air dan minyak untuk substrat mineral berliang. Ia meresap ke dalam kapilari permukaan untuk membentuk rangkaian telap wap yang mengurangkan serapan air, kekotoran dan pertumbuhan biologi tanpa mengubah rupa substrat."
    },
    "UT-211SF": {
     "pillars": [
@@ -2951,7 +3010,8 @@
       "desc": "Disembur dalam lapisan 2–3 mm dan toleran terhadap kelembapan semasa pematangan."
      }
     ],
-    "value": "UT-511 digunakan apabila lapik mesti menahan lelasan, hentaman dan pendedahan kimia — tangki, saluran, kawasan pembendungan, dek dan lantai lalu lintas berat. Pematangan pantas memendekkan tempoh henti; pemasangan memerlukan peralatan semburan dua komponen dan kru terlatih."
+    "value": "UT-511 digunakan apabila lapik mesti menahan lelasan, hentaman dan pendedahan kimia — tangki, saluran, kawasan pembendungan, dek dan lantai lalu lintas berat. Pematangan pantas memendekkan tempoh henti; pemasangan memerlukan peralatan semburan dua komponen dan kru terlatih.",
+    "lede": "Touchstone UT-511 ialah elastomer poliurea aromatik dua komponen, 100 % pepejal dan bebas VOC. Ia cepat set, toleran terhadap kelembapan semasa pematangan, dan memberi kekuatan mekanikal tinggi, rintangan kimia, kekedapan air dan kestabilan haba."
    },
    "UT-1006": {
     "pillars": [
@@ -3070,7 +3130,8 @@
       "desc": "Kering sentuh dalam beberapa minit, dengan bau rendah untuk dapur dan bilik mandi berpenghuni."
      }
     ],
-    "value": "UT-3051 memberi pengurus harta cara pantas dan tidak merosakkan untuk menghentikan kebocoran melalui permukaan berjubin, supaya dapur dan bilik mandi kekal digunakan dengan masa henti minimum."
+    "value": "UT-3051 memberi pengurus harta cara pantas dan tidak merosakkan untuk menghentikan kebocoran melalui permukaan berjubin, supaya dapur dan bilik mandi kekal digunakan dengan masa henti minimum.",
+    "lede": "Touchstone UT-3051 ialah salutan atas kalis air poliurea lut sinar untuk jubin dan batu di dapur dan bilik mandi. Ia tahan cuaca dan lelasan serta melekat dengan baik pada jubin."
    },
    "WP-714": {
     "pillars": [
