@@ -181,6 +181,8 @@
     // family (injection / waterproofing / flooring / sport / specialty).
     const famKey = p.category === "Injection" ? "INJECTION" : (p.family || "WATERPROOF");
     const famCopy = (window.TsBrochure && window.TsBrochure.family) ? window.TsBrochure.family(famKey, L) : { spine: br.spine_subject || "", h1: br.h_water_1 || "", h2: br.h_water_2 || "" };
+    const brLabels = (window.TsBrochure && window.TsBrochure.labels) ? window.TsBrochure.labels(L) : {};
+    const keyIdx = (window.TsBrochure && window.TsBrochure.keySpecs) ? window.TsBrochure.keySpecs(p.id || f.product_code) : [];
 
     // Automatic brochure photography (imported by tools/import-brochure-images.py,
     // see app/brochure-images.js). Owner's decision (2026-12-01): one product,
@@ -214,8 +216,16 @@
           return m ? { title: m[1].trim(), desc: m[2].replace(/\)$/, "").trim() } : { title: x, desc: "" };
         });
       })(),
-      h_water_1: bd.pillars ? (br.h_water_1 || "Extreme watertightness") : famCopy.h1,
-      h_water_2: bd.pillars ? (br.h_water_2 || "for all your projects") : famCopy.h2,
+      // Page-3 heading: a product's own wording if it has one, else its family's.
+      h_water_1: bd.p3_h1 || famCopy.h1,
+      h_water_2: bd.p3_h2 || famCopy.h2,
+      // Page 3 for decision makers: a neutral value statement and the key
+      // figures from the product's own data sheet (app/brochure-copy.js).
+      whyEyebrow: brLabels.value_eyebrow || "",
+      whyBody: bd.value || "",
+      kdCaption: brLabels.keydata_caption || "",
+      keyData: keyIdx.map((i) => (P.specs || [])[i]).filter((s) => s && s.label && s.value)
+        .map((s) => ({ label: s.label, value: s.value })),
       h_global_1: br.h_global_1 || "Global vision,",
       h_global_2: br.h_global_2 || "local presence",
       companyBlurb: br.company_blurb ||
@@ -344,6 +354,34 @@
       </div>
     );
 
+    // Page-3 block for decision makers. A brochure that also carries a
+    // comparison table on page 3 shows it on page 2 instead, so page 3 keeps room.
+    const hasCmp = !!(D.bd && D.bd.comparison && D.bd.comparison.rows);
+    const whyOnP2 = hasCmp;
+    const whyBlock = D.whyBody ? (
+      <section className={"br-why" + (D.keyData.length ? "" : " br-why--solo")}>
+        <div className="br-why__value">
+          {E("why.eyebrow", D.whyEyebrow, { className: "br-why__eyebrow" })}
+          {E("why.body", D.whyBody, { tag: "p", className: "br-why__body", multiline: true })}
+        </div>
+        {D.keyData.length > 0 && (
+          <div className="br-why__data">
+            {E("kd.caption", D.kdCaption, { className: "br-why__eyebrow" })}
+            <table className="br-kd">
+              <tbody>
+                {D.keyData.map((r, i) => (
+                  <tr key={i}>
+                    <th scope="row">{E(`kd.${i}.l`, r.label)}</th>
+                    <td>{E(`kd.${i}.v`, r.value)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+    ) : null;
+
     const codeKey = (productCode || "X").replace(/[^A-Za-z0-9_-]/g, "_");
     const slotIds = {
       cover: `brochure-cover-${codeKey}`,
@@ -430,6 +468,7 @@
                 );
               })}
             </div>
+            {whyOnP2 && whyBlock}
             <figure className="br-slot-wrap br-slot-wrap--half">
               <image-slot
                 id={slotIds.p2}
@@ -472,6 +511,7 @@
                 </li>
               ))}
             </ul>
+            {!whyOnP2 && whyBlock}
             {D.bd && D.bd.comparison && D.bd.comparison.rows && (
               <table className="br-cmp">
                 <thead>
@@ -571,6 +611,9 @@
       "p3.h1": D.h_water_1, "p3.h2": D.h_water_2,
       "p4.h1": D.h_global_1, "p4.h2": D.h_global_2,
       "p4.blurb": D.companyBlurb,
+      "why.eyebrow": D.whyEyebrow,
+      "why.body": D.whyBody,
+      "kd.caption": D.kdCaption,
     };
     if (path in direct) return direct[path];
     if (/^spine\.family\./.test(path)) return D.family;
@@ -579,6 +622,11 @@
     if (pillarM) {
       const b = D.pillars[+pillarM[1]] || {};
       return b[pillarM[2]] || "";
+    }
+    const kdM = path.match(/^kd\.(\d+)\.(l|v)$/);
+    if (kdM) {
+      const r = D.keyData[+kdM[1]] || {};
+      return (kdM[2] === "l" ? r.label : r.value) || "";
     }
     const appM = path.match(/^app\.(\d+)$/);
     if (appM) return D.applications[+appM[1]] || "";

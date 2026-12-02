@@ -22,13 +22,13 @@
     "UT-230": {
       spine_subject: "Concrete, masonry and natural stone structures",
       cover_lede: "2 components, durable and flexible polyurethane injection resin for permanent sealing",
-      marketing_title: "The Ultimate Solution for Crack Sealing and Waterproofing",
+      marketing_title: "Flexible resin for permanent crack sealing",
       pillars: [
-        { title: "100% Solid Content",   desc: "Ensures a long-lasting, dense seal without shrinkage." },
-        { title: "Ultra-low Viscosity",    desc: "Facilitates fast and deep penetration for effective sealing." },
-        { title: "Great flexibility",     desc: "Adapts to structural movements without compromising integrity." },
+        { title: "100 % solids", desc: "No solvent or water to evaporate, so the cured resin stays dense with no shrinkage." },
+        { title: "Low viscosity", desc: "260 / 150 cP (A / B) lets the resin travel into fine cracks at low pumping pressure." },
+        { title: "Flexible after cure", desc: "Elongation ≥ 70 % and watertightness ≥ 2 bar let the seal follow crack movement." },
       ],
-      comparison_caption: "Extreme watertightness for all your projects",
+      comparison_caption: "Comparison with other injection resin types",
       comparison: {
         headers: ["UT-230", "Hydro-reactive polyurethane foam resins", "Acrylate Resins"],
         rows: [
@@ -36,10 +36,10 @@
           { label: "Viscosity",            self: "Low",                        c1: "Medium to high",  c2: "Low",         check: 0 },
           { label: "Shrinkage",            self: "No",                         c1: "Yes over time",   c2: "Yes if hydrophilic groups dry out", check: 0 },
           { label: "Pot life",             self: "Long (deep penetration)",    c1: "Medium",          c2: "Short",       check: 0 },
-          { label: "Watertightness",       self: "High (dense, solid structure)", c1: "Low (open/close-cell foam)", c2: "Low if hydrophilic groups dry out", check: 0 },
-          { label: "User friendliness",    self: "Yes (1:1 volumetric mixing)", c1: "Yes (1 or 2 component)", c2: "No (multi-component)", check: 0 },
+          { label: "Watertightness",       self: "High (dense, solid structure)", c1: "Lower (cellular foam)", c2: "Low if hydrophilic groups dry out", check: 0 },
+          { label: "User friendliness",    self: "Yes (1:1 volumetric mixing)", c1: "Yes (1 or 2 component)", c2: "Multi-component mixing", check: 0 },
           { label: "Chemical resistance",  self: "High",                       c1: "Low",             c2: "Low against alkali", check: 0 },
-          { label: "Adhesion",             self: "High to various substrates", c1: "Bad",             c2: "High to minerals", check: 0 },
+          { label: "Adhesion",             self: "High to various substrates", c1: "Limited",             c2: "High to minerals", check: 0 },
           { label: "Transport & storage",  self: "ADR-free, non-dangerous",    c1: "Dangerous goods", c2: "Dangerous goods", check: 0 },
         ],
       },
@@ -51,7 +51,7 @@
       pillars: [
         { title: "Crack-bridging",   desc: "Adapts to substrate movement, maintaining a continuous waterproof seal." },
         { title: "Long service life", desc: "Designed for a minimum service life of 25 years." },
-        { title: "Antichemical",     desc: "Withstands exposure to acidic and alkaline substances." },
+        { title: "Chemical resistant", desc: "Withstands contact with acidic and alkaline substances." },
       ],
       comparison_caption: "From membrane to corners, every detail built for long-term protection",
       comparison: {
@@ -71,39 +71,39 @@
   const ZH = {
     "UT-230": {
       spine_subject: "混凝土、砌體與天然石材結構",
-      cover_lede: "雙組份、耐久且柔韌之聚氨酯灌注樹脂,提供永久密封",
-      marketing_title: "裂縫密封與防水的終極解決方案",
+      cover_lede: "雙組份、耐久且柔韌之聚氨酯灌注樹脂，提供永久密封",
+      marketing_title: "永久裂縫密封用的彈性樹脂",
       pillars: [
-        { title: "100% 固含量",   desc: "確保長效、緻密的密封,且無收縮。" },
-        { title: "極低黏度", desc: "快速深層滲透,達成有效密封。" },
-        { title: "高度柔韌性", desc: "適應結構位移,完整性不受影響。" },
+        { title: "100 % 固含量", desc: "無溶劑或水分揮發，硬化後樹脂緻密、不收縮。" },
+        { title: "低黏度", desc: "A / B 劑 260 / 150 cP，可在低泵壓下流入細微裂縫。" },
+        { title: "硬化後具柔韌性", desc: "伸長率 ≥ 70 %、水密性 ≥ 2 bar，密封體可隨裂縫位移。" },
       ],
-      comparison_caption: "極致防水,適用於所有工程",
+      comparison_caption: "與其他灌注樹脂類型比較",
       comparison: {
         headers: ["UT-230", "水反應型 PU 發泡樹脂", "丙烯酸樹脂"],
         rows: [
           { label: "灌注機具",      self: "單組份或雙組份", c1: "單組份",     c2: "雙組份", check: 0 },
           { label: "黏度",        self: "低",            c1: "中至高",     c2: "低",     check: 0 },
           { label: "收縮",        self: "無",            c1: "隨時間收縮", c2: "親水基乾燥時收縮", check: 0 },
-          { label: "可使用時間",  self: "長(深層滲透)", c1: "中等",       c2: "短",     check: 0 },
-          { label: "水密性",      self: "高(緻密實心結構)", c1: "低(開/閉孔泡沫)", c2: "親水基乾燥時下降", check: 0 },
-          { label: "易用性",      self: "1:1 體積比簡便", c1: "可單組份或雙組份", c2: "多組份不便", check: 0 },
+          { label: "可使用時間",  self: "長（深層滲透）", c1: "中等",       c2: "短",     check: 0 },
+          { label: "水密性",      self: "高（緻密實心結構）", c1: "較低（多孔發泡體）", c2: "親水基乾燥時下降", check: 0 },
+          { label: "易用性",      self: "1:1 體積比簡便", c1: "可單組份或雙組份", c2: "需多組份混合", check: 0 },
           { label: "耐化學性",    self: "高",            c1: "低",         c2: "對鹼性偏弱", check: 0 },
-          { label: "黏著力",      self: "對多種基材高",  c1: "差",         c2: "對礦物基材強", check: 0 },
+          { label: "黏著力",      self: "對多種基材高",  c1: "有限",         c2: "對礦物基材強", check: 0 },
           { label: "運輸與儲存",  self: "免 ADR、非危險品", c1: "危險品",   c2: "危險品", check: 0 },
         ],
       },
     },
     "SM-2420": {
       spine_subject: "混凝土、砌體與天然石材結構",
-      cover_lede: "三層防水膜系統,專為磁磚潮濕區設計",
-      marketing_title: "無縫防水,工程級耐久",
+      cover_lede: "三層防水膜系統，專為磁磚潮濕區設計",
+      marketing_title: "無縫防水，工程級耐久",
       pillars: [
-        { title: "裂縫橋接",     desc: "適應基材位移,維持連續防水。" },
+        { title: "裂縫橋接",     desc: "適應基材位移，維持連續防水。" },
         { title: "長使用壽命",   desc: "設計使用壽命達 25 年。" },
         { title: "耐化學",       desc: "可耐酸鹼介質。" },
       ],
-      comparison_caption: "從膜面到細節,每一處都為長期保護而設",
+      comparison_caption: "從膜面到細節，每一處都為長期保護而設",
       comparison: {
         headers: ["SM-2420", "片材防水", "水泥基防水漿"],
         rows: [
@@ -122,24 +122,24 @@
     "UT-230": {
       spine_subject: "コンクリート・組積造・天然石の構造体",
       cover_lede: "2 液型、高耐久・柔軟性ポリウレタン注入樹脂 — 恒久シール用",
-      marketing_title: "ひび割れシール・防水の決定版ソリューション",
+      marketing_title: "恒久的なひび割れシールのための柔軟な樹脂",
       pillars: [
-        { title: "固形分 100%",     desc: "収縮なく、長期にわたる緻密なシールを実現します。" },
-        { title: "超低粘度",  desc: "深部まで素早く浸透し、効果的にシールします。" },
-        { title: "優れた柔軟性", desc: "躯体の挙動に追従し、健全性を損ないません。" },
+        { title: "固形分 100 %", desc: "蒸発する溶剤や水分がなく、硬化後も緻密で収縮しません。" },
+        { title: "低粘度", desc: "A / B 液 260 / 150 cP で、低い注入圧でも微細なひび割れに入り込みます。" },
+        { title: "硬化後も柔軟", desc: "伸び ≥ 70 %、水密性 ≥ 2 bar で、シールがひび割れの動きに追従します。" },
       ],
-      comparison_caption: "圧倒的な水密性で、あらゆる現場に対応",
+      comparison_caption: "他の注入樹脂タイプとの比較",
       comparison: {
         headers: ["UT-230", "水反応型 PU フォーム樹脂", "アクリレート樹脂"],
         rows: [
           { label: "注入ポンプ",    self: "1 液または 2 液",       c1: "1 液",           c2: "2 液",          check: 0 },
           { label: "粘度",          self: "低",                   c1: "中〜高",         c2: "低",            check: 0 },
           { label: "収縮",          self: "なし",                 c1: "経時で発生",     c2: "親水基乾燥で発生", check: 0 },
-          { label: "可使時間",      self: "長(深部浸透)",         c1: "中",             c2: "短",            check: 0 },
-          { label: "水密性",        self: "高(緻密・固体)",        c1: "低(独立/連続気泡)", c2: "親水基乾燥で低下", check: 0 },
-          { label: "施工しやすさ",  self: "1:1 容積混合で容易",    c1: "1 液または 2 液", c2: "多成分で煩雑",  check: 0 },
+          { label: "可使時間",      self: "長（深部浸透）",         c1: "中",             c2: "短",            check: 0 },
+          { label: "水密性",        self: "高（緻密・固体）",        c1: "低め（気泡構造）", c2: "親水基乾燥で低下", check: 0 },
+          { label: "施工しやすさ",  self: "1:1 容積混合で容易",    c1: "1 液または 2 液", c2: "多成分の混合が必要",  check: 0 },
           { label: "耐薬品性",      self: "高",                   c1: "低",             c2: "アルカリに弱い", check: 0 },
-          { label: "付着性",        self: "多種基材に高い",        c1: "悪い",           c2: "鉱物には高い",   check: 0 },
+          { label: "付着性",        self: "多種基材に高い",        c1: "限定的",           c2: "鉱物には高い",   check: 0 },
           { label: "輸送・保管",    self: "ADR 規制外・非危険物",  c1: "危険物",         c2: "危険物",         check: 0 },
         ],
       },
@@ -172,13 +172,13 @@
     "UT-230": {
       spine_subject: "Kết cấu bê tông, khối xây và đá tự nhiên",
       cover_lede: "Nhựa Polyurethane bơm hai thành phần, đàn hồi và bền lâu cho bịt kín vĩnh viễn",
-      marketing_title: "Giải pháp tối ưu cho bịt vết nứt và chống thấm",
+      marketing_title: "Nhựa đàn hồi để trám vết nứt vĩnh viễn",
       pillars: [
-        { title: "Hàm lượng rắn 100%",     desc: "Đảm bảo lớp bịt đặc, lâu dài, không co ngót." },
-        { title: "Độ nhớt cực thấp",   desc: "Thẩm thấu sâu và nhanh để bịt kín hiệu quả." },
-        { title: "Độ đàn hồi cao",       desc: "Thích ứng với chuyển vị kết cấu, không ảnh hưởng tính toàn vẹn." },
+        { title: "100 % rắn", desc: "Không có dung môi hay nước bay hơi, nhựa đóng rắn đặc chắc và không co ngót." },
+        { title: "Độ nhớt thấp", desc: "260 / 150 cP (A / B) giúp nhựa đi vào vết nứt nhỏ ở áp lực bơm thấp." },
+        { title: "Mềm dẻo sau đóng rắn", desc: "Độ giãn dài ≥ 70 % và độ kín nước ≥ 2 bar giúp lớp trám theo chuyển động của vết nứt." },
       ],
-      comparison_caption: "Kín nước tuyệt đối cho mọi công trình",
+      comparison_caption: "So sánh với các loại nhựa bơm khác",
       comparison: {
         headers: ["UT-230", "Nhựa PU phản ứng với nước (foam)", "Nhựa Acrylate"],
         rows: [
@@ -186,10 +186,10 @@
           { label: "Độ nhớt",            self: "Thấp",                c1: "Trung bình tới cao", c2: "Thấp",     check: 0 },
           { label: "Co ngót",            self: "Không",               c1: "Theo thời gian", c2: "Khi nhóm ưa nước khô", check: 0 },
           { label: "Thời gian sống",     self: "Dài (thẩm thấu sâu)", c1: "Trung bình",     c2: "Ngắn",         check: 0 },
-          { label: "Khả năng kín nước",  self: "Cao (đặc, đặc chắc)", c1: "Thấp (cấu trúc xốp)", c2: "Thấp khi khô", check: 0 },
+          { label: "Khả năng kín nước",  self: "Cao (đặc, đặc chắc)", c1: "Thấp hơn (cấu trúc bọt)", c2: "Thấp khi khô", check: 0 },
           { label: "Dễ thi công",        self: "1:1 thể tích, đơn giản", c1: "1K hoặc 2K",  c2: "Đa thành phần", check: 0 },
           { label: "Kháng hóa chất",     self: "Cao",                 c1: "Thấp",           c2: "Kém với kiềm",  check: 0 },
-          { label: "Độ bám dính",        self: "Cao với nhiều bề mặt", c1: "Kém",           c2: "Cao với khoáng", check: 0 },
+          { label: "Độ bám dính",        self: "Cao với nhiều bề mặt", c1: "Hạn chế",           c2: "Cao với khoáng", check: 0 },
           { label: "Vận chuyển & lưu kho", self: "Không thuộc ADR",  c1: "Hàng nguy hiểm", c2: "Hàng nguy hiểm", check: 0 },
         ],
       },
@@ -222,13 +222,13 @@
     "UT-230": {
       spine_subject: "Struktur konkrit, binaan batu dan batu asli",
       cover_lede: "Resin suntikan poliuretana dua-komponen, fleksibel dan tahan lama untuk kedap kekal",
-      marketing_title: "Penyelesaian Muktamad bagi Kedap Retak & Kalis Air",
+      marketing_title: "Resin fleksibel untuk pengedapan retakan kekal",
       pillars: [
-        { title: "Kandungan pepejal 100%", desc: "Lapisan kedap padat dan tahan lama, tanpa pengecutan." },
-        { title: "Kelikatan amat rendah", desc: "Tembusan dalam yang pantas untuk kedap berkesan." },
-        { title: "Fleksibiliti tinggi",   desc: "Menyesuaikan diri dengan pergerakan struktur tanpa kompromi." },
+        { title: "100 % pepejal", desc: "Tiada pelarut atau air untuk tersejat, jadi resin yang matang kekal padat tanpa pengecutan." },
+        { title: "Kelikatan rendah", desc: "260 / 150 cP (A / B) membolehkan resin masuk ke retakan halus pada tekanan pam rendah." },
+        { title: "Fleksibel selepas matang", desc: "Pemanjangan ≥ 70 % dan kekedapan air ≥ 2 bar membolehkan pengedap mengikut pergerakan retakan." },
       ],
-      comparison_caption: "Kekedapan air ekstrem untuk semua projek anda",
+      comparison_caption: "Perbandingan dengan jenis resin suntikan lain",
       comparison: {
         headers: ["UT-230", "Resin foam PU reaktif air", "Resin Akrilat"],
         rows: [
@@ -236,10 +236,10 @@
           { label: "Kelikatan",            self: "Rendah",              c1: "Sederhana ke tinggi", c2: "Rendah",  check: 0 },
           { label: "Pengecutan",           self: "Tiada",               c1: "Berlaku dari masa", c2: "Bila kumpulan hidrofilik kering", check: 0 },
           { label: "Jangka hayat periuk",  self: "Panjang (tembus dalam)", c1: "Sederhana",   c2: "Pendek",        check: 0 },
-          { label: "Kekedapan air",        self: "Tinggi (struktur padat)", c1: "Rendah (sel terbuka/tutup)", c2: "Rendah bila kering", check: 0 },
+          { label: "Kekedapan air",        self: "Tinggi (struktur padat)", c1: "Lebih rendah (buih bersel)", c2: "Rendah bila kering", check: 0 },
           { label: "Mesra pengguna",       self: "1:1 isipadu, mudah",  c1: "1K atau 2K",     c2: "Multi-komponen", check: 0 },
           { label: "Rintangan kimia",      self: "Tinggi",              c1: "Rendah",         c2: "Lemah pada alkali", check: 0 },
-          { label: "Lekatan",              self: "Tinggi pada banyak substrat", c1: "Lemah",  c2: "Tinggi pada mineral", check: 0 },
+          { label: "Lekatan",              self: "Tinggi pada banyak substrat", c1: "Terhad",  c2: "Tinggi pada mineral", check: 0 },
           { label: "Pengangkutan & simpanan", self: "Bebas ADR, bukan barang merbahaya", c1: "Barang merbahaya", c2: "Barang merbahaya", check: 0 },
         ],
       },
@@ -314,12 +314,27 @@
     const L = (lang || "en").toLowerCase();
     const fromLang = (window.TS_BROCHURE[L] && window.TS_BROCHURE[L][productId]) || null;
     const fromEn   = (window.TS_BROCHURE.en && window.TS_BROCHURE.en[productId]) || null;
-    return Object.assign({}, fromEn || {}, fromLang || {});
+    // Decision-maker copy (pillars, value statement) from app/brochure-copy.js.
+    const cp = (window.TS_BROCHURE_COPY && window.TS_BROCHURE_COPY.products) || {};
+    const copyEn = (cp.en && cp.en[productId]) || null;
+    const copyL  = (cp[L] && cp[L][productId]) || null;
+    return Object.assign({}, fromEn || {}, copyEn || {}, fromLang || {}, copyL || {});
+  }
+  // Page-3 labels ("Value for owners and specifiers", key-data caption).
+  function labels(lang) {
+    const L = (lang || "en").toLowerCase();
+    const l = (window.TS_BROCHURE_COPY && window.TS_BROCHURE_COPY.labels) || {};
+    return Object.assign({}, l.en || {}, l[L] || {});
+  }
+  // Indices of the product's own data-sheet specs shown as key data.
+  function keySpecs(productId) {
+    const k = (window.TS_BROCHURE_COPY && window.TS_BROCHURE_COPY.keys) || {};
+    return k[productId] || [];
   }
   function family(key, lang) {
     const L = (lang || "en").toLowerCase();
     const t = FAMILY[L] || FAMILY.en;
     return t[key] || t.WATERPROOF;
   }
-  window.TsBrochure = { get, family };
+  window.TsBrochure = { get, family, labels, keySpecs };
 })();

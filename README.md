@@ -202,6 +202,32 @@ Interface labels live in `tools/ui/<lang>.json`; after editing them run
 `python3 tools/build-ui.py tools .` (writes `app/i18n-ui.js` and patches
 `app/i18n.js`), then `node tools/build.mjs`.
 
+## Brochure copy for decision makers
+
+The brochure's words are written for the people who choose the product —
+owners, specifiers and consultants, contractors — and are kept neutral
+(owner's decision, 2026-12-02): describe what the product does, never
+oversell it.
+
+- **Page 2** — three advantages per product, each a short title and one
+  sentence that quotes the product's own data-sheet figure where there is one
+  (e.g. elongation ≥ 300 % (ASTM D412)).
+- **Page 3** — *Value for owners and specifiers*: two or three sentences on
+  what the product means for the asset and the project (service life,
+  programme, maintenance, compliance), beside *Key data*: rows taken directly
+  from the product's specs in `app/products.<lang>.js`, so the figures always
+  match the data sheet. A brochure that also carries a comparison table on
+  page 3 (UT-230) shows the value statement on page 2 instead.
+- **Rules:** every figure comes from the technical data sheet; no
+  superlatives ("ultimate", "extreme"), no claims the data sheet does not
+  support, caveats where results depend on the site (heat reflection, slip
+  resistance, potable-water approval); competitors are never named.
+- **Where it lives:** `tools/brochure-copy/<lang>.py` (en, zh — Traditional
+  Chinese for Taiwan, ja, vi, ms) and `KEYS` in `build_copy.py`; run
+  `python3 tools/brochure-copy/build_copy.py` to rebuild `app/brochure-copy.js`,
+  then `node tools/build.mjs`. Every field stays editable in the brochure's
+  *Edit* mode.
+
 ## Brochure photography (AI-generated)
 
 The 4-page product brochure fills its photo areas automatically with the

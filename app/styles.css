@@ -515,6 +515,27 @@ input, textarea, select { font: inherit; }
 }
 .br-cmp__val { display: inline; }
 
+/* Page 3: value for decision makers + key data from the data sheet */
+.br-why {
+  display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 26px;
+  margin-top: 20px; padding-top: 14px;
+  border-top: 1px solid rgba(245,178,0,0.35);
+}
+.br-why--solo { grid-template-columns: minmax(0, 640px); }
+.br-why__eyebrow {
+  display: block; margin-bottom: 8px;
+  font-family: var(--ts-font-mono); font-size: 9.5px; letter-spacing: 0.16em;
+  text-transform: uppercase; color: var(--ts-brown-900);
+}
+.br-why__body { margin: 0; font-size: 12px; line-height: 1.6; color: var(--ts-brown-700); }
+.br-kd { width: 100%; border-collapse: collapse; font-size: 11px; line-height: 1.35; }
+.br-kd th, .br-kd td {
+  text-align: left; vertical-align: top; padding: 5px 0;
+  border-bottom: 1px solid rgba(26,14,0,0.08);
+}
+.br-kd th { font-weight: 600; color: var(--ts-brown-900); padding-right: 10px; width: 46%; }
+.br-kd td { color: var(--ts-brown-700); font-variant-numeric: tabular-nums; }
+
 /* Print-friendly tweaks for window.print(): one page per brochure page */
 @media print {
   .br-page { page-break-after: always; break-after: page; box-shadow: none !important; }
@@ -2989,6 +3010,11 @@ input, textarea, select { font: inherit; }
 .br-body .br-cmp { font-size: calc(11.5px * var(--brfit)); margin-top: calc(22px * var(--brfit)); }
 .br-body .br-cmp thead th, .br-body .br-cmp__lbl { font-size: calc(12px * var(--brfit)); }
 .br-body .br-cmp tbody td { padding: calc(8px * var(--brfit)) 10px; }
+.br-body .br-why { margin-top: calc(20px * var(--brfit)); padding-top: calc(14px * var(--brfit)); gap: calc(26px * var(--brfit)); }
+.br-body .br-why__eyebrow { font-size: calc(9.5px * var(--brfit)); margin-bottom: calc(8px * var(--brfit)); }
+.br-body .br-why__body { font-size: calc(12px * var(--brfit)); }
+.br-body .br-kd { font-size: calc(11px * var(--brfit)); }
+.br-body .br-kd th, .br-body .br-kd td { padding-top: calc(5px * var(--brfit)); padding-bottom: calc(5px * var(--brfit)); }
 .br-body .br-offices { margin-top: calc(28px * var(--brfit)); gap: calc(22px * var(--brfit)); }
 .br-body .br-office { padding: calc(18px * var(--brfit)) 18px calc(22px * var(--brfit)); }
 .br-body .br-office__t { font-size: calc(16px * var(--brfit)); }
