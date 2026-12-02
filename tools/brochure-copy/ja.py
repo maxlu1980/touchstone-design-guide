@@ -205,8 +205,8 @@ LEDE = {
 "UT-3051": "Touchstone UT-3051 は、厨房・浴室のタイルや石材に用いる透明ポリウレアの防水上塗りです。耐候性・耐摩耗性があり、タイルによく付着します。",
 }
 
-# Brochure spine and cover subtitle where the family line ("Roofs, wet areas, ...")
-# would mislead: UT-100 and UT-100F are for interior or covered areas only (owner, 2026-12-02).
+# Brochure spine and cover subtitle naming the product's own area of use, in place of the
+# family line: UT-100 and UT-100F are for interior or covered areas only (owner, 2026-12-02).
 SPINE = {
  "UT-100": "屋内の水まわり・屋根のある部位、タイル・仕上げ材の下に",
  "UT-100F": "浴室・水まわり、タイル・仕上げ材の下に",

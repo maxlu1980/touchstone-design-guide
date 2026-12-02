@@ -208,8 +208,8 @@ LEDE = {
 "UT-3051": "Touchstone UT-3051 為透明聚脲防水面塗，用於廚房與浴室的磁磚與石材，耐候、耐磨，並與磁磚附著良好。",
 }
 
-# Brochure spine and cover subtitle where the family line ("Roofs, wet areas, ...")
-# would mislead: UT-100 and UT-100F are for interior or covered areas only (owner, 2026-12-02).
+# Brochure spine and cover subtitle naming the product's own area of use, in place of the
+# family line: UT-100 and UT-100F are for interior or covered areas only (owner, 2026-12-02).
 SPINE = {
  "UT-100": "室內濕區與有覆蓋部位，用於磁磚及面材之下",
  "UT-100F": "浴室與濕區，用於磁磚及面材之下",

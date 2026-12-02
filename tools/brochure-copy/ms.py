@@ -205,8 +205,8 @@ LEDE = {
 "UT-3051": "Touchstone UT-3051 ialah salutan atas kalis air poliurea lut sinar untuk jubin dan batu di dapur dan bilik mandi. Ia tahan cuaca dan lelasan serta melekat dengan baik pada jubin.",
 }
 
-# Brochure spine and cover subtitle where the family line ("Roofs, wet areas, ...")
-# would mislead: UT-100 and UT-100F are for interior or covered areas only (owner, 2026-12-02).
+# Brochure spine and cover subtitle naming the product's own area of use, in place of the
+# family line: UT-100 and UT-100F are for interior or covered areas only (owner, 2026-12-02).
 SPINE = {
  "UT-100": "Bilik basah dalaman dan kawasan berbumbung, bawah jubin",
  "UT-100F": "Bilik mandi dan kawasan basah, di bawah jubin dan kemasan",

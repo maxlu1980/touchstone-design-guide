@@ -233,8 +233,11 @@ oversell it.
   UT-100 and UT-100F are for interior or covered areas under tiles, screed or
   a finish, never for surfaces exposed to sun and rain (owner, 2026-12-02);
   their data sheets in all five languages say so, and `SPINE` in each
-  `<lang>.py` replaces the family's cover subtitle and page spine ("Roofs, wet
-  areas, …") where it would mislead.
+  `<lang>.py` puts their own area of use on the cover subtitle and page spine.
+  The family line used by other products describes the range, not an
+  application ("Waterproofing and surface protection systems", "Reliable
+  waterproofing, matched to each application"), so no brochure suggests a use
+  its product does not have.
 
 ## Brochure photography (AI-generated)
 

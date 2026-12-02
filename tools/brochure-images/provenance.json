@@ -1179,6 +1179,214 @@
     "steps_prep: surface clean, dry, free of contaminants"
    ],
    "source_file": "ut3051-p3-a1.png"
+  },
+  "ut511-cover": {
+   "id": "ut511-cover",
+   "family": "WATERPROOF",
+   "product": "UT-511",
+   "slot": "cover",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-02",
+   "px": [
+    2480,
+    3508
+   ],
+   "prompt": "Create a photograph. Portrait 2:3 (1024x1536). Cover of the brochure of UT-511, a two-component, 100% solids, VOC-free aromatic polyurea elastomer. It is spray-applied hot with a plural-component high-pressure proportioner, heated twin hoses and an impingement-mix spray gun, in 2 to 3 mm layers laid in a cross-hatch, and gels within about 15 seconds into a seamless, tough, mid-grey elastic lining for tanks, channels, containment bunds, decks and heavy-traffic floors. Because of the isocyanate spray mist the sprayer wears a disposable hooded coverall, gloves and a full-face respirator. LAYOUT RULE: the brochure title is overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: inside an empty concrete wastewater channel with sloping walls, a sprayer in a hooded disposable coverall, gloves and a full-face respirator, seen from behind so the face is not visible, holds a compact plural-component impingement-mix spray gun square to the primed wall at about half a metre and sprays the grey polyurea in a smooth, even fan, the second pass crossing the first; the gun is a short pistol with a front fluid manifold that takes the A and B lines and a thin purge-air line, a small mixing chamber at the nose and no airless tip or tip guard; a short heated whip hose in a black insulated scuff jacket, its A and B lines marked only by a red and a blue ring, trails behind to the main heated hose bundle that runs up over the channel edge toward a spray rig out of frame; the sprayed area is a seamless, slightly textured mid-grey lining, the primed concrete ahead darker. No landmark, no city skyline and no recognisable building in the background. All equipment generic and unbranded in neutral graphite and grey, not resembling any particular manufacturer's product; no readable text, numbers or labels anywhere. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Graco plural-component system manuals (Reactor installation and start-up; heated hose with fluid temperature sensor between the main heated hose and the heated whip hose; whip hose to the gun fluid manifold with A and B valves; air-purge, mechanical-purge or liquid-purge impingement guns with round or flat pattern; transfer pumps and agitator) - used only to get the equipment arrangement right; no design, colour scheme or branding is reproduced",
+    "SSPC-PA 14: Application of thick-film polyurea and polyurethane coatings to concrete and steel using plural-component equipment (trained operators; continuity and thickness verification)",
+    "Sika: Method Statement, Hot Spray Applied Membranes Sikalastic-851 & M 811 (two-component hot spray equipment), 2025",
+    "Urespray P-500 technical data sheet (150-200 bar, 70-80 C; thin layers in a criss-cross pattern)"
+   ],
+   "tds": [
+    "steps_apply: spray first pass; second pass at right angle (cross-hatch); 2-3 mm per layer"
+   ],
+   "source_file": "ut511-cover-a2.png"
+  },
+  "ut511-p2": {
+   "id": "ut511-p2",
+   "family": "WATERPROOF",
+   "product": "UT-511",
+   "slot": "p2",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-02",
+   "px": [
+    2480,
+    1240
+   ],
+   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of UT-511, a two-component, 100% solids, VOC-free aromatic polyurea elastomer. It is spray-applied hot with a plural-component high-pressure proportioner, heated twin hoses and an impingement-mix spray gun, in 2 to 3 mm layers laid in a cross-hatch, and gels within about 15 seconds into a seamless, tough, mid-grey elastic lining for tanks, channels, containment bunds, decks and heavy-traffic floors. Because of the isocyanate spray mist the sprayer wears a disposable hooded coverall, gloves and a full-face respirator. SUBJECT: the spray-rig start-up, as the data sheet asks before spraying: inside a clean spray-rig trailer, a technician's gloved hand (face out of frame, long dark sleeves) opens the outlet valve on a plural-component proportioner cabinet with two fluid heaters and pressure gauges whose faces are out of focus; beside it two steel drums, each with an air-driven transfer pump in the bung, an air-driven agitator in the resin drum and a desiccant dryer cartridge on the isocyanate drum, and the main heated hose bundle coiled on a reel, ready to run out to the jobsite. All equipment generic and unbranded in neutral graphite and grey, not resembling any particular manufacturer's product; no readable text, numbers or labels anywhere. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Graco plural-component system manuals (Reactor installation and start-up; heated hose with fluid temperature sensor between the main heated hose and the heated whip hose; whip hose to the gun fluid manifold with A and B valves; air-purge, mechanical-purge or liquid-purge impingement guns with round or flat pattern; transfer pumps and agitator) - used only to get the equipment arrangement right; no design, colour scheme or branding is reproduced",
+    "SSPC-PA 14: Application of thick-film polyurea and polyurethane coatings to concrete and steel using plural-component equipment (trained operators; continuity and thickness verification)",
+    "Sika: Method Statement, Hot Spray Applied Membranes Sikalastic-851 & M 811 (two-component hot spray equipment), 2025",
+    "Urespray P-500 technical data sheet (150-200 bar, 70-80 C; thin layers in a criss-cross pattern)"
+   ],
+   "tds": [
+    "steps_prep: follow reactor spray-rig start-up procedure"
+   ],
+   "source_file": "ut511-p2-a2.png"
+  },
+  "ut511-p3": {
+   "id": "ut511-p3",
+   "family": "WATERPROOF",
+   "product": "UT-511",
+   "slot": "p3",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-02",
+   "px": [
+    2480,
+    827
+   ],
+   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 3:1 strip through the middle, so keep everything important in the middle half of the height. Brochure page 3 of UT-511, a two-component, 100% solids, VOC-free aromatic polyurea elastomer. It is spray-applied hot with a plural-component high-pressure proportioner, heated twin hoses and an impingement-mix spray gun, in 2 to 3 mm layers laid in a cross-hatch, and gels within about 15 seconds into a seamless, tough, mid-grey elastic lining for tanks, channels, containment bunds, decks and heavy-traffic floors. Because of the isocyanate spray mist the sprayer wears a disposable hooded coverall, gloves and a full-face respirator. SUBJECT: checking the build: an applicator's gloved hand presses the probe of a small handheld ultrasonic coating-thickness gauge onto the cured grey polyurea lining at the cove where the tank floor meets the wall, the gauge's display turned away from the camera; the seamless lining runs up the wall behind. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "ASTM D6132: non-destructive measurement of dry film thickness of applied organic coatings using an ultrasonic gauge (thickness of spray-applied polyurea on concrete is verified after application)",
+    "SSPC-PA 14 (thickness and continuity verification)"
+   ],
+   "tds": [
+    "steps_apply: spray first pass; second pass at right angle (cross-hatch); 2-3 mm per layer",
+    "steps_prep: follow reactor spray-rig start-up; tape and mask; spray-test patch"
+   ],
+   "source_file": "ut511-p3-a1.png"
+  },
+  "ut302-cover": {
+   "id": "ut302-cover",
+   "family": "WATERPROOF",
+   "product": "UT-302",
+   "slot": "cover",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-02",
+   "px": [
+    2480,
+    3508
+   ],
+   "prompt": "Create a photograph. Portrait 2:3 (1024x1536). Cover of the brochure of UT-302, a cold-applied polyurethane-modified bitumen emulsion: a black liquid brushed, rolled or trowelled in two coats (about 1.0 to 1.5 kg/m2) over a primer, drying to a tough, elastic, fully bonded black waterproof membrane for roof decks, podium slabs, planters and below-grade walls. No torch or heating is used. LAYOUT RULE: the brochure title is overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: on the concrete slab of a podium planter area before drainage board and soil go in, an applicator in long-sleeved dark work clothing, gloves and safety glasses, kneeling on a knee pad and seen from behind so the face is not visible, trowels the glossy black PU-bitumen membrane over the primed slab and carries it up the planter's low concrete upstand; the fresh black coat is wet and glossy, the primed grey concrete ahead matt; a plain unlabelled pail on the slab. Warm low evening light. No landmark, no city skyline and no recognisable building in the background. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Mariseal 650 Flash technical data sheet (bitumen-extended, cold-applied polyurethane membrane; 1.0-1.5 kg/m2)",
+    "Sika: Sikalastic-320 SL / 320 NS bitumen-modified polyurethane waterproofing membranes (planters, plazas, foundation walls; primer by brush or roller)"
+   ],
+   "tds": [
+    "steps_apply: apply primer; apply UT-302 by brush, roller or trowel in 2 coats"
+   ],
+   "source_file": "ut302-cover-a1.png"
+  },
+  "ut302-p3": {
+   "id": "ut302-p3",
+   "family": "WATERPROOF",
+   "product": "UT-302",
+   "slot": "p3",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-02",
+   "px": [
+    2480,
+    827
+   ],
+   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 3:1 strip through the middle, so keep everything important in the middle half of the height. Brochure page 3 of UT-302, a cold-applied polyurethane-modified bitumen emulsion: a black liquid brushed, rolled or trowelled in two coats (about 1.0 to 1.5 kg/m2) over a primer, drying to a tough, elastic, fully bonded black waterproof membrane for roof decks, podium slabs, planters and below-grade walls. No torch or heating is used. SUBJECT: detailing a penetration: an applicator's gloved hand (face out of frame) works the black membrane with a stiff brush around a vertical pipe penetration on the roof deck, forming a continuous collar up the pipe and onto the primed slab around it. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Mariseal 650 Flash technical data sheet (bitumen-extended, cold-applied polyurethane membrane; 1.0-1.5 kg/m2)",
+    "Sika: Sikalastic-320 SL / 320 NS bitumen-modified polyurethane waterproofing membranes (planters, plazas, foundation walls; primer by brush or roller)"
+   ],
+   "tds": [
+    "steps_apply: apply primer; apply UT-302 by brush, roller or trowel in 2 coats"
+   ],
+   "source_file": "ut302-p3-a1.png"
+  },
+  "ut1022m-cover": {
+   "id": "ut1022m-cover",
+   "family": "INJECTION",
+   "product": "UT-1022M",
+   "slot": "cover",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-02",
+   "px": [
+    2480,
+    3508
+   ],
+   "prompt": "Create a photograph. Portrait 2:3 (1024x1536). Cover of the brochure of UT-1022M, a single-component, hydrophobic MDI-based polyurethane injection resin, a light-yellow liquid that is pumped with a single-component high-pressure injection pump through steel mechanical packers set in holes drilled at 45 degrees to intersect a leaking crack; on contact with water it foams to 20 to 26 times its volume within 3 to 5 minutes and pushes the water out, stopping even high-pressure water. It is an injection resin, not a coating: nothing is painted on the wall. LAYOUT RULE: the brochure title is overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: in an underground car park, a vertical crack in a reinforced-concrete wall streams water; a row of steel mechanical packers is set in drilled holes alternating either side of the crack; an applicator in a hard hat, goggles, gloves and long-sleeved dark work clothing, seen from behind and to the side so the face is not visible, holds the injection nozzle on the lowest packer while a single-component high-pressure injection pump stands on the floor with its hose; light-yellow resin foams out of the crack, pushing the water ahead of it. Cool fluorescent light with a warm work lamp. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "GCP Applied Technologies / De Neef TB-0055: Standard application procedures for sealing leaking cracks or joints (drill at 45 degrees at half the wall thickness from the crack, alternate sides, flush, install packers, inject and move to the adjacent packer)",
+    "ICRI 2024: Pressure injection steps - polyurethane (hydrophobic pushes water; flush drill holes; watch for travel)",
+    "MAPEI: Resfoam HB 45 hydrophobic polyurethane grout product data (single-component pump; holes at about 45 degrees on opposing sides of the crack)"
+   ],
+   "tds": [
+    "steps_prep: drill 5/8 in. holes at 45 degrees intersecting the crack; flush holes with water",
+    "steps_apply: install packers; inject from the lowest port; move on when resin emerges at the next port"
+   ],
+   "source_file": "ut1022m-cover-a1.png"
+  },
+  "ut1022m-p2": {
+   "id": "ut1022m-p2",
+   "family": "INJECTION",
+   "product": "UT-1022M",
+   "slot": "p2",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-02",
+   "px": [
+    2480,
+    1240
+   ],
+   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of UT-1022M, a single-component hydrophobic polyurethane injection resin that stops water ingress through cracks in basement walls, even under high water pressure. CONCEPT (single-component product, so no mixing step is shown): the value for the customer in real life - a bright, dry underground car park in daily use in the rainy season: cars parked in their bays with number plates out of view, the once-leaking concrete wall dry with a neat row of filled drill holes along the old crack line, the floor dry, while rain pours down outside the ramp entrance. Real-life photograph of the finished result in everyday use, showing what the product means for the owner and the people who use the space: the protected building or room in real service, believable details at real scale, nothing imagined, stylised or exaggerated, no glow, no cut-away or diagram. Any people are ordinary users seen from behind, at a distance or out of focus, never with an identifiable face. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, natural or directional light with a subtle warm-gold accent (#ECB000), restrained palette with gold/amber as the only accent. Photorealistic, full-frame camera, 24-85 mm lens, real textures. Setting: Taiwan or Southeast Asia. Absolutely no text, letters, numbers, signs, labels, logos, brand marks, licence plates or watermarks anywhere; no landmark, city skyline or recognisable building.",
+   "references": [
+    "Owner's single-component rule (2026-12-02): p2 shows the value for the customer in real life, not a mixing step"
+   ],
+   "tds": [
+    "single component - no mixing step"
+   ],
+   "source_file": "ut1022m-p2-a1.png"
+  },
+  "ut1022m-p3": {
+   "id": "ut1022m-p3",
+   "family": "INJECTION",
+   "product": "UT-1022M",
+   "slot": "p3",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-02",
+   "px": [
+    2480,
+    827
+   ],
+   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 3:1 strip through the middle, so keep everything important in the middle half of the height. Brochure page 3 of UT-1022M, a single-component, hydrophobic MDI-based polyurethane injection resin, a light-yellow liquid that is pumped with a single-component high-pressure injection pump through steel mechanical packers set in holes drilled at 45 degrees to intersect a leaking crack; on contact with water it foams to 20 to 26 times its volume within 3 to 5 minutes and pushes the water out, stopping even high-pressure water. It is an injection resin, not a coating: nothing is painted on the wall. SUBJECT: watching for travel: close view of the injection nozzle coupled to a steel packer in the crack line, cream-yellow polyurethane foam emerging along the crack and from the next packer up, showing the resin has travelled; the gloved hand (face out of frame) holds the nozzle steady. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "GCP Applied Technologies / De Neef TB-0055: Standard application procedures for sealing leaking cracks or joints (drill at 45 degrees at half the wall thickness from the crack, alternate sides, flush, install packers, inject and move to the adjacent packer)",
+    "ICRI 2024: Pressure injection steps - polyurethane (hydrophobic pushes water; flush drill holes; watch for travel)",
+    "MAPEI: Resfoam HB 45 hydrophobic polyurethane grout product data (single-component pump; holes at about 45 degrees on opposing sides of the crack)"
+   ],
+   "tds": [
+    "steps_prep: drill 5/8 in. holes at 45 degrees intersecting the crack; flush holes with water",
+    "steps_apply: install packers; inject from the lowest port; move on when resin emerges at the next port"
+   ],
+   "source_file": "ut1022m-p3-a1.png"
+  },
+  "ut1022t-cover": {
+   "id": "ut1022t-cover",
+   "family": "INJECTION",
+   "product": "UT-1022T",
+   "slot": "cover",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-02",
+   "px": [
+    2480,
+    3508
+   ],
+   "prompt": "Create a photograph. Portrait 2:3 (1024x1536). Cover of the brochure of UT-1022T, a single-component, hydrophilic polyurethane injection resin, a light-yellow low-viscosity liquid pumped through mechanical packers set in holes drilled at 45 degrees to intersect a damp or water-bearing crack; it swells only 1 to 3 times and cures to a tough, flexible amber polyurethane rubber inside the crack. It is an injection resin, not a coating: nothing is painted on the wall. LAYOUT RULE: the brochure title is overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: inside a concrete culvert, a damp horizontal construction joint near the floor shows a dark wet line; an applicator in a hard hat, goggles, gloves and long-sleeved dark work clothing, kneeling and seen from behind so the face is not visible, injects through steel packers set along the joint using a hand-operated lever injection pump with a short hose; a thin line of amber resin shows at the joint where it has cured to rubber. Work lamp light along the culvert wall. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "GCP Applied Technologies / De Neef TB-0055: Standard application procedures for sealing leaking cracks or joints (5/8 in. holes at 45 degrees; flush with water; install packers)",
+    "Sika Method Statement: Sika Crack Injection 2018 (flexible sealing of wet cracks; mechanical packers)",
+    "ICRI 2024: Pressure injection steps - polyurethane (hydrophilic seeks out water)"
+   ],
+   "tds": [
+    "steps_prep: drill holes at 45 degrees; flush holes with water to pre-wet the crack",
+    "steps_apply: install and tighten packers; inject from the lowest port"
+   ],
+   "source_file": "ut1022t-cover-a1.png"
   }
  },
  "retired": {

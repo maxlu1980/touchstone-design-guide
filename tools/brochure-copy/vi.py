@@ -205,8 +205,8 @@ LEDE = {
 "UT-3051": "Touchstone UT-3051 là lớp phủ chống thấm polyurea trong suốt cho gạch và đá trong bếp và phòng tắm. Sản phẩm chịu thời tiết, chịu mài mòn và bám tốt trên gạch.",
 }
 
-# Brochure spine and cover subtitle where the family line ("Roofs, wet areas, ...")
-# would mislead: UT-100 and UT-100F are for interior or covered areas only (owner, 2026-12-02).
+# Brochure spine and cover subtitle naming the product's own area of use, in place of the
+# family line: UT-100 and UT-100F are for interior or covered areas only (owner, 2026-12-02).
 SPINE = {
  "UT-100": "Khu ẩm ướt trong nhà, khu có mái che, dưới gạch",
  "UT-100F": "Phòng tắm và khu ẩm ướt, dưới gạch và lớp hoàn thiện",

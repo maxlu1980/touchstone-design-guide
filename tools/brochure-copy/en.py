@@ -210,8 +210,8 @@ LEDE = {
 "UT-3051": "Touchstone UT-3051 is a transparent polyurea waterproof topcoat for tiles and stone in kitchens and bathrooms. It resists weathering and abrasion and bonds well to tiles.",
 }
 
-# Brochure spine and cover subtitle where the family line ("Roofs, wet areas, ...")
-# would mislead: UT-100 and UT-100F are for interior or covered areas only (owner, 2026-12-02).
+# Brochure spine and cover subtitle naming the product's own area of use, in place of the
+# family line: UT-100 and UT-100F are for interior or covered areas only (owner, 2026-12-02).
 SPINE = {
  "UT-100": "Interior wet rooms and covered areas, under tiles",
  "UT-100F": "Bathrooms and wet areas, under tiles and finishes",
