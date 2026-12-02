@@ -135,7 +135,7 @@ COPY = {
            ("Fewer site steps", "Primer plus membrane only, with no separate protective topcoat; pot life ≥ 45 min.")],
   value="By removing the topcoat step, UT-501U shortens the programme for exposed roofs, terraces and podium decks and leaves one less layer to maintain. Grey, green and white are available for walkways and visible roof areas."),
 "UT-511": dict(
-  pillars=[("Fast return to service", "Gel time ≤ 15 s; light traffic after about 30 min and industrial traffic after 4 h."),
+  pillars=[("Fast return to service", "Gel time ≤ 15 s; foot traffic after about 15 min, light traffic after 30 min, industrial traffic after 4 h."),
            ("Tough and elastic", "Tensile ≥ 170 kgf/cm², elongation ≥ 350 % and tear ≥ 70 kgf/cm (ASTM D412 / D624)."),
            ("100 % solids, VOC-free", "Spray-applied in 2–3 mm layers and tolerant of humidity during cure.")],
   value="UT-511 is used where linings must take abrasion, impact and chemical exposure — tanks, channels, containment areas, decks and heavy-traffic floors. Its fast cure shortens shutdowns; application requires plural-component spray equipment and trained crews."),

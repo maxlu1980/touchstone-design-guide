@@ -593,7 +593,7 @@ window.TS_PRODUCTS = [
     name: "High-strength Polyurea Coating", headline: "100% solids polyurea elastomer", subheadline: "Fast-set · VOC-free",
     color: "#0B2A6A", textOnColor: "#FFFFFF", volume: "PER SPRAY-RIG SPEC",
     description: "Touchstone UT-511 is a two-component, 100% solids, VOC-free aromatic polyurea elastomer with outstanding mechanical performance, fast-set chemistry and excellent humidity tolerance during cure. Service temperature range −35°C to 121°C; outstanding chemical resistance, watertightness and thermal stability.",
-    features: ["High flexibility — no cracking or curling", "Fully waterproof", "Fast curing — light traffic in 15 min", "Sound dampening", "100% solids, VOC-free, solvent-free", "Excellent adhesion on many substrates", "Insensitive to temperature and humidity", "Excellent anti-slip & high-friction surface"],
+    features: ["High flexibility — no cracking or curling", "Fully waterproof", "Fast curing — foot traffic in 15 min", "Sound dampening", "100% solids, VOC-free, solvent-free", "Excellent adhesion on many substrates", "Insensitive to temperature and humidity", "Excellent anti-slip & high-friction surface"],
     applications: ["Linings for concrete tanks, ponds, lagoons, reservoirs, dykes, channels, tunnels, embankments", "Replacement / repair of damaged existing linings", "Steel tanks (above or below ground), silos and pipelines", "Protective elastomer for spray-in-place urethane foam", "Roof membranes; secondary containment of PCBs, asbestos, lead paint and hazardous materials", "Water containment — water tanks, swimming pools, ponds, pipelines, wastewater, manholes and sewer linings", "Heavy-duty anti-slip coatings for high-traffic and heavy-load areas", "Protection of concrete, masonry, metal and other substrates from corrosion, erosion and severe weather", "Permanent heavy-duty elastomer coatings for piers, bridge piers, ship decks and engine rooms", "High-abrasion applications — oil & gas, refineries, petrochemical, mining, secondary containment, energy", "Anti-slip flooring for utility vehicles, buses, RVs, animal carriers, boats, trailers, livestock pens", "Subfloor for sound dampening", "Recreational — water parks, fish-pond liners, playgrounds, amusement parks and decorative work"],
     specs: [
       { label: "Form", value: "Aromatic polyurea" },
@@ -603,7 +603,7 @@ window.TS_PRODUCTS = [
       { label: "Tear strength", value: "≥ 70 kgf/cm (ASTM D624)" },
       { label: "Hardness (Shore D)", value: "≥ 40 (ASTM D2240)" },
       { label: "Taber abrasion (CS17, 1000 cyc)", value: "≤ 1 g (ASTM D4060)" },
-      { label: "Water absorption", value: "≤ 2 (ASTM D570)" },
+      { label: "Water absorption", value: "≤ 2% (ASTM D570)" },
       { label: "Puncture resistance", value: "≥ 245 kgf (ASTM E154)" },
       { label: "Viscosity A / B (25°C)", value: "≤ 600 / ≤ 850 cP" },
       { label: "Specific gravity", value: "0.9 – 1.1 (ASTM D792)" },

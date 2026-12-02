@@ -494,7 +494,7 @@
     "pillars": [
      {
       "title": "Fast return to service",
-      "desc": "Gel time ≤ 15 s; light traffic after about 30 min and industrial traffic after 4 h."
+      "desc": "Gel time ≤ 15 s; foot traffic after about 15 min, light traffic after 30 min, industrial traffic after 4 h."
      },
      {
       "title": "Tough and elastic",
@@ -1123,7 +1123,7 @@
     "pillars": [
      {
       "title": "快速恢復使用",
-      "desc": "膠化時間 ≤ 15 秒；約 30 分鐘可輕度通行，4 小時後可承受工業通行。"
+      "desc": "膠化時間 ≤ 15 秒；約 15 分鐘可步行，30 分鐘可輕度通行，4 小時後可承受工業通行。"
      },
      {
       "title": "強韌而有彈性",
@@ -1752,7 +1752,7 @@
     "pillars": [
      {
       "title": "早期の供用再開",
-      "desc": "ゲル化 ≤ 15 秒。約 30 分で軽歩行、4 時間で工業用の通行が可能。"
+      "desc": "ゲル化 ≤ 15 秒。約 15 分で歩行、30 分で軽交通、4 時間で工業用の通行が可能。"
      },
      {
       "title": "強じんで弾性",
@@ -2381,7 +2381,7 @@
     "pillars": [
      {
       "title": "Sớm đưa vào sử dụng",
-      "desc": "Thời gian gel ≤ 15 giây; đi lại nhẹ sau khoảng 30 phút, tải công nghiệp sau 4 giờ."
+      "desc": "Thời gian gel ≤ 15 giây; đi bộ sau khoảng 15 phút, giao thông nhẹ sau 30 phút, tải công nghiệp sau 4 giờ."
      },
      {
       "title": "Dai và đàn hồi",
@@ -3010,7 +3010,7 @@
     "pillars": [
      {
       "title": "Cepat kembali digunakan",
-      "desc": "Masa gel ≤ 15 s; lalu lintas ringan selepas kira-kira 30 minit dan lalu lintas industri selepas 4 jam."
+      "desc": "Masa gel ≤ 15 s; pejalan kaki selepas kira-kira 15 minit, lalu lintas ringan selepas 30 minit dan lalu lintas industri selepas 4 jam."
      },
      {
       "title": "Lasak dan anjal",

@@ -1849,7 +1849,7 @@ window.TS_PRODUCTS_I18N.ms = {
     "features": [
       "Kefleksibelan tinggi — tidak retak atau melengkung",
       "Kalis air sepenuhnya",
-      "Pengawetan pantas — trafik ringan dalam 15 min",
+      "Pengawetan pantas — boleh dilalui pejalan kaki dalam 15 min",
       "Peredaman bunyi",
       "100% pepejal, tanpa VOC, tanpa pelarut",
       "Lekatan cemerlang pada pelbagai substrat",
@@ -1902,7 +1902,7 @@ window.TS_PRODUCTS_I18N.ms = {
       },
       {
         "label": "Penyerapan air",
-        "value": "≤ 2 (ASTM D570)"
+        "value": "≤ 2% (ASTM D570)"
       },
       {
         "label": "Rintangan tebukan",

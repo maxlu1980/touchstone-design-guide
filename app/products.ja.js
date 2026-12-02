@@ -1902,7 +1902,7 @@ window.TS_PRODUCTS_I18N.ja = {
       },
       {
         "label": "吸水率",
-        "value": "≤ 2（ASTM D570）"
+        "value": "≤ 2%（ASTM D570）"
       },
       {
         "label": "突刺し強さ",
@@ -1921,7 +1921,7 @@ window.TS_PRODUCTS_I18N.ja = {
         "value": "≤ 15 s / ≤ 30 s"
       },
       {
-        "label": "軽歩行開放 / 産業用通行開放",
+        "label": "軽交通開放 / 産業用通行開放",
         "value": "≥ 30 min / ≥ 4 h"
       }
     ],

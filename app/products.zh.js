@@ -1849,7 +1849,7 @@ window.TS_PRODUCTS_I18N.zh = {
     "features": [
       "高柔韌性，不龜裂、不翹曲",
       "完全防水",
-      "快速硬化，15 min 即可輕度通行",
+      "快速硬化，15 min 即可步行通行",
       "隔音降噪",
       "100% 固含量、不含 VOC、無溶劑",
       "對多種底材附著力優異",
@@ -1902,7 +1902,7 @@ window.TS_PRODUCTS_I18N.zh = {
       },
       {
         "label": "吸水率",
-        "value": "≤ 2（ASTM D570）"
+        "value": "≤ 2%（ASTM D570）"
       },
       {
         "label": "耐穿刺性",

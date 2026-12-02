@@ -135,7 +135,7 @@ COPY = {
            ("Ít bước thi công", "Chỉ cần lớp lót và màng, không cần lớp phủ bảo vệ riêng; thời gian sử dụng ≥ 45 phút.")],
   value="Bỏ bước lớp phủ, UT-501U rút ngắn tiến độ cho mái lộ thiên, sân thượng và sàn khối đế, đồng thời bớt một lớp cần bảo trì. Có màu xám, xanh lá và trắng cho lối đi và khu vực mái dễ thấy."),
 "UT-511": dict(
-  pillars=[("Sớm đưa vào sử dụng", "Thời gian gel ≤ 15 giây; đi lại nhẹ sau khoảng 30 phút, tải công nghiệp sau 4 giờ."),
+  pillars=[("Sớm đưa vào sử dụng", "Thời gian gel ≤ 15 giây; đi bộ sau khoảng 15 phút, giao thông nhẹ sau 30 phút, tải công nghiệp sau 4 giờ."),
            ("Dai và đàn hồi", "Kéo ≥ 170 kgf/cm², giãn dài ≥ 350 %, xé ≥ 70 kgf/cm (ASTM D412 / D624)."),
            ("100 % rắn, không VOC", "Thi công phun, mỗi lớp 2–3 mm, ít bị ảnh hưởng bởi độ ẩm khi đóng rắn.")],
   value="UT-511 dùng cho lớp lót phải chịu mài mòn, va đập và hóa chất — bể chứa, kênh dẫn, khu vực ngăn tràn, sàn tàu và sàn tải nặng. Đóng rắn nhanh giúp rút ngắn thời gian dừng hoạt động; việc thi công cần thiết bị phun hai thành phần và đội ngũ được đào tạo."),

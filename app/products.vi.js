@@ -1849,7 +1849,7 @@ window.TS_PRODUCTS_I18N.vi = {
     "features": [
       "Độ linh hoạt cao — không nứt hoặc cong vênh",
       "Chống thấm nước hoàn toàn",
-      "Đóng rắn nhanh — cho phép đi lại nhẹ nhàng trong vòng 15 phút",
+      "Đóng rắn nhanh — có thể đi bộ sau 15 phút",
       "Giảm âm thanh",
       "100% chất rắn, không VOC, không dung môi",
       "Độ bám dính tuyệt vời trên nhiều loại bề mặt khác nhau",
@@ -1902,7 +1902,7 @@ window.TS_PRODUCTS_I18N.vi = {
       },
       {
         "label": "Hấp thụ nước",
-        "value": "≤ 2 (ASTM D570)"
+        "value": "≤ 2% (ASTM D570)"
       },
       {
         "label": "Khả năng chống đâm thủng",
@@ -1921,7 +1921,7 @@ window.TS_PRODUCTS_I18N.vi = {
         "value": "≤ 15 giây / ≤ 30 giây"
       },
       {
-        "label": "Đi lại nhẹ / giao thông công nghiệp",
+        "label": "Giao thông nhẹ / giao thông công nghiệp",
         "value": "≥ 30 phút / ≥ 4 giờ"
       }
     ],

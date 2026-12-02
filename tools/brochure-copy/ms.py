@@ -135,7 +135,7 @@ COPY = {
            ("Kurang langkah di tapak", "Hanya primer dan membran, tanpa salutan atas pelindung berasingan; hayat periuk ≥ 45 minit.")],
   value="Dengan membuang langkah salutan atas, UT-501U memendekkan jadual bagi bumbung terdedah, teres dan dek podium serta mengurangkan satu lapisan untuk diselenggara. Warna kelabu, hijau dan putih tersedia untuk laluan pejalan kaki dan kawasan bumbung yang kelihatan."),
 "UT-511": dict(
-  pillars=[("Cepat kembali digunakan", "Masa gel ≤ 15 s; lalu lintas ringan selepas kira-kira 30 minit dan lalu lintas industri selepas 4 jam."),
+  pillars=[("Cepat kembali digunakan", "Masa gel ≤ 15 s; pejalan kaki selepas kira-kira 15 minit, lalu lintas ringan selepas 30 minit dan lalu lintas industri selepas 4 jam."),
            ("Lasak dan anjal", "Tegangan ≥ 170 kgf/cm², pemanjangan ≥ 350 % dan koyakan ≥ 70 kgf/cm (ASTM D412 / D624)."),
            ("100 % pepejal, bebas VOC", "Disembur dalam lapisan 2–3 mm dan toleran terhadap kelembapan semasa pematangan.")],
   value="UT-511 digunakan apabila lapik mesti menahan lelasan, hentaman dan pendedahan kimia — tangki, saluran, kawasan pembendungan, dek dan lantai lalu lintas berat. Pematangan pantas memendekkan tempoh henti; pemasangan memerlukan peralatan semburan dua komponen dan kru terlatih."),
