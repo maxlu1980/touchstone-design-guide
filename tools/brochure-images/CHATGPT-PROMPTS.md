@@ -47,10 +47,10 @@ Paste one prompt per new chat, save the image under its id (anything after the i
 | UT-202 | - | - |
 | UT-202M | - | - |
 | UT-204 | cover, p2, p3 | cover, p2, p3 |
-| UT-211SF | cover, p3 | cover, p2, p3 |
+| UT-211SF | cover, p2, p3 | cover, p2, p3 |
 | UT-230 | cover, p2, p3 | cover, p2, p3 |
 | UT-233 | - | - |
-| UT-302 | - | cover, p2, p3 |
+| UT-302 | p2 | cover, p2, p3 |
 | UT-501 | cover, p2, p3 | cover, p2, p3 |
 | UT-501-15 | - | - |
 | UT-501G | cover, p2, p3 | cover, p2, p3 |
@@ -61,7 +61,7 @@ Paste one prompt per new chat, save the image under its id (anything after the i
 | UT-1022T | p2, p3 | cover, p2, p3 |
 | UT-1124 | cover, p2, p3 | cover, p2, p3 |
 | UT-1490 | - | - |
-| UT-3051 | - | cover, p2, p3 |
+| UT-3051 | cover, p2, p3 | cover, p2, p3 |
 | WP-714 | - | - |
 | UT-501U | cover, p2, p3 | cover, p2, p3 |
 
@@ -296,7 +296,7 @@ Data sheet: single component - no mixing step
 References: Owner's single-component rule (2026-12-02): p2 shows the value for the customer in real life, not a mixing step
 
 ```text
-Create a photograph. Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of UT-100F, a single-component silver-grey elastic waterproofing coat laid under the tiles of bathrooms and wet areas. CONCEPT (single-component product, so no mixing step is shown): the value for the customer in real life - a newly finished tiled bathroom in an apartment in daily use: the shower is running, water flows across the floor tiles to the stainless floor drain, a little steam softens the light, fresh towels hang on a rail; nobody in frame; the room is calm and dry around the wet zone. Real-life photograph of the finished result in everyday use, showing what the product means for the owner and the people who use the space: the protected building or room in real service, believable details at real scale, nothing imagined, stylised or exaggerated, no glow, no cut-away or diagram. Any people are ordinary users seen from behind, at a distance or out of focus, never with an identifiable face. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, natural or directional light with a subtle warm-gold accent (#ECB000), restrained palette with gold/amber as the only accent. Photorealistic, full-frame camera, 24-85 mm lens, real textures. Setting: Taiwan or Southeast Asia. Absolutely no text, letters, numbers, signs, labels, logos, brand marks, licence plates or watermarks anywhere; no landmark, city skyline or recognisable building.
+Create a photograph. Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of UT-100F, a single-component silver-grey elastic waterproofing coat laid under the tiles of bathrooms and wet areas. CONCEPT (single-component product, so no mixing step is shown): the value for the customer in real life - a newly finished tiled bathroom in an apartment in daily use: the shower is running behind a glass screen and the water runs only across the shower's own floor tiles into its stainless floor drain; outside the screen the bathroom floor, the vanity and a bath mat are completely dry; a little steam softens the light, fresh towels hang on a rail; nobody in frame. Real-life photograph of the finished result in everyday use, showing what the product means for the owner and the people who use the space: the protected building or room in real service, believable details at real scale, nothing imagined, stylised or exaggerated, no glow, no cut-away or diagram. Any people are ordinary users seen from behind, at a distance or out of focus, never with an identifiable face. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, natural or directional light with a subtle warm-gold accent (#ECB000), restrained palette with gold/amber as the only accent. Photorealistic, full-frame camera, 24-85 mm lens, real textures. Setting: Taiwan or Southeast Asia. Absolutely no text, letters, numbers, signs, labels, logos, brand marks, licence plates or watermarks anywhere; no landmark, city skyline or recognisable building.
 ```
 
 ### `ut100f-p3` — UT-100F · p3

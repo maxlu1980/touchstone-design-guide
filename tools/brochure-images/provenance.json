@@ -30,24 +30,21 @@
    "family": "WATERPROOF",
    "product": "DT-004",
    "slot": "p2",
-   "provider": "codex",
-   "model": "OpenAI Codex app image generation (made on the owner's account, imported by hand)",
-   "date": "2026-12-01",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-02",
    "px": [
     2480,
     1240
    ],
-   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of DT-004, a single-component, low-viscosity, transparent polyurethane primer that seals and binds porous concrete before a polyurethane waterproofing membrane. It is a primer, applied thin: the correct amount saturates the concrete pores and leaves only a slight satin film, so primed concrete looks evenly a little darker; no puddles, no ponding, no drips, no thick glossy layer. It contains solvent, so the applicator wears a half-mask organic-vapour respirator. SUBJECT: stirring the primer before use, as its data sheet asks: an applicator's gloved hands (face out of frame, long dark sleeves) stir the transparent, pale honey-coloured primer in its plain unlabelled metal pail with a paddle on a low-speed drill, on a ground concrete roof slab; a roller tray, a medium-nap roller and a flat brush wait beside the pail; part of the slab in the background is already primed, evenly darker with a satin sheen. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of DT-004, a single-component, low-viscosity polyurethane primer that anchors PU and polyurea waterproofing membranes to concrete so the membrane stays bonded for years. CONCEPT (single-component product, so no mixing step is shown): the value for the customer in real life - a finished grey PU-membrane roof terrace on an apartment building during a heavy afternoon downpour: the membrane is smooth and fully bonded, rain sheets off toward the drain with no blisters or lifted edges; a building manager in a dark rain jacket, seen from behind under an umbrella at the stair door, looks across the terrace. Real-life photograph of the finished result in everyday use, showing what the product means for the owner and the people who use the space: the protected building or room in real service, believable details at real scale, nothing imagined, stylised or exaggerated, no glow, no cut-away or diagram. Any people are ordinary users seen from behind, at a distance or out of focus, never with an identifiable face. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, natural or directional light with a subtle warm-gold accent (#ECB000), restrained palette with gold/amber as the only accent. Photorealistic, full-frame camera, 24-85 mm lens, real textures. Setting: Taiwan or Southeast Asia. Absolutely no text, letters, numbers, signs, labels, logos, brand marks, licence plates or watermarks anywhere; no landmark, city skyline or recognisable building.",
    "references": [
-    "Sika: Sika Concrete Primer product data sheet (brush or phenolic-core roller; the correct amount saturates the substrate and leaves a slight film)",
-    "Sika: Sikalastic Primer / Sikalastic DTE Primer data sheets (open-textured substrate by blast cleaning or grinding; back-roll, no pooling; tack-free before the membrane)",
-    "Master Builders Solutions: MasterSeal P 640 / P 692 single-component PU primers for PU membranes",
-    "GCP Applied Technologies: SILCOR Primer BS (one coat by brush, roller or spray; tack-free before the membrane)"
+    "Owner's single-component rule (2026-12-02): p2 shows the value for the customer in real life, not a mixing step"
    ],
    "tds": [
-    "steps_apply: stir with a low-speed mechanical mixer or drill; no thinning required"
+    "single component - no mixing step"
    ],
-   "source_file": "dt004-p2-a1.png"
+   "source_file": "dt004-p2-a2.png"
   },
   "ut230-p3": {
    "id": "ut230-p3",
@@ -350,18 +347,16 @@
     2480,
     3508
    ],
-   "prompt": "Create a photograph. Portrait 2:3 (1024x1536). Cover of the brochure of UT-100, a single-component, water-based elastic acrylic waterproofing coating for exposed concrete roofs, decks, parapets and gutters, applied in two neat coats by roller or brush over the UT-202 latex primer; it dries to a bright white, breathable, seamless elastic film about 0.5 mm thick. LAYOUT RULE: the brochure title is overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: on an exposed flat concrete roof, an applicator in a long-sleeved dark work shirt, gloves, safety glasses and a cap, seen from behind so the face is not visible, rolls the first coat of the bright white elastic acrylic with a medium-nap roller on an extension pole over the primed concrete, working backwards; ahead of him the fresh white coat, behind him the primed grey slab; a plain unlabelled white pail and a roller bucket with a grid. Clear morning light, a plain concrete parapet, no landmark or recognisable skyline. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "prompt": "Create a photograph. Portrait 2:3 (1024x1536). Cover of the brochure of UT-100, a single-component, water-based elastic acrylic waterproofing membrane for interior and covered concrete areas - bathrooms, kitchens, laundry rooms and other wet rooms - that is always covered afterwards by tiles, a screed or a finish; it is not used on roofs or any surface left exposed to sun and rain. It is applied neat in two coats by roller or brush over the UT-202 latex primer and dries to a white, breathable, seamless elastic film. LAYOUT RULE: the brochure title is overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: indoors, in the laundry room of an apartment under renovation - bare rendered walls, a capped water-supply pipe and a floor gully where the washing machine will stand, no fittings or tiles yet - an applicator in long-sleeved dark work clothing, nitrile gloves and safety glasses, seen from behind so the face is not visible, rolls the first white coat over the primed grey concrete floor with a short-pile roller and turns it a hand's width up the wall base, working back toward the doorway; a plain unlabelled white pail and a roller tray on the floor. Light only from a work lamp and a small interior window; no sky, no roof, no outdoor view. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
    "references": [
-    "Siplast: how to apply elastomeric roof coating (clean, repair and prime; then brush, roller or spray)",
-    "GAF: acrylic coatings over non-metal substrates, specification (water-based acrylic elastomeric coats by brush, roller or airless spray; 10 C and rising)",
-    "Roofing Contractor: proper application of roof coatings (roofer's brush or medium-nap roller)",
-    "Sealoflex water-based acrylic waterproofing systems (flashings, parapet walls, copings, gutters, decks)"
+    "Owner's correction (2026-12-02): UT-100 and UT-100F are not for weather-exposed areas - show interior or covered uses only, always under tiles, screed or a finish",
+    "Typical practice for liquid-applied waterproofing under tiles in interior wet rooms: membrane taken up the wall base, penetrations and corners detailed, then tiled"
    ],
    "tds": [
-    "applications: exposed concrete roofs",
-    "steps_apply: apply 2 coats of UT-100 neat by roller"
+    "UT-100 steps_apply: UT-202 latex primer; 2 coats neat by roller or brush",
+    "Owner: interior or covered use only (not weather-exposed)"
    ],
-   "source_file": "ut100-cover-a1.png"
+   "source_file": "ut100-cover-a2.png"
   },
   "ut100-p2": {
    "id": "ut100-p2",
@@ -375,18 +370,17 @@
     2480,
     1240
    ],
-   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of UT-100, a single-component, water-based elastic acrylic waterproofing coating for exposed concrete roofs, decks, parapets and gutters, applied in two neat coats by roller or brush over the UT-202 latex primer; it dries to a bright white, breathable, seamless elastic film about 0.5 mm thick. SUBJECT: detailing first: an applicator's gloved hand (face out of frame) works the white elastic acrylic into a concrete roof gutter and up the inside face of the parapet with a wide roofer's brush, before the field is rolled; the gutter outlet is already coated; the rest of the roof is primed grey concrete. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of UT-100, a single-component, water-based elastic acrylic waterproofing membrane for interior and covered concrete areas - bathrooms, kitchens, laundry rooms and other wet rooms - that is always covered afterwards by tiles, a screed or a finish; it is not used on roofs or any surface left exposed to sun and rain. It is applied neat in two coats by roller or brush over the UT-202 latex primer and dries to a white, breathable, seamless elastic film. CONCEPT (single-component product, so no mixing step is shown): the value for the customer in real life - the same apartment laundry room a few months later, tiled and in daily use: a washing machine and a utility sink, a basket of folded laundry, a little water splashed on the floor tiles running to the floor gully, everything dry and clean around it; a doorway shows a warm, lived-in apartment hallway beyond; nobody in frame. Interior only - no roof, no balcony, no outdoor view. Real-life photograph of the finished result in everyday use, showing what the product means for the owner and the people who use the space: the protected building or room in real service, believable details at real scale, nothing imagined, stylised or exaggerated, no glow, no cut-away or diagram. Any people are ordinary users seen from behind, at a distance or out of focus, never with an identifiable face. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, natural or directional light with a subtle warm-gold accent (#ECB000), restrained palette with gold/amber as the only accent. Photorealistic, full-frame camera, 24-85 mm lens, real textures. Setting: Taiwan or Southeast Asia. Absolutely no text, letters, numbers, signs, labels, logos, brand marks, licence plates or watermarks anywhere; no landmark, city skyline or recognisable building.",
    "references": [
-    "Siplast: how to apply elastomeric roof coating (clean, repair and prime; then brush, roller or spray)",
-    "GAF: acrylic coatings over non-metal substrates, specification (water-based acrylic elastomeric coats by brush, roller or airless spray; 10 C and rising)",
-    "Roofing Contractor: proper application of roof coatings (roofer's brush or medium-nap roller)",
-    "Sealoflex water-based acrylic waterproofing systems (flashings, parapet walls, copings, gutters, decks)"
+    "Owner's correction (2026-12-02): UT-100 and UT-100F are not for weather-exposed areas - show interior or covered uses only, always under tiles, screed or a finish",
+    "Typical practice for liquid-applied waterproofing under tiles in interior wet rooms: membrane taken up the wall base, penetrations and corners detailed, then tiled",
+    "Owner's single-component rule (2026-12-02): no mixing step; a realistic concept photo of the value for the customer"
    ],
    "tds": [
-    "applications: parapets and gutters",
-    "steps_apply: apply by brush"
+    "UT-100 steps_apply: UT-202 latex primer; 2 coats neat by roller or brush",
+    "Owner: interior or covered use only (not weather-exposed)"
    ],
-   "source_file": "ut100-p2-a1.png"
+   "source_file": "ut100-p2-a2.png"
   },
   "ut100-p3": {
    "id": "ut100-p3",
@@ -400,17 +394,16 @@
     2480,
     827
    ],
-   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 3:1 strip through the middle, so keep everything important in the middle half of the height. Brochure page 3 of UT-100, a single-component, water-based elastic acrylic waterproofing coating for exposed concrete roofs, decks, parapets and gutters, applied in two neat coats by roller or brush over the UT-202 latex primer; it dries to a bright white, breathable, seamless elastic film about 0.5 mm thick. SUBJECT: the second coat: low view across the roof as an applicator's roller on an extension pole (only the roller, pole and gloved hands in frame) lays the second white coat at right angles over the dried first coat, the fresh coat a slightly brighter, wetter white with a clean lap line. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 3:1 strip through the middle, so keep everything important in the middle half of the height. Brochure page 3 of UT-100, a single-component, water-based elastic acrylic waterproofing membrane for interior and covered concrete areas - bathrooms, kitchens, laundry rooms and other wet rooms - that is always covered afterwards by tiles, a screed or a finish; it is not used on roofs or any surface left exposed to sun and rain. It is applied neat in two coats by roller or brush over the UT-202 latex primer and dries to a white, breathable, seamless elastic film. SUBJECT: the detail before tiling, indoors: low close view of an applicator's gloved hand (sleeve over the glove cuff; head and face out of frame) brushing the second white coat around a capped water-supply pipe at the wall base and into the floor-wall corner, over the dried first coat; just beyond, a stack of plain, unmarked boxed floor tiles waits in the doorway, ready to cover the membrane. Interior only, warm work-lamp light. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
    "references": [
-    "Siplast: how to apply elastomeric roof coating (clean, repair and prime; then brush, roller or spray)",
-    "GAF: acrylic coatings over non-metal substrates, specification (water-based acrylic elastomeric coats by brush, roller or airless spray; 10 C and rising)",
-    "Roofing Contractor: proper application of roof coatings (roofer's brush or medium-nap roller)",
-    "Sealoflex water-based acrylic waterproofing systems (flashings, parapet walls, copings, gutters, decks)"
+    "Owner's correction (2026-12-02): UT-100 and UT-100F are not for weather-exposed areas - show interior or covered uses only, always under tiles, screed or a finish",
+    "Typical practice for liquid-applied waterproofing under tiles in interior wet rooms: membrane taken up the wall base, penetrations and corners detailed, then tiled"
    ],
    "tds": [
-    "steps_apply: second coat"
+    "UT-100 steps_apply: UT-202 latex primer; 2 coats neat by roller or brush",
+    "Owner: interior or covered use only (not weather-exposed)"
    ],
-   "source_file": "ut100-p3-a1.png"
+   "source_file": "ut100-p3-a2.png"
   },
   "ut501g-cover": {
    "id": "ut501g-cover",
@@ -672,16 +665,14 @@
     2480,
     1240
    ],
-   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of UT-1006, a single-component, water-based elastic acrylic emulsion waterproofing coating for exposed reinforced-concrete and plastered walls and retaining structures, applied in two undiluted coats by roller or brush over the UT-202 latex primer; it dries to a light warm-grey elastic film. SUBJECT: stirring before use, exactly as the data sheet says: at the foot of the concrete wall, an applicator's gloved hands (face out of frame) stir the light grey coating in its plain unlabelled pail with a paddle on a drill at low speed for one minute, without whipping in air; a roller, a roller grid and a brush wait beside the pail; the primed wall rises behind. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of UT-1006, a single-component, water-based elastic acrylic coating that protects exposed concrete and plastered walls against the weather. CONCEPT (single-component product, so no mixing step is shown): the value for the customer in real life - the warm-grey coated external wall of a mid-rise apartment building during a heavy afternoon thunderstorm: rain streams down the smooth, unbroken wall with no damp patches or cracks; a pedestrian with an umbrella, seen from behind, passes along the covered arcade below; wet street reflections. Real-life photograph of the finished result in everyday use, showing what the product means for the owner and the people who use the space: the protected building or room in real service, believable details at real scale, nothing imagined, stylised or exaggerated, no glow, no cut-away or diagram. Any people are ordinary users seen from behind, at a distance or out of focus, never with an identifiable face. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, natural or directional light with a subtle warm-gold accent (#ECB000), restrained palette with gold/amber as the only accent. Photorealistic, full-frame camera, 24-85 mm lens, real textures. Setting: Taiwan or Southeast Asia. Absolutely no text, letters, numbers, signs, labels, logos, brand marks, licence plates or watermarks anywhere; no landmark, city skyline or recognisable building.",
    "references": [
-    "Siplast: how to apply elastomeric roof coating (clean, repair and prime; then brush, roller or spray)",
-    "GAF: acrylic coatings over non-metal substrates, specification (water-based acrylic elastomeric coats by brush, roller or airless spray; 10 C and rising)",
-    "GAF: FlexCoat wall coating (brush, roller or airless spray; at least two coats on walls)"
+    "Owner's single-component rule (2026-12-02): p2 shows the value for the customer in real life, not a mixing step"
    ],
    "tds": [
-    "steps_apply: stir UT-1006 thoroughly for 1 minute - avoid over-mixing"
+    "single component - no mixing step"
    ],
-   "source_file": "ut1006-p2-a1.png"
+   "source_file": "ut1006-p2-a2.png"
   },
   "ut1006-p3": {
    "id": "ut1006-p3",
@@ -744,17 +735,14 @@
     2480,
     1240
    ],
-   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of UT-1006I, a single-component, water-based acrylic heat-shield waterproofing coating for metal-sheet roofs, concrete roofs and walls; a brilliant high-reflectance white applied in 2 to 3 coats (the first diluted with water), which lowers the roof surface temperature; the applicator wears dark tinted safety glasses against the glare of the white coating. SUBJECT: preparing the first coat, as the data sheet says: on the metal roof, an applicator's gloved hand (face out of frame) pours clean water from a plain jug into a plain unlabelled pail of the white coating to dilute it for the first coat, a stirring paddle on a drill resting in the pail; a roller and a wide brush lie on the sheet ribs. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of UT-1006I, a single-component, high-reflectance white acrylic heat-shield waterproofing coating for metal and concrete roofs. CONCEPT (single-component product, so no mixing step is shown): the value for the customer in real life - a high aerial view over an industrial estate on a hot, sunny afternoon: one factory's metal roof, freshly coated, gleams bright white and clean while the neighbouring roofs are faded blue-grey sheet; a faint heat shimmer rises above the uncoated roofs only; trucks wait at a loading bay. Real-life photograph of the finished result in everyday use, showing what the product means for the owner and the people who use the space: the protected building or room in real service, believable details at real scale, nothing imagined, stylised or exaggerated, no glow, no cut-away or diagram. Any people are ordinary users seen from behind, at a distance or out of focus, never with an identifiable face. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, natural or directional light with a subtle warm-gold accent (#ECB000), restrained palette with gold/amber as the only accent. Photorealistic, full-frame camera, 24-85 mm lens, real textures. Setting: Taiwan or Southeast Asia. Absolutely no text, letters, numbers, signs, labels, logos, brand marks, licence plates or watermarks anywhere; no landmark, city skyline or recognisable building.",
    "references": [
-    "Dr. Fixit Cool Roof Coating: heat-reflective elastomeric waterproof coating for metal roofing sheets of factories and warehouses",
-    "Giromax Roofcoat System - Metal (brush-apply to encapsulate sheet fixings, then brush, roller or spray the roof coat)",
-    "KARNAK 502 metal roof restoration system (base coat, then white reflective finish coat)",
-    "Cool-roof coating data sheet ts1038a (first coat over seams and joints; two full coats, the second perpendicular to the first)"
+    "Owner's single-component rule (2026-12-02): p2 shows the value for the customer in real life, not a mixing step"
    ],
    "tds": [
-    "steps_apply: coat 1 diluted with water 1:0.5 or 1:1"
+    "single component - no mixing step"
    ],
-   "source_file": "ut1006i-p2-a1.png"
+   "source_file": "ut1006i-p2-a2.png"
   },
   "ut1006i-p3": {
    "id": "ut1006i-p3",
@@ -818,18 +806,14 @@
     2480,
     1240
    ],
-   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of UT-100F, a single-component acrylic elastic waterproofing intermediate coat, a silver-grey paste-like liquid, used in bathrooms, wet areas, floor cold joints, balconies and planters under the finish or tiles; applied by brush or roller over a water-based primer. SUBJECT: priming the bathroom first: an applicator's gloved hand (face out of frame) brushes the milky water-based primer into the floor-to-wall corner of the bare bathroom; the primed screed is evenly darker; a plain unlabelled pail of the silver-grey coating waits closed beside a short-pile roller. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of UT-100F, a single-component silver-grey elastic waterproofing coat laid under the tiles of bathrooms and wet areas. CONCEPT (single-component product, so no mixing step is shown): the value for the customer in real life - a newly finished tiled bathroom in an apartment in daily use: the shower is running behind a glass screen and the water runs only across the shower's own floor tiles into its stainless floor drain; outside the screen the bathroom floor, the vanity and a bath mat are completely dry; a little steam softens the light, fresh towels hang on a rail; nobody in frame. Real-life photograph of the finished result in everyday use, showing what the product means for the owner and the people who use the space: the protected building or room in real service, believable details at real scale, nothing imagined, stylised or exaggerated, no glow, no cut-away or diagram. Any people are ordinary users seen from behind, at a distance or out of focus, never with an identifiable face. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, natural or directional light with a subtle warm-gold accent (#ECB000), restrained palette with gold/amber as the only accent. Photorealistic, full-frame camera, 24-85 mm lens, real textures. Setting: Taiwan or Southeast Asia. Absolutely no text, letters, numbers, signs, labels, logos, brand marks, licence plates or watermarks anywhere; no landmark, city skyline or recognisable building.",
    "references": [
-    "Bostik: wet-room liquid waterproofing system (wall-floor joints and corners first by brush; first coat with a short-pile roller; second coat)",
-    "Mapei: system for waterproofing damp environments before tiling (drain, fillet joints, liquid membrane)",
-    "Sika: SikaTile-100 Moisture Guard (liberal coat around joints, cracks, protrusions and the drain clamping ring)",
-    "Sika: wet rooms - liquid-applied waterproofing membrane applied in two layers"
+    "Owner's single-component rule (2026-12-02): p2 shows the value for the customer in real life, not a mixing step"
    ],
    "tds": [
-    "steps_apply: apply 1-2 coats of water-based primer",
-    "steps_prep: surface clean, free of dust"
+    "single component - no mixing step"
    ],
-   "source_file": "ut100f-p2-a1.png"
+   "source_file": "ut100f-p2-a3.png"
   },
   "ut100f-p3": {
    "id": "ut100f-p3",
@@ -1084,6 +1068,117 @@
     "steps_apply: once cured, remove packers and seal drill holes with non-shrink mortar"
    ],
    "source_file": "ut211sf-p3-a1.png"
+  },
+  "ut211sf-p2": {
+   "id": "ut211sf-p2",
+   "family": "INJECTION",
+   "product": "UT-211SF",
+   "slot": "p2",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-02",
+   "px": [
+    2480,
+    1240
+   ],
+   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of UT-211SF, a single-component water-reactive polyurethane foam that stops running water fast through cracks and joints in concrete. CONCEPT (single-component product, so no mixing step is shown): the value for the customer in real life - the basement stockroom of a small family business the morning after a typhoon: cartons on plastic pallets and steel shelving stand dry along a plain concrete wall, a neat line of small sealed injection points along an old wall joint, the floor clean and dry; through a high window well at the top of the wall, rain still runs down the glass; the owner, seen from behind and out of focus, checks the shelves. No car park, no vehicles; no readable text on any carton. Real-life photograph of the finished result in everyday use, showing what the product means for the owner and the people who use the space: the protected building or room in real service, believable details at real scale, nothing imagined, stylised or exaggerated, no glow, no cut-away or diagram. Any people are ordinary users seen from behind, at a distance or out of focus, never with an identifiable face. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, natural or directional light with a subtle warm-gold accent (#ECB000), restrained palette with gold/amber as the only accent. Photorealistic, full-frame camera, 24-85 mm lens, real textures. Setting: Taiwan or Southeast Asia. Absolutely no text, letters, numbers, signs, labels, logos, brand marks, licence plates or watermarks anywhere; no landmark, city skyline or recognisable building.",
+   "references": [
+    "Owner's single-component rule (2026-12-02): p2 shows the value for the customer in real life, not a mixing step"
+   ],
+   "tds": [
+    "single component - no mixing step"
+   ],
+   "source_file": "ut211sf-p2-a2.png"
+  },
+  "ut302-p2": {
+   "id": "ut302-p2",
+   "family": "WATERPROOF",
+   "product": "UT-302",
+   "slot": "p2",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-02",
+   "px": [
+    2480,
+    1240
+   ],
+   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of UT-302, a single-component, cold-applied polyurethane-modified bitumen membrane for podium slabs, planters and below-grade walls. CONCEPT (single-component product, so no mixing step is shown): the value for the customer in real life - the finished podium garden of an apartment complex, built over its underground car park: lush planter beds and lawn, a paved path, residents strolling seen from behind and at a distance in late-afternoon light; none of the waterproofing is visible, only the result - a garden that does not leak into the car park below. Real-life photograph of the finished result in everyday use, showing what the product means for the owner and the people who use the space: the protected building or room in real service, believable details at real scale, nothing imagined, stylised or exaggerated, no glow, no cut-away or diagram. Any people are ordinary users seen from behind, at a distance or out of focus, never with an identifiable face. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, natural or directional light with a subtle warm-gold accent (#ECB000), restrained palette with gold/amber as the only accent. Photorealistic, full-frame camera, 24-85 mm lens, real textures. Setting: Taiwan or Southeast Asia. Absolutely no text, letters, numbers, signs, labels, logos, brand marks, licence plates or watermarks anywhere; no landmark, city skyline or recognisable building.",
+   "references": [
+    "Owner's single-component rule (2026-12-02): p2 shows the value for the customer in real life, not a mixing step"
+   ],
+   "tds": [
+    "single component - no mixing step"
+   ],
+   "source_file": "ut302-p2-a2.png"
+  },
+  "ut3051-cover": {
+   "id": "ut3051-cover",
+   "family": "WATERPROOF",
+   "product": "UT-3051",
+   "slot": "cover",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-02",
+   "px": [
+    2480,
+    3508
+   ],
+   "prompt": "Create a photograph. Portrait 2:3 (1024x1536). Cover of the brochure of UT-3051, a two-component transparent polyurea waterproof topcoat for existing tiles and stone in kitchens and bathrooms; the two parts are mixed and the clear coat is brushed, rolled or sprayed over the clean, dry tiles, drying touch-dry within minutes, low in odour, to a clear protective film that keeps the tiles' own look. LAYOUT RULE: the brochure title is overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: in a residential kitchen with a floor of large beige porcelain tiles, the cabinets and appliances protected with plastic sheet and tape, an applicator in long-sleeved dark work clothing, nitrile gloves and safety glasses, seen from behind so the face is not visible, rolls the clear polyurea over the tiles with a short-pile roller, working toward the doorway; the coated tiles shine with a wet clear film, the uncoated ones ahead are matt. Warm afternoon light from a window. No landmark, no city skyline and no recognisable building in the background. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Nippon Paint: NippoSEAL Anti-Leak Waterproof Clear (clear coat directly over existing tiles; brush or roller)",
+    "Scientific Waterproof: CLEARCOAT transparent waterproofing for tiled surfaces (no tile removal; brush or roller)"
+   ],
+   "tds": [
+    "steps_apply: mix two components; apply by brush, roller or spray",
+    "steps_prep: surface clean, dry, free of contaminants"
+   ],
+   "source_file": "ut3051-cover-a1.png"
+  },
+  "ut3051-p2": {
+   "id": "ut3051-p2",
+   "family": "WATERPROOF",
+   "product": "UT-3051",
+   "slot": "p2",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-02",
+   "px": [
+    2480,
+    1240
+   ],
+   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of UT-3051, a two-component transparent polyurea waterproof topcoat for existing tiles and stone in kitchens and bathrooms; the two parts are mixed and the clear coat is brushed, rolled or sprayed over the clean, dry tiles, drying touch-dry within minutes, low in odour, to a clear protective film that keeps the tiles' own look. SUBJECT: mixing the two parts: an applicator's gloved hands (face out of frame) pour the clear second component from a plain unlabelled can into the first in a small plain mixing container and stir with a flat stick; a short-pile roller and a brush wait on the protected kitchen floor. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Nippon Paint: NippoSEAL Anti-Leak Waterproof Clear (clear coat directly over existing tiles; brush or roller)",
+    "Scientific Waterproof: CLEARCOAT transparent waterproofing for tiled surfaces (no tile removal; brush or roller)"
+   ],
+   "tds": [
+    "steps_apply: mix two components; apply by brush, roller or spray",
+    "steps_prep: surface clean, dry, free of contaminants"
+   ],
+   "source_file": "ut3051-p2-a1.png"
+  },
+  "ut3051-p3": {
+   "id": "ut3051-p3",
+   "family": "WATERPROOF",
+   "product": "UT-3051",
+   "slot": "p3",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-02",
+   "px": [
+    2480,
+    827
+   ],
+   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 3:1 strip through the middle, so keep everything important in the middle half of the height. Brochure page 3 of UT-3051, a two-component transparent polyurea waterproof topcoat for existing tiles and stone in kitchens and bathrooms; the two parts are mixed and the clear coat is brushed, rolled or sprayed over the clean, dry tiles, drying touch-dry within minutes, low in odour, to a clear protective film that keeps the tiles' own look. SUBJECT: close view of a gloved hand brushing the clear coat into the grout joints of the tiled floor along the taped plinth of the kitchen cabinets, the clear film levelling over tile and grout alike. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Nippon Paint: NippoSEAL Anti-Leak Waterproof Clear (clear coat directly over existing tiles; brush or roller)",
+    "Scientific Waterproof: CLEARCOAT transparent waterproofing for tiled surfaces (no tile removal; brush or roller)"
+   ],
+   "tds": [
+    "steps_apply: mix two components; apply by brush, roller or spray",
+    "steps_prep: surface clean, dry, free of contaminants"
+   ],
+   "source_file": "ut3051-p3-a1.png"
   }
  },
  "retired": {
