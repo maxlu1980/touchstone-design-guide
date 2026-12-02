@@ -1844,7 +1844,7 @@ window.TS_PRODUCTS_I18N.ms = {
     "name": "Salutan Polyurea Berkekuatan Tinggi",
     "headline": "Elastomer polyurea 100% pepejal",
     "subheadline": "Set pantas · tanpa VOC",
-    "description": "Touchstone UT-511 ialah elastomer polyurea aromatik dua komponen, 100% pepejal dan tanpa VOC, dengan prestasi mekanikal yang luar biasa, kimia set pantas dan toleransi kelembapan yang cemerlang semasa pengawetan. Boleh diaplikasikan pada −35°C hingga 121°C; rintangan kimia, kekedapan air dan kestabilan terma yang luar biasa.",
+    "description": "Touchstone UT-511 ialah elastomer polyurea aromatik dua komponen, 100% pepejal dan tanpa VOC, dengan prestasi mekanikal yang luar biasa, kimia set pantas dan toleransi kelembapan yang cemerlang semasa pengawetan. Julat suhu perkhidmatan −35°C hingga 121°C; rintangan kimia, kekedapan air dan kestabilan terma yang luar biasa.",
     "category": "Salutan",
     "features": [
       "Kefleksibelan tinggi — tidak retak atau melengkung",

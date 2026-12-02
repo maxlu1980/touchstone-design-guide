@@ -1844,7 +1844,7 @@ window.TS_PRODUCTS_I18N.vi = {
     "name": "Lớp phủ đàn hồi Polyurea cường độ cao",
     "headline": "Elastomer polyurea 100% chất rắn",
     "subheadline": "Đóng rắn nhanh · không VOC",
-    "description": "Touchstone UT-511 là elastomer polyurea thơm hai thành phần, 100% chất rắn, không chứa VOC, có hiệu suất cơ học vượt trội, đóng rắn cực nhanh và khả năng chịu độ ẩm tuyệt vời trong quá trình đóng rắn. Có thể thi công ở nhiệt độ từ −35°C đến 121°C; khả năng kháng hóa chất, chống thấm nước và ổn định nhiệt tuyệt vời.",
+    "description": "Touchstone UT-511 là elastomer polyurea thơm hai thành phần, 100% chất rắn, không chứa VOC, có hiệu suất cơ học vượt trội, đóng rắn cực nhanh và khả năng chịu độ ẩm tuyệt vời trong quá trình đóng rắn. Nhiệt độ sử dụng từ −35°C đến 121°C; khả năng kháng hóa chất, chống thấm nước và ổn định nhiệt tuyệt vời.",
     "category": "Lớp phủ",
     "features": [
       "Độ linh hoạt cao — không nứt hoặc cong vênh",
