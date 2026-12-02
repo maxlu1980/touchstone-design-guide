@@ -855,6 +855,235 @@
     "steps_apply: apply by brush"
    ],
    "source_file": "ut100f-p3-a1.png"
+  },
+  "ut1022t-p2": {
+   "id": "ut1022t-p2",
+   "family": "INJECTION",
+   "product": "UT-1022T",
+   "slot": "p2",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-02",
+   "px": [
+    2480,
+    1240
+   ],
+   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of UT-1022T, a single-component hydrophilic polyurethane injection resin that seals damp and water-bearing cracks with a tough, flexible rubber. CONCEPT (single-component product, so no mixing step is shown): the value for the customer in real life - a clean, dry pump room in a building basement in operation: pumps and pipework running, the concrete wall behind them dry with only a faint sealed crack line; a maintenance technician in dark work clothing, seen from behind, turns a valve. Real-life photograph of the finished result in everyday use, showing what the product means for the owner and the people who use the space: the protected building or room in real service, believable details at real scale, nothing imagined, stylised or exaggerated, no glow, no cut-away or diagram. Any people are ordinary users seen from behind, at a distance or out of focus, never with an identifiable face. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, natural or directional light with a subtle warm-gold accent (#ECB000), restrained palette with gold/amber as the only accent. Photorealistic, full-frame camera, 24-85 mm lens, real textures. Setting: Taiwan or Southeast Asia. Absolutely no text, letters, numbers, signs, labels, logos, brand marks, licence plates or watermarks anywhere; no landmark, city skyline or recognisable building.",
+   "references": [
+    "Owner's single-component rule (2026-12-02): p2 shows the value for the customer in real life, not a mixing step"
+   ],
+   "tds": [
+    "single component - no mixing step"
+   ],
+   "source_file": "ut1022t-p2-a1.png"
+  },
+  "ut1022t-p3": {
+   "id": "ut1022t-p3",
+   "family": "INJECTION",
+   "product": "UT-1022T",
+   "slot": "p3",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-02",
+   "px": [
+    2480,
+    827
+   ],
+   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 3:1 strip through the middle, so keep everything important in the middle half of the height. Brochure page 3 of UT-1022T, a single-component, hydrophilic polyurethane injection resin, a light-yellow low-viscosity liquid pumped through mechanical packers set in holes drilled at 45 degrees to intersect a damp or water-bearing crack; it swells only 1 to 3 times and cures to a tough, flexible amber polyurethane rubber inside the crack. It is an injection resin, not a coating: nothing is painted on the wall. SUBJECT: setting the packers: close view of a gloved hand tightening a steel mechanical packer into a drilled hole with a small spanner, beside a damp hairline crack in grey concrete; two packers already set further along the crack. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "GCP Applied Technologies / De Neef TB-0055: Standard application procedures for sealing leaking cracks or joints (5/8 in. holes at 45 degrees; flush with water; install packers)",
+    "Sika Method Statement: Sika Crack Injection 2018 (flexible sealing of wet cracks; mechanical packers)",
+    "ICRI 2024: Pressure injection steps - polyurethane (hydrophilic seeks out water)"
+   ],
+   "tds": [
+    "steps_prep: drill holes at 45 degrees; flush holes with water to pre-wet the crack",
+    "steps_apply: install and tighten packers; inject from the lowest port"
+   ],
+   "source_file": "ut1022t-p3-a1.png"
+  },
+  "ut1124-cover": {
+   "id": "ut1124-cover",
+   "family": "WATERPROOF",
+   "product": "UT-1124",
+   "slot": "cover",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-02",
+   "px": [
+    2480,
+    3508
+   ],
+   "prompt": "Create a photograph. Portrait 2:3 (1024x1536). Cover of the brochure of UT-1124, a transparent, water-based nano polyurethane gel for waterproofing the grout joints and tiles of existing wet areas without removing any tile; self-priming, brushed or rolled into the grout lines and over the tiles, it dries invisible, leaving the tiles looking unchanged. LAYOUT RULE: the brochure title is overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: in an existing tiled shower room with small grey floor tiles and white wall tiles, chrome fittings and the glass screen edge masked with tape, an applicator in long-sleeved dark work clothing, nitrile gloves and safety glasses, kneeling and seen from behind so the face is not visible, brushes the clear gel into the grout lines of the shower floor; where it is applied the tiles carry a faint wet sheen, elsewhere they are dry and matt. Soft warm work-lamp light. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Nippon Paint: NippoSEAL Anti-Leak Waterproof Clear (applied directly over existing tiles and grout without hacking tiles; brush or roller)",
+    "Scientific Waterproof: CLEARCOAT transparent waterproofing for leaking tiled surfaces (brush or foam roller; re-grout cracked grout first)",
+    "Bunnings: How to seal a leaking shower (clean and dry tiles and grout; mask glass, silicone and metal edges)"
+   ],
+   "tds": [
+    "steps_prep: tile and grout dry and clean",
+    "steps_apply: apply by brush or roller into grout joints and over tiles"
+   ],
+   "source_file": "ut1124-cover-a1.png"
+  },
+  "ut1124-p2": {
+   "id": "ut1124-p2",
+   "family": "WATERPROOF",
+   "product": "UT-1124",
+   "slot": "p2",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-02",
+   "px": [
+    2480,
+    1240
+   ],
+   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of UT-1124, a single-component transparent nano-polyurethane gel that waterproofs the grout and tiles of existing bathrooms without removing a tile. CONCEPT (single-component product, so no mixing step is shown): the value for the customer in real life - a hotel bathroom ready for the next guest the same afternoon: the original tiles unchanged and spotless, fresh folded towels, the shower glass sparkling, a housekeeping trolley glimpsed at the door; nobody's face in frame; calm warm light. Real-life photograph of the finished result in everyday use, showing what the product means for the owner and the people who use the space: the protected building or room in real service, believable details at real scale, nothing imagined, stylised or exaggerated, no glow, no cut-away or diagram. Any people are ordinary users seen from behind, at a distance or out of focus, never with an identifiable face. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, natural or directional light with a subtle warm-gold accent (#ECB000), restrained palette with gold/amber as the only accent. Photorealistic, full-frame camera, 24-85 mm lens, real textures. Setting: Taiwan or Southeast Asia. Absolutely no text, letters, numbers, signs, labels, logos, brand marks, licence plates or watermarks anywhere; no landmark, city skyline or recognisable building.",
+   "references": [
+    "Owner's single-component rule (2026-12-02): p2 shows the value for the customer in real life, not a mixing step"
+   ],
+   "tds": [
+    "single component - no mixing step"
+   ],
+   "source_file": "ut1124-p2-a1.png"
+  },
+  "ut1124-p3": {
+   "id": "ut1124-p3",
+   "family": "WATERPROOF",
+   "product": "UT-1124",
+   "slot": "p3",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-02",
+   "px": [
+    2480,
+    827
+   ],
+   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 3:1 strip through the middle, so keep everything important in the middle half of the height. Brochure page 3 of UT-1124, a transparent, water-based nano polyurethane gel for waterproofing the grout joints and tiles of existing wet areas without removing any tile; self-priming, brushed or rolled into the grout lines and over the tiles, it dries invisible, leaving the tiles looking unchanged. SUBJECT: close view in which only a gloved hand and the dark sleeve over its cuff are in frame - no head, face or body - brushing the clear gel into the grout joint along the floor-to-wall corner of the tiled shower, the gel filling the joint and leaving a thin transparent film over the adjacent tiles. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Nippon Paint: NippoSEAL Anti-Leak Waterproof Clear (applied directly over existing tiles and grout without hacking tiles; brush or roller)",
+    "Scientific Waterproof: CLEARCOAT transparent waterproofing for leaking tiled surfaces (brush or foam roller; re-grout cracked grout first)",
+    "Bunnings: How to seal a leaking shower (clean and dry tiles and grout; mask glass, silicone and metal edges)"
+   ],
+   "tds": [
+    "steps_prep: tile and grout dry and clean",
+    "steps_apply: apply by brush or roller into grout joints and over tiles"
+   ],
+   "source_file": "ut1124-p3-a2.png"
+  },
+  "ut204-cover": {
+   "id": "ut204-cover",
+   "family": "WATERPROOF",
+   "product": "UT-204",
+   "slot": "cover",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-02",
+   "px": [
+    2480,
+    3508
+   ],
+   "prompt": "Create a photograph. Portrait 2:3 (1024x1536). Cover of the brochure of UT-204, a concentrated silane-siloxane water- and oil-repellent impregnation for porous mineral surfaces, diluted with water about 1 to 10-16 into a slightly milky liquid and flooded onto the surface by HVLP spray from the bottom upwards, or by brush or roller, until saturated; it soaks in without forming any film, leaves the substrate looking unchanged and vapour-permeable, and makes water bead and roll off. LAYOUT RULE: the brochure title is overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: on the fair-faced concrete facade of a low building, an applicator standing on a scaffold platform with a guardrail, in long-sleeved dark work clothing, gloves, safety glasses and a half-mask respirator, seen from behind so the face is not visible, floods the milky repellent onto the wall with an HVLP spray gun in a continuous pass from the bottom upwards; the freshly wetted band is temporarily darker; a plastic sheet masks the planting at the foot of the wall. No landmark, no city skyline and no recognisable building in the background. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Wacker: SILRES BS hydrophobic facade impregnation with silanes and siloxanes (reduces water uptake, keeps vapour permeability; brick, sandstone, plaster)",
+    "Sika: Sikagard SN-40 silane water-repellent penetrating sealer (do not apply if rain is expected; very porous surfaces may need two coats)"
+   ],
+   "tds": [
+    "steps_apply: dilute with water and mix until homogeneous; spray (HVLP) bottom-to-top in a continuous flooding pass",
+    "steps_prep: substrate clean, sound and dry; mask plants and sensitive surfaces"
+   ],
+   "source_file": "ut204-cover-a1.png"
+  },
+  "ut204-p2": {
+   "id": "ut204-p2",
+   "family": "WATERPROOF",
+   "product": "UT-204",
+   "slot": "p2",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-02",
+   "px": [
+    2480,
+    1240
+   ],
+   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of UT-204, a silane-siloxane water repellent that keeps mineral facades clean and dry without changing their look. CONCEPT (single-component product, so no mixing step is shown): the value for the customer in real life - a small cafe with an exposed fair-faced concrete facade on a rainy evening: raindrops bead and run off the concrete, which keeps its natural colour with no dark streaks; warm light glows through the windows; a customer with an umbrella, seen from behind, walks in. Real-life photograph of the finished result in everyday use, showing what the product means for the owner and the people who use the space: the protected building or room in real service, believable details at real scale, nothing imagined, stylised or exaggerated, no glow, no cut-away or diagram. Any people are ordinary users seen from behind, at a distance or out of focus, never with an identifiable face. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, natural or directional light with a subtle warm-gold accent (#ECB000), restrained palette with gold/amber as the only accent. Photorealistic, full-frame camera, 24-85 mm lens, real textures. Setting: Taiwan or Southeast Asia. Absolutely no text, letters, numbers, signs, labels, logos, brand marks, licence plates or watermarks anywhere; no landmark, city skyline or recognisable building.",
+   "references": [
+    "Owner's single-component rule (2026-12-02): p2 shows the value for the customer in real life, not a mixing step"
+   ],
+   "tds": [
+    "single component - no mixing step"
+   ],
+   "source_file": "ut204-p2-a1.png"
+  },
+  "ut204-p3": {
+   "id": "ut204-p3",
+   "family": "WATERPROOF",
+   "product": "UT-204",
+   "slot": "p3",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-02",
+   "px": [
+    2480,
+    827
+   ],
+   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 3:1 strip through the middle, so keep everything important in the middle half of the height. Brochure page 3 of UT-204, a concentrated silane-siloxane water- and oil-repellent impregnation for porous mineral surfaces, diluted with water about 1 to 10-16 into a slightly milky liquid and flooded onto the surface by HVLP spray from the bottom upwards, or by brush or roller, until saturated; it soaks in without forming any film, leaves the substrate looking unchanged and vapour-permeable, and makes water bead and roll off. SUBJECT: the result: close view of a treated red-brick wall where only a gloved hand and the dark sleeve over its cuff are in frame - no head, face, shoulder or body - and the hand mists clean water from a plain spray bottle and the water beads up into round droplets and rolls off, while the brick keeps its natural colour and texture. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Wacker: SILRES BS hydrophobic facade impregnation with silanes and siloxanes (reduces water uptake, keeps vapour permeability; brick, sandstone, plaster)",
+    "Sika: Sikagard SN-40 silane water-repellent penetrating sealer (do not apply if rain is expected; very porous surfaces may need two coats)"
+   ],
+   "tds": [
+    "steps_apply: dilute with water and mix until homogeneous; spray (HVLP) bottom-to-top in a continuous flooding pass",
+    "steps_prep: substrate clean, sound and dry; mask plants and sensitive surfaces"
+   ],
+   "source_file": "ut204-p3-a2.png"
+  },
+  "ut211sf-cover": {
+   "id": "ut211sf-cover",
+   "family": "INJECTION",
+   "product": "UT-211SF",
+   "slot": "cover",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-02",
+   "px": [
+    2480,
+    3508
+   ],
+   "prompt": "Create a photograph. Portrait 2:3 (1024x1536). Cover of the brochure of UT-211SF, a single-component, water-reactive polyurethane injection resin, a light-brown liquid fed from a clean bucket into the hopper of a single-component electric injection pump and injected through packers into water-bearing cracks and joints; it starts to react with water in about 20 seconds and within about 2 minutes forms an open-cell, semi-flexible pale foam that stops running water as a first response before the permanent repair. It is an injection resin, not a coating. LAYOUT RULE: the brochure title is overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: at the bottom of a concrete lift pit, water runs from a leaking construction joint; an applicator in a hard hat, goggles, gloves and long-sleeved dark work clothing, seen from behind so the face is not visible, injects light-brown resin through a steel packer in the joint with the nozzle of a single-component injection pump; pale foam swells out of the joint and the running water below it has stopped. Strong work lamp light from above. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "GCP Applied Technologies / De Neef TB-0055: Standard application procedures for sealing leaking cracks or joints",
+    "ICRI 2024: Pressure injection steps - polyurethane (cure and dress out)",
+    "MAPEI: Resfoam HB 45 product data (single-component pump injection to stop water infiltration)"
+   ],
+   "tds": [
+    "steps_apply: empty material into a clean bucket and feed the pump hopper; inject into packers until leakage is controlled",
+    "steps_apply: once cured, remove packers and seal drill holes with non-shrink mortar"
+   ],
+   "source_file": "ut211sf-cover-a1.png"
+  },
+  "ut211sf-p3": {
+   "id": "ut211sf-p3",
+   "family": "INJECTION",
+   "product": "UT-211SF",
+   "slot": "p3",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-02",
+   "px": [
+    2480,
+    827
+   ],
+   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 3:1 strip through the middle, so keep everything important in the middle half of the height. Brochure page 3 of UT-211SF, a single-component, water-reactive polyurethane injection resin, a light-brown liquid fed from a clean bucket into the hopper of a single-component electric injection pump and injected through packers into water-bearing cracks and joints; it starts to react with water in about 20 seconds and within about 2 minutes forms an open-cell, semi-flexible pale foam that stops running water as a first response before the permanent repair. It is an injection resin, not a coating. SUBJECT: finishing the repair: after cure, an applicator's gloved hand (face out of frame) presses grey non-shrink mortar into a drill hole with a small pointing trowel, sealing it flush; the packers have been removed, and the trimmed foam line of the sealed joint runs across the dry concrete. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "GCP Applied Technologies / De Neef TB-0055: Standard application procedures for sealing leaking cracks or joints",
+    "ICRI 2024: Pressure injection steps - polyurethane (cure and dress out)",
+    "MAPEI: Resfoam HB 45 product data (single-component pump injection to stop water infiltration)"
+   ],
+   "tds": [
+    "steps_apply: empty material into a clean bucket and feed the pump hopper; inject into packers until leakage is controlled",
+    "steps_apply: once cured, remove packers and seal drill holes with non-shrink mortar"
+   ],
+   "source_file": "ut211sf-p3-a1.png"
   }
  },
  "retired": {
