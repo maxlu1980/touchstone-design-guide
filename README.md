@@ -239,8 +239,8 @@ set, with the applicator at work.**
   product without its own set keeps the blank photo slots until it has one.
 - **Applicator at work** (`applicator_rule`, style `applicator`): every photo
   shows a trained applicator doing one real step of the method with the tools
-  the data sheet names, in the PPE it asks for (a respirator for solvent or
-  isocyanate products), anonymous (face out of frame, turned away or covered
+  the data sheet names, in the PPE it asks for (sleeves down over the gloves
+  with no bare skin; a respirator for solvent or isocyanate products), anonymous (face out of frame, turned away or covered
   by PPE), at the kind of jobsite listed under the product's applications.
 - **Three steps per set** (`scene_rule`): cover = the product going on;
   page 2 = preparation or mixing (e.g. mixing Parts A and B and loading the

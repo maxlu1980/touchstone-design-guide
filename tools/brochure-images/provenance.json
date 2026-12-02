@@ -189,6 +189,154 @@
     "steps_prep: repair and detail before the membrane"
    ],
    "source_file": "dt004-p3-a1.png"
+  },
+  "ut501-cover": {
+   "id": "ut501-cover",
+   "family": "WATERPROOF",
+   "product": "UT-501",
+   "slot": "cover",
+   "provider": "codex",
+   "model": "OpenAI Codex app image generation (made on the owner's account, imported by hand)",
+   "date": "2026-12-02",
+   "px": [
+    2480,
+    3508
+   ],
+   "prompt": "Create a photograph. Portrait 2:3 (1024x1536). Cover of the brochure of UT-501, a two-component (2:1), solvent-free, modified-polyurethane elastic seamless waterproofing membrane for reinforced concrete roofs, balconies and wet areas. It is applied over the DT-004 primer by roller, brush or trowel and cures to one continuous, rubbery, matte grey membrane about 1.5-2 mm thick, with no seams or joints. LAYOUT RULE: the brochure title is overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: on a reinforced concrete roof slab that has been primed (evenly darker with a satin sheen), an applicator in long-sleeved dark work clothing, nitrile gloves and safety glasses, seen from behind and to the side so the face is not visible, spreads the freshly mixed grey membrane with a flat steel trowel from a ribbon poured onto the primer; behind the trowel the membrane is smooth, continuous and wet-looking matte grey, ahead of it the primed concrete is still bare; a plain unlabelled pail stands on the primed concrete. Low raking warm light across the roof; a plain concrete parapet, no landmark or recognisable skyline. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Kemper System: Kemperol 2K-PUR Roof Waterproofing System, BBA Agrément Product Sheet 1 (two-component, solvent-free, cold liquid-applied polyurethane roof membrane)",
+    "Sika: SikaRoof PUR roof waterproofing systems method statement, referenced by the Sikalastic-702 data sheet (primed concrete, details first, then the field)",
+    "Ultraflex catalogue 2021 (mix thoroughly; apply with a solvent-resistant roller; check for pinholes before the next layer)",
+    "Mariseal System method statement 400: roof and terrace liquid-applied polyurethane waterproofing"
+   ],
+   "tds": [
+    "applications: reinforced concrete roofs",
+    "steps_apply: apply UT-501 by roller, brush or trowel over the DT-004 primer"
+   ],
+   "source_file": "ut501-cover-a2.png"
+  },
+  "ut501-p2": {
+   "id": "ut501-p2",
+   "family": "WATERPROOF",
+   "product": "UT-501",
+   "slot": "p2",
+   "provider": "codex",
+   "model": "OpenAI Codex app image generation (made on the owner's account, imported by hand)",
+   "date": "2026-12-02",
+   "px": [
+    2480,
+    1240
+   ],
+   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of UT-501, a two-component (2:1), solvent-free, modified-polyurethane elastic seamless waterproofing membrane for reinforced concrete roofs, balconies and wet areas. It is applied over the DT-004 primer by roller, brush or trowel and cures to one continuous, rubbery, matte grey membrane about 1.5-2 mm thick, with no seams or joints. SUBJECT: mixing at the roof, as the data sheet asks: an applicator's gloved hands (face out of frame, long dark sleeves) mix the thick grey Part A and the poured-in Part B in a plain unlabelled pail with a spiral paddle on a hand-held drill mixer until the colour is uniform and free of streaks; the emptied plain Part B can stands beside the pail with a flat steel trowel and a short-nap roller; the primed concrete roof slab behind is evenly darker with a satin sheen. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Kemper System: Kemperol 2K-PUR Roof Waterproofing System, BBA Agrément Product Sheet 1 (two-component, solvent-free, cold liquid-applied polyurethane roof membrane)",
+    "Sika: SikaRoof PUR roof waterproofing systems method statement, referenced by the Sikalastic-702 data sheet (primed concrete, details first, then the field)",
+    "Ultraflex catalogue 2021 (mix thoroughly; apply with a solvent-resistant roller; check for pinholes before the next layer)",
+    "Mariseal System method statement 400: roof and terrace liquid-applied polyurethane waterproofing"
+   ],
+   "tds": [
+    "steps_apply: mix Parts A and B with a hand mixer until homogeneous"
+   ],
+   "source_file": "ut501-p2-a1.png"
+  },
+  "ut501-p3": {
+   "id": "ut501-p3",
+   "family": "WATERPROOF",
+   "product": "UT-501",
+   "slot": "p3",
+   "provider": "codex",
+   "model": "OpenAI Codex app image generation (made on the owner's account, imported by hand)",
+   "date": "2026-12-02",
+   "px": [
+    2480,
+    827
+   ],
+   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 3:1 strip through the middle, so keep everything important in the middle half of the height. Brochure page 3 of UT-501, a two-component (2:1), solvent-free, modified-polyurethane elastic seamless waterproofing membrane for reinforced concrete roofs, balconies and wet areas. It is applied over the DT-004 primer by roller, brush or trowel and cures to one continuous, rubbery, matte grey membrane about 1.5-2 mm thick, with no seams or joints. SUBJECT: detailing before the field coat, as the method statements show: an applicator's gloved hand (face out of frame) brushes the grey membrane into the inside corner where the primed roof slab meets its concrete upstand and about 15 cm up the upstand, forming a continuous seamless cove; the flat field of the slab beside it is still primed concrete waiting for the trowelled coat. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Kemper System: Kemperol 2K-PUR Roof Waterproofing System, BBA Agrément Product Sheet 1 (two-component, solvent-free, cold liquid-applied polyurethane roof membrane)",
+    "Sika: SikaRoof PUR roof waterproofing systems method statement, referenced by the Sikalastic-702 data sheet (primed concrete, details first, then the field)",
+    "Ultraflex catalogue 2021 (mix thoroughly; apply with a solvent-resistant roller; check for pinholes before the next layer)",
+    "Mariseal System method statement 400: roof and terrace liquid-applied polyurethane waterproofing"
+   ],
+   "tds": [
+    "steps_apply: apply by brush at details",
+    "steps_prep: repair cracks and seepage; eliminate ponding water"
+   ],
+   "source_file": "ut501-p3-a1.png"
+  },
+  "ep3041-cover": {
+   "id": "ep3041-cover",
+   "family": "FLOORING",
+   "product": "EP-3041",
+   "slot": "cover",
+   "provider": "codex",
+   "model": "OpenAI Codex app image generation (made on the owner's account, imported by hand)",
+   "date": "2026-12-02",
+   "px": [
+    2480,
+    3508
+   ],
+   "prompt": "Create a photograph. Portrait 2:3 (1024x1536). Cover of the brochure of EP-3041, a two-component (4:1), solvent-based, self-levelling epoxy floor coating applied about 1 mm thick (1.2 kg/m2) over the EP-700 primer; it flows out into a seamless, hard-wearing, chemical-resistant, glossy grey floor for factories, food-processing areas and kitchens. It contains solvent, so the applicator wears a half-mask organic-vapour respirator, and anyone on the wet floor wears spiked shoes. LAYOUT RULE: the brochure title is overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: in an empty, clean light-industrial hall, an applicator in long-sleeved dark work clothing, nitrile gloves, safety glasses, a half-mask respirator and spiked shoes, seen from behind and to the side so the face is not visible, spreads a freshly poured ribbon of glossy grey epoxy with a hand-held notched steel trowel over the primed concrete floor; behind him the spread epoxy is flowing out into a mirror-smooth glossy surface reflecting the hall lights, ahead the primed concrete is still matte; a plain unlabelled pail stands on the primed floor. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Sika: Sikafloor-264 / 263 SL method statement (spread with a notched trowel, e.g. 5/7 mm; spike-roll immediately to release entrapped air)",
+    "Sika: Sikafloor-329 data sheet (application equipment: pin leveller, serrated trowels, spiked roller)",
+    "Watco: Resiflow self-levelling epoxy application guide (work in sections of about 5 m2; pour in ribbons, spread with a notched trowel, spiked roller; spiked shoes on the wet floor)",
+    "Duraamen: installing self-levelling epoxy (back-roll with a spiked roller while wet; walk on the wet surface only in spiked shoes)"
+   ],
+   "tds": [
+    "applications: light industrial floors, factories, food-processing areas",
+    "steps_apply: pour and spread with a notched trowel"
+   ],
+   "source_file": "ep3041-cover-a1.png"
+  },
+  "ep3041-p2": {
+   "id": "ep3041-p2",
+   "family": "FLOORING",
+   "product": "EP-3041",
+   "slot": "p2",
+   "provider": "codex",
+   "model": "OpenAI Codex app image generation (made on the owner's account, imported by hand)",
+   "date": "2026-12-02",
+   "px": [
+    2480,
+    1240
+   ],
+   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of EP-3041, a two-component (4:1), solvent-based, self-levelling epoxy floor coating applied about 1 mm thick (1.2 kg/m2) over the EP-700 primer; it flows out into a seamless, hard-wearing, chemical-resistant, glossy grey floor for factories, food-processing areas and kitchens. It contains solvent, so the applicator wears a half-mask organic-vapour respirator, and anyone on the wet floor wears spiked shoes. SUBJECT: mixing the epoxy at the floor, as the data sheet asks: an applicator's gloved hands (face out of frame, respirator strap visible at the edge of the frame, long dark sleeves) mix the grey Part A and Part B in a plain unlabelled pail with a paddle on a low-speed drill mixer; a second plain pail, a notched steel trowel and a spiked roller wait beside it on the primed concrete floor, which is evenly darker with a satin sheen; a clean, empty light-industrial hall softly out of focus behind. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Sika: Sikafloor-264 / 263 SL method statement (spread with a notched trowel, e.g. 5/7 mm; spike-roll immediately to release entrapped air)",
+    "Sika: Sikafloor-329 data sheet (application equipment: pin leveller, serrated trowels, spiked roller)",
+    "Watco: Resiflow self-levelling epoxy application guide (work in sections of about 5 m2; pour in ribbons, spread with a notched trowel, spiked roller; spiked shoes on the wet floor)",
+    "Duraamen: installing self-levelling epoxy (back-roll with a spiked roller while wet; walk on the wet surface only in spiked shoes)"
+   ],
+   "tds": [
+    "steps_apply: mix Part A and Part B (4:1)",
+    "steps_apply: apply EP-700 primer first"
+   ],
+   "source_file": "ep3041-p2-a1.png"
+  },
+  "ep3041-p3": {
+   "id": "ep3041-p3",
+   "family": "FLOORING",
+   "product": "EP-3041",
+   "slot": "p3",
+   "provider": "codex",
+   "model": "OpenAI Codex app image generation (made on the owner's account, imported by hand)",
+   "date": "2026-12-02",
+   "px": [
+    2480,
+    827
+   ],
+   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 3:1 strip through the middle, so keep everything important in the middle half of the height. Brochure page 3 of EP-3041, a two-component (4:1), solvent-based, self-levelling epoxy floor coating applied about 1 mm thick (1.2 kg/m2) over the EP-700 primer; it flows out into a seamless, hard-wearing, chemical-resistant, glossy grey floor for factories, food-processing areas and kitchens. It contains solvent, so the applicator wears a half-mask organic-vapour respirator, and anyone on the wet floor wears spiked shoes. SUBJECT: back-rolling while the epoxy is still wet, as the method statements show: low view along the glossy grey floor, an applicator's spiked shoes stand on the wet epoxy and a spiked roller on an extension pole rolls across the freshly spread surface to release entrapped air; small air bubbles burst behind the roller and the surface closes to a seamless mirror-gloss; the edge of the poured area meets the matte primed concrete. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Sika: Sikafloor-264 / 263 SL method statement (spread with a notched trowel, e.g. 5/7 mm; spike-roll immediately to release entrapped air)",
+    "Sika: Sikafloor-329 data sheet (application equipment: pin leveller, serrated trowels, spiked roller)",
+    "Watco: Resiflow self-levelling epoxy application guide (work in sections of about 5 m2; pour in ribbons, spread with a notched trowel, spiked roller; spiked shoes on the wet floor)",
+    "Duraamen: installing self-levelling epoxy (back-roll with a spiked roller while wet; walk on the wet surface only in spiked shoes)"
+   ],
+   "tds": [
+    "steps_apply: back-roll with a spiked roller for the finish"
+   ],
+   "source_file": "ep3041-p3-a1.png"
   }
  },
  "retired": {

@@ -4,7 +4,8 @@
  "benchmark_rule": "Before a prompt is written or an image generated, read the product's data sheet in app/products.js (description, applications, steps_prep, steps_apply, coverage, notes) and look up how the segment's leading manufacturers document the same application (method statements, application guides, jobsite photos: e.g. Sika, Master Builders Solutions, GCP/De Neef, WEBAC, KOSTER, DESOI for injection; the membrane and flooring makers' own system guides for primers, coatings and floors). Describe the scene from those sources: substrate, tools, equipment, PPE, the step, and the visible result at real scale. Record the sources in the item's \"references\" and the data-sheet steps shown in \"tds\". No cutaways, glowing effects or imagined objects.",
  "depiction_rule": "Show every product exactly as it is applied, checked against its category in app/products.js: injection resins (category Injection, e.g. UT-230) are pumped through steel packers into the crack and cure inside it, so show packers and resin filling the crack depth, never resin painted, poured, dripped or beaded on the surface; non-expanding resins never foam; primers and coatings (e.g. DT-004) are a film on the surface, applied by roller or spray. Write this into the prompt in plain words.",
  "styles": {
-  "applicator": "Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled."
+  "applicator": "Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+  "applicator-2026-12-01": "Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled."
  },
  "slots": {
   "cover": {
@@ -46,7 +47,7 @@
    "product": "UT-230",
    "family": "INJECTION",
    "slot": "cover",
-   "style": "applicator",
+   "style": "applicator-2026-12-01",
    "references": [
     "Sika Method Statement: Crack Injection with Sika Injection-201 CE (Sika Vietnam, 2019-07-19, v01)",
     "GCP Applied Technologies / De Neef TB-0055: Standard application procedures for sealing leaking cracks or joints with grouts",
@@ -64,7 +65,7 @@
    "product": "UT-230",
    "family": "INJECTION",
    "slot": "p2",
-   "style": "applicator",
+   "style": "applicator-2026-12-01",
    "references": [
     "Sika Method Statement: Crack Injection with Sika Injection-201 CE (Sika Vietnam, 2019-07-19, v01)",
     "GCP Applied Technologies / De Neef TB-0055: Standard application procedures for sealing leaking cracks or joints with grouts",
@@ -82,7 +83,7 @@
    "product": "UT-230",
    "family": "INJECTION",
    "slot": "p3",
-   "style": "applicator",
+   "style": "applicator-2026-12-01",
    "references": [
     "Sika Method Statement: Crack Injection with Sika Injection-201 CE (Sika Vietnam, 2019-07-19, v01)",
     "GCP Applied Technologies / De Neef TB-0055: Standard application procedures for sealing leaking cracks or joints with grouts",
@@ -100,7 +101,7 @@
    "product": "DT-004",
    "family": "WATERPROOF",
    "slot": "cover",
-   "style": "applicator",
+   "style": "applicator-2026-12-01",
    "references": [
     "Sika: Sika Concrete Primer product data sheet (brush or phenolic-core roller; the correct amount saturates the substrate and leaves a slight film)",
     "Sika: Sikalastic Primer / Sikalastic DTE Primer data sheets (open-textured substrate by blast cleaning or grinding; back-roll, no pooling; tack-free before the membrane)",
@@ -118,7 +119,7 @@
    "product": "DT-004",
    "family": "WATERPROOF",
    "slot": "p2",
-   "style": "applicator",
+   "style": "applicator-2026-12-01",
    "references": [
     "Sika: Sika Concrete Primer product data sheet (brush or phenolic-core roller; the correct amount saturates the substrate and leaves a slight film)",
     "Sika: Sikalastic Primer / Sikalastic DTE Primer data sheets (open-textured substrate by blast cleaning or grinding; back-roll, no pooling; tack-free before the membrane)",
@@ -135,7 +136,7 @@
    "product": "DT-004",
    "family": "WATERPROOF",
    "slot": "p3",
-   "style": "applicator",
+   "style": "applicator-2026-12-01",
    "references": [
     "Sika: Sika Concrete Primer product data sheet (brush or phenolic-core roller; the correct amount saturates the substrate and leaves a slight film)",
     "Sika: Sikalastic Primer / Sikalastic DTE Primer data sheets (open-textured substrate by blast cleaning or grinding; back-roll, no pooling; tack-free before the membrane)",
@@ -171,7 +172,7 @@
    "product": "UT-501",
    "family": "WATERPROOF",
    "slot": "p2",
-   "style": "applicator",
+   "style": "applicator-2026-12-01",
    "references": [
     "Kemper System: Kemperol 2K-PUR Roof Waterproofing System, BBA Agrément Product Sheet 1 (two-component, solvent-free, cold liquid-applied polyurethane roof membrane)",
     "Sika: SikaRoof PUR roof waterproofing systems method statement, referenced by the Sikalastic-702 data sheet (primed concrete, details first, then the field)",
@@ -639,6 +640,6 @@
   }
  ],
  "product_set_rule": "One product, one set: every photo belongs to exactly one product (key \"product\") and no photo is shown by two products, even in the same family or when they are applied the same way; products that look alike are told apart by their own data sheet: substrate, application area, tools, colour and finish. Family or shared sets are retired. tools/gen-brochure-images.py refuses to write a manifest in which one image serves two products.",
- "applicator_rule": "Each photo shows a trained applicator doing one real step of the product's method from its data sheet, with the tools and equipment it names, at the kind of jobsite listed under its applications, so a reader understands how the product is applied. The applicator wears the PPE the data sheet asks for (long sleeves, chemical-resistant gloves, safety glasses or goggles; a respirator for solvent- or isocyanate-containing products) and is anonymous: face out of frame, turned away or covered by PPE. Hands, tool and material are sharp.",
+ "applicator_rule": "Each photo shows a trained applicator doing one real step of the product's method from its data sheet, with the tools and equipment it names, at the kind of jobsite listed under its applications, so a reader understands how the product is applied. The applicator wears the PPE the data sheet asks for (long sleeves down over the glove cuffs, no bare skin; chemical-resistant gloves, safety glasses or goggles; a respirator for solvent- or isocyanate-containing products) and is anonymous: face out of frame, turned away or covered by PPE. Hands, tool and material are sharp.",
  "scene_rule": "The three photos of a set show three different steps, so together they read as the method: cover = the main application step (the product going on); p2 = the preparation or mixing step (substrate preparation, primer, stirring or mixing the components, loading the pump); p3 = a further step or detail (second coat, detailing corners and upstands, back-rolling, finishing, the result as the applicator completes it)."
 }
