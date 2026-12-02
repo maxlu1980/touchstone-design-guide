@@ -1,6 +1,7 @@
 /* Touchstone — brochure copy for decision makers (owners, specifiers, contractors).
    Neutral, data-sheet-based wording for every product brochure, per language:
      lede     page 2: neutral product description where the data sheet's reads as promotional
+     spine_subject  cover subtitle and page spine, where the family line would mislead
    pillars  page 2: three advantages, each a short title and one sentence
      value    page 3: what the product means for the asset and the project
      keys     page 3: rows of the product's own data-sheet specs shown as key data
@@ -285,24 +286,25 @@
     "pillars": [
      {
       "title": "Bridges hairline cracks",
-      "desc": "Elongation ≥ 250 % lets the film move with the substrate on exposed roofs and decks."
+      "desc": "Elongation ≥ 250 % lets the film move with the substrate under tiles, screeds and finishes."
      },
      {
-      "title": "Breathable, weather-resistant",
-      "desc": "Water-based acrylic that lets vapour escape and withstands sun and rain."
+      "title": "Breathable, water-based",
+      "desc": "Acrylic membrane that lets moisture vapour escape from the concrete; odourless during application."
      },
      {
       "title": "Simple two-coat system",
       "desc": "Single component over UT-202 primer; two coats of about 0.8 kg/m² each by roller or brush."
      }
     ],
-    "value": "UT-100 is a practical choice for maintaining exposed concrete roofs, parapets and gutters. It is water-based and odourless during application and easy to recoat, so occupied buildings can be treated with little disruption."
+    "value": "UT-100 is a practical choice for waterproofing bathrooms, kitchens, laundry rooms and other interior or covered concrete areas before they are tiled or finished. It is water-based and odourless during application, so occupied buildings can be treated with little disruption. It is not intended for surfaces left exposed to sun and rain.",
+    "spine_subject": "Interior wet rooms and covered areas, under tiles"
    },
    "UT-100F": {
     "pillars": [
      {
       "title": "Under tiles and finishes",
-      "desc": "Silver-grey elastic intermediate coat for bathrooms, balconies, planters and floor cold joints."
+      "desc": "Silver-grey elastic intermediate coat for bathrooms, wet areas, indoor planters and floor cold joints."
      },
      {
       "title": "High build",
@@ -313,8 +315,9 @@
       "desc": "Single component, non-toxic and odourless; applied over one or two coats of water-based primer."
      }
     ],
-    "value": "Wet-area leaks are costly to repair once tiles are laid. UT-100F places a continuous elastic layer under the finish, including at joints and drains, and its water-based formula suits work in occupied apartments.",
-    "lede": "UT-100F is a single-component elastic intermediate coat made from acrylic polymer, powders and additives. It combines elasticity, adhesion and waterproofing for concrete in wet areas and under finishes."
+    "value": "Wet-area leaks are costly to repair once tiles are laid. UT-100F places a continuous elastic layer under the finish, including at joints and drains, and its water-based formula suits work in occupied apartments. It is used indoors or under a protective finish, not on surfaces exposed to the weather.",
+    "lede": "UT-100F is a single-component elastic intermediate coat made from acrylic polymer, powders and additives. It combines elasticity, adhesion and waterproofing for concrete in wet areas and under finishes.",
+    "spine_subject": "Bathrooms and wet areas, under tiles and finishes"
    },
    "UT-202": {
     "pillars": [
@@ -912,24 +915,25 @@
     "pillars": [
      {
       "title": "橋接細微裂縫",
-      "desc": "伸長率 ≥ 250 %，塗膜可隨外露屋頂與露臺的基材變形而伸縮。"
+      "desc": "伸長率 ≥ 250 %，塗膜可隨磁磚、粉光層或面材下方的基材變形而伸縮。"
      },
      {
-      "title": "透氣、耐候",
-      "desc": "水性壓克力，水氣可排出，耐日曬雨淋。"
+      "title": "透氣、水性",
+      "desc": "壓克力塗膜可讓混凝土中的水氣排出；施工時無氣味。"
      },
      {
       "title": "兩道即完成",
       "desc": "單液型，先上 UT-202 底漆，再以滾筒或刷子施作兩道，每道約 0.8 kg/m²。"
      }
     ],
-    "value": "UT-100 是維護外露混凝土屋頂、女兒牆與排水溝的實用選擇。水性、施工時無氣味、日後易於重塗，使用中的建築也能在少干擾下施工。"
+    "value": "UT-100 適用於浴室、廚房、洗衣間等室內或有覆蓋的混凝土部位，在鋪磚或完成面施工前形成防水層。水性、施工時無氣味，使用中的建築也能在少干擾下施工。本品不適用於長期曝露於日曬雨淋的表面。",
+    "spine_subject": "室內濕區與有覆蓋部位，用於磁磚及面材之下"
    },
    "UT-100F": {
     "pillars": [
      {
       "title": "用於磁磚與面材之下",
-      "desc": "銀灰色彈性中塗層，適用於浴室、陽臺、花臺與樓板冷縫。"
+      "desc": "銀灰色彈性中塗層，適用於浴室、濕區、室內花臺與樓板冷縫。"
      },
      {
       "title": "可厚塗",
@@ -940,8 +944,9 @@
       "desc": "單液型、無毒、無氣味；施作於一至兩道水性底漆之上。"
      }
     ],
-    "value": "磁磚鋪設後才發現濕區漏水，修繕成本很高。UT-100F 在面材下形成連續的彈性層，接縫與落水頭處也一併包覆；水性配方適合在有住戶的公寓中施工。",
-    "lede": "UT-100F 為單液型彈性中塗層，由壓克力聚合物、粉料與添加劑組成，兼具彈性、附著力與防水性，適用於濕區混凝土及面材下方。"
+    "value": "磁磚鋪設後才發現濕區漏水，修繕成本很高。UT-100F 在面材下形成連續的彈性層，接縫與落水頭處也一併包覆；水性配方適合在有住戶的公寓中施工。本品用於室內或有面材保護的部位，不適用於曝露於日曬雨淋的表面。",
+    "lede": "UT-100F 為單液型彈性中塗層，由壓克力聚合物、粉料與添加劑組成，兼具彈性、附著力與防水性，適用於濕區混凝土及面材下方。",
+    "spine_subject": "浴室與濕區，用於磁磚及面材之下"
    },
    "UT-202": {
     "pillars": [
@@ -1539,24 +1544,25 @@
     "pillars": [
      {
       "title": "微細なひび割れに追従",
-      "desc": "伸び ≥ 250 % で、露出屋上やデッキの下地の動きに塗膜が追従します。"
+      "desc": "伸び ≥ 250 % で、タイル・モルタル・仕上げ材の下の下地の動きに塗膜が追従します。"
      },
      {
-      "title": "透湿性・耐候性",
-      "desc": "水性アクリルで水蒸気を逃がし、日射や雨に耐えます。"
+      "title": "透湿性・水性",
+      "desc": "アクリル塗膜がコンクリート中の水蒸気を逃がします。施工中のにおいもありません。"
      },
      {
       "title": "2 回塗りの簡単な工程",
       "desc": "1 液型。UT-202 プライマーの上にローラー・刷毛で 2 回、1 回約 0.8 kg/m²。"
      }
     ],
-    "value": "UT-100 は露出コンクリート屋上、パラペット、とい（樋）の維持に実用的な選択肢です。水性で施工中のにおいがなく塗り替えも容易なため、使用中の建物でも影響を抑えて施工できます。"
+    "value": "UT-100 は、浴室、キッチン、洗濯室など屋内または屋根のあるコンクリート部位で、タイル張りや仕上げの前に防水層をつくる実用的な選択肢です。水性で施工中のにおいがないため、使用中の建物でも影響を抑えて施工できます。日射や雨に直接さらされる面には使用しません。",
+    "spine_subject": "屋内の水まわり・屋根のある部位、タイル・仕上げ材の下に"
    },
    "UT-100F": {
     "pillars": [
      {
       "title": "タイル・仕上げの下に",
-      "desc": "シルバーグレーの弾性中塗り。浴室、バルコニー、プランター、床の打継ぎに。"
+      "desc": "シルバーグレーの弾性中塗り。浴室、水まわり、屋内プランター、床の打継ぎに。"
      },
      {
       "title": "厚塗り可能",
@@ -1567,8 +1573,9 @@
       "desc": "1 液型、無毒・無臭。水性プライマー 1〜2 回の上に施工します。"
      }
     ],
-    "value": "タイル張り後に水まわりの漏水が見つかると、補修費用は大きくなります。UT-100F は仕上げ材の下に、目地や排水口まわりも含めた連続した弾性層をつくり、水性配合のため居住中の集合住宅でも施工できます。",
-    "lede": "UT-100F は、アクリルポリマー、粉体、添加剤からなる 1 液型の弾性中塗りです。弾性、付着性、防水性を備え、水まわりのコンクリートや仕上げ材の下に用います。"
+    "value": "タイル張り後に水まわりの漏水が見つかると、補修費用は大きくなります。UT-100F は仕上げ材の下に、目地や排水口まわりも含めた連続した弾性層をつくり、水性配合のため居住中の集合住宅でも施工できます。屋内または仕上げ材で保護される部位に用い、風雨にさらされる面には使用しません。",
+    "lede": "UT-100F は、アクリルポリマー、粉体、添加剤からなる 1 液型の弾性中塗りです。弾性、付着性、防水性を備え、水まわりのコンクリートや仕上げ材の下に用います。",
+    "spine_subject": "浴室・水まわり、タイル・仕上げ材の下に"
    },
    "UT-202": {
     "pillars": [
@@ -2166,24 +2173,25 @@
     "pillars": [
      {
       "title": "Che vết nứt chân chim",
-      "desc": "Độ giãn dài ≥ 250 % giúp màng co giãn theo nền trên mái và sàn lộ thiên."
+      "desc": "Độ giãn dài ≥ 250 % giúp màng co giãn theo nền bên dưới gạch, lớp vữa và lớp hoàn thiện."
      },
      {
-      "title": "Thoáng khí, chịu thời tiết",
-      "desc": "Acrylic gốc nước cho hơi ẩm thoát ra, chịu nắng mưa."
+      "title": "Thoáng khí, gốc nước",
+      "desc": "Màng acrylic cho hơi ẩm trong bê tông thoát ra; không mùi khi thi công."
      },
      {
       "title": "Hệ hai lớp đơn giản",
       "desc": "Một thành phần trên lớp lót UT-202; hai lớp khoảng 0,8 kg/m² mỗi lớp bằng rulo hoặc chổi."
      }
     ],
-    "value": "UT-100 là lựa chọn thực tế để bảo trì mái bê tông lộ thiên, tường chắn mái và máng nước. Gốc nước, không mùi khi thi công và dễ sơn lại, nên có thể xử lý công trình đang sử dụng với ít xáo trộn."
+    "value": "UT-100 là lựa chọn thực tế để chống thấm phòng tắm, nhà bếp, phòng giặt và các khu vực bê tông trong nhà hoặc có mái che trước khi lát gạch hay hoàn thiện. Gốc nước và không mùi khi thi công, nên có thể xử lý công trình đang sử dụng với ít xáo trộn. Sản phẩm không dùng cho bề mặt phơi trực tiếp dưới nắng mưa.",
+    "spine_subject": "Khu ẩm ướt trong nhà, khu có mái che, dưới gạch"
    },
    "UT-100F": {
     "pillars": [
      {
       "title": "Dưới gạch và lớp hoàn thiện",
-      "desc": "Lớp giữa đàn hồi màu xám bạc cho phòng tắm, ban công, bồn cây và mạch ngừng sàn."
+      "desc": "Lớp giữa đàn hồi màu xám bạc cho phòng tắm, khu ẩm ướt, bồn cây trong nhà và mạch ngừng sàn."
      },
      {
       "title": "Thi công dày",
@@ -2194,8 +2202,9 @@
       "desc": "Một thành phần, không độc, không mùi; thi công trên một đến hai lớp lót gốc nước."
      }
     ],
-    "value": "Rò rỉ khu ẩm ướt rất tốn kém để sửa khi đã lát gạch. UT-100F tạo lớp đàn hồi liên tục dưới lớp hoàn thiện, kể cả tại mối nối và phễu thu, và công thức gốc nước phù hợp thi công trong căn hộ đang có người ở.",
-    "lede": "UT-100F là lớp giữa đàn hồi một thành phần, gồm polyme acrylic, bột và phụ gia. Sản phẩm kết hợp độ đàn hồi, độ bám và khả năng chống thấm cho bê tông ở khu ẩm ướt và dưới lớp hoàn thiện."
+    "value": "Rò rỉ khu ẩm ướt rất tốn kém để sửa khi đã lát gạch. UT-100F tạo lớp đàn hồi liên tục dưới lớp hoàn thiện, kể cả tại mối nối và phễu thu, và công thức gốc nước phù hợp thi công trong căn hộ đang có người ở. Sản phẩm dùng trong nhà hoặc dưới lớp hoàn thiện bảo vệ, không dùng cho bề mặt phơi dưới thời tiết.",
+    "lede": "UT-100F là lớp giữa đàn hồi một thành phần, gồm polyme acrylic, bột và phụ gia. Sản phẩm kết hợp độ đàn hồi, độ bám và khả năng chống thấm cho bê tông ở khu ẩm ướt và dưới lớp hoàn thiện.",
+    "spine_subject": "Phòng tắm và khu ẩm ướt, dưới gạch và lớp hoàn thiện"
    },
    "UT-202": {
     "pillars": [
@@ -2793,24 +2802,25 @@
     "pillars": [
      {
       "title": "Merentangi retak rambut",
-      "desc": "Pemanjangan ≥ 250 % membolehkan filem bergerak bersama substrat pada bumbung dan dek terdedah."
+      "desc": "Pemanjangan ≥ 250 % membolehkan filem bergerak bersama substrat di bawah jubin, lapisan simen dan kemasan."
      },
      {
-      "title": "Bernafas, tahan cuaca",
-      "desc": "Akrilik berasaskan air yang membenarkan wap keluar serta tahan panas dan hujan."
+      "title": "Bernafas, berasaskan air",
+      "desc": "Membran akrilik yang membenarkan wap lembapan keluar dari konkrit; tidak berbau semasa penggunaan."
      },
      {
       "title": "Sistem dua lapisan mudah",
       "desc": "Satu komponen di atas primer UT-202; dua lapisan kira-kira 0.8 kg/m² setiap satu dengan penggelek atau berus."
      }
     ],
-    "value": "UT-100 ialah pilihan praktikal untuk menyelenggara bumbung konkrit terdedah, parapet dan longkang. Ia berasaskan air, tidak berbau semasa penggunaan dan mudah disalut semula, jadi bangunan berpenghuni boleh dirawat dengan gangguan minimum."
+    "value": "UT-100 ialah pilihan praktikal untuk kalis air bilik mandi, dapur, bilik dobi dan kawasan konkrit dalaman atau berbumbung lain sebelum dijubin atau dikemaskan. Ia berasaskan air dan tidak berbau semasa penggunaan, jadi bangunan berpenghuni boleh dirawat dengan gangguan minimum. Ia tidak bertujuan untuk permukaan yang terdedah kepada panas dan hujan.",
+    "spine_subject": "Bilik basah dalaman dan kawasan berbumbung, bawah jubin"
    },
    "UT-100F": {
     "pillars": [
      {
       "title": "Di bawah jubin dan kemasan",
-      "desc": "Lapisan tengah anjal kelabu perak untuk bilik mandi, balkoni, pasu tanaman dan sambungan sejuk lantai."
+      "desc": "Lapisan tengah anjal kelabu perak untuk bilik mandi, kawasan basah, pasu tanaman dalaman dan sambungan sejuk lantai."
      },
      {
       "title": "Binaan tebal",
@@ -2821,8 +2831,9 @@
       "desc": "Satu komponen, tidak toksik dan tidak berbau; dipasang di atas satu atau dua lapisan primer berasaskan air."
      }
     ],
-    "value": "Kebocoran kawasan basah mahal dibaiki selepas jubin dipasang. UT-100F meletakkan lapisan anjal berterusan di bawah kemasan, termasuk pada sambungan dan saliran, dan formula berasaskan air sesuai untuk kerja di pangsapuri berpenghuni.",
-    "lede": "UT-100F ialah lapisan tengah anjal satu komponen yang diperbuat daripada polimer akrilik, serbuk dan bahan tambah. Ia menggabungkan keanjalan, lekatan dan kalis air untuk konkrit di kawasan basah dan di bawah kemasan."
+    "value": "Kebocoran kawasan basah mahal dibaiki selepas jubin dipasang. UT-100F meletakkan lapisan anjal berterusan di bawah kemasan, termasuk pada sambungan dan saliran, dan formula berasaskan air sesuai untuk kerja di pangsapuri berpenghuni. Ia digunakan di dalam bangunan atau di bawah kemasan pelindung, bukan pada permukaan yang terdedah kepada cuaca.",
+    "lede": "UT-100F ialah lapisan tengah anjal satu komponen yang diperbuat daripada polimer akrilik, serbuk dan bahan tambah. Ia menggabungkan keanjalan, lekatan dan kalis air untuk konkrit di kawasan basah dan di bawah kemasan.",
+    "spine_subject": "Bilik mandi dan kawasan basah, di bawah jubin dan kemasan"
    },
    "UT-202": {
     "pillars": [

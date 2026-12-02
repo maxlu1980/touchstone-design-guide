@@ -976,22 +976,21 @@ window.TS_PRODUCTS_I18N.ms = {
   "UT-100": {
     "name": "Salutan Kalis Air Akrilik Elastik",
     "headline": "Akrilik satu komponen",
-    "subheadline": "Bumbung terdedah · dek · fasad",
-    "description": "Touchstone UT-100 ialah membran kalis air akrilik elastik satu komponen berasaskan air. Kefleksibelan dan kekuatan tegangan yang tinggi, direka untuk kerja kalis air pada permukaan terdedah sambil kekal telap wap dan stabil UV.",
+    "subheadline": "Bilik basah · bawah jubin · kawasan berbumbung",
+    "description": "Touchstone UT-100 ialah membran kalis air akrilik elastik satu komponen berasaskan air. Kefleksibelan dan kekuatan tegangan yang tinggi, untuk kerja kalis air kawasan konkrit dalaman atau berbumbung di bawah jubin, lapisan simen atau kemasan sambil kekal telap wap. Bukan untuk permukaan yang terdedah kepada cuaca.",
     "category": "Salutan",
     "features": [
       "Berasaskan air dan mesra alam — tidak toksik, tidak berbau",
       "Satu komponen, sedia digunakan",
       "Keanjalan tinggi — merentangi retakan rerambut",
       "Lekatan cemerlang — tahan pengelupasan",
-      "Tahan cuaca dan UV",
+      "Membran lancar tanpa sambungan",
       "Kebolehtelapan wap yang baik"
     ],
     "applications": [
-      "Bumbung konkrit terdedah",
-      "Dek dan balkoni",
-      "Dinding luar",
-      "Parapet dan talang"
+      "Bilik mandi dan dapur (bawah jubin)",
+      "Bilik dobi dan bilik basah dalaman lain",
+      "Lantai dan dinding konkrit berbumbung di bawah lapisan simen atau kemasan"
     ],
     "specs": [
       {
@@ -1034,14 +1033,15 @@ window.TS_PRODUCTS_I18N.ms = {
     "notes": [
       "Tidak toksik — gunakan PPE semasa penyapuan.",
       "Jangka hayat simpanan 12 bulan dalam keadaan tertutup rapat.",
-      "Jangan sapukan semasa hujan atau pada suhu di bawah 10°C."
+      "Jangan sapukan semasa hujan atau pada suhu di bawah 10°C.",
+      "Untuk kawasan dalaman atau berbumbung sahaja — lindungi dengan jubin, lapisan simen atau kemasan; bukan untuk permukaan yang terdedah kepada panas dan hujan."
     ]
   },
   "UT-100F": {
     "name": "Salutan Perantaraan Elastik",
     "headline": "Akrilik satu komponen",
-    "subheadline": "Bumbung · bilik mandi · fasad",
-    "description": "Diperbuat daripada polimer akrilik premium dengan serbuk dan bahan tambah khas — keanjalan tinggi, lekatan kuat dan prestasi kalis air yang cemerlang. Salutan perantaraan kalis air konkrit yang elastik dan satu komponen.",
+    "subheadline": "Bilik mandi · kawasan basah · bawah jubin",
+    "description": "Diperbuat daripada polimer akrilik premium dengan serbuk dan bahan tambah khas — keanjalan tinggi, lekatan kuat dan prestasi kalis air yang cemerlang. Salutan perantaraan kalis air konkrit yang elastik dan satu komponen. Untuk kawasan dalaman atau berbumbung di bawah jubin atau kemasan; bukan untuk permukaan yang terdedah kepada cuaca.",
     "category": "Salutan",
     "features": [
       "Berasaskan air dan mesra alam — tidak toksik, tidak berbau",
@@ -1049,19 +1049,14 @@ window.TS_PRODUCTS_I18N.ms = {
       "Lekatan cemerlang — tahan pengelupasan dan keretakan",
       "Boleh membentuk lapisan tebal dalam satu salutan",
       "Kekuatan tinggi, pemanjangan yang baik",
-      "Tahan cuaca dan air",
+      "Tahan air",
       "Kebolehtelapan wap yang baik"
     ],
     "applications": [
-      "Bumbung",
-      "Bilik mandi",
-      "Dinding luar",
-      "Lantai",
+      "Bilik mandi dan kawasan basah",
+      "Lantai di bawah jubin",
       "Sambungan sejuk lantai",
-      "Balkoni",
-      "Bingkai tingkap",
-      "Taman dalaman",
-      "Kotak tanaman"
+      "Taman dan kotak tanaman dalaman"
     ],
     "specs": [
       {
@@ -1107,7 +1102,8 @@ window.TS_PRODUCTS_I18N.ms = {
     "volume": "18 KG/BALDI",
     "notes": [
       "Tidak toksik — gunakan PPE semasa penyapuan.",
-      "Jangka hayat simpanan 12 bulan dalam keadaan tertutup rapat."
+      "Jangka hayat simpanan 12 bulan dalam keadaan tertutup rapat.",
+      "Untuk kawasan dalaman atau berbumbung sahaja — lindungi dengan jubin, lapisan simen atau kemasan; bukan untuk permukaan yang terdedah kepada panas dan hujan."
     ]
   },
   "UT-202": {

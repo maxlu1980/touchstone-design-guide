@@ -75,15 +75,15 @@ COPY = {
            ("Low dosage", "Diluted with water; one 18 kg pail treats 22–120 m² depending on porosity, or 0.1–0.2 % as a paint additive.")],
   value="SP-168 is a low-cost treatment for roof tiles, concrete, gypsum and cementitious surfaces that reduces water uptake, dust pick-up and cleaning frequency. As an additive, it also improves the water resistance of low-VOC interior paints."),
 "UT-100": dict(
-  pillars=[("Bridges hairline cracks", "Elongation ≥ 250 % lets the film move with the substrate on exposed roofs and decks."),
-           ("Breathable, weather-resistant", "Water-based acrylic that lets vapour escape and withstands sun and rain."),
+  pillars=[("Bridges hairline cracks", "Elongation ≥ 250 % lets the film move with the substrate under tiles, screeds and finishes."),
+           ("Breathable, water-based", "Acrylic membrane that lets moisture vapour escape from the concrete; odourless during application."),
            ("Simple two-coat system", "Single component over UT-202 primer; two coats of about 0.8 kg/m² each by roller or brush.")],
-  value="UT-100 is a practical choice for maintaining exposed concrete roofs, parapets and gutters. It is water-based and odourless during application and easy to recoat, so occupied buildings can be treated with little disruption."),
+  value="UT-100 is a practical choice for waterproofing bathrooms, kitchens, laundry rooms and other interior or covered concrete areas before they are tiled or finished. It is water-based and odourless during application, so occupied buildings can be treated with little disruption. It is not intended for surfaces left exposed to sun and rain."),
 "UT-100F": dict(
-  pillars=[("Under tiles and finishes", "Silver-grey elastic intermediate coat for bathrooms, balconies, planters and floor cold joints."),
+  pillars=[("Under tiles and finishes", "Silver-grey elastic intermediate coat for bathrooms, wet areas, indoor planters and floor cold joints."),
            ("High build", "Paste-like consistency allows a thick coat in a single pass by brush or roller."),
            ("Water-based", "Single component, non-toxic and odourless; applied over one or two coats of water-based primer.")],
-  value="Wet-area leaks are costly to repair once tiles are laid. UT-100F places a continuous elastic layer under the finish, including at joints and drains, and its water-based formula suits work in occupied apartments."),
+  value="Wet-area leaks are costly to repair once tiles are laid. UT-100F places a continuous elastic layer under the finish, including at joints and drains, and its water-based formula suits work in occupied apartments. It is used indoors or under a protective finish, not on surfaces exposed to the weather."),
 "UT-202": dict(
   pillars=[("Better bond", "Modified emulsion that improves the adhesion of cement mortars, plasters and screeds."),
            ("Less shrinkage cracking", "Added to the mix, it reduces shrinkage and raises tensile strength and water resistance."),
@@ -208,4 +208,11 @@ LEDE = {
 "UT-204": "UT-204 is a water- and oil-repellent treatment for porous mineral substrates. It penetrates the surface capillaries to form a vapour-permeable network that reduces water absorption, soiling and biological growth without changing the substrate's appearance.",
 "UT-511": "Touchstone UT-511 is a two-component, 100 % solids, VOC-free aromatic polyurea elastomer. It sets fast, tolerates humidity during cure, and offers high mechanical strength, chemical resistance, watertightness and thermal stability.",
 "UT-3051": "Touchstone UT-3051 is a transparent polyurea waterproof topcoat for tiles and stone in kitchens and bathrooms. It resists weathering and abrasion and bonds well to tiles.",
+}
+
+# Brochure spine and cover subtitle where the family line ("Roofs, wet areas, ...")
+# would mislead: UT-100 and UT-100F are for interior or covered areas only (owner, 2026-12-02).
+SPINE = {
+ "UT-100": "Interior wet rooms and covered areas, under tiles",
+ "UT-100F": "Bathrooms and wet areas, under tiles and finishes",
 }

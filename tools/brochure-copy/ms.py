@@ -75,15 +75,15 @@ COPY = {
            ("Dos rendah", "Dicairkan dengan air; satu baldi 18 kg merawat 22–120 m² bergantung pada keliangan, atau 0.1–0.2 % sebagai bahan tambah cat.")],
   value="SP-168 ialah rawatan kos rendah untuk jubin bumbung, konkrit, gipsum dan permukaan bersimen yang mengurangkan serapan air, lekatan habuk dan kekerapan pembersihan. Sebagai bahan tambah, ia juga meningkatkan rintangan air cat dalaman rendah VOC."),
 "UT-100": dict(
-  pillars=[("Merentangi retak rambut", "Pemanjangan ≥ 250 % membolehkan filem bergerak bersama substrat pada bumbung dan dek terdedah."),
-           ("Bernafas, tahan cuaca", "Akrilik berasaskan air yang membenarkan wap keluar serta tahan panas dan hujan."),
+  pillars=[("Merentangi retak rambut", "Pemanjangan ≥ 250 % membolehkan filem bergerak bersama substrat di bawah jubin, lapisan simen dan kemasan."),
+           ("Bernafas, berasaskan air", "Membran akrilik yang membenarkan wap lembapan keluar dari konkrit; tidak berbau semasa penggunaan."),
            ("Sistem dua lapisan mudah", "Satu komponen di atas primer UT-202; dua lapisan kira-kira 0.8 kg/m² setiap satu dengan penggelek atau berus.")],
-  value="UT-100 ialah pilihan praktikal untuk menyelenggara bumbung konkrit terdedah, parapet dan longkang. Ia berasaskan air, tidak berbau semasa penggunaan dan mudah disalut semula, jadi bangunan berpenghuni boleh dirawat dengan gangguan minimum."),
+  value="UT-100 ialah pilihan praktikal untuk kalis air bilik mandi, dapur, bilik dobi dan kawasan konkrit dalaman atau berbumbung lain sebelum dijubin atau dikemaskan. Ia berasaskan air dan tidak berbau semasa penggunaan, jadi bangunan berpenghuni boleh dirawat dengan gangguan minimum. Ia tidak bertujuan untuk permukaan yang terdedah kepada panas dan hujan."),
 "UT-100F": dict(
-  pillars=[("Di bawah jubin dan kemasan", "Lapisan tengah anjal kelabu perak untuk bilik mandi, balkoni, pasu tanaman dan sambungan sejuk lantai."),
+  pillars=[("Di bawah jubin dan kemasan", "Lapisan tengah anjal kelabu perak untuk bilik mandi, kawasan basah, pasu tanaman dalaman dan sambungan sejuk lantai."),
            ("Binaan tebal", "Konsistensi seperti pes membolehkan lapisan tebal dalam satu laluan berus atau penggelek."),
            ("Berasaskan air", "Satu komponen, tidak toksik dan tidak berbau; dipasang di atas satu atau dua lapisan primer berasaskan air.")],
-  value="Kebocoran kawasan basah mahal dibaiki selepas jubin dipasang. UT-100F meletakkan lapisan anjal berterusan di bawah kemasan, termasuk pada sambungan dan saliran, dan formula berasaskan air sesuai untuk kerja di pangsapuri berpenghuni."),
+  value="Kebocoran kawasan basah mahal dibaiki selepas jubin dipasang. UT-100F meletakkan lapisan anjal berterusan di bawah kemasan, termasuk pada sambungan dan saliran, dan formula berasaskan air sesuai untuk kerja di pangsapuri berpenghuni. Ia digunakan di dalam bangunan atau di bawah kemasan pelindung, bukan pada permukaan yang terdedah kepada cuaca."),
 "UT-202": dict(
   pillars=[("Ikatan lebih baik", "Emulsi terubah suai yang meningkatkan lekatan mortar simen, lepa dan lapisan skrid."),
            ("Kurang retak pengecutan", "Ditambah ke dalam campuran, ia mengurangkan pengecutan serta meningkatkan kekuatan tegangan dan rintangan air."),
@@ -203,4 +203,11 @@ LEDE = {
 "UT-204": "UT-204 ialah rawatan penghalau air dan minyak untuk substrat mineral berliang. Ia meresap ke dalam kapilari permukaan untuk membentuk rangkaian telap wap yang mengurangkan serapan air, kekotoran dan pertumbuhan biologi tanpa mengubah rupa substrat.",
 "UT-511": "Touchstone UT-511 ialah elastomer poliurea aromatik dua komponen, 100 % pepejal dan bebas VOC. Ia cepat set, toleran terhadap kelembapan semasa pematangan, dan memberi kekuatan mekanikal tinggi, rintangan kimia, kekedapan air dan kestabilan haba.",
 "UT-3051": "Touchstone UT-3051 ialah salutan atas kalis air poliurea lut sinar untuk jubin dan batu di dapur dan bilik mandi. Ia tahan cuaca dan lelasan serta melekat dengan baik pada jubin.",
+}
+
+# Brochure spine and cover subtitle where the family line ("Roofs, wet areas, ...")
+# would mislead: UT-100 and UT-100F are for interior or covered areas only (owner, 2026-12-02).
+SPINE = {
+ "UT-100": "Bilik basah dalaman dan kawasan berbumbung, bawah jubin",
+ "UT-100F": "Bilik mandi dan kawasan basah, di bawah jubin dan kemasan",
 }

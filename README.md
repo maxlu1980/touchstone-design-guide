@@ -229,6 +229,12 @@ oversell it.
   `python3 tools/brochure-copy/build_copy.py` to rebuild `app/brochure-copy.js`,
   then `node tools/build.mjs`. Every field stays editable in the brochure's
   *Edit* mode.
+- **Area of use:** the words never suggest a use the product is not made for.
+  UT-100 and UT-100F are for interior or covered areas under tiles, screed or
+  a finish, never for surfaces exposed to sun and rain (owner, 2026-12-02);
+  their data sheets in all five languages say so, and `SPINE` in each
+  `<lang>.py` replaces the family's cover subtitle and page spine ("Roofs, wet
+  areas, …") where it would mislead.
 
 ## Brochure photography (AI-generated)
 
@@ -274,6 +280,26 @@ set, with the applicator at work.**
   page 2 = preparation or mixing (e.g. mixing Parts A and B and loading the
   pump, stirring a primer); page 3 = a further step or detail (installing
   packers, brushing an upstand, a second coat).
+- **Single-component products** (`single_component_rule`, owner, 2026-12-02):
+  there is nothing to mix, so page 2 shows no mixing step. It is a
+  photorealistic concept photo (style `concept`) of what the product means for
+  the customer in real life — the finished room or building in everyday use
+  (a dry car park in the rainy season, a hotel bathroom ready for the next
+  guest) — real, believable and customer-oriented, never a glow, cut-away or
+  diagram. Each product gets its own scene.
+- **Area of use:** every scene stays inside the product's applications. UT-100
+  and UT-100F are shown only indoors, under tiles or a finish — never on a
+  roof or any surface exposed to the weather (owner, 2026-12-02).
+- **Spray-applied polyurea** (UT-511; owner, 2026-12-02): the equipment is
+  checked against the leading plural-component equipment maker's manuals and
+  SSPC-PA 14 so every detail is right — a heated proportioner in a spray rig,
+  feed pumps in the drums with an agitator in the resin drum and a desiccant
+  dryer on the isocyanate drum, heated A and B hoses with the fluid
+  temperature sensor and a short heated whip, and an impingement-mix gun (air-,
+  mechanical- or liquid-purge) held square to the surface, passes
+  cross-hatched; thickness checked after spraying (ASTM D6132). The equipment
+  is always generic and unbranded: no maker's name, logo, colour scheme or
+  product design is reproduced.
 - **Data sheet and benchmark first** (`benchmark_rule`): the scene is checked
   against the segment leaders' method statements and application guides; the
   sources are kept in each item's `references`, the data-sheet steps shown in

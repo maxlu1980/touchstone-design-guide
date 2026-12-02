@@ -976,22 +976,21 @@ window.TS_PRODUCTS_I18N.vi = {
   "UT-100": {
     "name": "Lớp phủ chống thấm Acrylic đàn hồi",
     "headline": "Acrylic một thành phần",
-    "subheadline": "Mái lộ thiên · sân thượng · mặt dựng",
-    "description": "Touchstone UT-100 là màng chống thấm acrylic đàn hồi gốc nước, một thành phần. Sản phẩm có độ linh hoạt và cường độ kéo cao, được thiết kế để chống thấm cho các bề mặt lộ thiên, đồng thời vẫn đảm bảo khả năng thoáng khí và ổn định với tia UV.",
+    "subheadline": "Khu ẩm ướt · dưới gạch · khu có mái che",
+    "description": "Touchstone UT-100 là màng chống thấm acrylic đàn hồi gốc nước, một thành phần. Sản phẩm có độ linh hoạt và cường độ kéo cao, dùng để chống thấm các khu vực bê tông trong nhà hoặc có mái che, bên dưới gạch, lớp vữa hoặc lớp hoàn thiện, đồng thời vẫn thoáng khí. Không dùng cho bề mặt phơi dưới thời tiết.",
     "category": "Lớp phủ",
     "features": [
       "Gốc nước thân thiện với môi trường — không độc hại, không mùi",
       "Một thành phần, sẵn sàng để sử dụng",
       "Độ đàn hồi cao — che phủ các vết nứt nhỏ như sợi tóc",
       "Độ bám dính tuyệt vời — chống bong tróc",
-      "Chống chịu thời tiết và tia UV",
+      "Màng liền mạch, không mối nối",
       "Khả năng thoát hơi ẩm tốt"
     ],
     "applications": [
-      "Mái bê tông lộ thiên",
-      "Sân thượng và ban công",
-      "Tường ngoài",
-      "Tường chắn mái và máng xối"
+      "Phòng tắm và nhà bếp (dưới gạch)",
+      "Phòng giặt và các khu ẩm ướt trong nhà",
+      "Sàn và tường bê tông có mái che, dưới lớp vữa hoặc lớp hoàn thiện"
     ],
     "specs": [
       {
@@ -1034,14 +1033,15 @@ window.TS_PRODUCTS_I18N.vi = {
     "notes": [
       "Không độc hại — sử dụng phương tiện bảo vệ cá nhân (PPE) khi thi công.",
       "Hạn sử dụng 12 tháng trong bao bì kín.",
-      "Không thi công khi trời mưa hoặc khi nhiệt độ dưới 10°C."
+      "Không thi công khi trời mưa hoặc khi nhiệt độ dưới 10°C.",
+      "Chỉ dùng trong nhà hoặc khu vực có mái che — phủ bảo vệ bằng gạch, lớp vữa hoặc lớp hoàn thiện; không dùng cho bề mặt phơi dưới nắng mưa."
     ]
   },
   "UT-100F": {
     "name": "Lớp phủ chống thấm trung gian đàn hồi một thành phần",
     "headline": "Acrylic một thành phần",
-    "subheadline": "Mái · phòng tắm · mặt dựng",
-    "description": "Sản phẩm được làm từ nhựa acrylic polymer cao cấp kết hợp với bột đặc biệt và các phụ gia khác, có độ đàn hồi cao, khả năng bám dính tốt và khả năng chống thấm nước vượt trội. Đây là lớp phủ trung gian chống thấm bê tông đàn hồi một thành phần.",
+    "subheadline": "Phòng tắm · khu ẩm ướt · dưới gạch",
+    "description": "Sản phẩm được làm từ nhựa acrylic polymer cao cấp kết hợp với bột đặc biệt và các phụ gia khác, có độ đàn hồi cao, khả năng bám dính tốt và khả năng chống thấm nước vượt trội. Đây là lớp phủ trung gian chống thấm bê tông đàn hồi một thành phần. Dùng cho khu vực trong nhà hoặc có mái che, dưới gạch hoặc lớp hoàn thiện; không dùng cho bề mặt phơi dưới thời tiết.",
     "category": "Lớp phủ",
     "features": [
       "Gốc nước thân thiện với môi trường — không độc hại, không mùi",
@@ -1049,19 +1049,14 @@ window.TS_PRODUCTS_I18N.vi = {
       "Khả năng bám dính cực tốt — khó bong tróc và nứt nẻ",
       "Có thể thi công lớp dày trong một lần",
       "Độ bền cao, độ giãn dài tốt",
-      "Chống thấm nước và chống chịu thời tiết",
+      "Chống thấm nước",
       "Khả năng thoát hơi ẩm tốt"
     ],
     "applications": [
-      "Mái",
-      "Phòng tắm",
-      "Tường ngoài",
-      "Sàn",
+      "Phòng tắm và khu ẩm ướt",
+      "Sàn dưới gạch",
       "Mạch ngừng sàn",
-      "Ban công",
-      "Khung cửa sổ",
-      "Khu vườn trong nhà",
-      "Bồn hoa"
+      "Khu vườn và bồn hoa trong nhà"
     ],
     "specs": [
       {
@@ -1107,7 +1102,8 @@ window.TS_PRODUCTS_I18N.vi = {
     "volume": "18 KG/THÙNG",
     "notes": [
       "Không độc hại — sử dụng phương tiện bảo vệ cá nhân (PPE) khi thi công.",
-      "Hạn sử dụng 12 tháng trong bao bì kín."
+      "Hạn sử dụng 12 tháng trong bao bì kín.",
+      "Chỉ dùng trong nhà hoặc khu vực có mái che — phủ bảo vệ bằng gạch, lớp vữa hoặc lớp hoàn thiện; không dùng cho bề mặt phơi dưới nắng mưa."
     ]
   },
   "UT-202": {

@@ -268,7 +268,10 @@ def write_prompts_md(cfg=None, prov=None):
                        ("applicator_rule", "Applicator at work · 施工人員實際施作"),
                        ("scene_rule", "Three steps per set · 三張照片三個步驟"),
                        ("benchmark_rule", "Data sheet and benchmark first · 先讀技術資料表與標竿"),
-                       ("depiction_rule", "Correct application · 施工方式必須正確")]:
+                       ("depiction_rule", "Correct application · 施工方式必須正確"),
+                       ("single_component_rule", "Single-component products · 單液型產品"),
+                       ("area_rule", "Area of use · 適用範圍"),
+                       ("spray_equipment_rule", "Spray-applied polyurea · 噴塗型聚脲設備")]:
         if cfg.get(key): L += ["**%s:** %s" % (title, cfg[key]), ""]
     L += ["## Status · 進度", "", "| Product | Photos in the brochure | Prompts written |", "| --- | --- | --- |"]
     for c in codes:

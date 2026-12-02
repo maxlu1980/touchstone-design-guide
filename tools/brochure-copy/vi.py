@@ -75,15 +75,15 @@ COPY = {
            ("Định mức thấp", "Pha với nước; một thùng 18 kg xử lý 22–120 m² tùy độ hút, hoặc 0,1–0,2 % khi làm phụ gia sơn.")],
   value="SP-168 là giải pháp chi phí thấp cho ngói, bê tông, thạch cao và bề mặt gốc xi măng, giảm hút nước, bám bụi và tần suất vệ sinh. Khi làm phụ gia, sản phẩm còn tăng khả năng chịu nước của sơn nội thất ít VOC."),
 "UT-100": dict(
-  pillars=[("Che vết nứt chân chim", "Độ giãn dài ≥ 250 % giúp màng co giãn theo nền trên mái và sàn lộ thiên."),
-           ("Thoáng khí, chịu thời tiết", "Acrylic gốc nước cho hơi ẩm thoát ra, chịu nắng mưa."),
+  pillars=[("Che vết nứt chân chim", "Độ giãn dài ≥ 250 % giúp màng co giãn theo nền bên dưới gạch, lớp vữa và lớp hoàn thiện."),
+           ("Thoáng khí, gốc nước", "Màng acrylic cho hơi ẩm trong bê tông thoát ra; không mùi khi thi công."),
            ("Hệ hai lớp đơn giản", "Một thành phần trên lớp lót UT-202; hai lớp khoảng 0,8 kg/m² mỗi lớp bằng rulo hoặc chổi.")],
-  value="UT-100 là lựa chọn thực tế để bảo trì mái bê tông lộ thiên, tường chắn mái và máng nước. Gốc nước, không mùi khi thi công và dễ sơn lại, nên có thể xử lý công trình đang sử dụng với ít xáo trộn."),
+  value="UT-100 là lựa chọn thực tế để chống thấm phòng tắm, nhà bếp, phòng giặt và các khu vực bê tông trong nhà hoặc có mái che trước khi lát gạch hay hoàn thiện. Gốc nước và không mùi khi thi công, nên có thể xử lý công trình đang sử dụng với ít xáo trộn. Sản phẩm không dùng cho bề mặt phơi trực tiếp dưới nắng mưa."),
 "UT-100F": dict(
-  pillars=[("Dưới gạch và lớp hoàn thiện", "Lớp giữa đàn hồi màu xám bạc cho phòng tắm, ban công, bồn cây và mạch ngừng sàn."),
+  pillars=[("Dưới gạch và lớp hoàn thiện", "Lớp giữa đàn hồi màu xám bạc cho phòng tắm, khu ẩm ướt, bồn cây trong nhà và mạch ngừng sàn."),
            ("Thi công dày", "Dạng sệt cho phép tạo lớp dày chỉ với một lượt quét hoặc lăn."),
            ("Gốc nước", "Một thành phần, không độc, không mùi; thi công trên một đến hai lớp lót gốc nước.")],
-  value="Rò rỉ khu ẩm ướt rất tốn kém để sửa khi đã lát gạch. UT-100F tạo lớp đàn hồi liên tục dưới lớp hoàn thiện, kể cả tại mối nối và phễu thu, và công thức gốc nước phù hợp thi công trong căn hộ đang có người ở."),
+  value="Rò rỉ khu ẩm ướt rất tốn kém để sửa khi đã lát gạch. UT-100F tạo lớp đàn hồi liên tục dưới lớp hoàn thiện, kể cả tại mối nối và phễu thu, và công thức gốc nước phù hợp thi công trong căn hộ đang có người ở. Sản phẩm dùng trong nhà hoặc dưới lớp hoàn thiện bảo vệ, không dùng cho bề mặt phơi dưới thời tiết."),
 "UT-202": dict(
   pillars=[("Bám dính tốt hơn", "Nhũ tương biến tính tăng độ bám của vữa xi măng, lớp trát và lớp láng."),
            ("Giảm nứt co ngót", "Thêm vào hỗn hợp giúp giảm co ngót, tăng cường độ kéo và khả năng chịu nước."),
@@ -203,4 +203,11 @@ LEDE = {
 "UT-204": "UT-204 là chất xử lý chống nước và chống dầu cho nền khoáng xốp. Sản phẩm thấm vào mao mạch bề mặt tạo mạng lưới thoáng hơi, giảm hút nước, bám bẩn và sinh vật bám mà không làm thay đổi vẻ ngoài của nền.",
 "UT-511": "Touchstone UT-511 là chất đàn hồi polyurea thơm hai thành phần, 100 % rắn, không VOC. Sản phẩm đóng rắn nhanh, ít bị ảnh hưởng bởi độ ẩm khi đóng rắn, có cường độ cơ học cao, kháng hóa chất, kín nước và ổn định nhiệt.",
 "UT-3051": "Touchstone UT-3051 là lớp phủ chống thấm polyurea trong suốt cho gạch và đá trong bếp và phòng tắm. Sản phẩm chịu thời tiết, chịu mài mòn và bám tốt trên gạch.",
+}
+
+# Brochure spine and cover subtitle where the family line ("Roofs, wet areas, ...")
+# would mislead: UT-100 and UT-100F are for interior or covered areas only (owner, 2026-12-02).
+SPINE = {
+ "UT-100": "Khu ẩm ướt trong nhà, khu có mái che, dưới gạch",
+ "UT-100F": "Phòng tắm và khu ẩm ướt, dưới gạch và lớp hoàn thiện",
 }
