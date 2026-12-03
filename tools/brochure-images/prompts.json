@@ -1002,6 +1002,798 @@
     "steps_prep: surface clean, dry, free of contaminants"
    ],
    "prompt": "Landscape 3:2 (1536x1024); the page uses a 3:1 strip through the middle, so keep everything important in the middle half of the height. Brochure page 3 of UT-3051, a two-component transparent polyurea waterproof topcoat for existing tiles and stone in kitchens and bathrooms; the two parts are mixed and the clear coat is brushed, rolled or sprayed over the clean, dry tiles, drying touch-dry within minutes, low in odour, to a clear protective film that keeps the tiles' own look. SUBJECT: close view of a gloved hand brushing the clear coat into the grout joints of the tiled floor along the taped plinth of the kitchen cabinets, the clear film levelling over tile and grout alike."
+  },
+  {
+   "id": "dt003a-cover",
+   "product": "DT-003A",
+   "family": "WATERPROOF",
+   "slot": "cover",
+   "style": "applicator",
+   "prompt": "Portrait 2:3 (1024x1536). Cover of the brochure of DT-003A, a two-component, isocyanate-cured, non-yellowing polyurethane protective topcoat with gloss and colour retention, used over primed concrete and metal and as the UV-stable top layer of polyurethane and polyurea waterproofing and sport-court systems; Part A and Part B are mixed 1:1 by weight with a mechanical mixer and applied in two thin coats by roller, brush or spray. The data sheet names isocyanates, so the applicator wears a respirator. LAYOUT RULE: the brochure title is overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: on the exposed rooftop plant deck of a commercial building, an applicator in long-sleeved dark work clothing, chemical-resistant gloves, safety glasses and a half-face respirator, seen from behind so the face is not visible, rolls the light-grey non-yellowing polyurethane topcoat with an extension-pole roller over a cured grey polyurethane waterproofing membrane between the steel supports of air-handling units; the freshly coated band shows a satin, even sheen against the duller membrane ahead. No landmark, no city skyline and no recognisable building in the background.",
+   "references": [
+    "Sika: Sikalastic / Sikafloor polyurethane topcoat method statements (mix A+B with slow-speed mixer; roller, brush or spray in two coats)",
+    "Owner: DT-003A data sheet (A:B 1:1 by weight; 0.15-0.25 kg/m2 per coat; respirator)"
+   ],
+   "tds": [
+    "steps_apply: mix A and B 1:1 by weight with mechanical mixer; spray, brush or roller; usually 2 coats",
+    "notes: moisture-sensitive; full PPE incl. respirator"
+   ]
+  },
+  {
+   "id": "dt003a-p2",
+   "product": "DT-003A",
+   "family": "WATERPROOF",
+   "slot": "p2",
+   "style": "applicator",
+   "prompt": "Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of DT-003A, a two-component, isocyanate-cured, non-yellowing polyurethane protective topcoat with gloss and colour retention, used over primed concrete and metal and as the UV-stable top layer of polyurethane and polyurea waterproofing and sport-court systems; Part A and Part B are mixed 1:1 by weight with a mechanical mixer and applied in two thin coats by roller, brush or spray. The data sheet names isocyanates, so the applicator wears a respirator. SUBJECT: mixing the two parts, as the data sheet asks: on a protected rooftop work area, an applicator's gloved hands (face out of frame) hold a slow-speed drill with a helical paddle in an open plain pail where Part B has just been added to Part A; a plain platform scale stands beside, its display turned away from the camera; a roller tray and extension pole wait nearby. Behind them only the rooftop parapet wall, air-handling units and plain sky - no city view, no skyline, no towers or buildings in the distance.",
+   "references": [
+    "Sika: Sikalastic / Sikafloor polyurethane topcoat method statements (mix A+B with slow-speed mixer; roller, brush or spray in two coats)",
+    "Owner: DT-003A data sheet (A:B 1:1 by weight; 0.15-0.25 kg/m2 per coat; respirator)"
+   ],
+   "tds": [
+    "steps_apply: mix A and B 1:1 by weight with mechanical mixer; spray, brush or roller; usually 2 coats",
+    "notes: moisture-sensitive; full PPE incl. respirator"
+   ]
+  },
+  {
+   "id": "dt003a-p3",
+   "product": "DT-003A",
+   "family": "WATERPROOF",
+   "slot": "p3",
+   "style": "applicator",
+   "prompt": "Landscape 3:2 (1536x1024); the page uses a 3:1 strip through the middle, so keep everything important in the middle half of the height. Brochure page 3 of DT-003A, a two-component, isocyanate-cured, non-yellowing polyurethane protective topcoat with gloss and colour retention, used over primed concrete and metal and as the UV-stable top layer of polyurethane and polyurea waterproofing and sport-court systems; Part A and Part B are mixed 1:1 by weight with a mechanical mixer and applied in two thin coats by roller, brush or spray. The data sheet names isocyanates, so the applicator wears a respirator. SUBJECT: detail of the second coat: close view in which only a gloved hand and the dark sleeve over its cuff are in frame, brushing the light-grey polyurethane topcoat neatly around the base of a galvanised steel equipment support and up its upstand, the first coat already dry around it.",
+   "references": [
+    "Sika: Sikalastic / Sikafloor polyurethane topcoat method statements (mix A+B with slow-speed mixer; roller, brush or spray in two coats)",
+    "Owner: DT-003A data sheet (A:B 1:1 by weight; 0.15-0.25 kg/m2 per coat; respirator)"
+   ],
+   "tds": [
+    "steps_apply: mix A and B 1:1 by weight with mechanical mixer; spray, brush or roller; usually 2 coats",
+    "notes: moisture-sensitive; full PPE incl. respirator"
+   ]
+  },
+  {
+   "id": "ep700-cover",
+   "product": "EP-700",
+   "family": "FLOORING",
+   "slot": "cover",
+   "style": "applicator",
+   "prompt": "Portrait 2:3 (1024x1536). Cover of the brochure of EP-700, a two-component, solvent-based, transparent low-viscosity epoxy primer that penetrates and seals concrete and gives a sound base for epoxy and PU floor systems; the substrate moisture is checked first, Parts A and B are mixed 1:1 and the clear primer is applied by roller, brush or air spray in two coats. The data sheet names solvents, so the applicator wears a respirator. LAYOUT RULE: the brochure title is overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: inside a large distribution warehouse with empty steel pallet racking, an applicator in long-sleeved dark work clothing, chemical-resistant gloves, goggles and a half-face organic-vapour respirator, seen from behind so the face is not visible, rolls the clear epoxy primer onto the ground grey concrete floor with a short-nap roller on an extension pole; the primed area is darker and slightly glossy where it soaks in, the bare concrete ahead light grey. No landmark, no city skyline and no recognisable building in the background.",
+   "references": [
+    "Sika: Method Statement - Evaluation and Preparation of Surfaces for Flooring Systems (moisture and surface checks before priming)",
+    "Sika HK: Sikafloor-156 (epoxy primer / bonding bridge applied by brush, roller or squeegee)"
+   ],
+   "tds": [
+    "steps_apply: verify substrate moisture (> 5% use EP-703 moisture barrier); mix A+B; roller, brush or air spray",
+    "notes: flammable solvent; ventilate; full PPE"
+   ]
+  },
+  {
+   "id": "ep700-p2",
+   "product": "EP-700",
+   "family": "FLOORING",
+   "slot": "p2",
+   "style": "applicator",
+   "prompt": "Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of EP-700, a two-component, solvent-based, transparent low-viscosity epoxy primer that penetrates and seals concrete and gives a sound base for epoxy and PU floor systems; the substrate moisture is checked first, Parts A and B are mixed 1:1 and the clear primer is applied by roller, brush or air spray in two coats. The data sheet names solvents, so the applicator wears a respirator. SUBJECT: before mixing, the substrate check the data sheet asks for: in the foreground a plain handheld concrete moisture meter rests on the prepared floor, its display turned away; behind it an applicator's gloved hands (face out of frame) mix the two clear parts of the primer in a plain pail with a slow-speed drill and paddle on a protective sheet.",
+   "references": [
+    "Sika: Method Statement - Evaluation and Preparation of Surfaces for Flooring Systems (moisture and surface checks before priming)",
+    "Sika HK: Sikafloor-156 (epoxy primer / bonding bridge applied by brush, roller or squeegee)"
+   ],
+   "tds": [
+    "steps_apply: verify substrate moisture (> 5% use EP-703 moisture barrier); mix A+B; roller, brush or air spray",
+    "notes: flammable solvent; ventilate; full PPE"
+   ]
+  },
+  {
+   "id": "ep700-p3",
+   "product": "EP-700",
+   "family": "FLOORING",
+   "slot": "p3",
+   "style": "applicator",
+   "prompt": "Landscape 3:2 (1536x1024); the page uses a 3:1 strip through the middle, so keep everything important in the middle half of the height. Brochure page 3 of EP-700, a two-component, solvent-based, transparent low-viscosity epoxy primer that penetrates and seals concrete and gives a sound base for epoxy and PU floor systems; the substrate moisture is checked first, Parts A and B are mixed 1:1 and the clear primer is applied by roller, brush or air spray in two coats. The data sheet names solvents, so the applicator wears a respirator. SUBJECT: detail: close view in which only a gloved hand and the dark sleeve over its cuff are in frame, brushing the clear primer into the floor along the base of a steel rack upright and into the wall-floor corner where the roller cannot reach, the concrete darkening as the primer penetrates.",
+   "references": [
+    "Sika: Method Statement - Evaluation and Preparation of Surfaces for Flooring Systems (moisture and surface checks before priming)",
+    "Sika HK: Sikafloor-156 (epoxy primer / bonding bridge applied by brush, roller or squeegee)"
+   ],
+   "tds": [
+    "steps_apply: verify substrate moisture (> 5% use EP-703 moisture barrier); mix A+B; roller, brush or air spray",
+    "notes: flammable solvent; ventilate; full PPE"
+   ]
+  },
+  {
+   "id": "ep700ns-cover",
+   "product": "EP-700NS",
+   "family": "FLOORING",
+   "slot": "cover",
+   "style": "applicator",
+   "prompt": "Portrait 2:3 (1024x1536). Cover of the brochure of EP-700NS, a two-component, solvent-free, 100% solids, Green Label low-viscosity epoxy primer for concrete that has been shot-blasted or diamond-ground; Part A and Part B are mixed 3:1 with a mechanical mixer and the clear primer is applied by roller, brush or spray as a bonding primer. LAYOUT RULE: the brochure title is overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: in the ground-floor corridor of a new hospital building under fit-out, with protected door frames and service ducts overhead, an applicator in long-sleeved dark work clothing, chemical-resistant gloves and safety glasses, seen from behind so the face is not visible, rolls the clear solvent-free epoxy primer over the freshly diamond-ground concrete floor with a short-nap roller; the primed floor has a faint wet gloss, the ground concrete ahead is pale and even. No landmark, no city skyline and no recognisable building in the background.",
+   "references": [
+    "Sika: Method Statement - Evaluation and Preparation of Surfaces for Flooring Systems (moisture and surface checks before priming)",
+    "Sika HK: Sikafloor-156 (epoxy primer / bonding bridge applied by brush, roller or squeegee)",
+    "Owner: EP-700NS data sheet (surface shot-blasted or ground; A:B 3:1; roller, brush or spray)"
+   ],
+   "tds": [
+    "steps_prep: shot-blasted or ground and cleaned",
+    "steps_apply: mix mechanically; roller, brush or spray as bonding primer"
+   ]
+  },
+  {
+   "id": "ep700ns-p2",
+   "product": "EP-700NS",
+   "family": "FLOORING",
+   "slot": "p2",
+   "style": "applicator",
+   "prompt": "Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of EP-700NS, a two-component, solvent-free, 100% solids, Green Label low-viscosity epoxy primer for concrete that has been shot-blasted or diamond-ground; Part A and Part B are mixed 3:1 with a mechanical mixer and the clear primer is applied by roller, brush or spray as a bonding primer. SUBJECT: mixing the two parts at 3:1: an applicator's gloved hands (face out of frame) pour the smaller plain container of hardener completely into the larger plain pail of resin, a slow-speed drill with a mixing paddle resting ready on the protective sheet beside it.",
+   "references": [
+    "Sika: Method Statement - Evaluation and Preparation of Surfaces for Flooring Systems (moisture and surface checks before priming)",
+    "Sika HK: Sikafloor-156 (epoxy primer / bonding bridge applied by brush, roller or squeegee)",
+    "Owner: EP-700NS data sheet (surface shot-blasted or ground; A:B 3:1; roller, brush or spray)"
+   ],
+   "tds": [
+    "steps_prep: shot-blasted or ground and cleaned",
+    "steps_apply: mix mechanically; roller, brush or spray as bonding primer"
+   ]
+  },
+  {
+   "id": "ep700ns-p3",
+   "product": "EP-700NS",
+   "family": "FLOORING",
+   "slot": "p3",
+   "style": "applicator",
+   "prompt": "Landscape 3:2 (1536x1024); the page uses a 3:1 strip through the middle, so keep everything important in the middle half of the height. Brochure page 3 of EP-700NS, a two-component, solvent-free, 100% solids, Green Label low-viscosity epoxy primer for concrete that has been shot-blasted or diamond-ground; Part A and Part B are mixed 3:1 with a mechanical mixer and the clear primer is applied by roller, brush or spray as a bonding primer. SUBJECT: the surface preparation the data sheet requires: a walk-behind diamond floor grinder connected by a hose to an industrial dust extractor grinds the concrete in the same corridor, leaving an even, open, pale surface; the operator is seen from behind at the handle, face out of frame.",
+   "references": [
+    "Sika: Method Statement - Evaluation and Preparation of Surfaces for Flooring Systems (moisture and surface checks before priming)",
+    "Sika HK: Sikafloor-156 (epoxy primer / bonding bridge applied by brush, roller or squeegee)",
+    "Owner: EP-700NS data sheet (surface shot-blasted or ground; A:B 3:1; roller, brush or spray)"
+   ],
+   "tds": [
+    "steps_prep: shot-blasted or ground and cleaned",
+    "steps_apply: mix mechanically; roller, brush or spray as bonding primer"
+   ]
+  },
+  {
+   "id": "ep703-cover",
+   "product": "EP-703",
+   "family": "FLOORING",
+   "slot": "cover",
+   "style": "applicator",
+   "prompt": "Portrait 2:3 (1024x1536). Cover of the brochure of EP-703, a two-component Green Label epoxy binder mixed with dry silica sand at 1:4 to 1:10 into a quartz-reinforced epoxy mortar for levelling, repairing and anchoring industrial floors and machine or column bases; after an EP-700 primer coat, Parts A and B are mixed 3:1, the sand is added gradually and the stiff mortar is laid with a steel trowel and finished with a power float. LAYOUT RULE: the brochure title is overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: in a factory hall, an applicator in long-sleeved dark work clothing, chemical-resistant gloves and safety glasses, kneeling on knee boards and seen from behind so the face is not visible, lays the stiff grey quartz-filled epoxy mortar over a primed concrete floor with a steel trowel between two straight screed rails, compacting and closing the surface; the finished strip behind him is level and matte with a fine sandy texture. No landmark, no city skyline and no recognisable building in the background.",
+   "references": [
+    "Sika: Sikafloor epoxy mortar screed method statements (resin-bound quartz mortar laid between screed rails, compacted with steel trowel / power trowel)",
+    "Fosroc: Conbextra epoxy grouts application guide (resin plus graded aggregate for anchoring and bases)"
+   ],
+   "tds": [
+    "steps_apply: EP-700 primer; mix A+B 3:1; add silica sand 1:4-1:10; apply with trowel and power float"
+   ]
+  },
+  {
+   "id": "ep703-p2",
+   "product": "EP-703",
+   "family": "FLOORING",
+   "slot": "p2",
+   "style": "applicator",
+   "prompt": "Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of EP-703, a two-component Green Label epoxy binder mixed with dry silica sand at 1:4 to 1:10 into a quartz-reinforced epoxy mortar for levelling, repairing and anchoring industrial floors and machine or column bases; after an EP-700 primer coat, Parts A and B are mixed 3:1, the sand is added gradually and the stiff mortar is laid with a steel trowel and finished with a power float. SUBJECT: mixing: in a forced-action pan mixer standing on a protective sheet, the resin and hardener are already blended and an applicator's gloved hands (face out of frame) pour dry silica sand from a plain unmarked bag gradually into the turning mix, which is becoming a stiff, moist grey mortar.",
+   "references": [
+    "Sika: Sikafloor epoxy mortar screed method statements (resin-bound quartz mortar laid between screed rails, compacted with steel trowel / power trowel)",
+    "Fosroc: Conbextra epoxy grouts application guide (resin plus graded aggregate for anchoring and bases)"
+   ],
+   "tds": [
+    "steps_apply: EP-700 primer; mix A+B 3:1; add silica sand 1:4-1:10; apply with trowel and power float"
+   ]
+  },
+  {
+   "id": "ep703-p3",
+   "product": "EP-703",
+   "family": "FLOORING",
+   "slot": "p3",
+   "style": "applicator",
+   "prompt": "Landscape 3:2 (1536x1024); the page uses a 3:1 strip through the middle, so keep everything important in the middle half of the height. Brochure page 3 of EP-703, a two-component Green Label epoxy binder mixed with dry silica sand at 1:4 to 1:10 into a quartz-reinforced epoxy mortar for levelling, repairing and anchoring industrial floors and machine or column bases; after an EP-700 primer coat, Parts A and B are mixed 3:1, the sand is added gradually and the stiff mortar is laid with a steel trowel and finished with a power float. SUBJECT: the finishing step the data sheet names: a walk-behind power float with flat blades passes over the fresh epoxy mortar screed, closing the surface to a dense, even, matte finish; the operator is seen from behind at the handle, face out of frame, in long-sleeved dark clothing and gloves.",
+   "references": [
+    "Sika: Sikafloor epoxy mortar screed method statements (resin-bound quartz mortar laid between screed rails, compacted with steel trowel / power trowel)",
+    "Fosroc: Conbextra epoxy grouts application guide (resin plus graded aggregate for anchoring and bases)"
+   ],
+   "tds": [
+    "steps_apply: EP-700 primer; mix A+B 3:1; add silica sand 1:4-1:10; apply with trowel and power float"
+   ]
+  },
+  {
+   "id": "ep7038-cover",
+   "product": "EP-703-8",
+   "family": "FLOORING",
+   "slot": "cover",
+   "style": "applicator",
+   "prompt": "Portrait 2:3 (1024x1536). Cover of the brochure of EP-703-8, a two-component quartz-filled self-levelling epoxy mortar for damp-proofing and levelling industrial floors at about 2 mm; after an EP-700 primer coat, Parts A and B are mixed 2:1, silica sand is added at about 1:1.5, and the flowing mortar is spread with a notched trowel and de-aerated with a spike roller by an applicator wearing spiked shoes. LAYOUT RULE: the brochure title is overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: in an empty production hall, an applicator in long-sleeved dark work clothing, chemical-resistant gloves, safety glasses and spiked shoes, seen from behind so the face is not visible, spreads the freshly poured grey self-levelling epoxy mortar across the primed floor with a long-handled notched trowel; the material flows out into a smooth, glossy, level surface behind the trowel teeth. No landmark, no city skyline and no recognisable building in the background.",
+   "references": [
+    "Sika: Method Statement Sikafloor-264 / 263 SL (spread with notched trowel, remove entrapped air by spike rolling immediately; spiked shoes)",
+    "Sika GB: self-levelling guide (pour onto primed surface, spread with notched trowel or pin leveller, spike roller)"
+   ],
+   "tds": [
+    "steps_apply: EP-700 primer; mix A+B 2:1; add silica sand 1:1.5; notched trowel and spike roller"
+   ]
+  },
+  {
+   "id": "ep7038-p2",
+   "product": "EP-703-8",
+   "family": "FLOORING",
+   "slot": "p2",
+   "style": "applicator",
+   "prompt": "Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of EP-703-8, a two-component quartz-filled self-levelling epoxy mortar for damp-proofing and levelling industrial floors at about 2 mm; after an EP-700 primer coat, Parts A and B are mixed 2:1, silica sand is added at about 1:1.5, and the flowing mortar is spread with a notched trowel and de-aerated with a spike roller by an applicator wearing spiked shoes. SUBJECT: mixing: an applicator's gloved hands (face out of frame) hold a spiral-paddle drill in a tall plain mixing bucket of blended grey epoxy while dry silica sand is added gradually from a plain scoop, the mix becoming a smooth flowable mortar; a notched trowel and a spike roller lie ready on the protective sheet.",
+   "references": [
+    "Sika: Method Statement Sikafloor-264 / 263 SL (spread with notched trowel, remove entrapped air by spike rolling immediately; spiked shoes)",
+    "Sika GB: self-levelling guide (pour onto primed surface, spread with notched trowel or pin leveller, spike roller)"
+   ],
+   "tds": [
+    "steps_apply: EP-700 primer; mix A+B 2:1; add silica sand 1:1.5; notched trowel and spike roller"
+   ]
+  },
+  {
+   "id": "ep7038-p3",
+   "product": "EP-703-8",
+   "family": "FLOORING",
+   "slot": "p3",
+   "style": "applicator",
+   "prompt": "Landscape 3:2 (1536x1024); the page uses a 3:1 strip through the middle, so keep everything important in the middle half of the height. Brochure page 3 of EP-703-8, a two-component quartz-filled self-levelling epoxy mortar for damp-proofing and levelling industrial floors at about 2 mm; after an EP-700 primer coat, Parts A and B are mixed 2:1, silica sand is added at about 1:1.5, and the flowing mortar is spread with a notched trowel and de-aerated with a spike roller by an applicator wearing spiked shoes. SUBJECT: removing entrapped air: an applicator in spiked shoes, seen from behind with face out of frame, rolls a spike roller on a long handle across the freshly spread glossy grey self-levelling epoxy; the spiked shoe soles and roller spikes leave faint marks that are already flowing closed.",
+   "references": [
+    "Sika: Method Statement Sikafloor-264 / 263 SL (spread with notched trowel, remove entrapped air by spike rolling immediately; spiked shoes)",
+    "Sika GB: self-levelling guide (pour onto primed surface, spread with notched trowel or pin leveller, spike roller)"
+   ],
+   "tds": [
+    "steps_apply: EP-700 primer; mix A+B 2:1; add silica sand 1:1.5; notched trowel and spike roller"
+   ]
+  },
+  {
+   "id": "ep706h-cover",
+   "product": "EP-706H",
+   "family": "FLOORING",
+   "slot": "cover",
+   "style": "applicator",
+   "prompt": "Portrait 2:3 (1024x1536). Cover of the brochure of EP-706H, a transparent, solvent-free, heavy-metal-free two-component epoxy for lining the inside of concrete drinking-water tanks; mixed 2:1 by weight with no thinner, it is rolled onto the tank walls and floor and reinforced with a fiberglass mat laid into the wet resin to form a seamless clear laminate that cures fully before the tank is refilled. LAYOUT RULE: the brochure title is overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: inside an empty, clean concrete drinking-water tank lit by temporary work lights, with a fresh-air ventilation duct entering through the access hatch, an applicator in a disposable hooded coverall, chemical-resistant gloves and a full-face respirator, seen from behind so the face is not visible, presses a sheet of fiberglass mat into the wet clear epoxy on the tank wall with a resin roller; the saturated mat turns transparent where it is wetted out, the bare concrete beside it still dry. No landmark, no city skyline and no recognisable building in the background.",
+   "references": [
+    "Tnemec: Series 215ML mat-reinforced epoxy lining (fiberglass mat reinforced, 100% solids epoxy for potable water basins)",
+    "Sherwin-Williams: water tank and reservoir liners guide (NSF/ANSI 61 epoxy linings for concrete potable-water tanks)"
+   ],
+   "tds": [
+    "steps_apply: mix at ratio (A2:B1 by weight), stir thoroughly; apply with fiberglass mat; full cure before filling",
+    "notes: no thinner for potable-water tanks"
+   ]
+  },
+  {
+   "id": "ep706h-p2",
+   "product": "EP-706H",
+   "family": "FLOORING",
+   "slot": "p2",
+   "style": "applicator",
+   "prompt": "Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of EP-706H, a transparent, solvent-free, heavy-metal-free two-component epoxy for lining the inside of concrete drinking-water tanks; mixed 2:1 by weight with no thinner, it is rolled onto the tank walls and floor and reinforced with a fiberglass mat laid into the wet resin to form a seamless clear laminate that cures fully before the tank is refilled. SUBJECT: mixing exactly 2:1 by weight with no thinner: at the tank access hatch on a clean plastic sheet, an applicator's gloved hands (face out of frame) stir the clear resin and hardener together with a slow-speed drill paddle in a plain pail; a plain scale with its display turned away and a roll of white fiberglass mat lie beside it; no thinner can anywhere.",
+   "references": [
+    "Tnemec: Series 215ML mat-reinforced epoxy lining (fiberglass mat reinforced, 100% solids epoxy for potable water basins)",
+    "Sherwin-Williams: water tank and reservoir liners guide (NSF/ANSI 61 epoxy linings for concrete potable-water tanks)"
+   ],
+   "tds": [
+    "steps_apply: mix at ratio (A2:B1 by weight), stir thoroughly; apply with fiberglass mat; full cure before filling",
+    "notes: no thinner for potable-water tanks"
+   ]
+  },
+  {
+   "id": "ep706h-p3",
+   "product": "EP-706H",
+   "family": "FLOORING",
+   "slot": "p3",
+   "style": "applicator",
+   "prompt": "Landscape 3:2 (1536x1024); the page uses a 3:1 strip through the middle, so keep everything important in the middle half of the height. Brochure page 3 of EP-706H, a transparent, solvent-free, heavy-metal-free two-component epoxy for lining the inside of concrete drinking-water tanks; mixed 2:1 by weight with no thinner, it is rolled onto the tank walls and floor and reinforced with a fiberglass mat laid into the wet resin to form a seamless clear laminate that cures fully before the tank is refilled. SUBJECT: detail of the laminate at the wall-floor corner of the tank: close view in which only a gloved hand and the dark sleeve over its cuff are in frame, working a ribbed metal consolidation roller over the wetted fiberglass mat to press out air bubbles, the clear resin glistening over the woven glass.",
+   "references": [
+    "Tnemec: Series 215ML mat-reinforced epoxy lining (fiberglass mat reinforced, 100% solids epoxy for potable water basins)",
+    "Sherwin-Williams: water tank and reservoir liners guide (NSF/ANSI 61 epoxy linings for concrete potable-water tanks)"
+   ],
+   "tds": [
+    "steps_apply: mix at ratio (A2:B1 by weight), stir thoroughly; apply with fiberglass mat; full cure before filling",
+    "notes: no thinner for potable-water tanks"
+   ]
+  },
+  {
+   "id": "ep708-cover",
+   "product": "EP-708",
+   "family": "FLOORING",
+   "slot": "cover",
+   "style": "applicator",
+   "prompt": "Portrait 2:3 (1024x1536). Cover of the brochure of EP-708, a two-component, high-strength epoxy repair paste mixed 1:1 and applied by trowel or putty knife to rebuild broken concrete edges and arrises, fill joints and cracks, and repair column bases on industrial floors and walls, over an EP-700 primer. LAYOUT RULE: the brochure title is overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: in a busy warehouse closed off for repair, an applicator in long-sleeved dark work clothing, chemical-resistant gloves and safety glasses, kneeling and seen from behind so the face is not visible, rebuilds the broken edges of a saw-cut floor joint with grey epoxy repair paste using a steel trowel against a straight timber edge guide; the repaired arris is crisp and square beside the chipped section still waiting. No landmark, no city skyline and no recognisable building in the background.",
+   "references": [
+    "Sika: Sikadur-31 / epoxy repair mortar method statements (1:1 paste mixed to uniform colour, applied by trowel or spatula to edges, arrises and cracks)"
+   ],
+   "tds": [
+    "steps_apply: EP-700 primer; mix A+B 1:1 thoroughly; apply by trowel or putty knife"
+   ]
+  },
+  {
+   "id": "ep708-p2",
+   "product": "EP-708",
+   "family": "FLOORING",
+   "slot": "p2",
+   "style": "applicator",
+   "prompt": "Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of EP-708, a two-component, high-strength epoxy repair paste mixed 1:1 and applied by trowel or putty knife to rebuild broken concrete edges and arrises, fill joints and cracks, and repair column bases on industrial floors and walls, over an EP-700 primer. SUBJECT: mixing the two parts 1:1: on a plain mixing board on the floor, an applicator's gloved hands (face out of frame) fold a white paste and a dark grey paste together with a broad putty knife until the streaks disappear into one even grey colour; two plain open tins beside it.",
+   "references": [
+    "Sika: Sikadur-31 / epoxy repair mortar method statements (1:1 paste mixed to uniform colour, applied by trowel or spatula to edges, arrises and cracks)"
+   ],
+   "tds": [
+    "steps_apply: EP-700 primer; mix A+B 1:1 thoroughly; apply by trowel or putty knife"
+   ]
+  },
+  {
+   "id": "ep708-p3",
+   "product": "EP-708",
+   "family": "FLOORING",
+   "slot": "p3",
+   "style": "applicator",
+   "prompt": "Landscape 3:2 (1536x1024); the page uses a 3:1 strip through the middle, so keep everything important in the middle half of the height. Brochure page 3 of EP-708, a two-component, high-strength epoxy repair paste mixed 1:1 and applied by trowel or putty knife to rebuild broken concrete edges and arrises, fill joints and cracks, and repair column bases on industrial floors and walls, over an EP-700 primer. SUBJECT: detail: close view in which only gloved hands and the dark sleeves over their cuffs are in frame, pressing grey epoxy paste with a putty knife into the spalled corner of a concrete column base, shaping it flush with the original faces.",
+   "references": [
+    "Sika: Sikadur-31 / epoxy repair mortar method statements (1:1 paste mixed to uniform colour, applied by trowel or spatula to edges, arrises and cracks)"
+   ],
+   "tds": [
+    "steps_apply: EP-700 primer; mix A+B 1:1 thoroughly; apply by trowel or putty knife"
+   ]
+  },
+  {
+   "id": "ep6100-cover",
+   "product": "EP-6100",
+   "family": "FLOORING",
+   "slot": "cover",
+   "style": "applicator",
+   "prompt": "Portrait 2:3 (1024x1536). Cover of the brochure of EP-6100, a two-component, high-solids, solvent-based glossy epoxy floor topcoat mixed 6:1 and applied in thin films by roller, brush or air spray over an EP-700 primer to give a seamless, chemical-resistant, easy-clean floor in light-industrial, food-processing, kitchen, school and hospital areas. The data sheet names solvents, so the applicator wears a respirator. LAYOUT RULE: the brochure title is overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: in an empty food-processing room with stainless steel work tables pushed to one side and covered, an applicator in long-sleeved dark work clothing, chemical-resistant gloves, goggles and a half-face respirator, seen from behind so the face is not visible, rolls the glossy mid-grey epoxy topcoat over the primed floor with a short-nap roller on an extension pole; the wet coat reflects the overhead lights like a mirror, the primed floor ahead is dull. No landmark, no city skyline and no recognisable building in the background.",
+   "references": [
+    "Sika HK: Sikafloor epoxy roller coatings (mix with slow-speed mixer; apply by short-nap roller)",
+    "Sika: Method Statement - Evaluation and Preparation of Surfaces for Flooring Systems"
+   ],
+   "tds": [
+    "steps_apply: EP-700 primer; mix A+B 6:1; roller, brush or air spray",
+    "notes: flammable solvent; ventilate; full PPE"
+   ]
+  },
+  {
+   "id": "ep6100-p2",
+   "product": "EP-6100",
+   "family": "FLOORING",
+   "slot": "p2",
+   "style": "applicator",
+   "prompt": "Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of EP-6100, a two-component, high-solids, solvent-based glossy epoxy floor topcoat mixed 6:1 and applied in thin films by roller, brush or air spray over an EP-700 primer to give a seamless, chemical-resistant, easy-clean floor in light-industrial, food-processing, kitchen, school and hospital areas. The data sheet names solvents, so the applicator wears a respirator. SUBJECT: mixing 6:1: an applicator's gloved hands (face out of frame) mix the grey epoxy coating with a slow-speed drill paddle in its plain pail after emptying the small plain can of hardener into it; a roller frame, extension pole and roller tray wait on the protective sheet.",
+   "references": [
+    "Sika HK: Sikafloor epoxy roller coatings (mix with slow-speed mixer; apply by short-nap roller)",
+    "Sika: Method Statement - Evaluation and Preparation of Surfaces for Flooring Systems"
+   ],
+   "tds": [
+    "steps_apply: EP-700 primer; mix A+B 6:1; roller, brush or air spray",
+    "notes: flammable solvent; ventilate; full PPE"
+   ]
+  },
+  {
+   "id": "ep6100-p3",
+   "product": "EP-6100",
+   "family": "FLOORING",
+   "slot": "p3",
+   "style": "applicator",
+   "prompt": "Landscape 3:2 (1536x1024); the page uses a 3:1 strip through the middle, so keep everything important in the middle half of the height. Brochure page 3 of EP-6100, a two-component, high-solids, solvent-based glossy epoxy floor topcoat mixed 6:1 and applied in thin films by roller, brush or air spray over an EP-700 primer to give a seamless, chemical-resistant, easy-clean floor in light-industrial, food-processing, kitchen, school and hospital areas. The data sheet names solvents, so the applicator wears a respirator. SUBJECT: cutting in: close view in which only a gloved hand and the dark sleeve over its cuff are in frame, brushing the glossy grey epoxy neatly along the base of a stainless steel equipment plinth and into the floor-wall corner of the food-processing room.",
+   "references": [
+    "Sika HK: Sikafloor epoxy roller coatings (mix with slow-speed mixer; apply by short-nap roller)",
+    "Sika: Method Statement - Evaluation and Preparation of Surfaces for Flooring Systems"
+   ],
+   "tds": [
+    "steps_apply: EP-700 primer; mix A+B 6:1; roller, brush or air spray",
+    "notes: flammable solvent; ventilate; full PPE"
+   ]
+  },
+  {
+   "id": "kd802-cover",
+   "product": "KD-802",
+   "family": "SPORT",
+   "slot": "cover",
+   "style": "applicator",
+   "prompt": "Portrait 2:3 (1024x1536). Cover of the brochure of KD-802, a single-component, water-based acrylic sport-court topcoat (colour coat) for outdoor and indoor courts, playgrounds and walkways; stirred for a minute, it is rolled on in two coats over the KD-803 middle coat and dries to an even, matte, fine-textured, UV-stable coloured playing surface. LAYOUT RULE: the brochure title is overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: on an outdoor multi-purpose court on a clear morning, an applicator in long-sleeved dark work clothing, gloves and safety glasses, seen from behind so the face is not visible, rolls the green acrylic colour topcoat over the cured middle coat with a wide roller on an extension pole, working in straight overlapping lanes; the fresh coat is a deeper, even green, the area ahead lighter and dry; no lines painted yet. No landmark, no city skyline and no recognisable building in the background.",
+   "references": [
+    "Laykold ColorCoat install guide (acrylic resurfacer by 24-36 in. flexible rubber squeegee; tape and game lines after the final topcoat)",
+    "SportMaster: resurfacing tennis courts best practices (sport squeegee, 50-60 durometer rubber blade)",
+    "California Sports Surfaces: DecoTurf installation guide (cushion layers, 50-70 durometer rubber squeegee)",
+    "Owner's single-component rule (2026-12-02): no mixing step; a realistic, customer-oriented concept photo of the product's value"
+   ],
+   "tds": [
+    "steps_apply: UT-202 primer; KD-805 levelling coat; KD-803 middle coat; stir KD-802 1 min, 2 topcoats by roller"
+   ]
+  },
+  {
+   "id": "kd802-p2",
+   "product": "KD-802",
+   "family": "SPORT",
+   "slot": "p2",
+   "style": "concept",
+   "prompt": "Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of KD-802, a single-component acrylic sport-court colour topcoat. CONCEPT (single-component product, so no mixing step is shown): the value for the customer in real life - a community outdoor basketball court in the early evening, its green and red acrylic surface even and fresh, a casual game seen from a distance and from behind so no face is identifiable, the floodlights just coming on, a water bottle and towel on a bench in the foreground; no text or logos on clothing, hoops or fences.",
+   "references": [
+    "Laykold ColorCoat install guide (acrylic resurfacer by 24-36 in. flexible rubber squeegee; tape and game lines after the final topcoat)",
+    "SportMaster: resurfacing tennis courts best practices (sport squeegee, 50-60 durometer rubber blade)",
+    "California Sports Surfaces: DecoTurf installation guide (cushion layers, 50-70 durometer rubber squeegee)",
+    "Owner's single-component rule (2026-12-02): no mixing step; a realistic, customer-oriented concept photo of the product's value"
+   ],
+   "tds": [
+    "steps_apply: UT-202 primer; KD-805 levelling coat; KD-803 middle coat; stir KD-802 1 min, 2 topcoats by roller"
+   ]
+  },
+  {
+   "id": "kd802-p3",
+   "product": "KD-802",
+   "family": "SPORT",
+   "slot": "p3",
+   "style": "applicator",
+   "prompt": "Landscape 3:2 (1536x1024); the page uses a 3:1 strip through the middle, so keep everything important in the middle half of the height. Brochure page 3 of KD-802, a single-component, water-based acrylic sport-court topcoat (colour coat) for outdoor and indoor courts, playgrounds and walkways; stirred for a minute, it is rolled on in two coats over the KD-803 middle coat and dries to an even, matte, fine-textured, UV-stable coloured playing surface. SUBJECT: detail of the finish: close low view in which only a gloved hand holding the roller handle and the dark sleeve over its cuff are in frame, the second coat being rolled up to a crisp masking-tape edge where the green court meets the red border, showing the fine, even, matte texture of the acrylic surface.",
+   "references": [
+    "Laykold ColorCoat install guide (acrylic resurfacer by 24-36 in. flexible rubber squeegee; tape and game lines after the final topcoat)",
+    "SportMaster: resurfacing tennis courts best practices (sport squeegee, 50-60 durometer rubber blade)",
+    "California Sports Surfaces: DecoTurf installation guide (cushion layers, 50-70 durometer rubber squeegee)",
+    "Owner's single-component rule (2026-12-02): no mixing step; a realistic, customer-oriented concept photo of the product's value"
+   ],
+   "tds": [
+    "steps_apply: UT-202 primer; KD-805 levelling coat; KD-803 middle coat; stir KD-802 1 min, 2 topcoats by roller"
+   ]
+  },
+  {
+   "id": "kd803-cover",
+   "product": "KD-803",
+   "family": "SPORT",
+   "slot": "cover",
+   "style": "applicator",
+   "prompt": "Portrait 2:3 (1024x1536). Cover of the brochure of KD-803, a single-component, water-based acrylic middle (cushion) coat for sport-court systems; stirred and spread by flexible rubber squeegee or trowel over the levelling coat, it builds the resilient layer under the KD-802 colour topcoat. LAYOUT RULE: the brochure title is overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: on a new outdoor tennis court, an applicator in long-sleeved dark work clothing, gloves and safety glasses, seen from behind so the face is not visible, pulls a wide flexible rubber court squeegee across the court, spreading a ribbon of the grey acrylic middle coat evenly over the levelling coat; the fresh band is smooth and slightly darker, the surface ahead dry. No landmark, no city skyline and no recognisable building in the background.",
+   "references": [
+    "Laykold ColorCoat install guide (acrylic resurfacer by 24-36 in. flexible rubber squeegee; tape and game lines after the final topcoat)",
+    "SportMaster: resurfacing tennis courts best practices (sport squeegee, 50-60 durometer rubber blade)",
+    "California Sports Surfaces: DecoTurf installation guide (cushion layers, 50-70 durometer rubber squeegee)",
+    "Owner's single-component rule (2026-12-02): no mixing step; a realistic, customer-oriented concept photo of the product's value"
+   ],
+   "tds": [
+    "steps_apply: UT-202 primer; KD-805 levelling coat; stir KD-803, apply by trowel or squeegee; KD-802 topcoat"
+   ]
+  },
+  {
+   "id": "kd803-p2",
+   "product": "KD-803",
+   "family": "SPORT",
+   "slot": "p2",
+   "style": "concept",
+   "prompt": "Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of KD-803, a single-component acrylic sport-court middle (cushion) coat. CONCEPT (single-component product, so no mixing step is shown): the value for the customer in real life - a rooftop multi-purpose court on a residential building at dawn: an adult jogging laps and another stretching on the resilient blue court surface, both seen from behind or at a distance so no face is identifiable, soft morning light, nearby rooftops without any recognisable building.",
+   "references": [
+    "Laykold ColorCoat install guide (acrylic resurfacer by 24-36 in. flexible rubber squeegee; tape and game lines after the final topcoat)",
+    "SportMaster: resurfacing tennis courts best practices (sport squeegee, 50-60 durometer rubber blade)",
+    "California Sports Surfaces: DecoTurf installation guide (cushion layers, 50-70 durometer rubber squeegee)",
+    "Owner's single-component rule (2026-12-02): no mixing step; a realistic, customer-oriented concept photo of the product's value"
+   ],
+   "tds": [
+    "steps_apply: UT-202 primer; KD-805 levelling coat; stir KD-803, apply by trowel or squeegee; KD-802 topcoat"
+   ]
+  },
+  {
+   "id": "kd803-p3",
+   "product": "KD-803",
+   "family": "SPORT",
+   "slot": "p3",
+   "style": "applicator",
+   "prompt": "Landscape 3:2 (1536x1024); the page uses a 3:1 strip through the middle, so keep everything important in the middle half of the height. Brochure page 3 of KD-803, a single-component, water-based acrylic middle (cushion) coat for sport-court systems; stirred and spread by flexible rubber squeegee or trowel over the levelling coat, it builds the resilient layer under the KD-802 colour topcoat. SUBJECT: detail at the court edge: close view in which only a gloved hand and the dark sleeve over its cuff are in frame, feathering the grey acrylic middle coat with a steel finishing trowel along the concrete kerb, the squeegeed surface beside it smooth and even.",
+   "references": [
+    "Laykold ColorCoat install guide (acrylic resurfacer by 24-36 in. flexible rubber squeegee; tape and game lines after the final topcoat)",
+    "SportMaster: resurfacing tennis courts best practices (sport squeegee, 50-60 durometer rubber blade)",
+    "California Sports Surfaces: DecoTurf installation guide (cushion layers, 50-70 durometer rubber squeegee)",
+    "Owner's single-component rule (2026-12-02): no mixing step; a realistic, customer-oriented concept photo of the product's value"
+   ],
+   "tds": [
+    "steps_apply: UT-202 primer; KD-805 levelling coat; stir KD-803, apply by trowel or squeegee; KD-802 topcoat"
+   ]
+  },
+  {
+   "id": "sp168-cover",
+   "product": "SP-168",
+   "family": "WATERPROOF",
+   "slot": "cover",
+   "style": "applicator",
+   "prompt": "Portrait 2:3 (1024x1536). Cover of the brochure of SP-168, a single-component, water-based potassium methyl silicate penetrating waterproofer for fired clay roof tiles, concrete, gypsum and other mineral surfaces; diluted with clean water per the label, it is sprayed or brushed on in at least two coats, soaks in invisibly and makes the surface water-repellent and resistant to mould while staying breathable. LAYOUT RULE: the brochure title is overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: on the pitched roof of a low traditional-style house with terracotta clay roof tiles, an applicator in long-sleeved dark work clothing, gloves, goggles and a safety harness clipped to a roof anchor line, seen from behind so the face is not visible, sprays the clear penetrating waterproofer from a plain low-pressure pump sprayer evenly over the clay tiles; the treated tiles look briefly darker and wet, the untreated tiles ahead dry and dusty. No landmark, no city skyline and no recognisable building in the background.",
+   "references": [
+    "Wacker: SILRES potassium methyl siliconate water repellents (diluted in water, sprayed or brushed on mineral building materials until saturated)",
+    "Owner's single-component rule (2026-12-02): no mixing step; a realistic, customer-oriented concept photo of the product's value"
+   ],
+   "tds": [
+    "steps_apply: dilute with clean water; spray or brush evenly; at least 2 coats"
+   ]
+  },
+  {
+   "id": "sp168-p2",
+   "product": "SP-168",
+   "family": "WATERPROOF",
+   "slot": "p2",
+   "style": "concept",
+   "prompt": "Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of SP-168, a single-component penetrating waterproofer for clay roof tiles and mineral surfaces. CONCEPT (single-component product, so no mixing step is shown): the value for the customer in real life - a family courtyard house with a terracotta tile roof during a heavy summer shower: rain beads and runs off the clean, moss-free tiles into the gutter; under the eaves, a dry, bright room with an open window and a person reading, seen from behind; no mould stains on the ceiling or walls.",
+   "references": [
+    "Wacker: SILRES potassium methyl siliconate water repellents (diluted in water, sprayed or brushed on mineral building materials until saturated)",
+    "Owner's single-component rule (2026-12-02): no mixing step; a realistic, customer-oriented concept photo of the product's value"
+   ],
+   "tds": [
+    "steps_apply: dilute with clean water; spray or brush evenly; at least 2 coats"
+   ]
+  },
+  {
+   "id": "sp168-p3",
+   "product": "SP-168",
+   "family": "WATERPROOF",
+   "slot": "p3",
+   "style": "applicator",
+   "prompt": "Landscape 3:2 (1536x1024); the page uses a 3:1 strip through the middle, so keep everything important in the middle half of the height. Brochure page 3 of SP-168, a single-component, water-based potassium methyl silicate penetrating waterproofer for fired clay roof tiles, concrete, gypsum and other mineral surfaces; diluted with clean water per the label, it is sprayed or brushed on in at least two coats, soaks in invisibly and makes the surface water-repellent and resistant to mould while staying breathable. SUBJECT: the second coat on a ridge detail: close view in which only a gloved hand and the dark sleeve over its cuff are in frame, brushing the clear solution into the mortar joints and edges of the clay ridge tiles, the first coat already dried invisibly on the tiles around it.",
+   "references": [
+    "Wacker: SILRES potassium methyl siliconate water repellents (diluted in water, sprayed or brushed on mineral building materials until saturated)",
+    "Owner's single-component rule (2026-12-02): no mixing step; a realistic, customer-oriented concept photo of the product's value"
+   ],
+   "tds": [
+    "steps_apply: dilute with clean water; spray or brush evenly; at least 2 coats"
+   ]
+  },
+  {
+   "id": "ut202-cover",
+   "product": "UT-202",
+   "family": "WATERPROOF",
+   "slot": "cover",
+   "style": "applicator",
+   "prompt": "Portrait 2:3 (1024x1536). Cover of the brochure of UT-202, a single-component modified latex emulsion added to cement mortars, plasters and screeds to improve adhesion, and used as a bonding slurry and as a primer on porous concrete before screeds, repair mortars and sport-court systems. LAYOUT RULE: the brochure title is overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: on an apartment floor slab under renovation, just before a new cement screed is laid, an applicator in long-sleeved dark work clothing, gloves and safety glasses, seen from behind so the face is not visible, scrubs a creamy grey latex-cement bonding slurry into the damp concrete with a stiff broom, a neat band of slurry ahead of the screed rails; a plain bucket of slurry beside him. No landmark, no city skyline and no recognisable building in the background.",
+   "references": [
+    "Sika: SikaLatex / bonding slurry method statements (latex-cement slurry scrubbed into damp substrate immediately before screed or repair mortar)",
+    "Owner's single-component rule (2026-12-02): no mixing step; a realistic, customer-oriented concept photo of the product's value"
+   ],
+   "tds": [
+    "steps_apply: mix UT-202 with water and cement per system ratio; apply as primer or bond coat under cement screed"
+   ]
+  },
+  {
+   "id": "ut202-p2",
+   "product": "UT-202",
+   "family": "WATERPROOF",
+   "slot": "p2",
+   "style": "concept",
+   "prompt": "Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of UT-202, a single-component latex adhesion promoter for cement mortars, screeds and plasters. CONCEPT (single-component product, so no mixing step is shown): the value for the customer in real life - the same apartment months later: a bright living room with a large-format tiled floor laid on the new screed, sunlight across the joints, a sofa and a low table; every tile sound and level - nothing hollow, cracked or lifting; nobody in frame.",
+   "references": [
+    "Sika: SikaLatex / bonding slurry method statements (latex-cement slurry scrubbed into damp substrate immediately before screed or repair mortar)",
+    "Owner's single-component rule (2026-12-02): no mixing step; a realistic, customer-oriented concept photo of the product's value"
+   ],
+   "tds": [
+    "steps_apply: mix UT-202 with water and cement per system ratio; apply as primer or bond coat under cement screed"
+   ]
+  },
+  {
+   "id": "ut202-p3",
+   "product": "UT-202",
+   "family": "WATERPROOF",
+   "slot": "p3",
+   "style": "applicator",
+   "prompt": "Landscape 3:2 (1536x1024); the page uses a 3:1 strip through the middle, so keep everything important in the middle half of the height. Brochure page 3 of UT-202, a single-component modified latex emulsion added to cement mortars, plasters and screeds to improve adhesion, and used as a bonding slurry and as a primer on porous concrete before screeds, repair mortars and sport-court systems. SUBJECT: repair mortar detail: close view in which only gloved hands and the dark sleeves over their cuffs are in frame, pressing a latex-modified cement repair mortar into a spalled patch on a concrete beam soffit edge with a margin trowel, the dampened, slurry-primed edges of the patch visible.",
+   "references": [
+    "Sika: SikaLatex / bonding slurry method statements (latex-cement slurry scrubbed into damp substrate immediately before screed or repair mortar)",
+    "Owner's single-component rule (2026-12-02): no mixing step; a realistic, customer-oriented concept photo of the product's value"
+   ],
+   "tds": [
+    "steps_apply: mix UT-202 with water and cement per system ratio; apply as primer or bond coat under cement screed"
+   ]
+  },
+  {
+   "id": "ut202m-cover",
+   "product": "UT-202M",
+   "family": "WATERPROOF",
+   "slot": "cover",
+   "style": "applicator",
+   "prompt": "Portrait 2:3 (1024x1536). Cover of the brochure of UT-202M, a single-component, water-based, low-VOC milky primer for porous mineral substrates - concrete, cement plaster and fibre-cement boards - that dries clear in one to two hours and improves the adhesion of the waterproofing or decorative coating that follows; stirred and applied by roller, brush or spray. LAYOUT RULE: the brochure title is overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: in a newly plastered apartment room before painting, an applicator in long-sleeved dark work clothing, gloves and safety glasses, seen from behind so the face is not visible, rolls the milky water-based primer onto the smooth cement-plaster wall with a medium-nap roller; the fresh primer is milky white and turning clear as it soaks in, the dry plaster beside it pale grey. No landmark, no city skyline and no recognisable building in the background.",
+   "references": [
+    "Sika / Mapei water-based primers for porous mineral substrates (roller, brush or spray; dries clear before the following coat)",
+    "Owner's single-component rule (2026-12-02): no mixing step; a realistic, customer-oriented concept photo of the product's value"
+   ],
+   "tds": [
+    "steps_apply: stir well; roller, brush or spray as bonding primer"
+   ]
+  },
+  {
+   "id": "ut202m-p2",
+   "product": "UT-202M",
+   "family": "WATERPROOF",
+   "slot": "p2",
+   "style": "concept",
+   "prompt": "Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of UT-202M, a single-component water-based primer for porous mineral substrates. CONCEPT (single-component product, so no mixing step is shown): the value for the customer in real life - the finished apartment bedroom a year later: a smooth, evenly painted warm-white wall with crisp corners and no peeling, bubbling or flaking even beside the window, morning light, a bed with neat linen and a plant; nobody in frame.",
+   "references": [
+    "Sika / Mapei water-based primers for porous mineral substrates (roller, brush or spray; dries clear before the following coat)",
+    "Owner's single-component rule (2026-12-02): no mixing step; a realistic, customer-oriented concept photo of the product's value"
+   ],
+   "tds": [
+    "steps_apply: stir well; roller, brush or spray as bonding primer"
+   ]
+  },
+  {
+   "id": "ut202m-p3",
+   "product": "UT-202M",
+   "family": "WATERPROOF",
+   "slot": "p3",
+   "style": "applicator",
+   "prompt": "Landscape 3:2 (1536x1024); the page uses a 3:1 strip through the middle, so keep everything important in the middle half of the height. Brochure page 3 of UT-202M, a single-component, water-based, low-VOC milky primer for porous mineral substrates - concrete, cement plaster and fibre-cement boards - that dries clear in one to two hours and improves the adhesion of the waterproofing or decorative coating that follows; stirred and applied by roller, brush or spray. SUBJECT: detail: close view in which only a gloved hand and the dark sleeve over its cuff are in frame, brushing the milky primer into the taped joint of a fibre-cement board partition and the inside corner, the primed board darker than the dry board beside it.",
+   "references": [
+    "Sika / Mapei water-based primers for porous mineral substrates (roller, brush or spray; dries clear before the following coat)",
+    "Owner's single-component rule (2026-12-02): no mixing step; a realistic, customer-oriented concept photo of the product's value"
+   ],
+   "tds": [
+    "steps_apply: stir well; roller, brush or spray as bonding primer"
+   ]
+  },
+  {
+   "id": "ut233-cover",
+   "product": "UT-233",
+   "family": "WATERPROOF",
+   "slot": "cover",
+   "style": "applicator",
+   "prompt": "Portrait 2:3 (1024x1536). Cover of the brochure of UT-233, a single-component, transparent, non-yellowing, water-based protective waterproof coating for ceramic tiles, mosaic, natural stone and decorative concrete on facades and floors; rolled or sprayed in thin coats, it dries clear and keeps the surface looking natural. LAYOUT RULE: the brochure title is overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: on the facade of a low-rise apartment building clad in small square ceramic mosaic tiles, an applicator on a mobile scaffold platform with guard rails, in long-sleeved dark work clothing, gloves and safety glasses, seen from behind so the face is not visible, rolls the clear water-based waterproof coating over the mosaic with a short-nap roller; the coated section has a faint, even wet sheen, the tile colours unchanged. No landmark, no city skyline and no recognisable building in the background.",
+   "references": [
+    "Sika / Mapei clear water-based tile and stone protection (roller or low-pressure spray; dries invisible)",
+    "Owner's single-component rule (2026-12-02): no mixing step; a realistic, customer-oriented concept photo of the product's value"
+   ],
+   "tds": [
+    "steps_apply: roller or spray; recoat per spec"
+   ]
+  },
+  {
+   "id": "ut233-p2",
+   "product": "UT-233",
+   "family": "WATERPROOF",
+   "slot": "p2",
+   "style": "concept",
+   "prompt": "Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of UT-233, a single-component clear non-yellowing waterproof coating for tiles, stone and decorative concrete. CONCEPT (single-component product, so no mixing step is shown): the value for the customer in real life - the stone-paved entrance courtyard of a residential complex after a rain shower: the natural granite and slate pavers look clean and true to colour with no dark stains, efflorescence or algae; a resident walking a dog, seen from behind; planters along the edge.",
+   "references": [
+    "Sika / Mapei clear water-based tile and stone protection (roller or low-pressure spray; dries invisible)",
+    "Owner's single-component rule (2026-12-02): no mixing step; a realistic, customer-oriented concept photo of the product's value"
+   ],
+   "tds": [
+    "steps_apply: roller or spray; recoat per spec"
+   ]
+  },
+  {
+   "id": "ut233-p3",
+   "product": "UT-233",
+   "family": "WATERPROOF",
+   "slot": "p3",
+   "style": "applicator",
+   "prompt": "Landscape 3:2 (1536x1024); the page uses a 3:1 strip through the middle, so keep everything important in the middle half of the height. Brochure page 3 of UT-233, a single-component, transparent, non-yellowing, water-based protective waterproof coating for ceramic tiles, mosaic, natural stone and decorative concrete on facades and floors; rolled or sprayed in thin coats, it dries clear and keeps the surface looking natural. SUBJECT: detail at a window sill: close view in which only a gloved hand and the dark sleeve over its cuff are in frame, brushing the clear coating into the grout lines of the mosaic tiles along the sill, leaving no film build-up or shine.",
+   "references": [
+    "Sika / Mapei clear water-based tile and stone protection (roller or low-pressure spray; dries invisible)",
+    "Owner's single-component rule (2026-12-02): no mixing step; a realistic, customer-oriented concept photo of the product's value"
+   ],
+   "tds": [
+    "steps_apply: roller or spray; recoat per spec"
+   ]
+  },
+  {
+   "id": "ut50115-cover",
+   "product": "UT-501-15",
+   "family": "SPORT",
+   "slot": "cover",
+   "style": "applicator",
+   "prompt": "Portrait 2:3 (1024x1536). Cover of the brochure of UT-501-15, a two-component, solvent-free, low-VOC polyurethane elastic intermediate (cushion) coat for running tracks and sport courts, in red or green; over a DT-004 primer, Parts A and B are mixed 2:1 with a hand-held mixer and the elastic layer is spread by trowel, then finished with the DT-003A topcoat. LAYOUT RULE: the brochure title is overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: on an outdoor running track under construction, an applicator in long-sleeved dark work clothing, chemical-resistant gloves and safety glasses, kneeling and seen from behind so the face is not visible, spreads the red elastic polyurethane intermediate coat with a steel trowel along one lane on the curve; the fresh red layer is smooth and even, the primed asphalt ahead dark; no lane lines painted yet. No landmark, no city skyline and no recognisable building in the background.",
+   "references": [
+    "Sika: SikaSportFloor / PU running track systems (two-component PU base layer mixed and applied by trowel or squeegee over primer, sealed with a coloured PU topcoat)"
+   ],
+   "tds": [
+    "steps_apply: DT-004 primer; mix A+B with hand mixer; apply by trowel; DT-003A topcoat"
+   ]
+  },
+  {
+   "id": "ut50115-p2",
+   "product": "UT-501-15",
+   "family": "SPORT",
+   "slot": "p2",
+   "style": "applicator",
+   "prompt": "Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of UT-501-15, a two-component, solvent-free, low-VOC polyurethane elastic intermediate (cushion) coat for running tracks and sport courts, in red or green; over a DT-004 primer, Parts A and B are mixed 2:1 with a hand-held mixer and the elastic layer is spread by trowel, then finished with the DT-003A topcoat. SUBJECT: mixing 2:1: at the trackside on a protective sheet, an applicator's gloved hands (face out of frame) mix the red resin and the hardener with a hand-held drill mixer in a plain pail until uniform; a steel trowel and a second plain container wait beside it.",
+   "references": [
+    "Sika: SikaSportFloor / PU running track systems (two-component PU base layer mixed and applied by trowel or squeegee over primer, sealed with a coloured PU topcoat)"
+   ],
+   "tds": [
+    "steps_apply: DT-004 primer; mix A+B with hand mixer; apply by trowel; DT-003A topcoat"
+   ]
+  },
+  {
+   "id": "ut50115-p3",
+   "product": "UT-501-15",
+   "family": "SPORT",
+   "slot": "p3",
+   "style": "applicator",
+   "prompt": "Landscape 3:2 (1536x1024); the page uses a 3:1 strip through the middle, so keep everything important in the middle half of the height. Brochure page 3 of UT-501-15, a two-component, solvent-free, low-VOC polyurethane elastic intermediate (cushion) coat for running tracks and sport courts, in red or green; over a DT-004 primer, Parts A and B are mixed 2:1 with a hand-held mixer and the elastic layer is spread by trowel, then finished with the DT-003A topcoat. SUBJECT: detail at the kerb: close view in which only a gloved hand and the dark sleeve over its cuff are in frame, trowelling the red polyurethane layer neatly up to the concrete kerb on the inside of the track, the surface level and seamless.",
+   "references": [
+    "Sika: SikaSportFloor / PU running track systems (two-component PU base layer mixed and applied by trowel or squeegee over primer, sealed with a coloured PU topcoat)"
+   ],
+   "tds": [
+    "steps_apply: DT-004 primer; mix A+B with hand mixer; apply by trowel; DT-003A topcoat"
+   ]
+  },
+  {
+   "id": "ut1490-cover",
+   "product": "UT-1490",
+   "family": "OTHER",
+   "slot": "cover",
+   "style": "applicator",
+   "prompt": "Portrait 2:3 (1024x1536). Cover of the brochure of UT-1490, a single-component, clear, low-VOC slip-resistant and anti-fouling treatment for glazed ceramic tiles and natural stone in bathrooms, kitchens and pool decks; applied by mop, brush or roller, left to dwell for the set time and then rinsed off with water, it leaves the tiles looking unchanged but less slippery when wet. LAYOUT RULE: the brochure title is overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: on the empty tiled deck of a hotel swimming pool early in the morning, an applicator in long-sleeved dark work clothing, gloves and goggles, seen from behind so the face is not visible, spreads the clear anti-slip treatment evenly over the glazed ceramic deck tiles with a flat mop; the treated tiles look evenly wet, the calm blue pool beside the deck. No landmark, no city skyline and no recognisable building in the background.",
+   "references": [
+    "Anti-slip tile treatment application guides (apply by mop or brush, leave for the dwell time, rinse with clean water)",
+    "Owner's single-component rule (2026-12-02): no mixing step; a realistic, customer-oriented concept photo of the product's value"
+   ],
+   "tds": [
+    "steps_apply: mop, brush or roller per dosage; rinse with water after dwell time"
+   ]
+  },
+  {
+   "id": "ut1490-p2",
+   "product": "UT-1490",
+   "family": "OTHER",
+   "slot": "p2",
+   "style": "concept",
+   "prompt": "Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of UT-1490, a single-component clear anti-slip and anti-fouling treatment for ceramic tiles and stone. CONCEPT (single-component product, so no mixing step is shown): the value for the customer in real life - the same hotel pool deck at midday: adult guests walk barefoot across the wet tiles with confidence, seen from behind; towels on loungers, the tiles clean and unchanged in look; no signs, text or logos.",
+   "references": [
+    "Anti-slip tile treatment application guides (apply by mop or brush, leave for the dwell time, rinse with clean water)",
+    "Owner's single-component rule (2026-12-02): no mixing step; a realistic, customer-oriented concept photo of the product's value"
+   ],
+   "tds": [
+    "steps_apply: mop, brush or roller per dosage; rinse with water after dwell time"
+   ]
+  },
+  {
+   "id": "ut1490-p3",
+   "product": "UT-1490",
+   "family": "OTHER",
+   "slot": "p3",
+   "style": "applicator",
+   "prompt": "Landscape 3:2 (1536x1024); the page uses a 3:1 strip through the middle, so keep everything important in the middle half of the height. Brochure page 3 of UT-1490, a single-component, clear, low-VOC slip-resistant and anti-fouling treatment for glazed ceramic tiles and natural stone in bathrooms, kitchens and pool decks; applied by mop, brush or roller, left to dwell for the set time and then rinsed off with water, it leaves the tiles looking unchanged but less slippery when wet. SUBJECT: the rinse after the dwell time, as the data sheet asks: close low view in which only a gloved hand and the dark sleeve over its cuff are in frame, rinsing the treated deck tiles with clean water from a garden hose toward the deck drain channel.",
+   "references": [
+    "Anti-slip tile treatment application guides (apply by mop or brush, leave for the dwell time, rinse with clean water)",
+    "Owner's single-component rule (2026-12-02): no mixing step; a realistic, customer-oriented concept photo of the product's value"
+   ],
+   "tds": [
+    "steps_apply: mop, brush or roller per dosage; rinse with water after dwell time"
+   ]
+  },
+  {
+   "id": "wp714-cover",
+   "product": "WP-714",
+   "family": "OTHER",
+   "slot": "cover",
+   "style": "applicator",
+   "prompt": "Portrait 2:3 (1024x1536). Cover of the brochure of WP-714, a single-component, water-based, odourless translucent protective stain for outdoor and indoor timber - decks, boardwalks, railings, stairs, pergolas and wooden houses; on sanded wood below 20% moisture it is brushed or sprayed in two or three thin coats, letting the natural grain show through a warm teak tone. LAYOUT RULE: the brochure title is overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: on a timber boardwalk deck beside a garden pond, an applicator in long-sleeved dark work clothing, gloves and safety glasses, kneeling and seen from behind so the face is not visible, brushes the translucent teak-tone wood stain along the deck boards with a wide brush, following the grain; the stained boards glow warm with the grain showing, the bare sanded boards ahead pale. No landmark, no city skyline and no recognisable building in the background.",
+   "references": [
+    "Leading exterior wood-stain application guides (wood dry and sanded, stain brushed along the grain in thin coats)",
+    "Owner's single-component rule (2026-12-02): no mixing step; a realistic, customer-oriented concept photo of the product's value"
+   ],
+   "tds": [
+    "steps_prep: wood moisture < 20%; sand and clean",
+    "steps_apply: 2-3 coats of 0.5-1.0 kg/m2 by brush or spray"
+   ]
+  },
+  {
+   "id": "wp714-p2",
+   "product": "WP-714",
+   "family": "OTHER",
+   "slot": "p2",
+   "style": "concept",
+   "prompt": "Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of WP-714, a single-component water-based translucent outdoor wood protection stain. CONCEPT (single-component product, so no mixing step is shown): the value for the customer in real life - a wooden pavilion and boardwalk in a public garden just after rain: the timber is warm teak-toned with the grain visible, no grey weathering, cracks or mould; water beads on the railing; a couple strolling seen from behind at a distance.",
+   "references": [
+    "Leading exterior wood-stain application guides (wood dry and sanded, stain brushed along the grain in thin coats)",
+    "Owner's single-component rule (2026-12-02): no mixing step; a realistic, customer-oriented concept photo of the product's value"
+   ],
+   "tds": [
+    "steps_prep: wood moisture < 20%; sand and clean",
+    "steps_apply: 2-3 coats of 0.5-1.0 kg/m2 by brush or spray"
+   ]
+  },
+  {
+   "id": "wp714-p3",
+   "product": "WP-714",
+   "family": "OTHER",
+   "slot": "p3",
+   "style": "applicator",
+   "prompt": "Landscape 3:2 (1536x1024); the page uses a 3:1 strip through the middle, so keep everything important in the middle half of the height. Brochure page 3 of WP-714, a single-component, water-based, odourless translucent protective stain for outdoor and indoor timber - decks, boardwalks, railings, stairs, pergolas and wooden houses; on sanded wood below 20% moisture it is brushed or sprayed in two or three thin coats, letting the natural grain show through a warm teak tone. SUBJECT: the preparation the data sheet requires: close view in which only gloved hands and the dark sleeves over their cuffs are in frame, pressing a plain pin-type wood moisture meter into a sanded deck board, its display turned away from the camera; an orbital sander and a dust brush lie beside the board.",
+   "references": [
+    "Leading exterior wood-stain application guides (wood dry and sanded, stain brushed along the grain in thin coats)",
+    "Owner's single-component rule (2026-12-02): no mixing step; a realistic, customer-oriented concept photo of the product's value"
+   ],
+   "tds": [
+    "steps_prep: wood moisture < 20%; sand and clean",
+    "steps_apply: 2-3 coats of 0.5-1.0 kg/m2 by brush or spray"
+   ]
   }
  ],
  "product_set_rule": "One product, one set: every photo belongs to exactly one product (key \"product\") and no photo is shown by two products, even in the same family or when they are applied the same way; products that look alike are told apart by their own data sheet: substrate, application area, tools, colour and finish. Family or shared sets are retired. tools/gen-brochure-images.py refuses to write a manifest in which one image serves two products.",
