@@ -2147,6 +2147,395 @@
     "steps_apply: 2-3 coats of 0.5-1.0 kg/m2 by brush or spray"
    ],
    "source_file": "wp714-p3-a1.png"
+  },
+  "ep7038-p2": {
+   "id": "ep7038-p2",
+   "family": "FLOORING",
+   "product": "EP-703-8",
+   "slot": "p2",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-03",
+   "px": [
+    2480,
+    1240
+   ],
+   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of EP-703-8, a two-component quartz-filled self-levelling epoxy mortar for damp-proofing and levelling industrial floors at about 2 mm; after an EP-700 primer coat, Parts A and B are mixed 2:1, silica sand is added at about 1:1.5, and the flowing mortar is spread with a notched trowel and de-aerated with a spike roller by an applicator wearing spiked shoes. SUBJECT: mixing: an applicator's gloved hands (face out of frame) hold a spiral-paddle drill in a tall plain mixing bucket of blended grey epoxy while dry silica sand is added gradually from a plain scoop, the mix becoming a smooth flowable mortar; a notched trowel and a spike roller lie ready on the protective sheet. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Sika: Method Statement Sikafloor-264 / 263 SL (spread with notched trowel, remove entrapped air by spike rolling immediately; spiked shoes)",
+    "Sika GB: self-levelling guide (pour onto primed surface, spread with notched trowel or pin leveller, spike roller)"
+   ],
+   "tds": [
+    "steps_apply: EP-700 primer; mix A+B 2:1; add silica sand 1:1.5; notched trowel and spike roller"
+   ],
+   "source_file": "ep7038-p2-a1.png"
+  },
+  "ep7038-p3": {
+   "id": "ep7038-p3",
+   "family": "FLOORING",
+   "product": "EP-703-8",
+   "slot": "p3",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-03",
+   "px": [
+    2480,
+    827
+   ],
+   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 3:1 strip through the middle, so keep everything important in the middle half of the height. Brochure page 3 of EP-703-8, a two-component quartz-filled self-levelling epoxy mortar for damp-proofing and levelling industrial floors at about 2 mm; after an EP-700 primer coat, Parts A and B are mixed 2:1, silica sand is added at about 1:1.5, and the flowing mortar is spread with a notched trowel and de-aerated with a spike roller by an applicator wearing spiked shoes. SUBJECT: removing entrapped air: an applicator in spiked shoes, seen from behind with face out of frame, rolls a spike roller on a long handle across the freshly spread glossy grey self-levelling epoxy; the spiked shoe soles and roller spikes leave faint marks that are already flowing closed. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Sika: Method Statement Sikafloor-264 / 263 SL (spread with notched trowel, remove entrapped air by spike rolling immediately; spiked shoes)",
+    "Sika GB: self-levelling guide (pour onto primed surface, spread with notched trowel or pin leveller, spike roller)"
+   ],
+   "tds": [
+    "steps_apply: EP-700 primer; mix A+B 2:1; add silica sand 1:1.5; notched trowel and spike roller"
+   ],
+   "source_file": "ep7038-p3-a1.png"
+  },
+  "ep706h-cover": {
+   "id": "ep706h-cover",
+   "family": "FLOORING",
+   "product": "EP-706H",
+   "slot": "cover",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-03",
+   "px": [
+    2480,
+    3508
+   ],
+   "prompt": "Create a photograph. Portrait 2:3 (1024x1536). Cover of the brochure of EP-706H, a transparent, solvent-free, heavy-metal-free two-component epoxy for lining the inside of concrete drinking-water tanks; mixed 2:1 by weight with no thinner, it is rolled onto the tank walls and floor and reinforced with a fiberglass mat laid into the wet resin to form a seamless clear laminate that cures fully before the tank is refilled. LAYOUT RULE: the brochure title is overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: inside an empty, clean concrete drinking-water tank lit by temporary work lights, with a fresh-air ventilation duct entering through the access hatch, an applicator in a disposable hooded coverall, chemical-resistant gloves and a full-face respirator, seen from behind so the face is not visible, presses a sheet of fiberglass mat into the wet clear epoxy on the tank wall with a resin roller; the saturated mat turns transparent where it is wetted out, the bare concrete beside it still dry. No landmark, no city skyline and no recognisable building in the background. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Tnemec: Series 215ML mat-reinforced epoxy lining (fiberglass mat reinforced, 100% solids epoxy for potable water basins)",
+    "Sherwin-Williams: water tank and reservoir liners guide (NSF/ANSI 61 epoxy linings for concrete potable-water tanks)"
+   ],
+   "tds": [
+    "steps_apply: mix at ratio (A2:B1 by weight), stir thoroughly; apply with fiberglass mat; full cure before filling",
+    "notes: no thinner for potable-water tanks"
+   ],
+   "source_file": "ep706h-cover-a1.png"
+  },
+  "ep706h-p2": {
+   "id": "ep706h-p2",
+   "family": "FLOORING",
+   "product": "EP-706H",
+   "slot": "p2",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-03",
+   "px": [
+    2480,
+    1240
+   ],
+   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of EP-706H, a transparent, solvent-free, heavy-metal-free two-component epoxy for lining the inside of concrete drinking-water tanks; mixed 2:1 by weight with no thinner, it is rolled onto the tank walls and floor and reinforced with a fiberglass mat laid into the wet resin to form a seamless clear laminate that cures fully before the tank is refilled. SUBJECT: mixing exactly 2:1 by weight with no thinner: at the tank access hatch on a clean plastic sheet, an applicator's gloved hands (face out of frame) stir the clear resin and hardener together with a slow-speed drill paddle in a plain pail; a plain scale with its display turned away and a roll of white fiberglass mat lie beside it; no thinner can anywhere. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Tnemec: Series 215ML mat-reinforced epoxy lining (fiberglass mat reinforced, 100% solids epoxy for potable water basins)",
+    "Sherwin-Williams: water tank and reservoir liners guide (NSF/ANSI 61 epoxy linings for concrete potable-water tanks)"
+   ],
+   "tds": [
+    "steps_apply: mix at ratio (A2:B1 by weight), stir thoroughly; apply with fiberglass mat; full cure before filling",
+    "notes: no thinner for potable-water tanks"
+   ],
+   "source_file": "ep706h-p2-a1.png"
+  },
+  "ep706h-p3": {
+   "id": "ep706h-p3",
+   "family": "FLOORING",
+   "product": "EP-706H",
+   "slot": "p3",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-03",
+   "px": [
+    2480,
+    827
+   ],
+   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 3:1 strip through the middle, so keep everything important in the middle half of the height. Brochure page 3 of EP-706H, a transparent, solvent-free, heavy-metal-free two-component epoxy for lining the inside of concrete drinking-water tanks; mixed 2:1 by weight with no thinner, it is rolled onto the tank walls and floor and reinforced with a fiberglass mat laid into the wet resin to form a seamless clear laminate that cures fully before the tank is refilled. SUBJECT: detail of the laminate at the wall-floor corner of the tank: close view in which only a gloved hand and the dark sleeve over its cuff are in frame, working a ribbed metal consolidation roller over the wetted fiberglass mat to press out air bubbles, the clear resin glistening over the woven glass. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Tnemec: Series 215ML mat-reinforced epoxy lining (fiberglass mat reinforced, 100% solids epoxy for potable water basins)",
+    "Sherwin-Williams: water tank and reservoir liners guide (NSF/ANSI 61 epoxy linings for concrete potable-water tanks)"
+   ],
+   "tds": [
+    "steps_apply: mix at ratio (A2:B1 by weight), stir thoroughly; apply with fiberglass mat; full cure before filling",
+    "notes: no thinner for potable-water tanks"
+   ],
+   "source_file": "ep706h-p3-a1.png"
+  },
+  "ep708-cover": {
+   "id": "ep708-cover",
+   "family": "FLOORING",
+   "product": "EP-708",
+   "slot": "cover",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-03",
+   "px": [
+    2480,
+    3508
+   ],
+   "prompt": "Create a photograph. Portrait 2:3 (1024x1536). Cover of the brochure of EP-708, a two-component, high-strength epoxy repair paste mixed 1:1 and applied by trowel or putty knife to rebuild broken concrete edges and arrises, fill joints and cracks, and repair column bases on industrial floors and walls, over an EP-700 primer. LAYOUT RULE: the brochure title is overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: in a busy warehouse closed off for repair, an applicator in long-sleeved dark work clothing, chemical-resistant gloves and safety glasses, kneeling and seen from behind so the face is not visible, rebuilds the broken edges of a saw-cut floor joint with grey epoxy repair paste using a steel trowel against a straight timber edge guide; the repaired arris is crisp and square beside the chipped section still waiting. No landmark, no city skyline and no recognisable building in the background. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Sika: Sikadur-31 / epoxy repair mortar method statements (1:1 paste mixed to uniform colour, applied by trowel or spatula to edges, arrises and cracks)"
+   ],
+   "tds": [
+    "steps_apply: EP-700 primer; mix A+B 1:1 thoroughly; apply by trowel or putty knife"
+   ],
+   "source_file": "ep708-cover-a1.png"
+  },
+  "ep708-p2": {
+   "id": "ep708-p2",
+   "family": "FLOORING",
+   "product": "EP-708",
+   "slot": "p2",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-03",
+   "px": [
+    2480,
+    1240
+   ],
+   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of EP-708, a two-component, high-strength epoxy repair paste mixed 1:1 and applied by trowel or putty knife to rebuild broken concrete edges and arrises, fill joints and cracks, and repair column bases on industrial floors and walls, over an EP-700 primer. SUBJECT: mixing the two parts 1:1: on a plain mixing board on the floor, an applicator's gloved hands (face out of frame) fold a white paste and a dark grey paste together with a broad putty knife until the streaks disappear into one even grey colour; two plain open tins beside it. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Sika: Sikadur-31 / epoxy repair mortar method statements (1:1 paste mixed to uniform colour, applied by trowel or spatula to edges, arrises and cracks)"
+   ],
+   "tds": [
+    "steps_apply: EP-700 primer; mix A+B 1:1 thoroughly; apply by trowel or putty knife"
+   ],
+   "source_file": "ep708-p2-a1.png"
+  },
+  "ep708-p3": {
+   "id": "ep708-p3",
+   "family": "FLOORING",
+   "product": "EP-708",
+   "slot": "p3",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-03",
+   "px": [
+    2480,
+    827
+   ],
+   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 3:1 strip through the middle, so keep everything important in the middle half of the height. Brochure page 3 of EP-708, a two-component, high-strength epoxy repair paste mixed 1:1 and applied by trowel or putty knife to rebuild broken concrete edges and arrises, fill joints and cracks, and repair column bases on industrial floors and walls, over an EP-700 primer. SUBJECT: detail: close view in which only gloved hands and the dark sleeves over their cuffs are in frame, pressing grey epoxy paste with a putty knife into the spalled corner of a concrete column base, shaping it flush with the original faces. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Sika: Sikadur-31 / epoxy repair mortar method statements (1:1 paste mixed to uniform colour, applied by trowel or spatula to edges, arrises and cracks)"
+   ],
+   "tds": [
+    "steps_apply: EP-700 primer; mix A+B 1:1 thoroughly; apply by trowel or putty knife"
+   ],
+   "source_file": "ep708-p3-a1.png"
+  },
+  "ep6100-cover": {
+   "id": "ep6100-cover",
+   "family": "FLOORING",
+   "product": "EP-6100",
+   "slot": "cover",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-03",
+   "px": [
+    2480,
+    3508
+   ],
+   "prompt": "Create a photograph. Portrait 2:3 (1024x1536). Cover of the brochure of EP-6100, a two-component, high-solids, solvent-based glossy epoxy floor topcoat mixed 6:1 and applied in thin films by roller, brush or air spray over an EP-700 primer to give a seamless, chemical-resistant, easy-clean floor in light-industrial, food-processing, kitchen, school and hospital areas. The data sheet names solvents, so the applicator wears a respirator. LAYOUT RULE: the brochure title is overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: in an empty food-processing room with stainless steel work tables pushed to one side and covered, an applicator in long-sleeved dark work clothing, chemical-resistant gloves, goggles and a half-face respirator, seen from behind so the face is not visible, rolls the glossy mid-grey epoxy topcoat over the primed floor with a short-nap roller on an extension pole; the wet coat reflects the overhead lights like a mirror, the primed floor ahead is dull. No landmark, no city skyline and no recognisable building in the background. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Sika HK: Sikafloor epoxy roller coatings (mix with slow-speed mixer; apply by short-nap roller)",
+    "Sika: Method Statement - Evaluation and Preparation of Surfaces for Flooring Systems"
+   ],
+   "tds": [
+    "steps_apply: EP-700 primer; mix A+B 6:1; roller, brush or air spray",
+    "notes: flammable solvent; ventilate; full PPE"
+   ],
+   "source_file": "ep6100-cover-a1.png"
+  },
+  "ep6100-p2": {
+   "id": "ep6100-p2",
+   "family": "FLOORING",
+   "product": "EP-6100",
+   "slot": "p2",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-03",
+   "px": [
+    2480,
+    1240
+   ],
+   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of EP-6100, a two-component, high-solids, solvent-based glossy epoxy floor topcoat mixed 6:1 and applied in thin films by roller, brush or air spray over an EP-700 primer to give a seamless, chemical-resistant, easy-clean floor in light-industrial, food-processing, kitchen, school and hospital areas. The data sheet names solvents, so the applicator wears a respirator. SUBJECT: mixing 6:1: an applicator's gloved hands (face out of frame) mix the grey epoxy coating with a slow-speed drill paddle in its plain pail after emptying the small plain can of hardener into it; a roller frame, extension pole and roller tray wait on the protective sheet. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Sika HK: Sikafloor epoxy roller coatings (mix with slow-speed mixer; apply by short-nap roller)",
+    "Sika: Method Statement - Evaluation and Preparation of Surfaces for Flooring Systems"
+   ],
+   "tds": [
+    "steps_apply: EP-700 primer; mix A+B 6:1; roller, brush or air spray",
+    "notes: flammable solvent; ventilate; full PPE"
+   ],
+   "source_file": "ep6100-p2-a1.png"
+  },
+  "ep6100-p3": {
+   "id": "ep6100-p3",
+   "family": "FLOORING",
+   "product": "EP-6100",
+   "slot": "p3",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-03",
+   "px": [
+    2480,
+    827
+   ],
+   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 3:1 strip through the middle, so keep everything important in the middle half of the height. Brochure page 3 of EP-6100, a two-component, high-solids, solvent-based glossy epoxy floor topcoat mixed 6:1 and applied in thin films by roller, brush or air spray over an EP-700 primer to give a seamless, chemical-resistant, easy-clean floor in light-industrial, food-processing, kitchen, school and hospital areas. The data sheet names solvents, so the applicator wears a respirator. SUBJECT: cutting in: close view in which only a gloved hand and the dark sleeve over its cuff are in frame, brushing the glossy grey epoxy neatly along the base of a stainless steel equipment plinth and into the floor-wall corner of the food-processing room. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Sika HK: Sikafloor epoxy roller coatings (mix with slow-speed mixer; apply by short-nap roller)",
+    "Sika: Method Statement - Evaluation and Preparation of Surfaces for Flooring Systems"
+   ],
+   "tds": [
+    "steps_apply: EP-700 primer; mix A+B 6:1; roller, brush or air spray",
+    "notes: flammable solvent; ventilate; full PPE"
+   ],
+   "source_file": "ep6100-p3-a1.png"
+  },
+  "kd802-cover": {
+   "id": "kd802-cover",
+   "family": "SPORT",
+   "product": "KD-802",
+   "slot": "cover",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-03",
+   "px": [
+    2480,
+    3508
+   ],
+   "prompt": "Create a photograph. Portrait 2:3 (1024x1536). Cover of the brochure of KD-802, a single-component, water-based acrylic sport-court topcoat (colour coat) for outdoor and indoor courts, playgrounds and walkways; stirred for a minute, it is rolled on in two coats over the KD-803 middle coat and dries to an even, matte, fine-textured, UV-stable coloured playing surface. LAYOUT RULE: the brochure title is overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: on an outdoor multi-purpose court on a clear morning, an applicator in long-sleeved dark work clothing, gloves and safety glasses, seen from behind so the face is not visible, rolls the green acrylic colour topcoat over the cured middle coat with a wide roller on an extension pole, working in straight overlapping lanes; the fresh coat is a deeper, even green, the area ahead lighter and dry; no lines painted yet. No landmark, no city skyline and no recognisable building in the background. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Laykold ColorCoat install guide (acrylic resurfacer by 24-36 in. flexible rubber squeegee; tape and game lines after the final topcoat)",
+    "SportMaster: resurfacing tennis courts best practices (sport squeegee, 50-60 durometer rubber blade)",
+    "California Sports Surfaces: DecoTurf installation guide (cushion layers, 50-70 durometer rubber squeegee)",
+    "Owner's single-component rule (2026-12-02): no mixing step; a realistic, customer-oriented concept photo of the product's value"
+   ],
+   "tds": [
+    "steps_apply: UT-202 primer; KD-805 levelling coat; KD-803 middle coat; stir KD-802 1 min, 2 topcoats by roller"
+   ],
+   "source_file": "kd802-cover-a1.png"
+  },
+  "kd802-p2": {
+   "id": "kd802-p2",
+   "family": "SPORT",
+   "product": "KD-802",
+   "slot": "p2",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-03",
+   "px": [
+    2480,
+    1240
+   ],
+   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of KD-802, a single-component acrylic sport-court colour topcoat. CONCEPT (single-component product, so no mixing step is shown): the value for the customer in real life - a community outdoor basketball court in the early evening, its green and red acrylic surface even and fresh, a casual game seen from a distance and from behind so no face is identifiable, the floodlights just coming on, a water bottle and towel on a bench in the foreground; no text or logos on clothing, hoops or fences. Real-life photograph of the finished result in everyday use, showing what the product means for the owner and the people who use the space: the protected building or room in real service, believable details at real scale, nothing imagined, stylised or exaggerated, no glow, no cut-away or diagram. Any people are ordinary users seen from behind, at a distance or out of focus, never with an identifiable face. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, natural or directional light with a subtle warm-gold accent (#ECB000), restrained palette with gold/amber as the only accent. Photorealistic, full-frame camera, 24-85 mm lens, real textures. Setting: Taiwan or Southeast Asia. Absolutely no text, letters, numbers, signs, labels, logos, brand marks, licence plates or watermarks anywhere; no landmark, city skyline or recognisable building.",
+   "references": [
+    "Laykold ColorCoat install guide (acrylic resurfacer by 24-36 in. flexible rubber squeegee; tape and game lines after the final topcoat)",
+    "SportMaster: resurfacing tennis courts best practices (sport squeegee, 50-60 durometer rubber blade)",
+    "California Sports Surfaces: DecoTurf installation guide (cushion layers, 50-70 durometer rubber squeegee)",
+    "Owner's single-component rule (2026-12-02): no mixing step; a realistic, customer-oriented concept photo of the product's value"
+   ],
+   "tds": [
+    "steps_apply: UT-202 primer; KD-805 levelling coat; KD-803 middle coat; stir KD-802 1 min, 2 topcoats by roller"
+   ],
+   "source_file": "kd802-p2-a1.png"
+  },
+  "kd802-p3": {
+   "id": "kd802-p3",
+   "family": "SPORT",
+   "product": "KD-802",
+   "slot": "p3",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-03",
+   "px": [
+    2480,
+    827
+   ],
+   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 3:1 strip through the middle, so keep everything important in the middle half of the height. Brochure page 3 of KD-802, a single-component, water-based acrylic sport-court topcoat (colour coat) for outdoor and indoor courts, playgrounds and walkways; stirred for a minute, it is rolled on in two coats over the KD-803 middle coat and dries to an even, matte, fine-textured, UV-stable coloured playing surface. SUBJECT: detail of the finish: close low view in which only a gloved hand holding the roller handle and the dark sleeve over its cuff are in frame, the second coat being rolled up to a crisp masking-tape edge where the green court meets the red border, showing the fine, even, matte texture of the acrylic surface. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Laykold ColorCoat install guide (acrylic resurfacer by 24-36 in. flexible rubber squeegee; tape and game lines after the final topcoat)",
+    "SportMaster: resurfacing tennis courts best practices (sport squeegee, 50-60 durometer rubber blade)",
+    "California Sports Surfaces: DecoTurf installation guide (cushion layers, 50-70 durometer rubber squeegee)",
+    "Owner's single-component rule (2026-12-02): no mixing step; a realistic, customer-oriented concept photo of the product's value"
+   ],
+   "tds": [
+    "steps_apply: UT-202 primer; KD-805 levelling coat; KD-803 middle coat; stir KD-802 1 min, 2 topcoats by roller"
+   ],
+   "source_file": "kd802-p3-a1.png"
+  },
+  "kd803-cover": {
+   "id": "kd803-cover",
+   "family": "SPORT",
+   "product": "KD-803",
+   "slot": "cover",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-03",
+   "px": [
+    2480,
+    3508
+   ],
+   "prompt": "Create a photograph. Portrait 2:3 (1024x1536). Cover of the brochure of KD-803, a single-component, water-based acrylic middle (cushion) coat for sport-court systems; stirred and spread by flexible rubber squeegee or trowel over the levelling coat, it builds the resilient layer under the KD-802 colour topcoat. LAYOUT RULE: the brochure title is overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: on a new outdoor tennis court, an applicator in long-sleeved dark work clothing, gloves and safety glasses, seen from behind so the face is not visible, pulls a wide flexible rubber court squeegee across the court, spreading a ribbon of the grey acrylic middle coat evenly over the levelling coat; the fresh band is smooth and slightly darker, the surface ahead dry. No landmark, no city skyline and no recognisable building in the background. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Laykold ColorCoat install guide (acrylic resurfacer by 24-36 in. flexible rubber squeegee; tape and game lines after the final topcoat)",
+    "SportMaster: resurfacing tennis courts best practices (sport squeegee, 50-60 durometer rubber blade)",
+    "California Sports Surfaces: DecoTurf installation guide (cushion layers, 50-70 durometer rubber squeegee)",
+    "Owner's single-component rule (2026-12-02): no mixing step; a realistic, customer-oriented concept photo of the product's value"
+   ],
+   "tds": [
+    "steps_apply: UT-202 primer; KD-805 levelling coat; stir KD-803, apply by trowel or squeegee; KD-802 topcoat"
+   ],
+   "source_file": "kd803-cover-a1.png"
+  },
+  "kd803-p2": {
+   "id": "kd803-p2",
+   "family": "SPORT",
+   "product": "KD-803",
+   "slot": "p2",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-03",
+   "px": [
+    2480,
+    1240
+   ],
+   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of KD-803, a single-component acrylic sport-court middle (cushion) coat. CONCEPT (single-component product, so no mixing step is shown): the value for the customer in real life - a rooftop multi-purpose court on a residential building at dawn: an adult jogging laps and another stretching on the resilient blue court surface, both seen from behind or at a distance so no face is identifiable, soft morning light, nearby rooftops without any recognisable building. Real-life photograph of the finished result in everyday use, showing what the product means for the owner and the people who use the space: the protected building or room in real service, believable details at real scale, nothing imagined, stylised or exaggerated, no glow, no cut-away or diagram. Any people are ordinary users seen from behind, at a distance or out of focus, never with an identifiable face. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, natural or directional light with a subtle warm-gold accent (#ECB000), restrained palette with gold/amber as the only accent. Photorealistic, full-frame camera, 24-85 mm lens, real textures. Setting: Taiwan or Southeast Asia. Absolutely no text, letters, numbers, signs, labels, logos, brand marks, licence plates or watermarks anywhere; no landmark, city skyline or recognisable building.",
+   "references": [
+    "Laykold ColorCoat install guide (acrylic resurfacer by 24-36 in. flexible rubber squeegee; tape and game lines after the final topcoat)",
+    "SportMaster: resurfacing tennis courts best practices (sport squeegee, 50-60 durometer rubber blade)",
+    "California Sports Surfaces: DecoTurf installation guide (cushion layers, 50-70 durometer rubber squeegee)",
+    "Owner's single-component rule (2026-12-02): no mixing step; a realistic, customer-oriented concept photo of the product's value"
+   ],
+   "tds": [
+    "steps_apply: UT-202 primer; KD-805 levelling coat; stir KD-803, apply by trowel or squeegee; KD-802 topcoat"
+   ],
+   "source_file": "kd803-p2-a1.png"
+  },
+  "kd803-p3": {
+   "id": "kd803-p3",
+   "family": "SPORT",
+   "product": "KD-803",
+   "slot": "p3",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-03",
+   "px": [
+    2480,
+    827
+   ],
+   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 3:1 strip through the middle, so keep everything important in the middle half of the height. Brochure page 3 of KD-803, a single-component, water-based acrylic middle (cushion) coat for sport-court systems; stirred and spread by flexible rubber squeegee or trowel over the levelling coat, it builds the resilient layer under the KD-802 colour topcoat. SUBJECT: detail at the court edge: close view in which only a gloved hand and the dark sleeve over its cuff are in frame, feathering the grey acrylic middle coat with a steel finishing trowel along the concrete kerb, the squeegeed surface beside it smooth and even. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Laykold ColorCoat install guide (acrylic resurfacer by 24-36 in. flexible rubber squeegee; tape and game lines after the final topcoat)",
+    "SportMaster: resurfacing tennis courts best practices (sport squeegee, 50-60 durometer rubber blade)",
+    "California Sports Surfaces: DecoTurf installation guide (cushion layers, 50-70 durometer rubber squeegee)",
+    "Owner's single-component rule (2026-12-02): no mixing step; a realistic, customer-oriented concept photo of the product's value"
+   ],
+   "tds": [
+    "steps_apply: UT-202 primer; KD-805 levelling coat; stir KD-803, apply by trowel or squeegee; KD-802 topcoat"
+   ],
+   "source_file": "kd803-p3-a1.png"
   }
  },
  "retired": {

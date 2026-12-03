@@ -272,8 +272,9 @@ set, with the applicator at work.**
   applications, preparation and application steps, PPE notes). No photo is
   shown by two products, not even in the same family; the earlier family sets
   (`waterproof-*`, `flooring-*`) are retired. `tools/gen-brochure-images.py`
-  refuses to write a manifest in which one image serves two products. A
-  product without its own set keeps the blank photo slots until it has one.
+  refuses to write a manifest in which one image serves two products. Since
+  2026-12-03 all 36 products have their own set; a product added later keeps
+  the blank photo slots until it has one.
 - **Applicator at work** (`applicator_rule`, style `applicator`): every photo
   shows a trained applicator doing one real step of the method with the tools
   the data sheet names, in the PPE it asks for (sleeves down over the gloves

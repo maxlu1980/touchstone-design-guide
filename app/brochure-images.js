@@ -26,6 +26,11 @@ window.TS_BROCHURE_IMAGES = {
   "p2": "assets/brochure/ep3046-p2.webp",
   "p3": "assets/brochure/ep3046-p3.webp"
  },
+ "EP-6100": {
+  "cover": "assets/brochure/ep6100-cover.webp",
+  "p2": "assets/brochure/ep6100-p2.webp",
+  "p3": "assets/brochure/ep6100-p3.webp"
+ },
  "EP-700": {
   "cover": "assets/brochure/ep700-cover.webp",
   "p2": "assets/brochure/ep700-p2.webp",
@@ -42,7 +47,29 @@ window.TS_BROCHURE_IMAGES = {
   "p3": "assets/brochure/ep703-p3.webp"
  },
  "EP-703-8": {
-  "cover": "assets/brochure/ep7038-cover.webp"
+  "cover": "assets/brochure/ep7038-cover.webp",
+  "p2": "assets/brochure/ep7038-p2.webp",
+  "p3": "assets/brochure/ep7038-p3.webp"
+ },
+ "EP-706H": {
+  "cover": "assets/brochure/ep706h-cover.webp",
+  "p2": "assets/brochure/ep706h-p2.webp",
+  "p3": "assets/brochure/ep706h-p3.webp"
+ },
+ "EP-708": {
+  "cover": "assets/brochure/ep708-cover.webp",
+  "p2": "assets/brochure/ep708-p2.webp",
+  "p3": "assets/brochure/ep708-p3.webp"
+ },
+ "KD-802": {
+  "cover": "assets/brochure/kd802-cover.webp",
+  "p2": "assets/brochure/kd802-p2.webp",
+  "p3": "assets/brochure/kd802-p3.webp"
+ },
+ "KD-803": {
+  "cover": "assets/brochure/kd803-cover.webp",
+  "p2": "assets/brochure/kd803-p2.webp",
+  "p3": "assets/brochure/kd803-p3.webp"
  },
  "SP-168": {
   "cover": "assets/brochure/sp168-cover.webp",

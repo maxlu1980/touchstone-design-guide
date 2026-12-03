@@ -33,14 +33,14 @@ Paste one prompt per new chat, save the image under its id (anything after the i
 | EP-700 | cover, p2, p3 | cover, p2, p3 |
 | EP-700NS | cover, p2, p3 | cover, p2, p3 |
 | EP-703 | cover, p2, p3 | cover, p2, p3 |
-| EP-703-8 | cover | cover, p2, p3 |
-| EP-706H | - | cover, p2, p3 |
-| EP-708 | - | cover, p2, p3 |
+| EP-703-8 | cover, p2, p3 | cover, p2, p3 |
+| EP-706H | cover, p2, p3 | cover, p2, p3 |
+| EP-708 | cover, p2, p3 | cover, p2, p3 |
 | EP-3041 | cover, p2, p3 | cover, p2, p3 |
 | EP-3046 | cover, p2, p3 | cover, p2, p3 |
-| EP-6100 | - | cover, p2, p3 |
-| KD-802 | - | cover, p2, p3 |
-| KD-803 | - | cover, p2, p3 |
+| EP-6100 | cover, p2, p3 | cover, p2, p3 |
+| KD-802 | cover, p2, p3 | cover, p2, p3 |
+| KD-803 | cover, p2, p3 | cover, p2, p3 |
 | SP-168 | cover, p2, p3 | cover, p2, p3 |
 | UT-100 | cover, p2, p3 | cover, p2, p3 |
 | UT-100F | cover, p2, p3 | cover, p2, p3 |
