@@ -1662,6 +1662,270 @@
     "steps_apply: EP-700 primer; mix A+B 2:1; add silica sand 1:1.5; notched trowel and spike roller"
    ],
    "source_file": "ep7038-cover-a1.png"
+  },
+  "sp168-cover": {
+   "id": "sp168-cover",
+   "family": "WATERPROOF",
+   "product": "SP-168",
+   "slot": "cover",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-03",
+   "px": [
+    2480,
+    3508
+   ],
+   "prompt": "Create a photograph. Portrait 2:3 (1024x1536). Cover of the brochure of SP-168, a single-component, water-based potassium methyl silicate penetrating waterproofer for fired clay roof tiles, concrete, gypsum and other mineral surfaces; diluted with clean water per the label, it is sprayed or brushed on in at least two coats, soaks in invisibly and makes the surface water-repellent and resistant to mould while staying breathable. LAYOUT RULE: the brochure title is overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: on the pitched roof of a low traditional-style house with terracotta clay roof tiles, an applicator in long-sleeved dark work clothing, gloves, goggles and a safety harness clipped to a roof anchor line, seen from behind so the face is not visible, sprays the clear penetrating waterproofer from a plain low-pressure pump sprayer evenly over the clay tiles; the treated tiles look briefly darker and wet, the untreated tiles ahead dry and dusty. No landmark, no city skyline and no recognisable building in the background. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Wacker: SILRES potassium methyl siliconate water repellents (diluted in water, sprayed or brushed on mineral building materials until saturated)",
+    "Owner's single-component rule (2026-12-02): no mixing step; a realistic, customer-oriented concept photo of the product's value"
+   ],
+   "tds": [
+    "steps_apply: dilute with clean water; spray or brush evenly; at least 2 coats"
+   ],
+   "source_file": "sp168-cover-a1.png"
+  },
+  "sp168-p2": {
+   "id": "sp168-p2",
+   "family": "WATERPROOF",
+   "product": "SP-168",
+   "slot": "p2",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-03",
+   "px": [
+    2480,
+    1240
+   ],
+   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of SP-168, a single-component penetrating waterproofer for clay roof tiles and mineral surfaces. CONCEPT (single-component product, so no mixing step is shown): the value for the customer in real life - a family courtyard house with a terracotta tile roof during a heavy summer shower: rain beads and runs off the clean, moss-free tiles into the gutter; under the eaves, a dry, bright room with an open window and a person reading, seen from behind; no mould stains on the ceiling or walls. Real-life photograph of the finished result in everyday use, showing what the product means for the owner and the people who use the space: the protected building or room in real service, believable details at real scale, nothing imagined, stylised or exaggerated, no glow, no cut-away or diagram. Any people are ordinary users seen from behind, at a distance or out of focus, never with an identifiable face. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, natural or directional light with a subtle warm-gold accent (#ECB000), restrained palette with gold/amber as the only accent. Photorealistic, full-frame camera, 24-85 mm lens, real textures. Setting: Taiwan or Southeast Asia. Absolutely no text, letters, numbers, signs, labels, logos, brand marks, licence plates or watermarks anywhere; no landmark, city skyline or recognisable building.",
+   "references": [
+    "Wacker: SILRES potassium methyl siliconate water repellents (diluted in water, sprayed or brushed on mineral building materials until saturated)",
+    "Owner's single-component rule (2026-12-02): no mixing step; a realistic, customer-oriented concept photo of the product's value"
+   ],
+   "tds": [
+    "steps_apply: dilute with clean water; spray or brush evenly; at least 2 coats"
+   ],
+   "source_file": "sp168-p2-a1.png"
+  },
+  "sp168-p3": {
+   "id": "sp168-p3",
+   "family": "WATERPROOF",
+   "product": "SP-168",
+   "slot": "p3",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-03",
+   "px": [
+    2480,
+    827
+   ],
+   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 3:1 strip through the middle, so keep everything important in the middle half of the height. Brochure page 3 of SP-168, a single-component, water-based potassium methyl silicate penetrating waterproofer for fired clay roof tiles, concrete, gypsum and other mineral surfaces; diluted with clean water per the label, it is sprayed or brushed on in at least two coats, soaks in invisibly and makes the surface water-repellent and resistant to mould while staying breathable. SUBJECT: the second coat on a ridge detail: close view in which only a gloved hand and the dark sleeve over its cuff are in frame, brushing the clear solution into the mortar joints and edges of the clay ridge tiles, the first coat already dried invisibly on the tiles around it. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Wacker: SILRES potassium methyl siliconate water repellents (diluted in water, sprayed or brushed on mineral building materials until saturated)",
+    "Owner's single-component rule (2026-12-02): no mixing step; a realistic, customer-oriented concept photo of the product's value"
+   ],
+   "tds": [
+    "steps_apply: dilute with clean water; spray or brush evenly; at least 2 coats"
+   ],
+   "source_file": "sp168-p3-a1.png"
+  },
+  "ut202-cover": {
+   "id": "ut202-cover",
+   "family": "WATERPROOF",
+   "product": "UT-202",
+   "slot": "cover",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-03",
+   "px": [
+    2480,
+    3508
+   ],
+   "prompt": "Create a photograph. Portrait 2:3 (1024x1536). Cover of the brochure of UT-202, a single-component modified latex emulsion added to cement mortars, plasters and screeds to improve adhesion, and used as a bonding slurry and as a primer on porous concrete before screeds, repair mortars and sport-court systems. LAYOUT RULE: the brochure title is overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: on an apartment floor slab under renovation, just before a new cement screed is laid, an applicator in long-sleeved dark work clothing, gloves and safety glasses, seen from behind so the face is not visible, scrubs a creamy grey latex-cement bonding slurry into the damp concrete with a stiff broom, a neat band of slurry ahead of the screed rails; a plain bucket of slurry beside him. No landmark, no city skyline and no recognisable building in the background. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Sika: SikaLatex / bonding slurry method statements (latex-cement slurry scrubbed into damp substrate immediately before screed or repair mortar)",
+    "Owner's single-component rule (2026-12-02): no mixing step; a realistic, customer-oriented concept photo of the product's value"
+   ],
+   "tds": [
+    "steps_apply: mix UT-202 with water and cement per system ratio; apply as primer or bond coat under cement screed"
+   ],
+   "source_file": "ut202-cover-a1.png"
+  },
+  "ut202-p2": {
+   "id": "ut202-p2",
+   "family": "WATERPROOF",
+   "product": "UT-202",
+   "slot": "p2",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-03",
+   "px": [
+    2480,
+    1240
+   ],
+   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of UT-202, a single-component latex adhesion promoter for cement mortars, screeds and plasters. CONCEPT (single-component product, so no mixing step is shown): the value for the customer in real life - the same apartment months later: a bright living room with a large-format tiled floor laid on the new screed, sunlight across the joints, a sofa and a low table; every tile sound and level - nothing hollow, cracked or lifting; nobody in frame. Real-life photograph of the finished result in everyday use, showing what the product means for the owner and the people who use the space: the protected building or room in real service, believable details at real scale, nothing imagined, stylised or exaggerated, no glow, no cut-away or diagram. Any people are ordinary users seen from behind, at a distance or out of focus, never with an identifiable face. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, natural or directional light with a subtle warm-gold accent (#ECB000), restrained palette with gold/amber as the only accent. Photorealistic, full-frame camera, 24-85 mm lens, real textures. Setting: Taiwan or Southeast Asia. Absolutely no text, letters, numbers, signs, labels, logos, brand marks, licence plates or watermarks anywhere; no landmark, city skyline or recognisable building.",
+   "references": [
+    "Sika: SikaLatex / bonding slurry method statements (latex-cement slurry scrubbed into damp substrate immediately before screed or repair mortar)",
+    "Owner's single-component rule (2026-12-02): no mixing step; a realistic, customer-oriented concept photo of the product's value"
+   ],
+   "tds": [
+    "steps_apply: mix UT-202 with water and cement per system ratio; apply as primer or bond coat under cement screed"
+   ],
+   "source_file": "ut202-p2-a1.png"
+  },
+  "ut202-p3": {
+   "id": "ut202-p3",
+   "family": "WATERPROOF",
+   "product": "UT-202",
+   "slot": "p3",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-03",
+   "px": [
+    2480,
+    827
+   ],
+   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 3:1 strip through the middle, so keep everything important in the middle half of the height. Brochure page 3 of UT-202, a single-component modified latex emulsion added to cement mortars, plasters and screeds to improve adhesion, and used as a bonding slurry and as a primer on porous concrete before screeds, repair mortars and sport-court systems. SUBJECT: repair mortar detail: close view in which only gloved hands and the dark sleeves over their cuffs are in frame, pressing a latex-modified cement repair mortar into a spalled patch on a concrete beam soffit edge with a margin trowel, the dampened, slurry-primed edges of the patch visible. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Sika: SikaLatex / bonding slurry method statements (latex-cement slurry scrubbed into damp substrate immediately before screed or repair mortar)",
+    "Owner's single-component rule (2026-12-02): no mixing step; a realistic, customer-oriented concept photo of the product's value"
+   ],
+   "tds": [
+    "steps_apply: mix UT-202 with water and cement per system ratio; apply as primer or bond coat under cement screed"
+   ],
+   "source_file": "ut202-p3-a1.png"
+  },
+  "ut202m-cover": {
+   "id": "ut202m-cover",
+   "family": "WATERPROOF",
+   "product": "UT-202M",
+   "slot": "cover",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-03",
+   "px": [
+    2480,
+    3508
+   ],
+   "prompt": "Create a photograph. Portrait 2:3 (1024x1536). Cover of the brochure of UT-202M, a single-component, water-based, low-VOC milky primer for porous mineral substrates - concrete, cement plaster and fibre-cement boards - that dries clear in one to two hours and improves the adhesion of the waterproofing or decorative coating that follows; stirred and applied by roller, brush or spray. LAYOUT RULE: the brochure title is overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: in a newly plastered apartment room before painting, an applicator in long-sleeved dark work clothing, gloves and safety glasses, seen from behind so the face is not visible, rolls the milky water-based primer onto the smooth cement-plaster wall with a medium-nap roller; the fresh primer is milky white and turning clear as it soaks in, the dry plaster beside it pale grey. No landmark, no city skyline and no recognisable building in the background. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Sika / Mapei water-based primers for porous mineral substrates (roller, brush or spray; dries clear before the following coat)",
+    "Owner's single-component rule (2026-12-02): no mixing step; a realistic, customer-oriented concept photo of the product's value"
+   ],
+   "tds": [
+    "steps_apply: stir well; roller, brush or spray as bonding primer"
+   ],
+   "source_file": "ut202m-cover-a1.png"
+  },
+  "ut202m-p2": {
+   "id": "ut202m-p2",
+   "family": "WATERPROOF",
+   "product": "UT-202M",
+   "slot": "p2",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-03",
+   "px": [
+    2480,
+    1240
+   ],
+   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of UT-202M, a single-component water-based primer for porous mineral substrates. CONCEPT (single-component product, so no mixing step is shown): the value for the customer in real life - the finished apartment bedroom a year later: a smooth, evenly painted warm-white wall with crisp corners and no peeling, bubbling or flaking even beside the window, morning light, a bed with neat linen and a plant; nobody in frame. Real-life photograph of the finished result in everyday use, showing what the product means for the owner and the people who use the space: the protected building or room in real service, believable details at real scale, nothing imagined, stylised or exaggerated, no glow, no cut-away or diagram. Any people are ordinary users seen from behind, at a distance or out of focus, never with an identifiable face. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, natural or directional light with a subtle warm-gold accent (#ECB000), restrained palette with gold/amber as the only accent. Photorealistic, full-frame camera, 24-85 mm lens, real textures. Setting: Taiwan or Southeast Asia. Absolutely no text, letters, numbers, signs, labels, logos, brand marks, licence plates or watermarks anywhere; no landmark, city skyline or recognisable building.",
+   "references": [
+    "Sika / Mapei water-based primers for porous mineral substrates (roller, brush or spray; dries clear before the following coat)",
+    "Owner's single-component rule (2026-12-02): no mixing step; a realistic, customer-oriented concept photo of the product's value"
+   ],
+   "tds": [
+    "steps_apply: stir well; roller, brush or spray as bonding primer"
+   ],
+   "source_file": "ut202m-p2-a1.png"
+  },
+  "ut202m-p3": {
+   "id": "ut202m-p3",
+   "family": "WATERPROOF",
+   "product": "UT-202M",
+   "slot": "p3",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-03",
+   "px": [
+    2480,
+    827
+   ],
+   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 3:1 strip through the middle, so keep everything important in the middle half of the height. Brochure page 3 of UT-202M, a single-component, water-based, low-VOC milky primer for porous mineral substrates - concrete, cement plaster and fibre-cement boards - that dries clear in one to two hours and improves the adhesion of the waterproofing or decorative coating that follows; stirred and applied by roller, brush or spray. SUBJECT: detail: close view in which only a gloved hand and the dark sleeve over its cuff are in frame, brushing the milky primer into the taped joint of a fibre-cement board partition and the inside corner, the primed board darker than the dry board beside it. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Sika / Mapei water-based primers for porous mineral substrates (roller, brush or spray; dries clear before the following coat)",
+    "Owner's single-component rule (2026-12-02): no mixing step; a realistic, customer-oriented concept photo of the product's value"
+   ],
+   "tds": [
+    "steps_apply: stir well; roller, brush or spray as bonding primer"
+   ],
+   "source_file": "ut202m-p3-a1.png"
+  },
+  "ut233-cover": {
+   "id": "ut233-cover",
+   "family": "WATERPROOF",
+   "product": "UT-233",
+   "slot": "cover",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-03",
+   "px": [
+    2480,
+    3508
+   ],
+   "prompt": "Create a photograph. Portrait 2:3 (1024x1536). Cover of the brochure of UT-233, a single-component, transparent, non-yellowing, water-based protective waterproof coating for ceramic tiles, mosaic, natural stone and decorative concrete on facades and floors; rolled or sprayed in thin coats, it dries clear and keeps the surface looking natural. LAYOUT RULE: the brochure title is overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: on the facade of a low-rise apartment building clad in small square ceramic mosaic tiles, an applicator on a mobile scaffold platform with guard rails, in long-sleeved dark work clothing, gloves and safety glasses, seen from behind so the face is not visible, rolls the clear water-based waterproof coating over the mosaic with a short-nap roller; the coated section has a faint, even wet sheen, the tile colours unchanged. No landmark, no city skyline and no recognisable building in the background. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Sika / Mapei clear water-based tile and stone protection (roller or low-pressure spray; dries invisible)",
+    "Owner's single-component rule (2026-12-02): no mixing step; a realistic, customer-oriented concept photo of the product's value"
+   ],
+   "tds": [
+    "steps_apply: roller or spray; recoat per spec"
+   ],
+   "source_file": "ut233-cover-a1.png"
+  },
+  "ut233-p2": {
+   "id": "ut233-p2",
+   "family": "WATERPROOF",
+   "product": "UT-233",
+   "slot": "p2",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-03",
+   "px": [
+    2480,
+    1240
+   ],
+   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of UT-233, a single-component clear non-yellowing waterproof coating for tiles, stone and decorative concrete. CONCEPT (single-component product, so no mixing step is shown): the value for the customer in real life - the stone-paved entrance courtyard of a residential complex after a rain shower: the natural granite and slate pavers look clean and true to colour with no dark stains, efflorescence or algae; a resident walking a dog, seen from behind; planters along the edge. Real-life photograph of the finished result in everyday use, showing what the product means for the owner and the people who use the space: the protected building or room in real service, believable details at real scale, nothing imagined, stylised or exaggerated, no glow, no cut-away or diagram. Any people are ordinary users seen from behind, at a distance or out of focus, never with an identifiable face. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, natural or directional light with a subtle warm-gold accent (#ECB000), restrained palette with gold/amber as the only accent. Photorealistic, full-frame camera, 24-85 mm lens, real textures. Setting: Taiwan or Southeast Asia. Absolutely no text, letters, numbers, signs, labels, logos, brand marks, licence plates or watermarks anywhere; no landmark, city skyline or recognisable building.",
+   "references": [
+    "Sika / Mapei clear water-based tile and stone protection (roller or low-pressure spray; dries invisible)",
+    "Owner's single-component rule (2026-12-02): no mixing step; a realistic, customer-oriented concept photo of the product's value"
+   ],
+   "tds": [
+    "steps_apply: roller or spray; recoat per spec"
+   ],
+   "source_file": "ut233-p2-a1.png"
+  },
+  "ut233-p3": {
+   "id": "ut233-p3",
+   "family": "WATERPROOF",
+   "product": "UT-233",
+   "slot": "p3",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-03",
+   "px": [
+    2480,
+    827
+   ],
+   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 3:1 strip through the middle, so keep everything important in the middle half of the height. Brochure page 3 of UT-233, a single-component, transparent, non-yellowing, water-based protective waterproof coating for ceramic tiles, mosaic, natural stone and decorative concrete on facades and floors; rolled or sprayed in thin coats, it dries clear and keeps the surface looking natural. SUBJECT: detail at a window sill: close view in which only a gloved hand and the dark sleeve over its cuff are in frame, brushing the clear coating into the grout lines of the mosaic tiles along the sill, leaving no film build-up or shine. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Sika / Mapei clear water-based tile and stone protection (roller or low-pressure spray; dries invisible)",
+    "Owner's single-component rule (2026-12-02): no mixing step; a realistic, customer-oriented concept photo of the product's value"
+   ],
+   "tds": [
+    "steps_apply: roller or spray; recoat per spec"
+   ],
+   "source_file": "ut233-p3-a1.png"
   }
  },
  "retired": {

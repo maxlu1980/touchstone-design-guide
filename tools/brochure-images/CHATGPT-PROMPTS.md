@@ -41,15 +41,15 @@ Paste one prompt per new chat, save the image under its id (anything after the i
 | EP-6100 | - | cover, p2, p3 |
 | KD-802 | - | cover, p2, p3 |
 | KD-803 | - | cover, p2, p3 |
-| SP-168 | - | cover, p2, p3 |
+| SP-168 | cover, p2, p3 | cover, p2, p3 |
 | UT-100 | cover, p2, p3 | cover, p2, p3 |
 | UT-100F | cover, p2, p3 | cover, p2, p3 |
-| UT-202 | - | cover, p2, p3 |
-| UT-202M | - | cover, p2, p3 |
+| UT-202 | cover, p2, p3 | cover, p2, p3 |
+| UT-202M | cover, p2, p3 | cover, p2, p3 |
 | UT-204 | cover, p2, p3 | cover, p2, p3 |
 | UT-211SF | cover, p2, p3 | cover, p2, p3 |
 | UT-230 | cover, p2, p3 | cover, p2, p3 |
-| UT-233 | - | cover, p2, p3 |
+| UT-233 | cover, p2, p3 | cover, p2, p3 |
 | UT-302 | cover, p2, p3 | cover, p2, p3 |
 | UT-501 | cover, p2, p3 | cover, p2, p3 |
 | UT-501-15 | - | cover, p2, p3 |
@@ -1106,7 +1106,7 @@ Data sheet: steps_apply: mop, brush or roller per dosage; rinse with water after
 References: Anti-slip tile treatment application guides (apply by mop or brush, leave for the dwell time, rinse with clean water); Owner's single-component rule (2026-12-02): no mixing step; a realistic, customer-oriented concept photo of the product's value
 
 ```text
-Create a photograph. Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of UT-1490, a single-component clear anti-slip and anti-fouling treatment for ceramic tiles and stone. CONCEPT (single-component product, so no mixing step is shown): the value for the customer in real life - the same hotel pool deck at midday: adult guests walk barefoot across the wet tiles with confidence, seen from behind; towels on loungers, the tiles clean and unchanged in look; no signs, text or logos. Real-life photograph of the finished result in everyday use, showing what the product means for the owner and the people who use the space: the protected building or room in real service, believable details at real scale, nothing imagined, stylised or exaggerated, no glow, no cut-away or diagram. Any people are ordinary users seen from behind, at a distance or out of focus, never with an identifiable face. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, natural or directional light with a subtle warm-gold accent (#ECB000), restrained palette with gold/amber as the only accent. Photorealistic, full-frame camera, 24-85 mm lens, real textures. Setting: Taiwan or Southeast Asia. Absolutely no text, letters, numbers, signs, labels, logos, brand marks, licence plates or watermarks anywhere; no landmark, city skyline or recognisable building.
+Create a photograph. Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of UT-1490, a single-component clear anti-slip and anti-fouling treatment for ceramic tiles and stone. CONCEPT (single-component product, so no mixing step is shown): the value for the customer in real life - the same hotel pool deck at midday: two adult hotel guests in modest resort wear - loose linen shirts and knee-length shorts - walk barefoot across the wet tiles with confidence, seen from behind; towels on loungers, the tiles clean and unchanged in look; no signs, text or logos. Real-life photograph of the finished result in everyday use, showing what the product means for the owner and the people who use the space: the protected building or room in real service, believable details at real scale, nothing imagined, stylised or exaggerated, no glow, no cut-away or diagram. Any people are ordinary users seen from behind, at a distance or out of focus, never with an identifiable face. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, natural or directional light with a subtle warm-gold accent (#ECB000), restrained palette with gold/amber as the only accent. Photorealistic, full-frame camera, 24-85 mm lens, real textures. Setting: Taiwan or Southeast Asia. Absolutely no text, letters, numbers, signs, labels, logos, brand marks, licence plates or watermarks anywhere; no landmark, city skyline or recognisable building.
 ```
 
 ### `ut1490-p3` — UT-1490 · p3
