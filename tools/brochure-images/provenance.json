@@ -1387,6 +1387,281 @@
     "steps_apply: install and tighten packers; inject from the lowest port"
    ],
    "source_file": "ut1022t-cover-a1.png"
+  },
+  "dt003a-cover": {
+   "id": "dt003a-cover",
+   "family": "WATERPROOF",
+   "product": "DT-003A",
+   "slot": "cover",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-03",
+   "px": [
+    2480,
+    3508
+   ],
+   "prompt": "Create a photograph. Portrait 2:3 (1024x1536). Cover of the brochure of DT-003A, a two-component, isocyanate-cured, non-yellowing polyurethane protective topcoat with gloss and colour retention, used over primed concrete and metal and as the UV-stable top layer of polyurethane and polyurea waterproofing and sport-court systems; Part A and Part B are mixed 1:1 by weight with a mechanical mixer and applied in two thin coats by roller, brush or spray. The data sheet names isocyanates, so the applicator wears a respirator. LAYOUT RULE: the brochure title is overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: on the exposed rooftop plant deck of a commercial building, an applicator in long-sleeved dark work clothing, chemical-resistant gloves, safety glasses and a half-face respirator, seen from behind so the face is not visible, rolls the light-grey non-yellowing polyurethane topcoat with an extension-pole roller over a cured grey polyurethane waterproofing membrane between the steel supports of air-handling units; the freshly coated band shows a satin, even sheen against the duller membrane ahead. No landmark, no city skyline and no recognisable building in the background. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Sika: Sikalastic / Sikafloor polyurethane topcoat method statements (mix A+B with slow-speed mixer; roller, brush or spray in two coats)",
+    "Owner: DT-003A data sheet (A:B 1:1 by weight; 0.15-0.25 kg/m2 per coat; respirator)"
+   ],
+   "tds": [
+    "steps_apply: mix A and B 1:1 by weight with mechanical mixer; spray, brush or roller; usually 2 coats",
+    "notes: moisture-sensitive; full PPE incl. respirator"
+   ],
+   "source_file": "dt003a-cover-a1.png"
+  },
+  "dt003a-p3": {
+   "id": "dt003a-p3",
+   "family": "WATERPROOF",
+   "product": "DT-003A",
+   "slot": "p3",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-03",
+   "px": [
+    2480,
+    827
+   ],
+   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 3:1 strip through the middle, so keep everything important in the middle half of the height. Brochure page 3 of DT-003A, a two-component, isocyanate-cured, non-yellowing polyurethane protective topcoat with gloss and colour retention, used over primed concrete and metal and as the UV-stable top layer of polyurethane and polyurea waterproofing and sport-court systems; Part A and Part B are mixed 1:1 by weight with a mechanical mixer and applied in two thin coats by roller, brush or spray. The data sheet names isocyanates, so the applicator wears a respirator. SUBJECT: detail of the second coat: close view in which only a gloved hand and the dark sleeve over its cuff are in frame, brushing the light-grey polyurethane topcoat neatly around the base of a galvanised steel equipment support and up its upstand, the first coat already dry around it. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Sika: Sikalastic / Sikafloor polyurethane topcoat method statements (mix A+B with slow-speed mixer; roller, brush or spray in two coats)",
+    "Owner: DT-003A data sheet (A:B 1:1 by weight; 0.15-0.25 kg/m2 per coat; respirator)"
+   ],
+   "tds": [
+    "steps_apply: mix A and B 1:1 by weight with mechanical mixer; spray, brush or roller; usually 2 coats",
+    "notes: moisture-sensitive; full PPE incl. respirator"
+   ],
+   "source_file": "dt003a-p3-a1.png"
+  },
+  "ep700-cover": {
+   "id": "ep700-cover",
+   "family": "FLOORING",
+   "product": "EP-700",
+   "slot": "cover",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-03",
+   "px": [
+    2480,
+    3508
+   ],
+   "prompt": "Create a photograph. Portrait 2:3 (1024x1536). Cover of the brochure of EP-700, a two-component, solvent-based, transparent low-viscosity epoxy primer that penetrates and seals concrete and gives a sound base for epoxy and PU floor systems; the substrate moisture is checked first, Parts A and B are mixed 1:1 and the clear primer is applied by roller, brush or air spray in two coats. The data sheet names solvents, so the applicator wears a respirator. LAYOUT RULE: the brochure title is overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: inside a large distribution warehouse with empty steel pallet racking, an applicator in long-sleeved dark work clothing, chemical-resistant gloves, goggles and a half-face organic-vapour respirator, seen from behind so the face is not visible, rolls the clear epoxy primer onto the ground grey concrete floor with a short-nap roller on an extension pole; the primed area is darker and slightly glossy where it soaks in, the bare concrete ahead light grey. No landmark, no city skyline and no recognisable building in the background. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Sika: Method Statement - Evaluation and Preparation of Surfaces for Flooring Systems (moisture and surface checks before priming)",
+    "Sika HK: Sikafloor-156 (epoxy primer / bonding bridge applied by brush, roller or squeegee)"
+   ],
+   "tds": [
+    "steps_apply: verify substrate moisture (> 5% use EP-703 moisture barrier); mix A+B; roller, brush or air spray",
+    "notes: flammable solvent; ventilate; full PPE"
+   ],
+   "source_file": "ep700-cover-a1.png"
+  },
+  "ep700-p2": {
+   "id": "ep700-p2",
+   "family": "FLOORING",
+   "product": "EP-700",
+   "slot": "p2",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-03",
+   "px": [
+    2480,
+    1240
+   ],
+   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of EP-700, a two-component, solvent-based, transparent low-viscosity epoxy primer that penetrates and seals concrete and gives a sound base for epoxy and PU floor systems; the substrate moisture is checked first, Parts A and B are mixed 1:1 and the clear primer is applied by roller, brush or air spray in two coats. The data sheet names solvents, so the applicator wears a respirator. SUBJECT: before mixing, the substrate check the data sheet asks for: in the foreground a plain handheld concrete moisture meter rests on the prepared floor, its display turned away; behind it an applicator's gloved hands (face out of frame) mix the two clear parts of the primer in a plain pail with a slow-speed drill and paddle on a protective sheet. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Sika: Method Statement - Evaluation and Preparation of Surfaces for Flooring Systems (moisture and surface checks before priming)",
+    "Sika HK: Sikafloor-156 (epoxy primer / bonding bridge applied by brush, roller or squeegee)"
+   ],
+   "tds": [
+    "steps_apply: verify substrate moisture (> 5% use EP-703 moisture barrier); mix A+B; roller, brush or air spray",
+    "notes: flammable solvent; ventilate; full PPE"
+   ],
+   "source_file": "ep700-p2-a1.png"
+  },
+  "ep700-p3": {
+   "id": "ep700-p3",
+   "family": "FLOORING",
+   "product": "EP-700",
+   "slot": "p3",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-03",
+   "px": [
+    2480,
+    827
+   ],
+   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 3:1 strip through the middle, so keep everything important in the middle half of the height. Brochure page 3 of EP-700, a two-component, solvent-based, transparent low-viscosity epoxy primer that penetrates and seals concrete and gives a sound base for epoxy and PU floor systems; the substrate moisture is checked first, Parts A and B are mixed 1:1 and the clear primer is applied by roller, brush or air spray in two coats. The data sheet names solvents, so the applicator wears a respirator. SUBJECT: detail: close view in which only a gloved hand and the dark sleeve over its cuff are in frame, brushing the clear primer into the floor along the base of a steel rack upright and into the wall-floor corner where the roller cannot reach, the concrete darkening as the primer penetrates. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Sika: Method Statement - Evaluation and Preparation of Surfaces for Flooring Systems (moisture and surface checks before priming)",
+    "Sika HK: Sikafloor-156 (epoxy primer / bonding bridge applied by brush, roller or squeegee)"
+   ],
+   "tds": [
+    "steps_apply: verify substrate moisture (> 5% use EP-703 moisture barrier); mix A+B; roller, brush or air spray",
+    "notes: flammable solvent; ventilate; full PPE"
+   ],
+   "source_file": "ep700-p3-a1.png"
+  },
+  "ep700ns-cover": {
+   "id": "ep700ns-cover",
+   "family": "FLOORING",
+   "product": "EP-700NS",
+   "slot": "cover",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-03",
+   "px": [
+    2480,
+    3508
+   ],
+   "prompt": "Create a photograph. Portrait 2:3 (1024x1536). Cover of the brochure of EP-700NS, a two-component, solvent-free, 100% solids, Green Label low-viscosity epoxy primer for concrete that has been shot-blasted or diamond-ground; Part A and Part B are mixed 3:1 with a mechanical mixer and the clear primer is applied by roller, brush or spray as a bonding primer. LAYOUT RULE: the brochure title is overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: in the ground-floor corridor of a new hospital building under fit-out, with protected door frames and service ducts overhead, an applicator in long-sleeved dark work clothing, chemical-resistant gloves and safety glasses, seen from behind so the face is not visible, rolls the clear solvent-free epoxy primer over the freshly diamond-ground concrete floor with a short-nap roller; the primed floor has a faint wet gloss, the ground concrete ahead is pale and even. No landmark, no city skyline and no recognisable building in the background. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Sika: Method Statement - Evaluation and Preparation of Surfaces for Flooring Systems (moisture and surface checks before priming)",
+    "Sika HK: Sikafloor-156 (epoxy primer / bonding bridge applied by brush, roller or squeegee)",
+    "Owner: EP-700NS data sheet (surface shot-blasted or ground; A:B 3:1; roller, brush or spray)"
+   ],
+   "tds": [
+    "steps_prep: shot-blasted or ground and cleaned",
+    "steps_apply: mix mechanically; roller, brush or spray as bonding primer"
+   ],
+   "source_file": "ep700ns-cover-a1.png"
+  },
+  "ep700ns-p2": {
+   "id": "ep700ns-p2",
+   "family": "FLOORING",
+   "product": "EP-700NS",
+   "slot": "p2",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-03",
+   "px": [
+    2480,
+    1240
+   ],
+   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of EP-700NS, a two-component, solvent-free, 100% solids, Green Label low-viscosity epoxy primer for concrete that has been shot-blasted or diamond-ground; Part A and Part B are mixed 3:1 with a mechanical mixer and the clear primer is applied by roller, brush or spray as a bonding primer. SUBJECT: mixing the two parts at 3:1: an applicator's gloved hands (face out of frame) pour the smaller plain container of hardener completely into the larger plain pail of resin, a slow-speed drill with a mixing paddle resting ready on the protective sheet beside it. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Sika: Method Statement - Evaluation and Preparation of Surfaces for Flooring Systems (moisture and surface checks before priming)",
+    "Sika HK: Sikafloor-156 (epoxy primer / bonding bridge applied by brush, roller or squeegee)",
+    "Owner: EP-700NS data sheet (surface shot-blasted or ground; A:B 3:1; roller, brush or spray)"
+   ],
+   "tds": [
+    "steps_prep: shot-blasted or ground and cleaned",
+    "steps_apply: mix mechanically; roller, brush or spray as bonding primer"
+   ],
+   "source_file": "ep700ns-p2-a1.png"
+  },
+  "ep700ns-p3": {
+   "id": "ep700ns-p3",
+   "family": "FLOORING",
+   "product": "EP-700NS",
+   "slot": "p3",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-03",
+   "px": [
+    2480,
+    827
+   ],
+   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 3:1 strip through the middle, so keep everything important in the middle half of the height. Brochure page 3 of EP-700NS, a two-component, solvent-free, 100% solids, Green Label low-viscosity epoxy primer for concrete that has been shot-blasted or diamond-ground; Part A and Part B are mixed 3:1 with a mechanical mixer and the clear primer is applied by roller, brush or spray as a bonding primer. SUBJECT: the surface preparation the data sheet requires: a walk-behind diamond floor grinder connected by a hose to an industrial dust extractor grinds the concrete in the same corridor, leaving an even, open, pale surface; the operator is seen from behind at the handle, face out of frame. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Sika: Method Statement - Evaluation and Preparation of Surfaces for Flooring Systems (moisture and surface checks before priming)",
+    "Sika HK: Sikafloor-156 (epoxy primer / bonding bridge applied by brush, roller or squeegee)",
+    "Owner: EP-700NS data sheet (surface shot-blasted or ground; A:B 3:1; roller, brush or spray)"
+   ],
+   "tds": [
+    "steps_prep: shot-blasted or ground and cleaned",
+    "steps_apply: mix mechanically; roller, brush or spray as bonding primer"
+   ],
+   "source_file": "ep700ns-p3-a1.png"
+  },
+  "ep703-cover": {
+   "id": "ep703-cover",
+   "family": "FLOORING",
+   "product": "EP-703",
+   "slot": "cover",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-03",
+   "px": [
+    2480,
+    3508
+   ],
+   "prompt": "Create a photograph. Portrait 2:3 (1024x1536). Cover of the brochure of EP-703, a two-component Green Label epoxy binder mixed with dry silica sand at 1:4 to 1:10 into a quartz-reinforced epoxy mortar for levelling, repairing and anchoring industrial floors and machine or column bases; after an EP-700 primer coat, Parts A and B are mixed 3:1, the sand is added gradually and the stiff mortar is laid with a steel trowel and finished with a power float. LAYOUT RULE: the brochure title is overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: in a factory hall, an applicator in long-sleeved dark work clothing, chemical-resistant gloves and safety glasses, kneeling on knee boards and seen from behind so the face is not visible, lays the stiff grey quartz-filled epoxy mortar over a primed concrete floor with a steel trowel between two straight screed rails, compacting and closing the surface; the finished strip behind him is level and matte with a fine sandy texture. No landmark, no city skyline and no recognisable building in the background. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Sika: Sikafloor epoxy mortar screed method statements (resin-bound quartz mortar laid between screed rails, compacted with steel trowel / power trowel)",
+    "Fosroc: Conbextra epoxy grouts application guide (resin plus graded aggregate for anchoring and bases)"
+   ],
+   "tds": [
+    "steps_apply: EP-700 primer; mix A+B 3:1; add silica sand 1:4-1:10; apply with trowel and power float"
+   ],
+   "source_file": "ep703-cover-a1.png"
+  },
+  "ep703-p2": {
+   "id": "ep703-p2",
+   "family": "FLOORING",
+   "product": "EP-703",
+   "slot": "p2",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-03",
+   "px": [
+    2480,
+    1240
+   ],
+   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 2:1 band through the middle, so keep everything important in the middle two-thirds of the height. Brochure page 2 of EP-703, a two-component Green Label epoxy binder mixed with dry silica sand at 1:4 to 1:10 into a quartz-reinforced epoxy mortar for levelling, repairing and anchoring industrial floors and machine or column bases; after an EP-700 primer coat, Parts A and B are mixed 3:1, the sand is added gradually and the stiff mortar is laid with a steel trowel and finished with a power float. SUBJECT: mixing: in a forced-action pan mixer standing on a protective sheet, the resin and hardener are already blended and an applicator's gloved hands (face out of frame) pour dry silica sand from a plain unmarked bag gradually into the turning mix, which is becoming a stiff, moist grey mortar. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Sika: Sikafloor epoxy mortar screed method statements (resin-bound quartz mortar laid between screed rails, compacted with steel trowel / power trowel)",
+    "Fosroc: Conbextra epoxy grouts application guide (resin plus graded aggregate for anchoring and bases)"
+   ],
+   "tds": [
+    "steps_apply: EP-700 primer; mix A+B 3:1; add silica sand 1:4-1:10; apply with trowel and power float"
+   ],
+   "source_file": "ep703-p2-a1.png"
+  },
+  "ep703-p3": {
+   "id": "ep703-p3",
+   "family": "FLOORING",
+   "product": "EP-703",
+   "slot": "p3",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-03",
+   "px": [
+    2480,
+    827
+   ],
+   "prompt": "Create a photograph. Landscape 3:2 (1536x1024); the page uses a 3:1 strip through the middle, so keep everything important in the middle half of the height. Brochure page 3 of EP-703, a two-component Green Label epoxy binder mixed with dry silica sand at 1:4 to 1:10 into a quartz-reinforced epoxy mortar for levelling, repairing and anchoring industrial floors and machine or column bases; after an EP-700 primer coat, Parts A and B are mixed 3:1, the sand is added gradually and the stiff mortar is laid with a steel trowel and finished with a power float. SUBJECT: the finishing step the data sheet names: a walk-behind power float with flat blades passes over the fresh epoxy mortar screed, closing the surface to a dense, even, matte finish; the operator is seen from behind at the handle, face out of frame, in long-sleeved dark clothing and gloves. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Sika: Sikafloor epoxy mortar screed method statements (resin-bound quartz mortar laid between screed rails, compacted with steel trowel / power trowel)",
+    "Fosroc: Conbextra epoxy grouts application guide (resin plus graded aggregate for anchoring and bases)"
+   ],
+   "tds": [
+    "steps_apply: EP-700 primer; mix A+B 3:1; add silica sand 1:4-1:10; apply with trowel and power float"
+   ],
+   "source_file": "ep703-p3-a1.png"
+  },
+  "ep7038-cover": {
+   "id": "ep7038-cover",
+   "family": "FLOORING",
+   "product": "EP-703-8",
+   "slot": "cover",
+   "provider": "chatgpt",
+   "model": "ChatGPT image generation (uploaded by hand)",
+   "date": "2026-12-03",
+   "px": [
+    2480,
+    3508
+   ],
+   "prompt": "Create a photograph. Portrait 2:3 (1024x1536). Cover of the brochure of EP-703-8, a two-component quartz-filled self-levelling epoxy mortar for damp-proofing and levelling industrial floors at about 2 mm; after an EP-700 primer coat, Parts A and B are mixed 2:1, silica sand is added at about 1:1.5, and the flowing mortar is spread with a notched trowel and de-aerated with a spike roller by an applicator wearing spiked shoes. LAYOUT RULE: the brochure title is overlaid on the bottom third, so the bottom 35% of the frame must fall into deep, almost black shadow with no detail; keep the subject in the upper two-thirds. SUBJECT: in an empty production hall, an applicator in long-sleeved dark work clothing, chemical-resistant gloves, safety glasses and spiked shoes, seen from behind so the face is not visible, spreads the freshly poured grey self-levelling epoxy mortar across the primed floor with a long-handled notched trowel; the material flows out into a smooth, glossy, level surface behind the trowel teeth. No landmark, no city skyline and no recognisable building in the background. Real jobsite photograph of a trained applicator at work, exactly as the leading manufacturers' method statements and application guides show this step: correct substrate, tools, equipment, technique, sequence and the visible result at real scale, nothing imagined or stylised. The applicator wears the personal protective equipment the product's data sheet asks for (long-sleeved dark work clothing, chemical-resistant gloves, safety glasses or goggles, and a respirator where the data sheet names solvents or isocyanates) and is anonymous: face out of frame, turned away or hidden by the protective equipment; sleeves run down over the glove cuffs so no skin shows on the hands or forearms; hands, arms, tool and material are sharp and clearly show how the product is applied. Composed with the restraint of premium consumer-tech photography: one clear subject, clean uncluttered frame, raking directional work light with a crisp warm-gold rim accent (#ECB000), deep controlled shadows, restrained palette (concrete grey, graphite, black, brushed steel, dark work clothing) with gold/amber as the only accent. Photorealistic, full-frame camera, 35-85 mm lens, shallow depth of field, real textures. Setting: a jobsite in Taiwan or Southeast Asia. Absolutely no text, letters, numbers, labels, logos, brand marks or watermarks anywhere - none on clothing, helmets, tools, pumps or containers; every pail, can and container plain and unlabelled.",
+   "references": [
+    "Sika: Method Statement Sikafloor-264 / 263 SL (spread with notched trowel, remove entrapped air by spike rolling immediately; spiked shoes)",
+    "Sika GB: self-levelling guide (pour onto primed surface, spread with notched trowel or pin leveller, spike roller)"
+   ],
+   "tds": [
+    "steps_apply: EP-700 primer; mix A+B 2:1; add silica sand 1:1.5; notched trowel and spike roller"
+   ],
+   "source_file": "ep7038-cover-a1.png"
   }
  },
  "retired": {

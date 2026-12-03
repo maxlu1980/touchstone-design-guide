@@ -6,6 +6,10 @@ window.TS_BROCHURE_IMAGES = {
  "COMPANY": {
   "p4": "assets/brochure/company-p4.webp"
  },
+ "DT-003A": {
+  "cover": "assets/brochure/dt003a-cover.webp",
+  "p3": "assets/brochure/dt003a-p3.webp"
+ },
  "DT-004": {
   "cover": "assets/brochure/dt004-cover.webp",
   "p2": "assets/brochure/dt004-p2.webp",
@@ -20,6 +24,24 @@ window.TS_BROCHURE_IMAGES = {
   "cover": "assets/brochure/ep3046-cover.webp",
   "p2": "assets/brochure/ep3046-p2.webp",
   "p3": "assets/brochure/ep3046-p3.webp"
+ },
+ "EP-700": {
+  "cover": "assets/brochure/ep700-cover.webp",
+  "p2": "assets/brochure/ep700-p2.webp",
+  "p3": "assets/brochure/ep700-p3.webp"
+ },
+ "EP-700NS": {
+  "cover": "assets/brochure/ep700ns-cover.webp",
+  "p2": "assets/brochure/ep700ns-p2.webp",
+  "p3": "assets/brochure/ep700ns-p3.webp"
+ },
+ "EP-703": {
+  "cover": "assets/brochure/ep703-cover.webp",
+  "p2": "assets/brochure/ep703-p2.webp",
+  "p3": "assets/brochure/ep703-p3.webp"
+ },
+ "EP-703-8": {
+  "cover": "assets/brochure/ep7038-cover.webp"
  },
  "UT-100": {
   "cover": "assets/brochure/ut100-cover.webp",
