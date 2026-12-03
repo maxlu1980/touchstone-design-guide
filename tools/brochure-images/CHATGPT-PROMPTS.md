@@ -28,7 +28,7 @@ Paste one prompt per new chat, save the image under its id (anything after the i
 
 | Product | Photos in the brochure | Prompts written |
 | --- | --- | --- |
-| DT-003A | cover, p3 | cover, p2, p3 |
+| DT-003A | cover, p2, p3 | cover, p2, p3 |
 | DT-004 | cover, p2, p3 | cover, p2, p3 |
 | EP-700 | cover, p2, p3 | cover, p2, p3 |
 | EP-700NS | cover, p2, p3 | cover, p2, p3 |
@@ -52,7 +52,7 @@ Paste one prompt per new chat, save the image under its id (anything after the i
 | UT-233 | cover, p2, p3 | cover, p2, p3 |
 | UT-302 | cover, p2, p3 | cover, p2, p3 |
 | UT-501 | cover, p2, p3 | cover, p2, p3 |
-| UT-501-15 | - | cover, p2, p3 |
+| UT-501-15 | cover, p2, p3 | cover, p2, p3 |
 | UT-501G | cover, p2, p3 | cover, p2, p3 |
 | UT-511 | cover, p2, p3 | cover, p2, p3 |
 | UT-1006 | cover, p2, p3 | cover, p2, p3 |
@@ -60,9 +60,9 @@ Paste one prompt per new chat, save the image under its id (anything after the i
 | UT-1022M | cover, p2, p3 | cover, p2, p3 |
 | UT-1022T | cover, p2, p3 | cover, p2, p3 |
 | UT-1124 | cover, p2, p3 | cover, p2, p3 |
-| UT-1490 | - | cover, p2, p3 |
+| UT-1490 | cover, p2, p3 | cover, p2, p3 |
 | UT-3051 | cover, p2, p3 | cover, p2, p3 |
-| WP-714 | - | cover, p2, p3 |
+| WP-714 | cover, p2, p3 | cover, p2, p3 |
 | UT-501U | cover, p2, p3 | cover, p2, p3 |
 
 Page 4 is the one company image for every brochure, rendered by `tools/brochure-images/company-map.py`. 第 4 頁為所有型錄共用的公司據點地圖，由程式繪製。
