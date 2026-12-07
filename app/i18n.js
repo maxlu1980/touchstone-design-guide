@@ -138,7 +138,7 @@ window.TS_I18N = {
         centre: "Center", high: "High", low: "Low",
         height: "Height below rim", rotation: "Wrap rotation", mm: "mm",
         pos_centred: "centered", pos_right: "right", pos_left: "left",
-        detail: "Top edge {top} mm below rim · centre {centre} mm · {h}",
+        detail: "Top edge {top} mm below rim · center {centre} mm · {h}",
         cap1: "Standard 20 L pail · PP / PCR · Ø 299.5 mm · H 403 mm",
         cap1m: "Standard 18 L tin-plate pail · Ø 284 / 273 mm · H 340 mm",
         cap2: "16 × 10 cm label · cylindrical wrap · datum: top rim",

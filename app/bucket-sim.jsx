@@ -378,11 +378,11 @@
   // English fallback strings.
   const SIM_DEF = {
     idx_tag: "POSITIONING INDEX",
-    centre: "Centre", high: "High", low: "Low",
+    centre: "Center", high: "High", low: "Low",
     height: "Height below rim", rotation: "Wrap rotation", mm: "mm",
     position: "Label position",
-    pos_centred: "centred", pos_right: "right", pos_left: "left",
-    detail: "Top edge {top} mm below rim · centre {centre} mm · {h}",
+    pos_centred: "centered", pos_right: "right", pos_left: "left",
+    detail: "Top edge {top} mm below rim · center {centre} mm · {h}",
     cap1: "Standard 20 L pail · PP / PCR · Ø 299.5 mm · H 403 mm",
     cap1m: "Standard 18 L tin-plate pail · Ø 284 / 273 mm · H 340 mm",
     cap1r: "Rectangular tin can · tinplate · label on front face",

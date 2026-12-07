@@ -37,7 +37,7 @@ window.TS_ASSET_LIB = [
    "ms": "Monogram · warna penuh, latar telus"
   },
   "thumb": "assets/logo-mark-transparent.png",
-  "bytes": 113099,
+  "bytes": 85272,
   "px": [
    467,
    517
@@ -149,7 +149,7 @@ window.TS_ASSET_LIB = [
    "ms": "Visual utama · gaya sinematik"
   },
   "thumb": "assets/hero-cinematic.webp",
-  "bytes": 821975,
+  "bytes": 710586,
   "px": [
    1024,
    1024
@@ -170,7 +170,7 @@ window.TS_ASSET_LIB = [
    "ms": "Render baldi 20 L (PP)"
   },
   "thumb": "assets/packaging-bucket-20L.webp",
-  "bytes": 555794,
+  "bytes": 282527,
   "px": [
    1920,
    1920
@@ -191,7 +191,7 @@ window.TS_ASSET_LIB = [
    "ms": "Render baldi timah 18 L"
   },
   "thumb": "assets/packaging-bucket-18L-metal.webp",
-  "bytes": 1700053,
+  "bytes": 1058559,
   "px": [
    1086,
    1448
@@ -212,7 +212,7 @@ window.TS_ASSET_LIB = [
    "ms": "Render baldi 3.5 L"
   },
   "thumb": "assets/packaging-pail-3.5L.webp",
-  "bytes": 707832,
+  "bytes": 355436,
   "px": [
    1920,
    1920
@@ -233,7 +233,7 @@ window.TS_ASSET_LIB = [
    "ms": "Render dram keluli 200 L · biru"
   },
   "thumb": "assets/packaging-drum-200L.webp",
-  "bytes": 1289481,
+  "bytes": 1117704,
   "px": [
    1254,
    1254
@@ -254,7 +254,7 @@ window.TS_ASSET_LIB = [
    "ms": "Render dram keluli 200 L · merah"
   },
   "thumb": "assets/packaging-drum-200L-red.webp",
-  "bytes": 1143833,
+  "bytes": 977564,
   "px": [
    1254,
    1254
@@ -275,7 +275,7 @@ window.TS_ASSET_LIB = [
    "ms": "Render tin segi empat"
   },
   "thumb": "assets/packaging-can-rect.webp",
-  "bytes": 1212461,
+  "bytes": 1048568,
   "px": [
    1254,
    1254
@@ -296,7 +296,7 @@ window.TS_ASSET_LIB = [
    "ms": "Render tin segi empat · putih"
   },
   "thumb": "assets/packaging-can-rect-white.webp",
-  "bytes": 1273858,
+  "bytes": 1107079,
   "px": [
    1254,
    1254
@@ -317,7 +317,7 @@ window.TS_ASSET_LIB = [
    "ms": "Render tin segi empat · perak"
   },
   "thumb": "assets/packaging-can-rect-silver.webp",
-  "bytes": 1595228,
+  "bytes": 1430609,
   "px": [
    1254,
    1254
@@ -338,7 +338,7 @@ window.TS_ASSET_LIB = [
    "ms": "Render tin segi empat · emas"
   },
   "thumb": "assets/packaging-can-rect-gold.webp",
-  "bytes": 1674554,
+  "bytes": 1534554,
   "px": [
    1254,
    1254
@@ -359,7 +359,7 @@ window.TS_ASSET_LIB = [
    "ms": "Render tin cat bulat · emas"
   },
   "thumb": "assets/packaging-can-round-gold.webp",
-  "bytes": 1313319,
+  "bytes": 1152471,
   "px": [
    1254,
    1254
@@ -380,7 +380,7 @@ window.TS_ASSET_LIB = [
    "ms": "Render tin tinggi · emas"
   },
   "thumb": "assets/packaging-can-tall-gold.webp",
-  "bytes": 1576655,
+  "bytes": 1423580,
   "px": [
    1254,
    1254
@@ -404,7 +404,7 @@ window.TS_ASSET_LIB = [
   "fmt": "ZIP",
   "file": "ghs-pictograms.zip",
   "thumb": "assets/ghs/flame.png",
-  "bytes": 192197,
+  "bytes": 60043,
   "name": {
    "en": "GHS hazard pictograms · 9 PNG",
    "zh": "GHS 危害圖式 · 9 個 PNG",
