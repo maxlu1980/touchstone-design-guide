@@ -276,7 +276,7 @@
       WATERPROOF: { spine: "Waterproofing and surface protection systems", h1: "Reliable waterproofing,", h2: "matched to each application" },
       FLOORING:   { spine: "Industrial, commercial and public floors", h1: "Durable floors", h2: "built for daily use" },
       SPORT:      { spine: "Sport courts, tracks and playgrounds", h1: "Performance surfaces", h2: "for every game" },
-      OTHER:      { spine: "Specialty protection for tiles, wood and building surfaces", h1: "Specialised protection", h2: "for lasting surfaces" },
+      OTHER:      { spine: "Specialty protection for tiles, wood and building surfaces", h1: "Specialized protection", h2: "for lasting surfaces" },
     },
     zh: {
       INJECTION:  { spine: "混凝土結構之裂縫、接縫與滲漏", h1: "即時止漏", h2: "守護結構安全" },

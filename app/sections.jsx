@@ -1080,7 +1080,7 @@ function letterheadModel(f, lang) {
       to: "TO", re: "SUBJECT", salutation: "Dear Sir or Madam,",
       closing: "Sincerely,", signed_by: "AUTHORISED SIGNATORY",
       body_ph: "Use this letterhead for official communications, announcements, statements, partner letters and internal memos. Replace this paragraph with your message.",
-      recipient_ph: "Recipient name · Organisation · Address",
+      recipient_ph: "Recipient name · Organization · Address",
       subject_ph: "Subject of this communication" },
     zh: { eyebrow: "公務文件", date: "日期", ref: "文號",
       to: "致", re: "主旨", salutation: "敬啟者，",

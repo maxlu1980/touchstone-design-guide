@@ -39,8 +39,8 @@
    "DT-003A": {
     "pillars": [
      {
-      "title": "Colour-stable finish",
-      "desc": "Non-yellowing polyurethane that keeps its gloss and colour in outdoor exposure."
+      "title": "Color-stable finish",
+      "desc": "Non-yellowing polyurethane that keeps its gloss and color in outdoor exposure."
      },
      {
       "title": "Protects the system",
@@ -52,7 +52,7 @@
      }
     ],
     "value": "As the final coat, DT-003A takes UV, wear and cleaning loads off the membrane below, which extends the service life of exposed waterproofing and sport-court systems. It is touch-dry in 3–4 h at 25 °C, so recoat sequences stay predictable on site.",
-    "lede": "DT-003A is a two-component, isocyanate-cured polyurethane topcoat. It is non-yellowing, keeps its gloss and colour, and resists chemicals, abrasion and impact. It is used as the protective top layer over approved primers and membranes on concrete and metal exposed to the weather."
+    "lede": "DT-003A is a two-component, isocyanate-cured polyurethane topcoat. It is non-yellowing, keeps its gloss and color, and resists chemicals, abrasion and impact. It is used as the protective top layer over approved primers and membranes on concrete and metal exposed to the weather."
    },
    "DT-004": {
     "pillars": [
@@ -105,7 +105,7 @@
       "desc": "A 3 : 1 mix with a pot life of 8 h or more gives crews time on large areas; 0.2–0.3 kg/m²."
      }
     ],
-    "value": "EP-700NS lets projects with indoor-air or green-building requirements keep the same primer step as conventional floors, without solvent odour on site. Its acid and alkali resistance suits food, healthcare and light industrial floors."
+    "value": "EP-700NS lets projects with indoor-air or green-building requirements keep the same primer step as conventional floors, without solvent odor on site. Its acid and alkali resistance suits food, healthcare and light industrial floors."
    },
    "EP-703": {
     "pillars": [
@@ -154,7 +154,7 @@
      },
      {
       "title": "Reinforced lining",
-      "desc": "Laid with fibreglass mat over concrete or steel; 2 : 1 mix, pot life 30 min per 100 g at 25 °C."
+      "desc": "Laid with fiberglass mat over concrete or steel; 2 : 1 mix, pot life 30 min per 100 g at 25 °C."
      }
     ],
     "value": "For water utilities, hospitals and food plants, EP-706H provides a lining built for potable-water service and for acid, alkali and abrasion exposure. The data sheet requires full cure before filling; potable-water approval should be confirmed for each project's jurisdiction.",
@@ -197,8 +197,8 @@
    "EP-3046": {
     "pillars": [
      {
-      "title": "Solvent-free, low odour",
-      "desc": "Green-building compliant epoxy for hospitals, schools and food sites where solvent odour is not acceptable."
+      "title": "Solvent-free, low odor",
+      "desc": "Green-building compliant epoxy for hospitals, schools and food sites where solvent odor is not acceptable."
      },
      {
       "title": "Seamless, hygienic surface",
@@ -232,8 +232,8 @@
    "KD-802": {
     "pillars": [
      {
-      "title": "UV-stable colour",
-      "desc": "Water-based acrylic that keeps its colour under sun exposure on outdoor courts."
+      "title": "UV-stable color",
+      "desc": "Water-based acrylic that keeps its color under sun exposure on outdoor courts."
      },
      {
       "title": "Elastic and wear-resistant",
@@ -244,7 +244,7 @@
       "desc": "Stir and roll two coats at about 0.2–0.4 kg/m² each; surface-dry in 30 min."
      }
     ],
-    "value": "As the playing surface of the KD sport-court system, KD-802 sets the colour, wear and appearance of the court. Water-based and non-toxic, it suits schools, community courts and playgrounds, and recoating is simple when the surface is refreshed."
+    "value": "As the playing surface of the KD sport-court system, KD-802 sets the color, wear and appearance of the court. Water-based and non-toxic, it suits schools, community courts and playgrounds, and recoating is simple when the surface is refreshed."
    },
    "KD-803": {
     "pillars": [
@@ -272,7 +272,7 @@
      },
      {
       "title": "Substrate stays breathable",
-      "desc": "Moisture vapour can still escape, which helps prevent mould growth."
+      "desc": "Moisture vapor can still escape, which helps prevent mould growth."
      },
      {
       "title": "Low dosage",
@@ -290,14 +290,14 @@
      },
      {
       "title": "Breathable, water-based",
-      "desc": "Acrylic membrane that lets moisture vapour escape from the concrete; odourless during application."
+      "desc": "Acrylic membrane that lets moisture vapor escape from the concrete; odorless during application."
      },
      {
       "title": "Simple two-coat system",
       "desc": "Single component over UT-202 primer; two coats of about 0.8 kg/m² each by roller or brush."
      }
     ],
-    "value": "UT-100 is a practical choice for waterproofing bathrooms, kitchens, laundry rooms and other interior or covered concrete areas before they are tiled or finished. It is water-based and odourless during application, so occupied buildings can be treated with little disruption. It is not intended for surfaces left exposed to sun and rain.",
+    "value": "UT-100 is a practical choice for waterproofing bathrooms, kitchens, laundry rooms and other interior or covered concrete areas before they are tiled or finished. It is water-based and odorless during application, so occupied buildings can be treated with little disruption. It is not intended for surfaces left exposed to sun and rain.",
     "spine_subject": "Interior wet rooms and covered areas, under tiles"
    },
    "UT-100F": {
@@ -312,7 +312,7 @@
      },
      {
       "title": "Water-based",
-      "desc": "Single component, non-toxic and odourless; applied over one or two coats of water-based primer."
+      "desc": "Single component, non-toxic and odorless; applied over one or two coats of water-based primer."
      }
     ],
     "value": "Wet-area leaks are costly to repair once tiles are laid. UT-100F places a continuous elastic layer under the finish, including at joints and drains, and its water-based formula suits work in occupied apartments. It is used indoors or under a protective finish, not on surfaces exposed to the weather.",
@@ -340,18 +340,18 @@
     "pillars": [
      {
       "title": "Penetrating primer",
-      "desc": "Water-based primer that soaks into concrete, plaster and fibre-cement to consolidate the surface."
+      "desc": "Water-based primer that soaks into concrete, plaster and fiber-cement to consolidate the surface."
      },
      {
       "title": "Improves adhesion",
       "desc": "Gives waterproofing and decorative coatings a consistent base on porous mineral substrates."
      },
      {
-      "title": "Low odour, quick drying",
+      "title": "Low odor, quick drying",
       "desc": "Dries in 1–2 h at 25 °C; 0.1–0.2 kg/m² per coat by roller, brush or spray."
      }
     ],
-    "value": "A matched primer reduces peeling and patchy finishes on porous substrates. Low VOC and low odour make UT-202M suitable for interiors and occupied buildings."
+    "value": "A matched primer reduces peeling and patchy finishes on porous substrates. Low VOC and low odor make UT-202M suitable for interiors and occupied buildings."
    },
    "UT-204": {
     "pillars": [
@@ -361,7 +361,7 @@
      },
      {
       "title": "Natural appearance",
-      "desc": "Non-film-forming and vapour-permeable, so façades keep their look and can breathe."
+      "desc": "Non-film-forming and vapor-permeable, so façades keep their look and can breathe."
      },
      {
       "title": "Concentrated",
@@ -369,7 +369,7 @@
      }
     ],
     "value": "UT-204 helps owners keep façades, stone and brick clean for longer by reducing algae, dark streaking and the ingress of chlorides into concrete. Concentrated supply lowers freight volume, and brush, roller or HVLP spray suit both new work and maintenance.",
-    "lede": "UT-204 is a water- and oil-repellent treatment for porous mineral substrates. It penetrates the surface capillaries to form a vapour-permeable network that reduces water absorption, soiling and biological growth without changing the substrate's appearance."
+    "lede": "UT-204 is a water- and oil-repellent treatment for porous mineral substrates. It penetrates the surface capillaries to form a vapor-permeable network that reduces water absorption, soiling and biological growth without changing the substrate's appearance."
    },
    "UT-211SF": {
     "pillars": [
@@ -434,7 +434,7 @@
      },
      {
       "title": "System-matched",
-      "desc": "Over DT-004 primer and, where exposed, under DT-003A topcoat; four colours available."
+      "desc": "Over DT-004 primer and, where exposed, under DT-003A topcoat; four colors available."
      }
     ],
     "value": "UT-501 covers roofs, wet areas, balconies, planters and basements, so one product and one crew can handle most of a building's waterproofing. A pot life of at least 1 h gives time for careful detailing at drains, upstands and penetrations."
@@ -451,7 +451,7 @@
      },
      {
       "title": "Low-VOC, solvent-free",
-      "desc": "Odourless during application; suited to schools, kindergartens and indoor gyms."
+      "desc": "Odorless during application; suited to schools, kindergartens and indoor gyms."
      }
     ],
     "value": "UT-501-15 combines waterproofing and cushioning in one layer, protecting the slab beneath the court while giving players an even surface. It is laid by trowel over DT-004 primer and finished with DT-003A."
@@ -523,7 +523,7 @@
       "desc": "Single component; two undiluted coats over UT-202 primer at 0.5–0.7 kg/m² in total."
      }
     ],
-    "value": "UT-1006 protects RC walls, retaining structures and roofs — including metal and fibre-cement sheets — with one water-based product. Its anti-carbonation effect helps protect concrete against spalling, supporting the long-term durability of façades."
+    "value": "UT-1006 protects RC walls, retaining structures and roofs — including metal and fiber-cement sheets — with one water-based product. Its anti-carbonation effect helps protect concrete against spalling, supporting the long-term durability of façades."
    },
    "UT-1006I": {
     "pillars": [
@@ -537,10 +537,10 @@
      },
      {
       "title": "Works on many roofs",
-      "desc": "Concrete, coloured metal sheet and asbestos-cement roofing; 2–3 coats at about 0.8 kg/m² each."
+      "desc": "Concrete, colored metal sheet and asbestos-cement roofing; 2–3 coats at about 0.8 kg/m² each."
      }
     ],
-    "value": "UT-1006I combines waterproofing and solar-heat reflection, so one maintenance project can address both leaks and indoor heat on factory and warehouse roofs. The actual temperature reduction depends on colour, exposure and the roof build-up."
+    "value": "UT-1006I combines waterproofing and solar-heat reflection, so one maintenance project can address both leaks and indoor heat on factory and warehouse roofs. The actual temperature reduction depends on color, exposure and the roof build-up."
    },
    "UT-1022M": {
     "pillars": [
@@ -588,7 +588,7 @@
      },
      {
       "title": "Self-priming",
-      "desc": "Single component, water-based and low odour; brush or roller without a primer."
+      "desc": "Single component, water-based and low odor; brush or roller without a primer."
      }
     ],
     "value": "UT-1124 lets owners treat leaking bathrooms and kitchens without removing tiles, avoiding demolition, waste and downtime. It suits apartments, hotels and occupied buildings where work must be quick and quiet."
@@ -601,7 +601,7 @@
      },
      {
       "title": "Clear finish",
-      "desc": "Transparent treatment that keeps the colour and pattern of the floor."
+      "desc": "Transparent treatment that keeps the color and pattern of the floor."
      },
      {
       "title": "Easier cleaning",
@@ -622,7 +622,7 @@
      },
      {
       "title": "Fast drying",
-      "desc": "Touch-dry in minutes, with low odour for occupied kitchens and bathrooms."
+      "desc": "Touch-dry in minutes, with low odor for occupied kitchens and bathrooms."
      }
     ],
     "value": "UT-3051 gives property managers a fast, non-destructive way to stop leaks through tiled surfaces, so kitchens and bathrooms stay in use with minimal downtime.",
@@ -632,7 +632,7 @@
     "pillars": [
      {
       "title": "Shows the grain",
-      "desc": "Translucent metal-oxide pigments add colour while keeping the natural grain visible."
+      "desc": "Translucent metal-oxide pigments add color while keeping the natural grain visible."
      },
      {
       "title": "Weather-tested",
